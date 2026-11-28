@@ -174,6 +174,41 @@ const GET_ALL_BLOG_POSTS = `{
   }
 }`;
 
+// The Articles page: every post with its topic and Start Here number. Kept
+// apart from GET_ALL_BLOG_POSTS so the other pages that list posts don't
+// depend on these two fields.
+const GET_ARTICLES_PAGE_POSTS = `{
+  blogPosts(pagination: { limit: 300 }) {
+    urlSlug
+    Title
+    Date
+    topic
+    FeaturedOrder
+    TextPreviewSnippet
+    ListingCardImage {
+      url
+      caption
+    }
+    blog_authors {
+      AuthorName
+    }
+  }
+}`;
+
+// The glossaries that have at least one term, for the Articles page's
+// "Look It Up" band. A glossary only gets a page once it has a term.
+const GET_GLOSSARY_LINKS = `
+  query {
+    glossaryTerms(pagination: { limit: 1000 }) {
+      glossary {
+        handle
+        name
+        title
+      }
+    }
+  }
+`;
+
 const GET_BLOG_POST = `
   query ($urlSlug: String!) {
     blogPosts(filters: { urlSlug: { eq: $urlSlug } }) {
@@ -437,6 +472,8 @@ export {
   GET_NEWEST_PRODUCTS,
   GET_ALL_BLOG_SLUGS,
   GET_ALL_BLOG_POSTS,
+  GET_ARTICLES_PAGE_POSTS,
+  GET_GLOSSARY_LINKS,
   GET_BLOG_POST,
   GET_ALL_REVIEW_SLUGS,
   GET_ALL_REVIEWS,

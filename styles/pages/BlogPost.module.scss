@@ -12,10 +12,18 @@
   .sidebar {
     margin-top: 24px;
   }
+  // Below desktop the sidebar sits under the article, so the product cards
+  // go two across to keep the scroll short. On desktop they stack in the
+  // narrow sidebar column.
   .sidebar-products {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+
+    @media (min-width: grids.$breakpoint-md) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
   }
   h2,
   h3 {
