@@ -26,6 +26,7 @@ export const SALE_BOX_REVIEW_SLUGS = ['willies-remedy-review'];
 // drops off the post until this is updated.
 export const SALE_BOX_BLOG_HEADINGS = {
   'willies-remedy-alternatives': 'willies-remedy-vs-ellora-the-middle-path',
+  'is-willies-remedy-legal-thc-drinks-explained': 'will-willies-remedy-be-banned-in-2026',
 };
 
 // The Crescent Canna partner card, as it comes from Strapi, in the sidebar and
