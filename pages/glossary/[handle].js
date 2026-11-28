@@ -9,7 +9,6 @@ import Glossary from '../../components/Glossary/Glossary';
 import NewsletterSignup from '../../components/NewsletterSignup/NewsletterSignup';
 import Byline from '../../components/Byline/Byline';
 import ThcAffiliateCTAs from '../../components/ThcAffiliateCTAs/ThcAffiliateCTAs';
-import getBreadcrumbJsonLd from '../../utils/breadcrumbJsonLd';
 import SITE_URL from '../../utils/siteUrl';
 import cloudinaryOptimize from '../../utils/cloudinaryOptimize';
 import markdownLinkComponents from '../../utils/markdownLinkComponents';
@@ -59,11 +58,6 @@ export default function GlossaryPage({ glossary, terms, affiliates }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={getGlossaryArticleJsonLd(glossary, canonicalUrl)}
           key="article-jsonld"
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={getBreadcrumbJsonLd([{ name: 'Home', url: '/' }, { name: title }])}
-          key="breadcrumb-jsonld"
         />
       </Head>
 

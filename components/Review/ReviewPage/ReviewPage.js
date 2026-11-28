@@ -10,7 +10,6 @@ import ReviewRatingBadge from '../ReviewRatingBadge/ReviewRatingBadge';
 import ReviewVerdictBox from '../ReviewVerdictBox/ReviewVerdictBox';
 import ReviewProsCons from '../ReviewProsCons/ReviewProsCons';
 import Byline from '../../Byline/Byline';
-import getBreadcrumbJsonLd from '../../../utils/breadcrumbJsonLd';
 import markdownLinkComponents from '../../../utils/markdownLinkComponents';
 import cloudinaryOptimize from '../../../utils/cloudinaryOptimize';
 import SITE_URL from '../../../utils/siteUrl';
@@ -83,11 +82,6 @@ export default function ReviewPage({ review, section, affiliates = [] }) {
         />
         <meta property="og:url" content={canonicalUrl} />
         <script type="application/ld+json" dangerouslySetInnerHTML={addReviewJsonLd()} key="review-jsonld" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={getBreadcrumbJsonLd([...section.trail, { name: review.title }])}
-          key="breadcrumb-jsonld"
-        />
       </Head>
 
       <div className={`${styles['review-page']} constrained-content`}>

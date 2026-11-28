@@ -6,7 +6,6 @@ import NewsletterSignup from '../../../components/NewsletterSignup/NewsletterSig
 import { GET_ALL_REVIEWS } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import { REVIEW_SECTIONS, reviewHref, reviewsInSection } from '../../../utils/reviewSections';
-import getBreadcrumbJsonLd from '../../../utils/breadcrumbJsonLd';
 import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/THC.module.scss';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
@@ -32,15 +31,6 @@ export default function THCReviews({ reviews }) {
         />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/thc-drinks/reviews`} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={getBreadcrumbJsonLd([
-            { name: 'Home', url: '/' },
-            { name: 'THC Drinks', url: '/thc-drinks' },
-            { name: 'Reviews' },
-          ])}
-          key="breadcrumb-jsonld"
-        />
       </Head>
       <div className={`${styles['thc-page']} constrained-content`}>
         <Breadcrumb

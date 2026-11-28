@@ -7,7 +7,6 @@ import CategoryNavPills from '../../../components/CategoryNavPills/CategoryNavPi
 import filterRecipesByCategory from '../../../utils/filterRecipesByCategory.js';
 import { GET_ALL_RECIPE_SUMMARIES } from '../../../graphql/queries.js';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
-import getBreadcrumbJsonLd from '../../../utils/breadcrumbJsonLd';
 import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/CocktailRecipes.module.scss';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
@@ -127,15 +126,6 @@ export default function CategoryRecipes({ categorySlug, recipes }) {
         <meta property="og:type" content="website" />
         <meta property="og:description" content={content.metaDescription} />
         <meta property="og:url" content={canonicalUrl} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={getBreadcrumbJsonLd([
-            { name: 'Home', url: '/' },
-            { name: 'Cocktail Recipes', url: '/cocktail-recipes' },
-            { name: content.h1 },
-          ])}
-          key="breadcrumb-jsonld"
-        />
       </Head>
 
       <div className={`${styles['category-page']} constrained-content`}>

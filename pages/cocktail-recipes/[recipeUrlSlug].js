@@ -23,7 +23,6 @@ import NewsletterSignup from '../../components/NewsletterSignup/NewsletterSignup
 import ThcAffiliateCTAs from '../../components/ThcAffiliateCTAs/ThcAffiliateCTAs';
 import CrescentSaleBox from '../../components/CrescentSaleBox/CrescentSaleBox';
 import RecipeRating from '../../components/RecipeRating/RecipeRating';
-import getBreadcrumbJsonLd from '../../utils/breadcrumbJsonLd';
 import trackEvent from '../../utils/analytics';
 import SITE_URL from '../../utils/siteUrl';
 import styles from '../../styles/pages/Recipe.module.scss';
@@ -130,22 +129,13 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
         <meta property="og:site_name" content="Cocktail Underground" />
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json" dangerouslySetInnerHTML={addRecipeJsonLd()} key="recipe-jsonld" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={getBreadcrumbJsonLd([
-            { name: 'Home', url: '/' },
-            { name: 'Cocktail Recipes', url: '/cocktail-recipes' },
-            { name: recipe.title },
-          ])}
-          key="breadcrumb-jsonld"
-        />
       </Head>
 
       <div className={`${styles['recipe-page']} constrained-content`}>
         <Breadcrumb
           items={[
             { name: 'Home', url: '/' },
-            { name: 'Cocktail Recipes', url: '/cocktail-recipes/' },
+            { name: 'Cocktail Recipes', url: '/cocktail-recipes' },
             { name: recipe.title },
           ]}
         />

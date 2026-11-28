@@ -17,7 +17,6 @@ import ThcAffiliateCTAs from '../../components/ThcAffiliateCTAs/ThcAffiliateCTAs
 import CrescentSaleBox from '../../components/CrescentSaleBox/CrescentSaleBox';
 import { SALE_BOX_BLOG_HEADINGS } from '../../utils/crescentSale';
 import AmazonListingCard from '../../components/Cards/AmazonListingCard/AmazonListingCard';
-import getBreadcrumbJsonLd from '../../utils/breadcrumbJsonLd';
 import Byline from '../../components/Byline/Byline';
 import SITE_URL from '../../utils/siteUrl';
 import cloudinaryOptimize from '../../utils/cloudinaryOptimize';
@@ -123,15 +122,6 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
 
         <meta property="og:url" content={canonicalUrl} />
         <script type="application/ld+json" dangerouslySetInnerHTML={addBlogJsonLd()} key="blogpost-jsonld" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={getBreadcrumbJsonLd([
-            { name: 'Home', url: '/' },
-            { name: 'Articles', url: '/blog' },
-            { name: blogPost.Title },
-          ])}
-          key="breadcrumb-jsonld"
-        />
         {glossaryTerms?.length > 0 && (
           <script
             type="application/ld+json"
@@ -144,7 +134,7 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
       <div className={`${styles['blog-post-page']} constrained-content`}>
         <div className={`${styles['blog-post-content']}`}>
           <Breadcrumb
-            items={[{ name: 'Home', url: '/' }, { name: 'Articles', url: '/blog/' }, { name: blogPost.Title }]}
+            items={[{ name: 'Home', url: '/' }, { name: 'Articles', url: '/blog' }, { name: blogPost.Title }]}
           />
           <h1 className="text-brand-purple">{blogPost.Title}</h1>
           <Byline

@@ -10,7 +10,6 @@ import THC_STATE_GUIDES from '../../../data/thcStateGuides';
 import { GET_ALL_AFFILIATE_PARTNERS } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../../utils/partnerCategory';
-import getBreadcrumbJsonLd from '../../../utils/breadcrumbJsonLd';
 import markdownLinkComponents from '../../../utils/markdownLinkComponents';
 import SITE_URL from '../../../utils/siteUrl';
 import thcStyles from '../../../styles/pages/THC.module.scss';
@@ -72,15 +71,6 @@ export default function LegalStates({ affiliates }) {
         />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/thc-drinks/legal-states`} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={getBreadcrumbJsonLd([
-            { name: 'Home', url: '/' },
-            { name: 'THC Drinks', url: '/thc-drinks' },
-            { name: 'Legal States' },
-          ])}
-          key="breadcrumb-jsonld"
-        />
       </Head>
       <div className={`${thcStyles['thc-page']} ${styles['legal-states-page']} constrained-content`}>
         <div className={styles['legal-content']}>

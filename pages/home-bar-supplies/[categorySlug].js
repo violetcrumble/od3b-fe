@@ -5,7 +5,6 @@ import ProductCategoryPills from '../../components/ProductCategoryPills/ProductC
 import { GET_AMAZON_PRODUCTS } from '../../graphql/queries';
 import { strapiQueryCached } from '../../utils/strapiQuery';
 import PRODUCT_CATEGORIES from '../../utils/productCategories';
-import getBreadcrumbJsonLd from '../../utils/breadcrumbJsonLd';
 import SITE_URL from '../../utils/siteUrl';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 
@@ -36,15 +35,6 @@ export default function ProductCategory({ category, products }) {
         <meta name="description" content={category.metaDescription} />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/home-bar-supplies/${category.slug}`} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={getBreadcrumbJsonLd([
-            { name: 'Home', url: '/' },
-            { name: 'Home Bar Supplies', url: '/home-bar-supplies' },
-            { name: category.name },
-          ])}
-          key="breadcrumb-jsonld"
-        />
       </Head>
 
       <div className="constrained-content">

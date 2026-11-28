@@ -9,7 +9,6 @@ import { strapiQueryCached } from '../../../utils/strapiQuery';
 import affiliateLink from '../../../utils/affiliateLink';
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../../utils/partnerCategory';
 import { SALE_CODE, isCrescentPartner, saleHref, useSaleStage } from '../../../utils/crescentSale';
-import getBreadcrumbJsonLd from '../../../utils/breadcrumbJsonLd';
 import SITE_URL from '../../../utils/siteUrl';
 import thcStyles from '../../../styles/pages/THC.module.scss';
 import styles from '../../../styles/pages/Discounts.module.scss';
@@ -78,15 +77,6 @@ export default function THCDiscounts({ partners: strapiPartners }) {
         />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/thc-drinks/discounts`} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={getBreadcrumbJsonLd([
-            { name: 'Home', url: '/' },
-            { name: 'THC Drinks', url: '/thc-drinks' },
-            { name: 'Discount Codes' },
-          ])}
-          key="breadcrumb-jsonld"
-        />
       </Head>
       <div className={`${thcStyles['thc-page']} constrained-content`}>
         <Breadcrumb

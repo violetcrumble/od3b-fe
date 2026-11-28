@@ -9,7 +9,6 @@ import THC_STATE_LEGALITY from '../../../data/thcStateLegality';
 import { GET_ALL_AFFILIATE_PARTNERS } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../../utils/partnerCategory';
-import getBreadcrumbJsonLd from '../../../utils/breadcrumbJsonLd';
 import markdownLinkComponents from '../../../utils/markdownLinkComponents';
 import SITE_URL from '../../../utils/siteUrl';
 import thcStyles from '../../../styles/pages/THC.module.scss';
@@ -62,16 +61,6 @@ export default function StateGuide({ guide, stateEntry, affiliates }) {
         <meta name="description" content={guide.metaDescription} />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/thc-drinks/legal-states/${guide.slug}`} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={getBreadcrumbJsonLd([
-            { name: 'Home', url: '/' },
-            { name: 'THC Drinks', url: '/thc-drinks' },
-            { name: 'Legal States', url: '/thc-drinks/legal-states' },
-            { name: stateEntry.name },
-          ])}
-          key="breadcrumb-jsonld"
-        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} key="faq-jsonld" />
       </Head>
       <div className={`${thcStyles['thc-page']} ${styles['legal-states-page']} constrained-content`}>
