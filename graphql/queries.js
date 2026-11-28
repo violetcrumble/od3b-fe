@@ -135,6 +135,20 @@ query {
 }
 `;
 
+// The "Just Added" row on the Shop page: the most recently created products.
+const GET_NEWEST_PRODUCTS = `
+query {
+  products(sort: "createdAt:desc", pagination: { limit: 8 }) {
+    documentId
+    AmazonLink
+    AmazonASIN
+    AmazonPhotoURL
+    ProductName
+    ProductCategory
+  }
+}
+`;
+
 const GET_ALL_BLOG_SLUGS = `
   query {
     blogPosts(pagination: { limit: 300 }) {
@@ -420,6 +434,7 @@ export {
   GET_INDIVIDUAL_RECIPE,
   GET_AMAZON_PRODUCTS,
   GET_FEATURED_PRODUCTS,
+  GET_NEWEST_PRODUCTS,
   GET_ALL_BLOG_SLUGS,
   GET_ALL_BLOG_POSTS,
   GET_BLOG_POST,

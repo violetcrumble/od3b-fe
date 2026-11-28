@@ -39,6 +39,7 @@ const STATIC_PATHS = [
   ...THC_STATE_GUIDES.map((guide) => `thc-drinks/legal-states/${guide.slug}`),
   'reviews',
   'home-bar-supplies',
+  'home-bar-supplies/all',
   ...PRODUCT_CATEGORIES.map((category) => `home-bar-supplies/${category.slug}`),
   'home-bar-supplies/filming-equipment',
   'friends',

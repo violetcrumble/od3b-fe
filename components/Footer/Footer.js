@@ -39,7 +39,7 @@ export default function Footer() {
               <Link href="/blog">Articles</Link>
             </li>
             <li>
-              <Link href="/home-bar-supplies">Home Bar Supplies</Link>
+              <Link href="/home-bar-supplies">Shop</Link>
             </li>
             <li>
               <Link href="/glossary/functional-beverages">Functional Beverage Glossary</Link>

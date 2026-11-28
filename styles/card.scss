@@ -1,0 +1,7 @@
+// The shared look for white cards: the Amazon product cards site-wide, and
+// the Shop page's category cards, Start Here picks and review cards.
+// Variables only, so using this file doesn't copy any rules into a stylesheet.
+$card-radius: 10px;
+$card-shadow:
+  0 1px 3px rgba(0, 0, 0, 0.12),
+  0 1px 2px rgba(0, 0, 0, 0.24);

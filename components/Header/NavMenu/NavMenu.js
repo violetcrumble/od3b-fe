@@ -81,7 +81,7 @@ export default function NavMenu() {
         </li>
         <li className={styles['top-level-menu-item']}>
           <Link href="/home-bar-supplies" className={activeClass('/home-bar-supplies')}>
-            Home Bar Supplies
+            Shop
           </Link>
         </li>
       </ul>

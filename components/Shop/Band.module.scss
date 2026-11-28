@@ -1,0 +1,84 @@
+@use 'sass:color';
+@use '../../styles/colors';
+@use '../../styles/grids';
+
+.band {
+  // Focus rings inside a band. The dark version overrides this.
+  --band-focus: #{colors.$brand-purple};
+
+  background-color: var(--band-bg);
+  color: var(--band-text);
+  padding: 40px 0;
+
+  @media (min-width: grids.$breakpoint-md) {
+    padding: 56px 0;
+  }
+
+  h2 {
+    margin: 0 0 4px 0;
+    color: var(--band-heading);
+  }
+
+  p {
+    margin: 0 0 20px 0;
+  }
+
+  // Links in a band's running text. Cards and buttons set their own colors.
+  p a:link,
+  p a:visited {
+    color: var(--band-link);
+  }
+}
+
+// Color versions. orange, purple, seafoam and night match the quote
+// callout's; the pale ones are barely-there tints. Heading, text and links
+// are at least 4.5:1 against the band in every version.
+.orange {
+  --band-bg: #{colors.$brand-orange-100};
+  --band-heading: #{colors.$brand-orange-800};
+  --band-text: #{colors.$black};
+  --band-link: #{colors.$brand-teal};
+}
+
+.purple {
+  --band-bg: #{colors.$brand-purple-100};
+  --band-heading: #{colors.$brand-purple-600};
+  --band-text: #{colors.$black};
+  --band-link: #{colors.$brand-teal-700};
+}
+
+.seafoam {
+  --band-bg: #{colors.$brand-seafoam-100};
+  --band-heading: #{colors.$brand-teal};
+  --band-text: #{colors.$black};
+  --band-link: #{colors.$brand-purple};
+}
+
+.white {
+  --band-bg: #{colors.$white};
+  --band-heading: #{colors.$brand-purple};
+  --band-text: #{colors.$black};
+  --band-link: #{colors.$brand-teal};
+}
+
+.pale-purple {
+  --band-bg: #{color.mix(colors.$brand-purple-100, colors.$white, 35%)};
+  --band-heading: #{colors.$brand-purple};
+  --band-text: #{colors.$black};
+  --band-link: #{colors.$brand-teal};
+}
+
+.pale-seafoam {
+  --band-bg: #{color.mix(colors.$brand-seafoam-100, colors.$white, 40%)};
+  --band-heading: #{colors.$brand-teal};
+  --band-text: #{colors.$black};
+  --band-link: #{colors.$brand-purple};
+}
+
+.night {
+  --band-bg: #{colors.$brand-purple-900};
+  --band-heading: #{colors.$brand-seafoam};
+  --band-text: #{colors.$white};
+  --band-link: #{colors.$brand-seafoam};
+  --band-focus: #{colors.$brand-seafoam};
+}

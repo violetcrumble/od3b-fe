@@ -31,7 +31,7 @@ export default function ProductCategory({ category, products }) {
   return (
     <ContentWrapper>
       <Head>
-        <title>{`Cocktail Underground - Home Bar Supplies - ${category.name}`}</title>
+        <title>{`Cocktail Underground - Shop - ${category.name}`}</title>
         <meta name="description" content={category.metaDescription} />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/home-bar-supplies/${category.slug}`} />
@@ -39,11 +39,7 @@ export default function ProductCategory({ category, products }) {
 
       <div className="constrained-content">
         <Breadcrumb
-          items={[
-            { name: 'Home', url: '/' },
-            { name: 'Home Bar Supplies', url: '/home-bar-supplies' },
-            { name: category.name },
-          ]}
+          items={[{ name: 'Home', url: '/' }, { name: 'Shop', url: '/home-bar-supplies' }, { name: category.name }]}
         />
 
         <h1 className="text-brand-purple">{category.name}</h1>

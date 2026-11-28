@@ -1,35 +1,55 @@
 @use '../../styles/colors';
 @use '../../styles/grids';
+@use '../../styles/card';
 
+// Sits inside a Shop Band, which sets the background, heading, text and
+// button colors.
+//
+// Phones and tablets: heading, tiles, then the button, stacked.
+// Desktop: heading and button in a left column, tiles on the right.
 .start-here {
-  background-color: colors.$white;
-  border: 2px solid colors.$brand-purple;
-  border-radius: 12px;
-  padding: 20px 20px 16px;
-  margin-bottom: 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'intro'
+    'picks'
+    'actions';
+  gap: 20px;
 
-  h2 {
-    margin: 0 0 4px 0;
+  @media (min-width: grids.$breakpoint-md) {
+    grid-template-columns: minmax(250px, 1fr) minmax(0, 3fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'intro picks'
+      'actions picks';
+    column-gap: 40px;
   }
 
-  p {
-    margin: 0 0 16px 0;
+  .intro {
+    grid-area: intro;
+
+    p {
+      margin: 0;
+    }
   }
 
-  ul {
+  .actions {
+    grid-area: actions;
+  }
+
+  // The tiles use the shared grid-2-4 class (globals.scss), with tighter
+  // spacing than its default.
+  .picks {
+    --grid-gap: 10px;
+    --grid-gap-wide: 14px;
+
+    grid-area: picks;
     list-style: none;
-    margin: 0 0 16px 0;
+    margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 4px 24px;
 
     @media (min-width: grids.$breakpoint-sm) {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    @media (min-width: grids.$breakpoint-md) {
-      grid-template-columns: repeat(4, 1fr);
+      --grid-gap: 14px;
     }
   }
 
@@ -38,29 +58,63 @@
     padding: 0;
   }
 
+  // Each pick is a white tile with the photo on top, so the product photos
+  // (white backgrounds) look right on any band color. Same corners, shadow
+  // and hover as the category cards.
   li a {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
-    padding: 6px;
-    border-radius: 8px;
+    gap: 8px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 14px 10px 12px;
+    border-radius: card.$card-radius;
+    box-shadow: card.$card-shadow;
+    background-color: colors.$white;
     color: colors.$brand-teal;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
     text-decoration: none;
-    line-height: 1.25;
+    line-height: 1.3;
 
     &:hover {
-      background-color: colors.$brand-purple-100;
+      background-color: colors.$brand-orange-100;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--band-focus);
+      outline-offset: 2px;
     }
   }
 
   .thumb {
     position: relative;
-    flex: 0 0 56px;
-    height: 56px;
+    flex: 0 0 auto;
+    width: 64px;
+    height: 64px;
 
+    // Multiply lets the hover color show through the photos' white backgrounds.
     img {
       object-fit: contain;
+      mix-blend-mode: multiply;
     }
+
+    @media (min-width: grids.$breakpoint-sm) {
+      width: 88px;
+      height: 88px;
+    }
+  }
+
+  // Long product names stop at three lines so the tiles stay even. The full
+  // name is still in the link for screen readers and GA4.
+  .name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
   }
 
   .hidden-label {
@@ -75,7 +129,7 @@
   }
 
   .list-link {
-    margin: 4px 0 4px 0;
+    margin: 0;
 
     a:link,
     a:visited {
@@ -83,12 +137,15 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      // The site's purchase button: purple pill, white text, the same on
+      // every band color (matches the "Purchase" buttons on product cards).
       background-color: colors.$brand-purple;
       color: colors.$white;
-      padding: 12px 24px;
+      padding: 12px 20px;
       border-radius: 24px;
       text-decoration: none;
       line-height: 1.25;
+      white-space: nowrap;
     }
 
     a:hover,
@@ -97,7 +154,7 @@
     }
 
     a:focus-visible {
-      outline: 2px solid colors.$brand-purple;
+      outline: 2px solid var(--band-focus);
       outline-offset: 2px;
     }
 
@@ -112,5 +169,11 @@
         display: flex;
       }
     }
+  }
+
+  .disclosure {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 16px 0 0;
   }
 }

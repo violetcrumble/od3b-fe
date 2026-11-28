@@ -20,6 +20,28 @@ body {
 .breadcrumb {
   margin-top: 24px;
 }
+// A grid for short, fixed sets of cards (4 or 8): two across, then four, so
+// a row is never left with one card by itself. listings-4-col steps through
+// three columns, which strands a card when there are only four.
+// Add "from-tablet" to go four across from tablet width instead of desktop.
+// A component can set --grid-gap and --grid-gap-wide to change the spacing.
+// It lives here, not in grids.scss, so it isn't copied into every stylesheet.
+.grid-2-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap, 16px);
+
+  @media (min-width: grids.$breakpoint-md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--grid-gap-wide, 24px);
+  }
+
+  &.from-tablet {
+    @media (min-width: grids.$breakpoint-sm) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
 .affiliate-note {
   font-size: 14px;
   line-height: 1.4;
