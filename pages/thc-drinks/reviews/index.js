@@ -9,6 +9,7 @@ import { REVIEW_SECTIONS, reviewHref, reviewsInSection } from '../../../utils/re
 import getBreadcrumbJsonLd from '../../../utils/breadcrumbJsonLd';
 import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/THC.module.scss';
+import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 
 export async function getStaticProps() {
   const data = await strapiQueryCached(GET_ALL_REVIEWS);
@@ -42,10 +43,9 @@ export default function THCReviews({ reviews }) {
         />
       </Head>
       <div className={`${styles['thc-page']} constrained-content`}>
-        <div className="breadcrumb">
-          <Link href="/">Home</Link>&nbsp;:&nbsp;
-          <Link href="/thc-drinks">THC Drinks</Link>&nbsp;:&nbsp; Reviews
-        </div>
+        <Breadcrumb
+          items={[{ name: 'Home', url: '/' }, { name: 'THC Drinks', url: '/thc-drinks' }, { name: 'Reviews' }]}
+        />
 
         <h1 className="text-brand-purple">THC Reviews</h1>
 

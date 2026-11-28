@@ -14,6 +14,7 @@ import markdownLinkComponents from '../../../utils/markdownLinkComponents';
 import SITE_URL from '../../../utils/siteUrl';
 import thcStyles from '../../../styles/pages/THC.module.scss';
 import styles from '../../../styles/pages/LegalStates.module.scss';
+import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 
 const STATUS_LABELS = {
   legal: 'Legal at retail',
@@ -75,11 +76,14 @@ export default function StateGuide({ guide, stateEntry, affiliates }) {
       </Head>
       <div className={`${thcStyles['thc-page']} ${styles['legal-states-page']} constrained-content`}>
         <div className={styles['legal-content']}>
-          <div className="breadcrumb">
-            <Link href="/">Home</Link>&nbsp;:&nbsp;
-            <Link href="/thc-drinks">THC Drinks</Link>&nbsp;:&nbsp;
-            <Link href="/thc-drinks/legal-states">Legal States</Link>&nbsp;:&nbsp;{stateEntry.name}
-          </div>
+          <Breadcrumb
+            items={[
+              { name: 'Home', url: '/' },
+              { name: 'THC Drinks', url: '/thc-drinks' },
+              { name: 'Legal States', url: '/thc-drinks/legal-states' },
+              { name: stateEntry.name },
+            ]}
+          />
 
           <h1 className="text-brand-purple">
             {guide.heading}

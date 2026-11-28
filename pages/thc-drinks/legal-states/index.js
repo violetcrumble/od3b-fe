@@ -15,6 +15,7 @@ import markdownLinkComponents from '../../../utils/markdownLinkComponents';
 import SITE_URL from '../../../utils/siteUrl';
 import thcStyles from '../../../styles/pages/THC.module.scss';
 import styles from '../../../styles/pages/LegalStates.module.scss';
+import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 
 export async function getStaticProps() {
   const affiliatesData = await strapiQueryCached(GET_ALL_AFFILIATE_PARTNERS);
@@ -83,10 +84,9 @@ export default function LegalStates({ affiliates }) {
       </Head>
       <div className={`${thcStyles['thc-page']} ${styles['legal-states-page']} constrained-content`}>
         <div className={styles['legal-content']}>
-          <div className="breadcrumb">
-            <Link href="/">Home</Link>&nbsp;:&nbsp;
-            <Link href="/thc-drinks">THC Drinks</Link>&nbsp;:&nbsp; Legal States
-          </div>
+          <Breadcrumb
+            items={[{ name: 'Home', url: '/' }, { name: 'THC Drinks', url: '/thc-drinks' }, { name: 'Legal States' }]}
+          />
 
           <h1 className="text-brand-purple">Are THC Drinks Legal in Your State?</h1>
 

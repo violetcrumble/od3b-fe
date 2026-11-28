@@ -8,6 +8,7 @@ import styles from '../../../styles/pages/THC.module.scss';
 import NewsletterSignup from '../../../components/NewsletterSignup/NewsletterSignup';
 import getBreadcrumbJsonLd from '../../../utils/breadcrumbJsonLd';
 import SITE_URL from '../../../utils/siteUrl';
+import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 
 function slugHash(slug) {
   let hash = 41;
@@ -50,10 +51,9 @@ export default function THCRecipes({ recipes }) {
         />
       </Head>
       <div className={`${styles['thc-page']} constrained-content`}>
-        <div className="breadcrumb">
-          <Link href="/">Home</Link>&nbsp;:&nbsp;
-          <Link href="/thc-drinks">THC Drinks</Link>&nbsp;:&nbsp; Recipes
-        </div>
+        <Breadcrumb
+          items={[{ name: 'Home', url: '/' }, { name: 'THC Drinks', url: '/thc-drinks' }, { name: 'Recipes' }]}
+        />
 
         <h1 className="text-brand-purple">THC Drink Recipes</h1>
 

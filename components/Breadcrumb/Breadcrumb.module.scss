@@ -1,0 +1,59 @@
+@use '../../styles/colors';
+@use '../../styles/grids';
+
+.breadcrumb {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: colors.$black;
+
+  @media screen and (min-width: grids.$breakpoint-sm) {
+    font-size: 16px;
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  li {
+    display: flex;
+    column-gap: 10px;
+
+    + li::before {
+      content: '>';
+    }
+  }
+
+  // The current page takes whatever room is left on the line and is cut with
+  // an ellipsis. With under 10 characters of room it drops to its own line.
+  li[aria-current] {
+    flex: 1 1 10ch;
+    min-width: 0;
+  }
+
+  .label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  a:link,
+  a:visited {
+    color: colors.$black;
+    text-decoration: none;
+  }
+
+  a:hover,
+  a:focus-visible {
+    text-decoration: underline;
+  }
+}

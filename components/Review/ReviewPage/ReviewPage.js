@@ -1,5 +1,4 @@
 import Head from 'next/head';
-import Link from 'next/link';
 import Markdown from 'react-markdown';
 import ContentWrapper from '../../ContentWrapper';
 import NewsletterSignup from '../../NewsletterSignup/NewsletterSignup';
@@ -16,6 +15,7 @@ import markdownLinkComponents from '../../../utils/markdownLinkComponents';
 import cloudinaryOptimize from '../../../utils/cloudinaryOptimize';
 import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/Review.module.scss';
+import Breadcrumb from '../../Breadcrumb/Breadcrumb';
 
 // One template for every review. `section` (from utils/reviewSections) sets
 // the canonical URL, the breadcrumb trail and which sidebar to show.
@@ -92,14 +92,7 @@ export default function ReviewPage({ review, section, affiliates = [] }) {
 
       <div className={`${styles['review-page']} constrained-content`}>
         <div className={`${styles['review-content']}`}>
-          <div className="breadcrumb">
-            {section.trail.map((crumb) => (
-              <span key={crumb.url}>
-                <Link href={crumb.url}>{crumb.name}</Link>&nbsp;:&nbsp;
-              </span>
-            ))}
-            {review.title}
-          </div>
+          <Breadcrumb items={[...section.trail, { name: review.title }]} />
           <h1 className="text-brand-purple">{review.title}</h1>
           <Byline authorName={authorName} date={review.reviewDate} />
 

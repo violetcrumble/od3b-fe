@@ -10,6 +10,7 @@ import { strapiQueryCached } from '../../../utils/strapiQuery';
 import getBreadcrumbJsonLd from '../../../utils/breadcrumbJsonLd';
 import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/CocktailRecipes.module.scss';
+import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 
 const CATEGORY_CONTENT = {
   tequila: {
@@ -138,11 +139,13 @@ export default function CategoryRecipes({ categorySlug, recipes }) {
       </Head>
 
       <div className={`${styles['category-page']} constrained-content`}>
-        <div className="breadcrumb">
-          <Link href="/">Home</Link>&nbsp;:&nbsp;
-          <Link href="/cocktail-recipes">Cocktail Recipes</Link>&nbsp;:&nbsp;
-          {content.h1}
-        </div>
+        <Breadcrumb
+          items={[
+            { name: 'Home', url: '/' },
+            { name: 'Cocktail Recipes', url: '/cocktail-recipes' },
+            { name: content.h1 },
+          ]}
+        />
 
         <h1 className="text-brand-purple">{content.h1}</h1>
         <p>{content.intro}</p>

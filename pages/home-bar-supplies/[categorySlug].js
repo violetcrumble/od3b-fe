@@ -1,5 +1,4 @@
 import Head from 'next/head';
-import Link from 'next/link';
 import ContentWrapper from '../../components/ContentWrapper';
 import AmazonListingCard from '../../components/Cards/AmazonListingCard/AmazonListingCard';
 import ProductCategoryPills from '../../components/ProductCategoryPills/ProductCategoryPills';
@@ -8,6 +7,7 @@ import { strapiQueryCached } from '../../utils/strapiQuery';
 import PRODUCT_CATEGORIES from '../../utils/productCategories';
 import getBreadcrumbJsonLd from '../../utils/breadcrumbJsonLd';
 import SITE_URL from '../../utils/siteUrl';
+import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 
 export async function getStaticPaths() {
   return {
@@ -48,10 +48,13 @@ export default function ProductCategory({ category, products }) {
       </Head>
 
       <div className="constrained-content">
-        <div className="breadcrumb">
-          <Link href="/">Home</Link>&nbsp;:&nbsp;
-          <Link href="/home-bar-supplies">Home Bar Supplies</Link>&nbsp;:&nbsp; {category.name}
-        </div>
+        <Breadcrumb
+          items={[
+            { name: 'Home', url: '/' },
+            { name: 'Home Bar Supplies', url: '/home-bar-supplies' },
+            { name: category.name },
+          ]}
+        />
 
         <h1 className="text-brand-purple">{category.name}</h1>
         <p>{category.intro}</p>

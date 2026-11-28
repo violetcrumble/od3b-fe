@@ -13,6 +13,7 @@ import getBreadcrumbJsonLd from '../../../utils/breadcrumbJsonLd';
 import SITE_URL from '../../../utils/siteUrl';
 import thcStyles from '../../../styles/pages/THC.module.scss';
 import styles from '../../../styles/pages/Discounts.module.scss';
+import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 
 export async function getStaticProps() {
   const data = await strapiQueryCached(GET_AFFILIATE_DISCOUNTS);
@@ -88,10 +89,9 @@ export default function THCDiscounts({ partners: strapiPartners }) {
         />
       </Head>
       <div className={`${thcStyles['thc-page']} constrained-content`}>
-        <div className="breadcrumb">
-          <Link href="/">Home</Link>&nbsp;:&nbsp;
-          <Link href="/thc-drinks">THC Drinks</Link>&nbsp;:&nbsp; Discount Codes
-        </div>
+        <Breadcrumb
+          items={[{ name: 'Home', url: '/' }, { name: 'THC Drinks', url: '/thc-drinks' }, { name: 'Discount Codes' }]}
+        />
 
         <h1 className="text-brand-purple">THC Drink Discount Codes</h1>
 

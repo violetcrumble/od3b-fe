@@ -29,6 +29,7 @@ import SITE_URL from '../../utils/siteUrl';
 import styles from '../../styles/pages/Recipe.module.scss';
 import printIcon from '../../public/icons/printer.svg';
 import ShareMenu from '../../components/ShareMenu/ShareMenu';
+import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 
 // Multiple recipes often share one video at different timestamps (?t=137 or ?t=183s).
 function getYouTubeStartSeconds(youTubeLink) {
@@ -141,11 +142,13 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
       </Head>
 
       <div className={`${styles['recipe-page']} constrained-content`}>
-        <div className="breadcrumb">
-          <Link href="/">Home</Link>&nbsp;:&nbsp;
-          <Link href="/cocktail-recipes/">Cocktail Recipes</Link>&nbsp;:&nbsp;
-          {recipe.title}
-        </div>
+        <Breadcrumb
+          items={[
+            { name: 'Home', url: '/' },
+            { name: 'Cocktail Recipes', url: '/cocktail-recipes/' },
+            { name: recipe.title },
+          ]}
+        />
 
         <div className={`${styles['recipe-header']}`}>
           <h1 className="text-brand-purple">{recipe.title} Recipe</h1>

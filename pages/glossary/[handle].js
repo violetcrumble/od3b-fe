@@ -1,5 +1,4 @@
 import Head from 'next/head';
-import Link from 'next/link';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
@@ -19,6 +18,7 @@ import { PARTNER_CATEGORIES, partnersInCategory } from '../../utils/partnerCateg
 // A glossary page is laid out like a blog post (text on the left, sidebar on
 // the right), so it borrows the blog post styles rather than repeating them.
 import styles from '../../styles/pages/BlogPost.module.scss';
+import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 
 // The intro and closing text are written in Strapi as Markdown.
 function GlossaryText({ children }) {
@@ -69,10 +69,7 @@ export default function GlossaryPage({ glossary, terms, affiliates }) {
 
       <div className={`${styles['blog-post-page']} constrained-content`}>
         <div className={styles['blog-post-content']}>
-          <div className="breadcrumb">
-            <Link href="/">Home</Link>&nbsp;:&nbsp;
-            {title}
-          </div>
+          <Breadcrumb items={[{ name: 'Home', url: '/' }, { name: title }]} />
           <h1 className="text-brand-purple">{title}</h1>
           {/* The byline needs both an author and a published date set on the glossary in Strapi. */}
           {glossary.author && glossary.datePublished && (

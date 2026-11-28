@@ -1,5 +1,4 @@
 import Head from 'next/head';
-import Link from 'next/link';
 import {
   GET_ALL_BLOG_SLUGS,
   GET_BLOG_POST,
@@ -32,6 +31,7 @@ import { getGlossaryJsonLd, glossaryHandle, splitGlossaryBody, stripGlossaryMark
 import NegroniFamilyTree, {
   NEGRONI_FAMILY_TREE_SRC_PATTERN,
 } from '../../components/NegroniFamilyTree/NegroniFamilyTree';
+import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 
 // The family tree PNG in the post body becomes the clickable SVG; every other image renders as-is.
 // Tables get a scroll wrapper so wide comparisons don't break the phone layout.
@@ -143,11 +143,9 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
 
       <div className={`${styles['blog-post-page']} constrained-content`}>
         <div className={`${styles['blog-post-content']}`}>
-          <div className="breadcrumb">
-            <Link href="/">Home</Link>&nbsp;:&nbsp;
-            <Link href="/blog/">Articles</Link>&nbsp;:&nbsp;
-            {blogPost.Title}
-          </div>
+          <Breadcrumb
+            items={[{ name: 'Home', url: '/' }, { name: 'Articles', url: '/blog/' }, { name: blogPost.Title }]}
+          />
           <h1 className="text-brand-purple">{blogPost.Title}</h1>
           <Byline
             authorName={blogPost.blog_authors[0].AuthorName}

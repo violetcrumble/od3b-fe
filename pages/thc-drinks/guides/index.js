@@ -8,6 +8,7 @@ import THC_GUIDE_SLUGS from '../../../utils/thcGuideSlugs';
 import getBreadcrumbJsonLd from '../../../utils/breadcrumbJsonLd';
 import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/THC.module.scss';
+import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 
 export async function getStaticProps() {
   const data = await strapiQueryCached(GET_ALL_BLOG_POSTS);
@@ -43,10 +44,9 @@ export default function THCGuides({ guides }) {
         />
       </Head>
       <div className={`${styles['thc-page']} constrained-content`}>
-        <div className="breadcrumb">
-          <Link href="/">Home</Link>&nbsp;:&nbsp;
-          <Link href="/thc-drinks">THC Drinks</Link>&nbsp;:&nbsp; Guides
-        </div>
+        <Breadcrumb
+          items={[{ name: 'Home', url: '/' }, { name: 'THC Drinks', url: '/thc-drinks' }, { name: 'Guides' }]}
+        />
 
         <h1 className="text-brand-purple">THC Guides</h1>
 
