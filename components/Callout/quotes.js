@@ -138,16 +138,6 @@ const quotes = [
   },
 ];
 
-// A number from the page's path, mixed into the random pick so pages differ
-// from each other within one visit.
-export function pathNumber(path = '') {
-  let sum = 0;
-  for (let i = 0; i < path.length; i++) {
-    sum += path.charCodeAt(i);
-  }
-  return sum;
-}
-
 export function quotesForTag(tag = 'alcohol') {
   if (tag === 'any') return quotes.filter((quote) => quote.tag === 'alcohol' || quote.tag === 'thc');
   return quotes.filter((quote) => quote.tag === tag);

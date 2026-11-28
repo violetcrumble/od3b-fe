@@ -10,7 +10,7 @@ export default function StartHere({ products, listUrl }) {
   return (
     <section id="start-here" className={styles['start-here']}>
       <h2 className="text-brand-purple">Start Here</h2>
-      <p>New to making cocktails at home? These are the tools I'd buy first.</p>
+      <p>New to making cocktails at home? These are the tools I&apos;d buy first.</p>
 
       <ul>
         {products.map((product) => (

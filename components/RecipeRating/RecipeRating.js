@@ -1,28 +1,34 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import trackEvent from '../../utils/analytics';
 import styles from './RecipeRating.module.scss';
 
 const GRACE_MS = 8000; // window to change a just-submitted rating (misclick insurance)
 
+// A past visit's vote, read from localStorage. The server (and the first
+// browser pass) see 0, so the built page and the browser agree; the stored
+// vote shows up right after hydration.
+const subscribe = () => () => {};
+const noStoredRating = () => 0;
+function readStoredRating(slug) {
+  const stored = parseInt(window.localStorage.getItem(`recipe-rating-${slug}`), 10);
+  return stored >= 1 && stored <= 5 ? stored : 0;
+}
+
 export default function RecipeRating({ slug, initialCount, initialTotal }) {
   const [count, setCount] = useState(initialCount || 0);
   const [total, setTotal] = useState(initialTotal || 0);
   const [hovered, setHovered] = useState(0);
-  const [myRating, setMyRating] = useState(0);
-  const [status, setStatus] = useState('idle'); // idle | loading | grace | locked | already | rated | error
+  const [sessionRating, setMyRating] = useState(0);
+  const [sessionStatus, setStatus] = useState('idle'); // idle | loading | grace | locked | already | error
   const graceTimer = useRef(null);
 
   useEffect(() => () => clearTimeout(graceTimer.current), []);
 
-  // localStorage is only readable after hydration; 'rated' restores a past
-  // visit's vote so the widget doesn't pretend the visitor never rated
-  useEffect(() => {
-    const stored = parseInt(window.localStorage.getItem(`recipe-rating-${slug}`), 10);
-    if (stored >= 1 && stored <= 5) {
-      setMyRating(stored);
-      setStatus('rated');
-    }
-  }, [slug]);
+  // 'rated' restores a past visit's vote so the widget doesn't pretend the
+  // visitor never rated. It only applies until they do something this visit.
+  const storedRating = useSyncExternalStore(subscribe, () => readStoredRating(slug), noStoredRating);
+  const myRating = sessionRating || storedRating;
+  const status = sessionStatus === 'idle' && storedRating ? 'rated' : sessionStatus;
 
   const average = count > 0 ? total / count : 0;
 

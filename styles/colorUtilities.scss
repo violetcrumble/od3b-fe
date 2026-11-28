@@ -1,0 +1,64 @@
+@use './colors';
+
+// --- Utility Classes ---
+// Use classes like bg-brand-purple-400, text-brand-orange, bg-gray-darker, etc., directly in your markup for quick color application.
+// Every color in this map gets a .bg-<name> and a .text-<name> class. Add a
+// new color to colors.scss and to this map.
+// Loaded once, by globals.scss. Don't @use this file from a component stylesheet.
+$utility-colors: (
+  'white': colors.$white,
+  'gray-lighter': colors.$gray-lighter,
+  'gray': colors.$gray,
+  'gray-darker': colors.$gray-darker,
+  'black': colors.$black,
+  'brand-purple': colors.$brand-purple,
+  'brand-purple-900': colors.$brand-purple-900,
+  'brand-purple-800': colors.$brand-purple-800,
+  'brand-purple-700': colors.$brand-purple-700,
+  'brand-purple-600': colors.$brand-purple-600,
+  'brand-purple-500': colors.$brand-purple-500,
+  'brand-purple-400': colors.$brand-purple-400,
+  'brand-purple-300': colors.$brand-purple-300,
+  'brand-purple-200': colors.$brand-purple-200,
+  'brand-purple-100': colors.$brand-purple-100,
+  'brand-teal': colors.$brand-teal,
+  'brand-teal-900': colors.$brand-teal-900,
+  'brand-teal-800': colors.$brand-teal-800,
+  'brand-teal-700': colors.$brand-teal-700,
+  'brand-teal-600': colors.$brand-teal-600,
+  'brand-teal-500': colors.$brand-teal-500,
+  'brand-teal-400': colors.$brand-teal-400,
+  'brand-teal-300': colors.$brand-teal-300,
+  'brand-teal-200': colors.$brand-teal-200,
+  'brand-teal-100': colors.$brand-teal-100,
+  'brand-teal-50': colors.$brand-teal-50,
+  'brand-seafoam': colors.$brand-seafoam,
+  'brand-seafoam-900': colors.$brand-seafoam-900,
+  'brand-seafoam-800': colors.$brand-seafoam-800,
+  'brand-seafoam-700': colors.$brand-seafoam-700,
+  'brand-seafoam-600': colors.$brand-seafoam-600,
+  'brand-seafoam-500': colors.$brand-seafoam-500,
+  'brand-seafoam-400': colors.$brand-seafoam-400,
+  'brand-seafoam-300': colors.$brand-seafoam-300,
+  'brand-seafoam-200': colors.$brand-seafoam-200,
+  'brand-seafoam-100': colors.$brand-seafoam-100,
+  'brand-orange': colors.$brand-orange,
+  'brand-orange-900': colors.$brand-orange-900,
+  'brand-orange-800': colors.$brand-orange-800,
+  'brand-orange-700': colors.$brand-orange-700,
+  'brand-orange-600': colors.$brand-orange-600,
+  'brand-orange-500': colors.$brand-orange-500,
+  'brand-orange-400': colors.$brand-orange-400,
+  'brand-orange-300': colors.$brand-orange-300,
+  'brand-orange-200': colors.$brand-orange-200,
+  'brand-orange-100': colors.$brand-orange-100,
+);
+
+@each $name, $color in $utility-colors {
+  .bg-#{$name} {
+    background-color: $color !important;
+  }
+  .text-#{$name} {
+    color: $color !important;
+  }
+}

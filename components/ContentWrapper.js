@@ -1,9 +1,10 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import BanCountdownBar, { isThcPath } from './BanCountdownBar/BanCountdownBar';
+import BanCountdownBar from './BanCountdownBar/BanCountdownBar';
 import Header from './Header/Header';
 import Footer from './Footer/Footer';
 import RandomCallout from './Callout/RandomCallout';
+import isThcPath from '../utils/thcPath';
 
 // thcPage shows the THC ban bar on a page whose URL isn't under /thc-drinks.
 // showCallout adds the quote callout above the footer; pages opt in.

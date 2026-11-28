@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import Callout, { CALLOUT_VARIANTS } from './Callout';
-import { pathNumber, quotesForTag } from './quotes';
+import { quotesForTag } from './quotes';
+import stableHash from '../../utils/stableHash';
 import styles from './Callout.module.scss';
 
 // One random number per page load, made in the browser only. The server and
@@ -23,7 +24,8 @@ export default function RandomCallout({ tag, path }) {
   if (matches.length === 0) return null;
   if (loadSeed === null) return <div className={styles.placeholder} aria-hidden="true" />;
 
-  const pick = loadSeed + pathNumber(path);
+  // The path is mixed in so pages differ from each other within one visit.
+  const pick = loadSeed + stableHash(path);
   const { name, source, quote } = matches[pick % matches.length];
   // Divided first so the color doesn't move in step with the quote.
   const variant = CALLOUT_VARIANTS[Math.floor(pick / matches.length) % CALLOUT_VARIANTS.length];

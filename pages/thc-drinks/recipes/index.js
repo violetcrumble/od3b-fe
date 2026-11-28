@@ -8,18 +8,11 @@ import styles from '../../../styles/pages/THC.module.scss';
 import NewsletterSignup from '../../../components/NewsletterSignup/NewsletterSignup';
 import SITE_URL from '../../../utils/siteUrl';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
-
-function slugHash(slug) {
-  let hash = 41;
-  for (let i = 0; i < slug.length; i += 1) {
-    hash = (hash * 31 + slug.charCodeAt(i)) % 4294967296;
-  }
-  return hash;
-}
+import stableHash from '../../../utils/stableHash';
 
 export async function getStaticProps() {
   const data = await strapiQueryCached(GET_ALL_THC_RECIPES);
-  const recipes = [...data.recipes].sort((a, b) => slugHash(a.recipeUrlSlug) - slugHash(b.recipeUrlSlug));
+  const recipes = [...data.recipes].sort((a, b) => stableHash(a.recipeUrlSlug) - stableHash(b.recipeUrlSlug));
 
   return {
     props: {

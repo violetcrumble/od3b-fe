@@ -4,6 +4,7 @@ import Link from 'next/link';
 import trackEvent from '../../utils/analytics';
 import { SALE_CODE, currentTime, saleHref, saleStage } from '../../utils/crescentSale';
 import SITE_URL from '../../utils/siteUrl';
+import isThcPath from '../../utils/thcPath';
 import styles from './BanCountdownBar.module.scss';
 
 // The federal hemp THC ban takes effect Dec 11, 2026. The count is in calendar
@@ -20,26 +21,11 @@ const AFTER_BAN_HREF = '/blog/willies-remedy-alternatives';
 // link, with the code beside it.
 const SALE_HREF = saleHref('ban_countdown_bar', 'gwbogo');
 
-// Route gate. Any path under these prefixes shows the bar (that covers the THC
-// hub, guides, legal states, discounts and every THC review). Pages outside
-// these prefixes that are still about THC, like a THC recipe under
-// /cocktail-recipes, pass thcPage to ContentWrapper instead.
-const PATH_PREFIXES = ['/thc-drinks'];
-// Plus these blog posts by slug. Add a slug here to show the bar on another post.
-const BLOG_SLUGS = ['thc-drink-ban-november-2026', 'is-willies-remedy-legal-thc-drinks-explained'];
-
 // One localStorage key holds the messages that were dismissed, comma separated.
 // Each message has its own name (countdown, sale, sale_last_day, after_ban), so
 // closing one never hides a message the reader hasn't seen yet, and closing the
 // sale doesn't bring the countdown back.
 const STORAGE_KEY = 'banCountdownBarDismissed';
-
-export function isThcPath(asPath) {
-  const path = asPath.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
-  if (PATH_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))) return true;
-  const slug = path.match(/^\/blog\/([^/]+)$/)?.[1];
-  return Boolean(slug && BLOG_SLUGS.includes(slug));
-}
 
 // Whole days from today's Eastern date to Dec 11: 1 on Dec 10, 0 on Dec 11.
 export function daysUntilBan(now = new Date()) {

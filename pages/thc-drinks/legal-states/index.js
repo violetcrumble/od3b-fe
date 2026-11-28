@@ -151,7 +151,6 @@ export default function LegalStates({ affiliates }) {
                   {code}
                 </button>
               ) : (
-                // eslint-disable-next-line react/no-array-index-key
                 <span key={`spacer-${index}`} className={styles['tile-spacer']} aria-hidden="true" />
               ),
             )}
