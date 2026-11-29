@@ -650,10 +650,14 @@ const THC_STATE_LEGALITY = [
     status: 'banned',
     summary: 'Banned.',
     details:
-      'North Dakota adopted a strict total-THC hemp definition in 2023 and treats converted cannabinoids like delta-8 as controlled substances. There is no retail path for THC drinks.',
+      'North Dakota adopted a strict total-THC hemp definition in 2023 and treats converted cannabinoids like delta-8 as controlled substances. There is no retail path for THC drinks. State rules do allow hemp products with up to 5mg of total THC per serving, and that opening is closing too. On November 24, 2026 the Department of Agriculture said North Dakota can’t be less restrictive than federal law, so starting December 11, 2026 every hemp product sold here has to come in under 0.4mg of THC per container unless Congress changes the federal rule first. Retailers have to pull anything over that line before then.',
     shipping: 'No. Banned at retail and by mail alike.',
-    lastReviewed: '2026-08-03',
+    lastReviewed: '2026-11-29',
     sources: [
+      {
+        label: 'North Dakota Department of Agriculture notice, November 24, 2026',
+        url: 'https://www.ndda.nd.gov/news/federal-hemp-changes-affect-north-dakota-retailers',
+      },
       {
         label: 'CSG Midwest hemp products overview',
         url: 'https://csgmidwest.org/2026/06/04/farm-bill-loophole-has-led-to-a-booming-industry-for-hemp-derived-products-and-a-mix-of-state-laws-a-new-federal-framework-is-coming-soon/',
