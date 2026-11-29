@@ -26,9 +26,7 @@ export default function PickCard({ number, pick }) {
       )}
       <div className={styles['pick-body']}>
         {pick.label && <p className={styles['pick-label']}>{pick.label}</p>}
-        <h2>
-          {number}. {pick.name}
-        </h2>
+        <h2>{pick.name}</h2>
         {pick.priceNote && <p className={styles['pick-price']}>{pick.priceNote}</p>}
         {pick.writeUp && (
           <Markdown components={markdownLinkComponents} remarkPlugins={[remarkGfm]}>

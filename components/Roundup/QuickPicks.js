@@ -8,7 +8,7 @@ export default function QuickPicks({ picks }) {
       <p id="quick-picks-title" className={styles['quick-picks-title']}>
         Quick picks
       </p>
-      <ol>
+      <ul>
         {picks.map((pick, i) => (
           <li key={pickAnchor(i + 1)}>
             <a href={`#${pickAnchor(i + 1)}`}>{pick.name}</a>
@@ -19,7 +19,7 @@ export default function QuickPicks({ picks }) {
             )}
           </li>
         ))}
-      </ol>
+      </ul>
     </nav>
   );
 }

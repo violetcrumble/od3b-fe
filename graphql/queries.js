@@ -232,14 +232,15 @@ const GET_BLOG_POST = `
         AuthorName
       }
       BlogPostBody
-      relatedProducts {
+      # Strapi returns 10 related items unless a limit is given; roundups can have more.
+      relatedProducts(pagination: { limit: 50 }) {
         AmazonLink
         AmazonASIN
         AmazonPhotoURL
         ProductName
         ProductCategory
       }
-      roundupPicks {
+      roundupPicks(pagination: { limit: 50 }) {
         name
         label
         priceNote
