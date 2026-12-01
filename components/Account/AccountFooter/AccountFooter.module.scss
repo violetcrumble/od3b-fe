@@ -1,0 +1,71 @@
+@use '../../../styles/colors';
+
+.account-footer {
+  margin: 48px 0 24px;
+  padding-top: 16px;
+  border-top: 1px solid colors.$gray-lighter;
+  font-size: 0.875rem;
+  color: colors.$gray-darker;
+
+  p {
+    font-size: inherit;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+// Looks like a text link, on purpose: deleting shouldn't be the loudest thing on the page.
+.link {
+  padding: 12px 0;
+  font-size: inherit;
+  color: colors.$gray-darker;
+  text-decoration: underline;
+  background: none;
+  border-radius: 0;
+
+  &:hover {
+    background: none;
+    color: colors.$brand-orange-900;
+  }
+}
+
+.confirm {
+  max-width: 560px;
+  padding: 16px;
+  border: 1px solid colors.$brand-orange-300;
+  border-radius: 10px;
+  background-color: colors.$brand-orange-100;
+  color: colors.$black;
+
+  button {
+    margin: 0 12px 8px 0;
+  }
+}
+
+.danger {
+  background-color: colors.$brand-orange-900;
+
+  &:hover {
+    background-color: colors.$brand-orange-800;
+  }
+}
+
+.cancel {
+  color: colors.$gray-darker;
+  background-color: colors.$white;
+  border: 1px solid colors.$gray;
+
+  &:hover {
+    background-color: colors.$gray-lighter;
+  }
+}
+
+.error {
+  color: colors.$brand-orange-900;
+  font-weight: bold;
+}

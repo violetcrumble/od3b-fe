@@ -1,0 +1,56 @@
+@use '../colors';
+@use '../grids';
+
+.group {
+  margin: 0 0 28px;
+  padding: 0;
+  border: none;
+  min-width: 0;
+
+  legend {
+    padding: 0;
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: colors.$brand-teal;
+  }
+}
+
+.items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: grids.$breakpoint-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: grids.$breakpoint-md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// The whole row is the tap target, at least 44px tall for thumbs.
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: colors.$brand-teal;
+  }
+}
+
+.error {
+  color: colors.$brand-orange-900;
+  font-weight: bold;
+}

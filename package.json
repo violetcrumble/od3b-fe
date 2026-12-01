@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@next/third-parties": "^16.2.10",
+    "@supabase/supabase-js": "^2.120.0",
     "next": "^16.2.10",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",

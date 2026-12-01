@@ -2,6 +2,8 @@ import { montserrat } from '../utils/fonts';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import useAffiliateClickTracking from '../utils/trackAffiliateClicks';
 import useScrollDepthTracking from '../utils/trackScrollDepth';
+import SignInDialog from '../components/Account/SignInDialog/SignInDialog';
+import { accountsEnabled } from '../utils/accountStore';
 import '../styles/globals.scss';
 import '../styles/print.scss';
 
@@ -17,6 +19,7 @@ function MyApp({ Component, pageProps }) {
     <>
       <div className={montserrat.className}>
         <Component {...pageProps} />
+        {accountsEnabled && <SignInDialog />}
         <GoogleAnalytics gaId="G-DG1D4YR0Y6" />
         {gtmEnabled && <GoogleTagManager gtmId={gtmId} />}
       </div>

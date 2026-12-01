@@ -30,6 +30,23 @@
   }
 }
 
+// Sign in, Account and Sign out are buttons, not links. This strips the site's
+// default teal button and makes them match the nav links above.
+.top-level-menu-item .menu-button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  text-align: left;
+  color: colors.$white;
+  background: none;
+  border-radius: 0;
+  &:hover {
+    background: none;
+    color: colors.$brand-purple;
+  }
+}
+
 .top-level-menu-item > a.active {
   color: colors.$brand-purple-300;
   border-bottom: 2px solid colors.$brand-purple-300;
@@ -118,7 +135,8 @@
   .top-level-menu-item {
     float: left;
   }
-  .top-level-menu-item a {
+  .top-level-menu-item a,
+  .top-level-menu-item .menu-button {
     padding: 12px 8px;
   }
   .menu {
@@ -138,7 +156,8 @@
     display: none;
   }
   .cocktail-recipes-top-menu,
-  .thc-drinks-top-menu {
+  .thc-drinks-top-menu,
+  .account-top-menu {
     &:hover,
     &:focus-within {
       .sub-menu {
@@ -146,13 +165,21 @@
       }
     }
   }
+  // Account is the last item, so its menu lines up with the right edge of the
+  // header (the nearest positioned ancestor is .header-inner) instead of
+  // hanging off the side of the page.
+  .account-top-menu .sub-menu {
+    right: 0;
+    margin-left: 0;
+  }
   .chevron {
     display: inline;
   }
 }
 
 @media (min-width: grids.$breakpoint-nav-full) {
-  .top-level-menu-item a {
+  .top-level-menu-item a,
+  .top-level-menu-item .menu-button {
     padding: 12px;
   }
 }

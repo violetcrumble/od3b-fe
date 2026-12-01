@@ -28,6 +28,7 @@ import SITE_URL from '../../utils/siteUrl';
 import styles from '../../styles/pages/Recipe.module.scss';
 import printIcon from '../../public/icons/printer.svg';
 import ShareMenu from '../../components/ShareMenu/ShareMenu';
+import FavoriteButton from '../../components/FavoriteButton/FavoriteButton';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 
 // Multiple recipes often share one video at different timestamps (?t=137 or ?t=183s).
@@ -143,6 +144,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
         <div className={`${styles['recipe-header']}`}>
           <h1 className="text-brand-purple">{recipe.title} Recipe</h1>
           <div className={`${styles['recipe-share-buttons']}`}>
+            <FavoriteButton slug={recipe.recipeUrlSlug} />
             <button
               type="button"
               className={`${styles['print-button']}`}

@@ -1,0 +1,26 @@
+@use '../../styles/colors';
+
+// Matches the print and share buttons it sits beside on the recipe page.
+.favorite-button {
+  background-color: colors.$brand-orange;
+  color: colors.$white;
+  border: none;
+  border-radius: 0;
+  font: inherit;
+  font-weight: bold;
+  text-transform: uppercase;
+  height: 44px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: colors.$brand-purple;
+  }
+
+  @media print {
+    display: none;
+  }
+}
