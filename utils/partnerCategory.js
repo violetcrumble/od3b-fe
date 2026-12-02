@@ -1,23 +1,23 @@
 // Affiliate partners belong to a Partner Category in Strapi. Each category has
 // a handle: a short fixed label the code matches on. It is not part of any URL.
 // The categories are managed in Strapi; the handles below are the ones the
-// site's pages ask for. Partners with no category count as THC, which is what
-// they all were before categories existed.
+// site's pages ask for. A partner with no category counts as a drinks partner,
+// so it never lands on a THC page by accident.
 export const PARTNER_CATEGORIES = {
   thc: 'thc',
   gear: 'gear',
   drinks: 'drinks',
 };
 
-// Blog posts whose sidebar shows the non-THC drink partners. Every other post
-// keeps the THC partners. Add a post's slug here when it should switch.
+// A blog post's sidebar shows the drink partners unless the post's topic in
+// Strapi is THC Drinks, which gets the THC partners.
 // Glossary pages (/glossary/...) always show the drink partners.
-const DRINKS_PARTNER_BLOG_SLUGS = ['thc-drink-alternatives'];
+const THC_BLOG_TOPIC = 'thc_drinks';
 
 export function partnersInCategory(partners, handle) {
-  return (partners || []).filter((partner) => (partner.category?.handle || PARTNER_CATEGORIES.thc) === handle);
+  return (partners || []).filter((partner) => (partner.category?.handle || PARTNER_CATEGORIES.drinks) === handle);
 }
 
-export function blogPartnerCategory(slug) {
-  return DRINKS_PARTNER_BLOG_SLUGS.includes(slug) ? PARTNER_CATEGORIES.drinks : PARTNER_CATEGORIES.thc;
+export function blogPartnerCategory(blogPost) {
+  return blogPost.topic === THC_BLOG_TOPIC ? PARTNER_CATEGORIES.thc : PARTNER_CATEGORIES.drinks;
 }

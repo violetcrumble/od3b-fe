@@ -1,8 +1,8 @@
 // Reviews live in two sections. THC drink reviews stay under /thc-drinks:
 // those URLs carry the site's Product-snippet traffic and the ban countdown
 // bar, so they don't move. Everything else (bar gear, non-THC drinks) lives
-// under /reviews. The Strapi review `category` field picks the section;
-// reviews saved before the field existed have no value and count as THC.
+// under /reviews. The Strapi review `category` field picks the section. Only
+// a review marked thc_drinks is THC; one with no category goes under /reviews.
 const THC_CATEGORY = 'thc_drinks';
 
 export const REVIEW_SECTIONS = {
@@ -28,7 +28,7 @@ export const REVIEW_SECTIONS = {
 };
 
 export function isThcReview(review) {
-  return !review.category || review.category === THC_CATEGORY;
+  return review.category === THC_CATEGORY;
 }
 
 export function reviewSection(review) {

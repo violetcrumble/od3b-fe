@@ -223,6 +223,7 @@ const GET_BLOG_POST = `
         caption
       }
       urlSlug
+      topic
       TextPreviewSnippet
       ListingCardImage {
         url

@@ -216,8 +216,8 @@ export async function getStaticProps({ params }) {
   // Only a post with a [[glossary handle]] marker asks Strapi for terms.
   const handle = glossaryHandle(attrs.BlogPostBody);
   const glossaryTerms = handle ? (await strapiQuery(GET_GLOSSARY_TERMS, { handle })).glossaryTerms : null;
-  // Most posts show the THC partners; the few listed in utils/partnerCategory.js show the drink partners.
-  const affiliates = partnersInCategory(affiliatesData.affiliatePartners, blogPartnerCategory(params.blogUrlSlug));
+  // Posts show the drink partners; the ones with the THC Drinks topic show the THC partners.
+  const affiliates = partnersInCategory(affiliatesData.affiliatePartners, blogPartnerCategory(attrs));
 
   return {
     props: {
