@@ -47,3 +47,82 @@ revoke all on public.favorites from anon;
 revoke all on public.bar_items from anon;
 grant select, insert, update, delete on public.favorites to authenticated;
 grant select, insert, update, delete on public.bar_items to authenticated;
+
+-- Recipe ratings: one row per vote.
+--
+-- The browser never touches these tables. Every vote goes through
+-- pages/api/rate.js, which uses the service role key, then writes the recipe's
+-- new total to Strapi (that's the number the recipe page shows). So there are
+-- no policies here on purpose: with row level security on and no policy,
+-- signed-in and signed-out visitors alike get nothing.
+--
+-- `source` is the Strapi the vote was counted against, e.g. "localhost:1337"
+-- when testing with npm run dev:local. It keeps test votes out of the real
+-- totals even though both use this one Supabase project.
+
+create table if not exists public.recipe_votes (
+  id uuid primary key default gen_random_uuid(),
+  source text not null check (char_length(source) between 1 and 200),
+  -- matches recipeUrlSlug in Strapi
+  recipe_slug text not null check (recipe_slug ~ '^[a-z0-9-]{1,200}$'),
+  rating smallint not null check (rating between 1 and 5),
+  -- Set for a signed-in vote. Deleting the account keeps the vote in the total
+  -- but drops the link to the person.
+  user_id uuid references auth.users (id) on delete set null,
+  -- Set for a signed-out vote: a scrambled marker made from the visitor's IP
+  -- address and the date. It changes every day and can't be turned back into
+  -- an IP address. It's only there to stop repeat votes.
+  voter_hash text check (voter_hash is null or char_length(voter_hash) <= 100),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  -- One vote per recipe per account. Changing it updates this row.
+  unique (source, recipe_slug, user_id)
+);
+
+-- One signed-out vote per recipe per visitor per day.
+create unique index if not exists recipe_votes_one_per_visitor_per_day
+  on public.recipe_votes (source, recipe_slug, voter_hash)
+  where user_id is null and voter_hash is not null;
+
+-- For the daily limit on signed-out votes.
+create index if not exists recipe_votes_voter_hash on public.recipe_votes (voter_hash);
+
+-- The votes each recipe already had in Strapi before votes were kept here.
+-- Filled in by the rate route the first time a recipe gets a vote.
+create table if not exists public.recipe_rating_baselines (
+  source text not null check (char_length(source) between 1 and 200),
+  recipe_slug text not null check (recipe_slug ~ '^[a-z0-9-]{1,200}$'),
+  rating_count integer not null check (rating_count >= 0),
+  rating_total integer not null check (rating_total >= 0),
+  created_at timestamptz not null default now(),
+  primary key (source, recipe_slug)
+);
+
+alter table public.recipe_votes enable row level security;
+alter table public.recipe_rating_baselines enable row level security;
+
+revoke all on public.recipe_votes from anon, authenticated;
+revoke all on public.recipe_rating_baselines from anon, authenticated;
+grant select, insert, update, delete on public.recipe_votes to service_role;
+grant select, insert, update, delete on public.recipe_rating_baselines to service_role;
+
+-- A recipe's true count and total: what it had before, plus every vote here.
+create or replace function public.recipe_rating_totals(p_source text, p_slug text)
+returns table (rating_count integer, rating_total integer)
+language sql
+stable
+set search_path = ''
+as $$
+  select
+    (coalesce(max(b.rating_count), 0) + (
+      select count(*) from public.recipe_votes v where v.source = p_source and v.recipe_slug = p_slug
+    ))::integer,
+    (coalesce(max(b.rating_total), 0) + (
+      select coalesce(sum(v.rating), 0) from public.recipe_votes v where v.source = p_source and v.recipe_slug = p_slug
+    ))::integer
+  from public.recipe_rating_baselines b
+  where b.source = p_source and b.recipe_slug = p_slug;
+$$;
+
+revoke all on function public.recipe_rating_totals(text, text) from public, anon, authenticated;
+grant execute on function public.recipe_rating_totals(text, text) to service_role;

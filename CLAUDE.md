@@ -32,7 +32,7 @@ Anything that has to change without a rebuild is worked out in the browser from 
 - `utils/strapiQuery.js` is the only way pages read Strapi: a POST to `${STRAPIBASEURL}/graphql`, no token. `strapiQueryCached` memoizes a query for the length of a build; use it for lists every page of a type needs (all partners, all recipe summaries).
 - Every query lives in `graphql/queries.js`. List queries carry an explicit `pagination: { limit: 300 }` (1000 for glossary terms). Strapi's default page size is small, so a new list query needs a limit too.
 - Draft preview rewrites `recipes(`, `blogPosts(` and `glossaryTerms(` to ask for drafts. Other types aren't covered.
-- The only write to Strapi is `pages/api/rate.js` (recipe star ratings), over REST with `STRAPI_API_TOKEN`.
+- The only write to Strapi is `pages/api/rate.js` (recipe star ratings), over REST with `STRAPI_API_TOKEN`. Individual votes are rows in Supabase; after each vote the route recounts the recipe and writes the whole total to Strapi, never an increment.
 
 ## Routes
 
@@ -106,6 +106,7 @@ A blog body is split into chunks before it reaches react-markdown (`pages/blog/[
 - `supabase/schema.sql` defines `favorites` (by recipe slug) and `bar_items` (by key from `data/barItems.js`) with row level security, so the browser talks to Supabase directly with the anon key. Run it by hand in the Supabase SQL editor.
 - `pages/api/account/delete.js` is the only place the service role key is used. It deletes the account the caller's token belongs to and nothing else.
 - `utils/matchRecipesToBar.js` matches recipes to a bar at spirit level only for now.
+- Ratings: `recipe_votes` and `recipe_rating_baselines` have no browser access at all; only `pages/api/rate.js` reads and writes them, with the service role key. Signed-in votes are one per recipe per account. Signed-out votes are one per recipe per visitor per day, keyed by a daily hash of the IP. Rows carry a `source` (the Strapi host), so votes cast under `npm run dev:local` never count toward production. The store exposes `rateRecipe` and `loadMyRating`.
 
 ## Layout and styles
 

@@ -26,6 +26,9 @@ export const accountsEnabled = Boolean(
 // Keys come from data/barItems.js. (The value is the bottle_name column,
 // which the page doesn't ask for yet, so it's '' for now.)
 // barError: true when the last My Bar change couldn't be saved.
+// ratings: the signed-in person's own star ratings, by recipe slug, filled in
+// one recipe at a time as recipe pages ask (0 means they haven't rated it).
+const NO_RATINGS = Object.freeze({});
 const SERVER_STATE = Object.freeze({
   status: 'unknown',
   user: null,
@@ -33,6 +36,7 @@ const SERVER_STATE = Object.freeze({
   favorites: null,
   bar: null,
   barError: false,
+  ratings: NO_RATINGS,
 });
 
 let state = SERVER_STATE;
@@ -72,6 +76,7 @@ function loadClient() {
             favorites: null,
             bar: null,
             barError: false,
+            ratings: NO_RATINGS,
             ...(user ? { signInOpen: false } : {}),
           });
           // Deferred so the queries run after Supabase lets go of its lock.
@@ -86,7 +91,7 @@ function loadClient() {
       })
       .catch((error) => {
         clientPromise = null;
-        setState({ status: 'signedOut', user: null, favorites: null, bar: null, barError: false });
+        setState({ status: 'signedOut', user: null, favorites: null, bar: null, barError: false, ratings: NO_RATINGS });
         throw error;
       });
   }
@@ -227,6 +232,69 @@ export async function setBarItem(key, owned) {
   trackEvent('bar_item', { item_key: key, action: owned ? 'add' : 'remove' });
 }
 
+// ---- Ratings ----
+
+// Votes are saved by /api/rate, never straight from the browser, because that
+// route also keeps the recipe's public total in step. A signed-in visitor's
+// request carries their sign-in token so the vote is saved against their
+// account; a signed-out visitor's doesn't.
+async function accessToken() {
+  const client = await loadClient();
+  const { data } = await client.auth.getSession();
+  return data.session?.access_token ?? null;
+}
+
+const ratingLookups = new Set();
+
+// Asks for the signed-in person's own rating of a recipe, once per page view.
+export async function loadMyRating(slug) {
+  if (state.status !== 'signedIn' || slug in state.ratings || ratingLookups.has(slug)) return;
+  const userId = state.user.id;
+  ratingLookups.add(slug);
+  try {
+    const token = await accessToken();
+    if (!token) return;
+    const res = await fetch(`/api/rate?slug=${encodeURIComponent(slug)}`, {
+      headers: { authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return;
+    const { rating } = await res.json();
+    // Signed out, someone else signed in, or they rated it while this loaded.
+    if (state.user?.id !== userId || slug in state.ratings) return;
+    setState({ ratings: { ...state.ratings, [slug]: rating || 0 } });
+  } catch {
+    // The stars still work; they just start out empty.
+  } finally {
+    ratingLookups.delete(slug);
+  }
+}
+
+// Sends a vote. voteId is only for a signed-out visitor changing the vote they
+// just cast. Resolves to { ok, body }, where body is what /api/rate sent back.
+export async function rateRecipe(slug, rating, voteId) {
+  const userId = state.status === 'signedIn' ? state.user.id : null;
+  try {
+    const headers = { 'content-type': 'application/json' };
+    if (userId) {
+      const token = await accessToken();
+      if (!token) return { ok: false, body: {} };
+      headers.authorization = `Bearer ${token}`;
+    }
+    const res = await fetch('/api/rate', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ slug, rating, ...(!userId && voteId && { voteId }) }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok && userId && state.user?.id === userId) {
+      setState({ ratings: { ...state.ratings, [slug]: rating } });
+    }
+    return { ok: res.ok, body };
+  } catch {
+    return { ok: false, body: {} };
+  }
+}
+
 function init() {
   if (initialized || typeof window === 'undefined') return;
   initialized = true;
@@ -323,7 +391,7 @@ export async function signOut() {
     await client.auth.signOut({ scope: 'local' });
   } catch {
     // If Supabase can't be reached, still clear this browser's state.
-    setState({ status: 'signedOut', user: null, favorites: null, bar: null, barError: false });
+    setState({ status: 'signedOut', user: null, favorites: null, bar: null, barError: false, ratings: NO_RATINGS });
   }
 }
 
@@ -358,7 +426,7 @@ export async function deleteAccount() {
     trackEvent('account_delete');
     // The login no longer exists, so this just clears this browser's copy.
     await client.auth.signOut({ scope: 'local' }).catch(() => {});
-    setState({ status: 'signedOut', user: null, favorites: null, bar: null, barError: false });
+    setState({ status: 'signedOut', user: null, favorites: null, bar: null, barError: false, ratings: NO_RATINGS });
     return null;
   } catch {
     return fallback;

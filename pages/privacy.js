@@ -42,9 +42,9 @@ export default function Privacy() {
         <p>An account is optional. It lets you save favorite recipes and keep a list of what&apos;s in your bar.</p>
         <ul>
           <li>
-            <strong>What&apos;s stored:</strong> your email address, the recipes you save, and the items you tick in My
-            Bar. If you sign in with Google, Google also passes along the name and profile picture on your Google
-            account. We don&apos;t show or use those.
+            <strong>What&apos;s stored:</strong> your email address, the recipes you save, the recipes you rate, and the
+            items you tick in My Bar. If you sign in with Google, Google also passes along the name and profile picture
+            on your Google account. We don&apos;t show or use those.
           </li>
           <li>
             <strong>What it&apos;s used for:</strong> signing you in and showing your saved things back to you.
@@ -57,8 +57,9 @@ export default function Privacy() {
           <li>
             <strong>Deleting it:</strong> use <em>Delete my account</em> at the bottom of{' '}
             <Link href="/account/my-bar">My Bar</Link> or <Link href="/account/favorites">My Favorites</Link>. It
-            removes your login and everything saved with it straight away. You can also email us and we&apos;ll do it
-            for you.
+            removes your login and everything saved with it straight away. Star ratings you gave stay in each
+            recipe&apos;s total, but they&apos;re no longer tied to you. You can also email us and we&apos;ll do it for
+            you.
           </li>
           <li>
             <strong>Age:</strong> accounts are for people 21 and older.
@@ -78,8 +79,10 @@ export default function Privacy() {
             It uses cookies and doesn&apos;t tell us who you are.
           </li>
           <li>
-            <strong>Recipe ratings:</strong> a star rating is added to that recipe&apos;s total without your name. Your
-            browser remembers what you picked so you can change it.
+            <strong>Recipe ratings:</strong> a star rating is added to that recipe&apos;s total without your name. To
+            stop repeat votes we keep a scrambled marker made from your internet address and the date. It changes every
+            day and can&apos;t be turned back into your address. If you&apos;re signed in, your rating is saved to your
+            account so you can see it and change it later.
           </li>
           <li>
             <strong>Affiliate links:</strong> some links go to Amazon and to brands we work with. If you buy through
@@ -91,7 +94,7 @@ export default function Privacy() {
         <h2 className="text-teal">Who helps run this</h2>
         <p>These companies handle data for us so the site can work. We don&apos;t sell your information to anyone.</p>
         <ul>
-          <li>Supabase: stores accounts, favorites and My Bar</li>
+          <li>Supabase: stores accounts, favorites, My Bar and recipe ratings</li>
           <li>Google: sign-in with Google, and site analytics</li>
           <li>Resend: sends the sign-in emails</li>
           <li>Beehiiv: sends the newsletter</li>
