@@ -1,0 +1,122 @@
+# od3b-fe, the Cocktail Underground frontend
+
+The site at www.cocktailunderground.com. Business context, accounts, the CMS and how Bonnie works are in the parent `Documents/cocktail-underground/CLAUDE.md`; this file covers only the code in this repo.
+
+## Stack
+
+- Next.js 16, Pages Router, plain JavaScript (no TypeScript), React via Next.
+- Sass: CSS modules beside each component, shared partials in `styles/`.
+- Content comes from Strapi 5 over GraphQL. Markdown bodies render with react-markdown, remark-gfm and rehype-slug.
+- Supabase for visitor accounts (branch `login-mvp`, not on main yet as of 2026-12-02).
+- Deployed on Vercel. No test suite.
+
+## Commands
+
+- `npm run dev`: dev server on 3000, reads production Strapi.
+- `npm run dev:drafts`: same, but shows Strapi drafts with a placeholder photo and author.
+- `npm run dev:local`: reads Strapi at `http://localhost:1337`.
+- `npm run build`, `npm run start`, `npm run lint` (eslint-config-next core-web-vitals), `npm run format`.
+- Next allows one dev server per folder. Stop the running one before starting another script.
+- Husky runs `pretty-quick --staged` on commit. Prettier: single quotes, 120 columns.
+
+Env vars are listed in `.env.example`. The site builds without the Supabase ones; the account features just don't render.
+
+## How pages get built
+
+Every page is static. `getStaticProps` and `getStaticPaths` run at build time with `fallback: false` and no `revalidate`, so a Strapi change, or an edit to a file in `data/`, only reaches the site on the next Vercel build. The one exception is `pages/sitemap.xml.js`, which is server rendered on each request.
+
+Anything that has to change without a rebuild is worked out in the browser from a fixed date in the code: the THC ban countdown (`components/BanCountdownBar`) and the Crescent sale window (`utils/crescentSale.js`). Both use `useSyncExternalStore` with an empty server snapshot so hydration never mismatches. Follow that pattern for anything time or visitor dependent.
+
+## Reading from Strapi
+
+- `utils/strapiQuery.js` is the only way pages read Strapi: a POST to `${STRAPIBASEURL}/graphql`, no token. `strapiQueryCached` memoizes a query for the length of a build; use it for lists every page of a type needs (all partners, all recipe summaries).
+- Every query lives in `graphql/queries.js`. List queries carry an explicit `pagination: { limit: 300 }` (1000 for glossary terms). Strapi's default page size is small, so a new list query needs a limit too.
+- Draft preview rewrites `recipes(`, `blogPosts(` and `glossaryTerms(` to ask for drafts. Other types aren't covered.
+- The only write to Strapi is `pages/api/rate.js` (recipe star ratings), over REST with `STRAPI_API_TOKEN`.
+
+## Routes
+
+| Path                                                                                                                                                 | Source                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `/`                                                                                                                                                  | `pages/index.js`, `components/HomePage`            |
+| `/cocktail-recipes`, `/cocktail-recipes/[recipeUrlSlug]`, `/cocktail-recipes/category/[categorySlug]`                                                | recipes; category is a spirit                      |
+| `/blog`, `/blog/[blogUrlSlug]`                                                                                                                       | the Articles page and posts                        |
+| `/reviews`, `/reviews/[reviewUrlSlug]`                                                                                                               | gear and non-THC drink reviews                     |
+| `/thc-drinks` and `/recipes`, `/reviews`, `/reviews/[reviewUrlSlug]`, `/guides`, `/discounts`, `/legal-states`, `/legal-states/[stateSlug]` under it | the THC section                                    |
+| `/glossary/[handle]`                                                                                                                                 | one page per Strapi glossary with a published term |
+| `/home-bar-supplies`, `/all`, `/[categorySlug]`, `/filming-equipment`                                                                                | Amazon product shop                                |
+| `/friends`, `/newsletter`, `/privacy`, `404`                                                                                                         | one-off pages                                      |
+| `/account/callback`, `/account/favorites`, `/account/my-bar`                                                                                         | visitor accounts                                   |
+| `/api/subscribe`, `/api/rate`, `/api/account/delete`                                                                                                 | Beehiiv signup, recipe rating, account deletion    |
+
+Both review routes render `components/Review/ReviewPage`. `utils/reviewSections.js` decides which section a review belongs to from its Strapi `category`; always build review links with `reviewHref(review)`.
+
+A new static path has to be added to `STATIC_PATHS` in `pages/sitemap.xml.js` by hand. Recipes, posts, reviews and glossaries are picked up from Strapi.
+
+`next.config.js` holds the redirects (old onedrinkthreebars.com hosts, `/en/*`, two blog posts that became reviews) and the security headers. A blog slug that redirects must also go in `REDIRECTED_BLOG_SLUGS` in the sitemap.
+
+## Lists in code that content depends on
+
+Publishing in Strapi isn't always enough. These hand-kept lists decide where things show up:
+
+- `utils/thcGuideSlugs.js`: blog posts that make up the THC guides section.
+- `utils/thcPath.js`: which URLs are THC pages (ban bar, THC quotes). `/thc-drinks/*` plus listed blog slugs. A THC page elsewhere passes `thcPage` to `ContentWrapper`.
+- `utils/partnerCategory.js`: partner category handles (`thc`, `gear`, `drinks`). Blog sidebars show drink partners unless the post's Strapi topic is THC Drinks. Nothing counts as THC by default: a review or partner with no category is treated as non-THC.
+- `utils/articleTopics.js`: topic sections on `/blog`, matched to the Strapi `topic` field.
+- `utils/productCategories.js`: shop categories, their slugs, intros and the Strapi `ProductCategory` values they cover.
+- `utils/crescentSale.js`: sale dates, code, and which posts and reviews get the sale box. The blog placement is keyed to an h2 id from rehype-slug, so rewording that heading in Strapi drops the box.
+- `utils/affiliateIngredients.js`: brand keywords that link a recipe to a partner (a stopgap until Strapi has a recipe to partner relation).
+- `components/Callout/quotes.js`: the quote callout, tagged `alcohol`, `thc` or `na`.
+- `data/thcStateLegality.js` and `data/thcStateGuides.js`: the legal states pages. This content lives in the repo, not Strapi; each entry has its own `lastReviewed` or `updated` date.
+- `data/barItems.js`: the My Bar checklist. Never change a `key` (it's saved against accounts); `spirit` must match a Strapi spirit value exactly.
+
+## Blog body markers
+
+A blog body is split into chunks before it reaches react-markdown (`pages/blog/[blogUrlSlug].js`):
+
+- `[[pick 1]]`, `[[pick 2]]`, `[[quick picks]]` place a roundup post's Picks (`utils/roundup.js`). Unplaced picks are appended; the quick picks box goes on top if it has no marker.
+- `[[glossary some-handle]]` drops a glossary's terms into the post (`utils/glossary.js`).
+- Markers are stripped from the JSON-LD `articleBody`.
+- The first image in the body loads eagerly because it's often the mobile LCP; the rest lazy-load. Tables get a scroll wrapper.
+
+## Affiliate links and analytics
+
+- Build partner URLs with `affiliateLink(baseUrl, { medium, campaign, content })` from `utils/affiliateLink.js`. It adds UTMs, or `clickref` for Awin links, which don't pass UTMs through.
+- `AFFILIATE_LINK_PATTERN` in the same file is how markdown links are recognised as affiliate links (`utils/markdownLinkComponents.js` then adds `rel="sponsored"`, a new tab and the `affiliate-link` class). A partner on a new tracking domain needs adding to the pattern.
+- `utils/trackAffiliateClicks.js` listens for clicks on any `a[rel~="sponsored"]` and pushes an `affiliate_click` event. So every affiliate link needs `rel="sponsored"` or it won't be counted. Awin links can name their placement with `data-affiliate-placement` and `data-affiliate-campaign`.
+- `trackEvent` in `utils/analytics.js` pushes to the GTM dataLayer. Page views come from the direct GA4 tag in `pages/_app.js`, not GTM; don't remove it.
+
+## Images
+
+- `next/image` uses the custom loader in `image-loader.js`, which serves sizes straight from Cloudinary (and Amazon) so Vercel's optimizer isn't billed. It chains its transform after any already in the URL.
+- A Cloudinary URL used outside `next/image` (og:image, JSON-LD) goes through `utils/cloudinaryOptimize.js`; `cloudinarySocialImage` crops square recipe photos to 1200x630.
+- New remote image hosts need a `remotePatterns` entry in `next.config.js`.
+
+## SEO conventions
+
+- Each page sets its own `<title>`, description, canonical (from `utils/siteUrl.js`) and Open Graph tags in `next/head`, plus JSON-LD: Recipe, BlogPosting, Review/Product, DefinedTermSet for glossaries, and breadcrumbs through `utils/breadcrumbJsonLd.js`.
+- `dateModified` uses the hand-set `lastUpdated` field, never Strapi's `updatedAt`, which bumps on any save.
+- Account pages are `noindex`.
+
+## Visitor accounts (Supabase)
+
+- `utils/accountStore.js` is the single store for sign-in state, favorites and My Bar, read with `useAccount()`. It lazy-loads `utils/supabaseClient.js` only when a saved session exists, the visitor opens sign-in, or they land on `/account/callback`, so signed-out visitors never download the Supabase library. Don't import `supabaseClient` anywhere else.
+- `accountsEnabled` is false without the two public env vars; gate account UI on it.
+- Sign-in is email link or Google, implicit flow on purpose (a link opened on another device still works). Both return to `/account/callback?next=...`, and `utils/safeNextPath.js` guards the redirect.
+- `supabase/schema.sql` defines `favorites` (by recipe slug) and `bar_items` (by key from `data/barItems.js`) with row level security, so the browser talks to Supabase directly with the anon key. Run it by hand in the Supabase SQL editor.
+- `pages/api/account/delete.js` is the only place the service role key is used. It deletes the account the caller's token belongs to and nothing else.
+- `utils/matchRecipesToBar.js` matches recipes to a bar at spirit level only for now.
+
+## Layout and styles
+
+- Pages wrap their content in `components/ContentWrapper.js`: ban bar, header, `<main>`, optional quote callout (`showCallout`, `quoteTag`), footer.
+- Components live in `components/<Name>/<Name>.js` with `<Name>.module.scss` beside them. Page-level styles are in `styles/pages/`.
+- Colors come from `styles/colors.scss` (brand purple `#8a13a4`, brand teal `#155e65`, each with a 100 to 900 scale); pull them in with `@use`. Global utilities such as `constrained-content`, `text-brand-purple` and `grid-2-4` are in `styles/globals.scss`, `colorUtilities.scss` and `grids.scss`. Font is Montserrat via `next/font`.
+- `styles/print.scss` handles printing recipes.
+
+## Working in this repo
+
+- Bonnie creates branches, commits, pushes and deploys. Make the change, leave it uncommitted, and let her review locally.
+- Site copy: no em dashes, never the word "smooth", use contractions.
+- Code comments here explain why, in plain language. Keep that up when a change has a non-obvious reason.
+- Notes, drafts and scripts go in the parent `drafts/` folder, not this repo.
