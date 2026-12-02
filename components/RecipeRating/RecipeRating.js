@@ -21,6 +21,9 @@ export default function RecipeRating({ slug, initialCount, initialTotal }) {
   const [sessionRating, setMyRating] = useState(0);
   const [sessionStatus, setStatus] = useState('idle'); // idle | loading | grace | locked | already | error
   const graceTimer = useRef(null);
+  // Sent back to /api/rate to change a vote inside the grace window. The server
+  // signs it, so it's the server's record of what this visitor just voted.
+  const changeToken = useRef(null);
 
   useEffect(() => () => clearTimeout(graceTimer.current), []);
 
@@ -49,13 +52,14 @@ export default function RecipeRating({ slug, initialCount, initialTotal }) {
       const res = await fetch('/api/rate', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ slug, rating: value, ...(isChange && { previousRating: myRating }) }),
+        body: JSON.stringify({ slug, rating: value, ...(isChange && { changeToken: changeToken.current }) }),
       });
       if (!res.ok) {
         setStatus(isChange ? 'grace' : 'error');
         return;
       }
       const data = await res.json();
+      changeToken.current = data.changeToken;
       setCount(data.ratingCount);
       setTotal(data.ratingTotal);
       setMyRating(value);
