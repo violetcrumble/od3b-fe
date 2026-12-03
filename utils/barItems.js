@@ -1,25 +1,24 @@
-// The My Bar checklist comes from the Bar Item type in Strapi. This turns the
-// flat list into the groups the page shows.
-//
-// The group headings live here because a Strapi enumeration can only hold the
-// short handles. A new group needs adding in both places.
-const GROUP_TITLES = [
-  ['spirits', 'Spirits'],
-  ['liqueurs', 'Liqueurs, vermouth and wine'],
-  ['bitters', 'Bitters'],
-  ['syrups', 'Syrups and sweeteners'],
-  ['fresh', 'Juice and fresh'],
-  ['mixers', 'Mixers'],
-];
-
+// The My Bar checklist comes from Strapi: Bar Items, each under a Bar Group.
+// This turns the flat list of items into the groups the page shows, in the
+// groups' sort order and then the items'. An item whose group is missing or
+// unpublished is left off.
 // Only key and name go to the browser; the match words are build-time only.
 export default function groupBarItems(barItems) {
-  return GROUP_TITLES.map(([id, title]) => ({
-    id,
-    title,
-    items: barItems
-      .filter((item) => item.group === id)
-      .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
-      .map(({ key, name }) => ({ key, name })),
-  })).filter((group) => group.items.length > 0);
+  const groups = new Map();
+  barItems.forEach((item) => {
+    const group = item.barGroup;
+    if (!group?.handle) return;
+    if (!groups.has(group.handle)) {
+      groups.set(group.handle, { id: group.handle, title: group.name, sortOrder: group.sortOrder ?? 0, items: [] });
+    }
+    groups.get(group.handle).items.push(item);
+  });
+
+  return [...groups.values()]
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map(({ id, title, items }) => ({
+      id,
+      title,
+      items: items.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)).map(({ key, name }) => ({ key, name })),
+    }));
 }

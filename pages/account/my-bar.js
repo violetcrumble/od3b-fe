@@ -11,6 +11,7 @@ import { strapiQueryCached } from '../../utils/strapiQuery';
 import matchRecipesToBar, { bottleUnlocks } from '../../utils/matchRecipesToBar';
 import { recipesWithBarNeeds } from '../../utils/recipeBarNeeds';
 import groupBarItems from '../../utils/barItems';
+import { SPIRITS_GROUP } from '../../data/barIngredientRules';
 import { accountsEnabled, openSignIn, setBarItem, useAccount } from '../../utils/accountStore';
 import styles from '../../styles/pages/MyBar.module.scss';
 
@@ -152,7 +153,8 @@ function BarBody({ bar, barError, barGroups, recipes }) {
       {view === 'setup' && (
         <section>
           <p>Start with the spirits you have at home. Changes save as you go.</p>
-          <Checklist groups={barGroups.slice(0, 1)} bar={bar} unlocks={unlocks} />
+          {/* By handle, not position, so reordering groups in Strapi can't change where a new account starts. */}
+          <Checklist groups={barGroups.filter((group) => group.id === SPIRITS_GROUP)} bar={bar} unlocks={unlocks} />
           <div className={styles.actions}>
             <button type="button" onClick={() => showView('edit')}>
               Add liqueurs, bitters and more

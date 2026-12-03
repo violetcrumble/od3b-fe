@@ -97,7 +97,7 @@ function SignInForm() {
         </p>
       ) : (
         <>
-          <p>Save your favorite recipes and keep track of what&apos;s in your bar. No password needed.</p>
+          <p>Save your favorite recipes and keep track of what&apos;s in your bar.</p>
 
           <button type="button" className={styles.google} onClick={handleGoogle} disabled={busy}>
             <GoogleLogo />

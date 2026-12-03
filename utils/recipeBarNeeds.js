@@ -1,9 +1,11 @@
 import {
   ANY_WHISKEY_KEYS,
+  BITTERS_GROUP,
   FLAVORED_SPIRIT,
   NAMED_WHISKEY,
   OTHER_ALCOHOL,
   SKIP_LINE,
+  SPIRITS_GROUP,
   THC_PRODUCT,
   WHISKEY_KEY,
 } from '../data/barIngredientRules.js';
@@ -36,8 +38,8 @@ export function createBarReader(barItems) {
     const excludes = splitWords(item.excludeWords).map(wholePhrase);
     return splitWords(item.matchWords).map((phrase) => ({
       key: item.key,
-      isBitters: item.group === 'bitters',
-      isSpirit: item.group === 'spirits',
+      isBitters: item.barGroup?.handle === BITTERS_GROUP,
+      isSpirit: item.barGroup?.handle === SPIRITS_GROUP,
       phrase,
       pattern: wholePhrase(phrase),
       excludes,

@@ -50,10 +50,14 @@ query {
   barItems(pagination: { limit: 300 }, sort: ["sortOrder:asc"]) {
     name
     key
-    group
     sortOrder
     matchWords
     excludeWords
+    barGroup {
+      name
+      handle
+      sortOrder
+    }
   }
 }
 `;

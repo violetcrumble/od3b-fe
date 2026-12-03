@@ -13,6 +13,14 @@ export const SKIP_LINE =
 // THC products. They aren't on the checklist, so a recipe built on one never matches.
 export const THC_PRODUCT = /\bthc\b|cannabis|willie's remedy|artet|grind with gratitude|calmezzi|elevate/;
 
+// Two Bar Group handles mean something to the matching, so they must stay as
+// they are in Strapi (the groups' names and order are free to change):
+// bitters, because bitters lines only ever match bitters items and a one-off
+// bitters is never required; spirits, because the flavored-bottle rule below
+// applies to those items only.
+export const BITTERS_GROUP = 'bitters';
+export const SPIRITS_GROUP = 'spirits';
+
 // A whiskey named by kind or brand needs the Whiskey item. A line that only
 // says "whiskey" is happy with bourbon or rye too. These three are Bar Item
 // keys, which never change.
@@ -23,7 +31,7 @@ export const ANY_WHISKEY_KEYS = ['whiskey', 'bourbon', 'rye-whiskey'];
 // A flavored or infused bottle isn't covered by the plain spirit (Jack Daniel's
 // Tennessee Honey isn't whiskey for this purpose, citron vodka isn't vodka), and
 // none are on the checklist, so a recipe built on one never matches. Only
-// applied to bottles in the Spirits group.
+// applied to bottles in the spirits group.
 export const FLAVORED_SPIRIT =
   /honey|apple|blackberry|pineapple|peach|limon|citron|orange vodka|habanero|jalapeno|infused|root beer|bam bam|empress|rock and rye|flavou?red|spiced/;
 
