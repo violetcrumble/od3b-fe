@@ -7,7 +7,7 @@ import SITE_URL from '../utils/siteUrl';
 // DRAFT WORDING (2026-12-01), written by Claude for Bonnie to edit and approve
 // before this branch goes live. Keep it true to what the site really does: if
 // a service is added or dropped (analytics, email, accounts), update this page.
-const LAST_UPDATED = 'December 1, 2026';
+const LAST_UPDATED = 'December 3, 2026';
 const CONTACT_EMAIL = 'bonnie@cocktailunderground.com';
 
 export default function Privacy() {
@@ -38,7 +38,7 @@ export default function Privacy() {
           every recipe and review without an account.
         </p>
 
-        <h2 className="text-teal">If you create an account</h2>
+        <h2 className="text-brand-teal">If you create an account</h2>
         <p>An account is optional. It lets you save favorite recipes and keep a list of what&apos;s in your bar.</p>
         <ul>
           <li>
@@ -66,13 +66,13 @@ export default function Privacy() {
           </li>
         </ul>
 
-        <h2 className="text-teal">The newsletter</h2>
+        <h2 className="text-brand-teal">The newsletter</h2>
         <p>
           If you sign up, your email address is kept by our newsletter service so we can send you issues. Every issue
           has an unsubscribe link.
         </p>
 
-        <h2 className="text-teal">Visiting the site</h2>
+        <h2 className="text-brand-teal">Visiting the site</h2>
         <ul>
           <li>
             <strong>Analytics:</strong> we use Google Analytics to see which pages get read and which links get clicked.
@@ -82,7 +82,8 @@ export default function Privacy() {
             <strong>Recipe ratings:</strong> a star rating is added to that recipe&apos;s total without your name. To
             stop repeat votes we keep a scrambled marker made from your internet address and the date. It changes every
             day and can&apos;t be turned back into your address. If you&apos;re signed in, your rating is saved to your
-            account so you can see it and change it later.
+            account so you can see it and change it later. If you rated recipes in this browser before signing in, those
+            ratings move to your account when you sign in.
           </li>
           <li>
             <strong>Affiliate links:</strong> some links go to Amazon and to brands we work with. If you buy through
@@ -91,7 +92,7 @@ export default function Privacy() {
           </li>
         </ul>
 
-        <h2 className="text-teal">Who helps run this</h2>
+        <h2 className="text-brand-teal">Who helps run this</h2>
         <p>These companies handle data for us so the site can work. We don&apos;t sell your information to anyone.</p>
         <ul>
           <li>Supabase: stores accounts, favorites, My Bar and recipe ratings</li>
@@ -101,7 +102,7 @@ export default function Privacy() {
           <li>Vercel: hosts the site</li>
         </ul>
 
-        <h2 className="text-teal">Questions</h2>
+        <h2 className="text-brand-teal">Questions</h2>
         <p>
           Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> to ask what we hold about you, to have it
           removed, or about anything else on this page.

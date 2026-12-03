@@ -3,9 +3,10 @@ import Link from 'next/link';
 import RecipeListingCard from '../../components/Cards/RecipeListingCard/RecipeListingCard';
 import ContentWrapper from '../../components/ContentWrapper.js';
 import AccountFooter from '../../components/Account/AccountFooter/AccountFooter';
+import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import { GET_ALL_RECIPE_SUMMARIES } from '../../graphql/queries.js';
 import { strapiQueryCached } from '../../utils/strapiQuery';
-import { openSignIn, useAccount } from '../../utils/accountStore';
+import { accountsEnabled, openSignIn, useAccount } from '../../utils/accountStore';
 
 // The page itself is prebuilt with every recipe's title, slug and photo (the
 // same data the recipes index uses). Which ones this person saved comes from
@@ -24,7 +25,9 @@ export default function Favorites({ recipes }) {
   const { status, favorites } = useAccount();
 
   let body;
-  if (status === 'signedOut') {
+  if (!accountsEnabled) {
+    body = <p>Accounts aren&apos;t available right now.</p>;
+  } else if (status === 'signedOut') {
     body = (
       <>
         <p>Sign in to see the recipes you&apos;ve saved.</p>
@@ -43,19 +46,13 @@ export default function Favorites({ recipes }) {
     body =
       saved.length === 0 ? (
         <p>
-          Nothing saved yet. Tap <strong>save</strong> on any recipe and it&apos;ll show up here.{' '}
+          Nothing saved yet. Tap the heart on any recipe and it&apos;ll show up here.{' '}
           <Link href="/cocktail-recipes">Browse cocktail recipes</Link>
         </p>
       ) : (
         <div className="listings-3-col">
           {saved.map((recipe) => (
-            <Link
-              className="listing-card"
-              key={recipe.recipeUrlSlug}
-              href={`/cocktail-recipes/${recipe.recipeUrlSlug}`}
-            >
-              <RecipeListingCard recipe={recipe} />
-            </Link>
+            <RecipeListingCard key={recipe.recipeUrlSlug} recipe={recipe} />
           ))}
         </div>
       );
@@ -70,6 +67,7 @@ export default function Favorites({ recipes }) {
       </Head>
 
       <div className="constrained-content">
+        <Breadcrumb items={[{ name: 'My Account', url: '/account' }, { name: 'My Favorites' }]} />
         <h1 className="text-brand-purple">My Favorites</h1>
         {body}
         <AccountFooter />

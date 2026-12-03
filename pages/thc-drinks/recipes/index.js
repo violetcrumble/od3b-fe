@@ -1,5 +1,4 @@
 import Head from 'next/head';
-import Link from 'next/link';
 import ContentWrapper from '../../../components/ContentWrapper';
 import RecipeListingCard from '../../../components/Cards/RecipeListingCard/RecipeListingCard';
 import { GET_ALL_THC_RECIPES } from '../../../graphql/queries';
@@ -51,13 +50,7 @@ export default function THCRecipes({ recipes }) {
 
         <div className="listings-3-col">
           {recipes.map((recipe, index) => (
-            <Link
-              className="listing-card"
-              key={recipe.recipeUrlSlug}
-              href={`/cocktail-recipes/${recipe.recipeUrlSlug}`}
-            >
-              <RecipeListingCard recipe={recipe} priority={index === 0} />
-            </Link>
+            <RecipeListingCard key={recipe.recipeUrlSlug} recipe={recipe} priority={index === 0} />
           ))}
         </div>
 

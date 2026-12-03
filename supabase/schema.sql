@@ -15,7 +15,7 @@ create table if not exists public.favorites (
 
 create table if not exists public.bar_items (
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  -- a key from data/barItems.js in the frontend, e.g. "bourbon" or "angostura-bitters"
+  -- the key of a Bar Item in Strapi, e.g. "bourbon" or "angostura-bitters"
   item_key text not null check (char_length(item_key) between 1 and 80),
   -- optional, typed by the visitor: "Buffalo Trace"
   bottle_name text check (bottle_name is null or char_length(bottle_name) <= 120),

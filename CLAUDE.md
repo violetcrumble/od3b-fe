@@ -46,7 +46,7 @@ Anything that has to change without a rebuild is worked out in the browser from 
 | `/glossary/[handle]`                                                                                                                                 | one page per Strapi glossary with a published term |
 | `/home-bar-supplies`, `/all`, `/[categorySlug]`, `/filming-equipment`                                                                                | Amazon product shop                                |
 | `/friends`, `/newsletter`, `/privacy`, `404`                                                                                                         | one-off pages                                      |
-| `/account/callback`, `/account/favorites`, `/account/my-bar`                                                                                         | visitor accounts                                   |
+| `/account`, `/account/callback`, `/account/favorites`, `/account/my-bar`                                                                             | visitor accounts                                   |
 | `/api/subscribe`, `/api/rate`, `/api/account/delete`                                                                                                 | Beehiiv signup, recipe rating, account deletion    |
 
 Both review routes render `components/Review/ReviewPage`. `utils/reviewSections.js` decides which section a review belongs to from its Strapi `category`; always build review links with `reviewHref(review)`.
@@ -68,7 +68,8 @@ Publishing in Strapi isn't always enough. These hand-kept lists decide where thi
 - `utils/affiliateIngredients.js`: brand keywords that link a recipe to a partner (a stopgap until Strapi has a recipe to partner relation).
 - `components/Callout/quotes.js`: the quote callout, tagged `alcohol`, `thc` or `na`.
 - `data/thcStateLegality.js` and `data/thcStateGuides.js`: the legal states pages. This content lives in the repo, not Strapi; each entry has its own `lastReviewed` or `updated` date.
-- `data/barItems.js`: the My Bar checklist. Never change a `key` (it's saved against accounts); `spirit` must match a Strapi spirit value exactly.
+- `data/barIngredientRules.js`: the general rules for reading a recipe's ingredient lines into My Bar bottles (lines to skip, THC products, flavored spirits, the whiskey rule, a catch-all for alcohol no Bar Item claims). Which wording means which bottle is each Bar Item's `matchWords` in Strapi, not this file.
+- `utils/barItems.js`: the six My Bar group headings, keyed by the Bar Item `group` values in Strapi.
 
 ## Blog body markers
 
@@ -102,11 +103,11 @@ A blog body is split into chunks before it reaches react-markdown (`pages/blog/[
 
 - `utils/accountStore.js` is the single store for sign-in state, favorites and My Bar, read with `useAccount()`. It lazy-loads `utils/supabaseClient.js` only when a saved session exists, the visitor opens sign-in, or they land on `/account/callback`, so signed-out visitors never download the Supabase library. Don't import `supabaseClient` anywhere else.
 - `accountsEnabled` is false without the two public env vars; gate account UI on it.
-- Sign-in is email link or Google, implicit flow on purpose (a link opened on another device still works). Both return to `/account/callback?next=...`, and `utils/safeNextPath.js` guards the redirect.
-- `supabase/schema.sql` defines `favorites` (by recipe slug) and `bar_items` (by key from `data/barItems.js`) with row level security, so the browser talks to Supabase directly with the anon key. Run it by hand in the Supabase SQL editor.
+- Sign-in is email link or Google, implicit flow on purpose (a link opened on another device still works). Both return to `/account/callback?next=...`, and `utils/safeNextPath.js` guards the redirect. `next` is the account home (`/account`) unless sign-in was opened with `openSignIn({ returnHere: true })` (a heart tap) or from an account page, which return to the page they were on.
+- `supabase/schema.sql` defines `favorites` (by recipe slug) and `bar_items` (by Bar Item key from Strapi) with row level security, so the browser talks to Supabase directly with the anon key. Run it by hand in the Supabase SQL editor.
 - `pages/api/account/delete.js` is the only place the service role key is used. It deletes the account the caller's token belongs to and nothing else.
-- `utils/matchRecipesToBar.js` matches recipes to a bar at spirit level only for now.
-- Ratings: `recipe_votes` and `recipe_rating_baselines` have no browser access at all; only `pages/api/rate.js` reads and writes them, with the service role key. Signed-in votes are one per recipe per account. Signed-out votes are one per recipe per visitor per day, keyed by a daily hash of the IP. Rows carry a `source` (the Strapi host), so votes cast under `npm run dev:local` never count toward production. The store exposes `rateRecipe` and `loadMyRating`.
+- My Bar: the checklist is the `bar-item` type in Strapi (name, key, group, sortOrder, matchWords, excludeWords). Supabase saves only the `key`, so never change a key; renaming an item is safe. `utils/recipeBarNeeds.js` reads each recipe's `cocktailIngredients` lines at build time into the item keys it needs, and `utils/matchRecipesToBar.js` shows a recipe only when every one is ticked (`bottleUnlocks` counts what one more bottle would add). Alcohol only for now: items with no `matchWords` (syrups, juices, mixers) aren't checked. THC recipes and recipes built on a flavored bottle never match.
+- Ratings: `recipe_votes` and `recipe_rating_baselines` have no browser access at all; only `pages/api/rate.js` reads and writes them, with the service role key. Signed-in votes are one per recipe per account. Signed-out votes are one per recipe per visitor per day, keyed by a daily hash of the IP. The browser keeps each signed-out vote's id in localStorage, and at sign-in `claimStoredRatings` sends them to `/api/rate` (`{ claim: [...] }`), which moves those votes onto the account without changing any totals. Only a vote with its id can be claimed; nothing is matched on the IP hash alone. Rows carry a `source` (the Strapi host), so votes cast under `npm run dev:local` never count toward production. The store exposes `rateRecipe`, `loadMyRating` and `loadRatedRecipes` (every rating a person has given, from `GET /api/rate` with no slug; the account home's "Your top rated" row uses it).
 
 ## Layout and styles
 

@@ -21,17 +21,12 @@ export default function HomePage({ recipes, thcRecipes, latestRecipe }) {
             </p>
             <div className={styles['thc-recipe-cards']}>
               {thcRecipes.map((recipe, index) => (
-                <Link
-                  className="listing-card"
+                <RecipeListingCard
                   key={recipe.recipeUrlSlug}
-                  href={`/cocktail-recipes/${recipe.recipeUrlSlug}`}
-                >
-                  <RecipeListingCard
-                    recipe={recipe}
-                    priority={index === 0}
-                    sizes="(max-width: 599px) 90vw, (max-width: 899px) 45vw, (max-width: 1599px) 30vw, 460px"
-                  />
-                </Link>
+                  recipe={recipe}
+                  priority={index === 0}
+                  sizes="(max-width: 599px) 90vw, (max-width: 899px) 45vw, (max-width: 1599px) 30vw, 460px"
+                />
               ))}
             </div>
           </div>
@@ -39,12 +34,10 @@ export default function HomePage({ recipes, thcRecipes, latestRecipe }) {
           {latestRecipe && (
             <div className={styles['latest-recipe-panel']}>
               <h2 className="text-brand-teal">Latest Recipe</h2>
-              <Link className="listing-card" href={`/cocktail-recipes/${latestRecipe.recipeUrlSlug}`}>
-                <RecipeListingCard
-                  recipe={latestRecipe}
-                  sizes="(max-width: 899px) 85vw, (max-width: 1599px) 25vw, 410px"
-                />
-              </Link>
+              <RecipeListingCard
+                recipe={latestRecipe}
+                sizes="(max-width: 899px) 85vw, (max-width: 1599px) 25vw, 410px"
+              />
               <div className={styles['centered-cta']}>
                 <Link href="/cocktail-recipes">
                   <button>View All Recipes</button>

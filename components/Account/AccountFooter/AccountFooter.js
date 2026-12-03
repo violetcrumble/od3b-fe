@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { deleteAccount, useAccount } from '../../../utils/accountStore';
 import styles from './AccountFooter.module.scss';
 
-// Sits at the bottom of My Favorites and My Bar: who's signed in, the privacy
+// Sits at the bottom of the account home, My Favorites and My Bar: who's signed in, the privacy
 // link, and delete my account (asked twice, since it can't be undone).
 export default function AccountFooter() {
   const { status, user } = useAccount();

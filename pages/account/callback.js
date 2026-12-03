@@ -52,7 +52,11 @@ export default function AccountCallback() {
         }
         // Only a fresh arrival counts, not someone reloading this page.
         if (arrivedFromSignIn) {
-          const isNewAccount = Date.now() - Date.parse(user.created_at) < 5 * 60 * 1000;
+          // A new account is one whose email was confirmed just now. created_at
+          // won't do: for an email link it's when the link was asked for, which
+          // can be long before it's clicked.
+          const confirmedAt = Date.parse(user.email_confirmed_at || user.created_at);
+          const isNewAccount = Date.now() - confirmedAt < 5 * 60 * 1000;
           trackEvent(isNewAccount ? 'sign_up' : 'login', { method: user.app_metadata?.provider || 'email' });
         }
         router.replace(next);

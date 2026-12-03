@@ -1,24 +1,30 @@
-import { ALL_BAR_ITEMS, SPIRIT_ALSO_COUNTS_AS } from '../data/barItems';
+// Each recipe carries `barNeeds` (see utils/recipeBarNeeds.js): a list with one
+// entry per alcoholic line, each entry the checklist keys that cover it.
+// `barNeeds` is null for recipes that can never match, such as THC recipes.
 
-// The Strapi spirit values a bar covers, from the item keys that are ticked.
-export function spiritsInBar(ownedKeys) {
-  const spirits = new Set();
-  ALL_BAR_ITEMS.forEach((item) => {
-    if (!item.spirit || !ownedKeys.includes(item.key)) return;
-    spirits.add(item.spirit);
-    (SPIRIT_ALSO_COUNTS_AS[item.spirit] || []).forEach((also) => spirits.add(also));
-  });
-  return spirits;
+// The entries of a recipe's needs that nothing in the bar covers yet.
+const missing = (recipe, owned) => recipe.barNeeds.filter((keys) => !keys.some((key) => owned.has(key)));
+
+// Recipes this bar can make: every alcoholic ingredient is covered by a ticked bottle.
+export default function matchRecipesToBar(ownedKeys, allRecipes) {
+  if (ownedKeys.length === 0) return [];
+  const owned = new Set(ownedKeys);
+  return allRecipes.filter((recipe) => recipe.barNeeds && missing(recipe, owned).length === 0);
 }
 
-// Recipes whose every spirit tag is covered by the bar. Recipes with no spirit
-// tag are left out (nothing to match on), and THC recipes never match because
-// THC isn't on the checklist. This is spirit-level only: it doesn't know about
-// liqueurs, juices or syrups yet.
-export default function matchRecipesToBar(ownedKeys, allRecipes) {
-  const spirits = spiritsInBar(ownedKeys);
-  if (spirits.size === 0) return [];
-  return allRecipes.filter(
-    (recipe) => recipe.spirits.length > 0 && recipe.spirits.every((spirit) => spirits.has(spirit.spirit)),
-  );
+// For each bottle not in the bar, how many more recipes adding just that one
+// bottle would open up. Returns an object of key to count, counts of 1 and up.
+export function bottleUnlocks(ownedKeys, allRecipes) {
+  const owned = new Set(ownedKeys);
+  const counts = {};
+  allRecipes.forEach((recipe) => {
+    if (!recipe.barNeeds) return;
+    const stillNeeded = missing(recipe, owned);
+    // One line short: any bottle that covers that line finishes the recipe.
+    if (stillNeeded.length !== 1) return;
+    stillNeeded[0].forEach((key) => {
+      counts[key] = (counts[key] || 0) + 1;
+    });
+  });
+  return counts;
 }

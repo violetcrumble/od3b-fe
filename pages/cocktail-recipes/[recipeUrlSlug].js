@@ -1,5 +1,4 @@
 import Head from 'next/head';
-import Link from 'next/link';
 import Image from 'next/image';
 import {
   GET_ALL_RECIPE_SLUGS,
@@ -312,13 +311,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
             <h2 className="text-brand-teal">You Might Also Like</h2>
             <div className="listings-3-col">
               {relatedRecipes.map((related) => (
-                <Link
-                  className="listing-card"
-                  key={related.recipeUrlSlug}
-                  href={`/cocktail-recipes/${related.recipeUrlSlug}`}
-                >
-                  <RecipeListingCard recipe={related} />
-                </Link>
+                <RecipeListingCard key={related.recipeUrlSlug} recipe={related} />
               ))}
             </div>
           </div>

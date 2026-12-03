@@ -5,7 +5,7 @@ import styles from './NavMenu.module.scss';
 
 export default function NavMenu() {
   const { asPath } = useRouter();
-  const { status } = useAccount();
+  const { status, firstName } = useAccount();
   // 'loading' means a saved session was found and is being checked, so show
   // the account menu straight away instead of flashing "Sign in" first.
   const showAccount = status === 'signedIn' || status === 'loading';
@@ -93,12 +93,18 @@ export default function NavMenu() {
           <li className={`${styles['top-level-menu-item']} ${styles['account-top-menu']}`}>
             {showAccount ? (
               <>
-                <button type="button" className={styles['menu-button']} aria-haspopup="true">
-                  Account
+                <Link href="/account" className={styles['account-link']}>
+                  {firstName ? (
+                    <>
+                      Hi <span className={styles['account-name']}>{firstName}</span>
+                    </>
+                  ) : (
+                    'Account'
+                  )}
                   <span className={styles.chevron} aria-hidden="true">
                     ▾
                   </span>
-                </button>
+                </Link>
                 <ul className={styles['sub-menu']}>
                   <li>
                     <Link href="/account/favorites">My Favorites</Link>

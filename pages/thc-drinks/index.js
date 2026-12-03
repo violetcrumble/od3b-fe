@@ -96,13 +96,7 @@ export default function THCMain({ recipes, guides, reviews }) {
         <h2 className="text-brand-teal">THC Recipes</h2>
         <div className="listings-3-col">
           {recipes.map((recipe, index) => (
-            <Link
-              className="listing-card"
-              key={recipe.recipeUrlSlug}
-              href={`/cocktail-recipes/${recipe.recipeUrlSlug}`}
-            >
-              <RecipeListingCard recipe={recipe} priority={index === 0} />
-            </Link>
+            <RecipeListingCard key={recipe.recipeUrlSlug} recipe={recipe} priority={index === 0} />
           ))}
         </div>
         <Link href="/thc-drinks/recipes">

@@ -1,20 +1,29 @@
 import { accountsEnabled, toggleFavorite, useAccount } from '../../utils/accountStore';
 import styles from './FavoriteButton.module.scss';
 
-// The heart on a recipe page. Signed out, a tap opens sign-in and the recipe is
-// saved once they're in (see toggleFavorite in utils/accountStore).
-export default function FavoriteButton({ slug }) {
+// The heart on a recipe page and, with `compact`, on recipe cards. Signed out, a
+// tap opens sign-in and the recipe is saved once they're in (see toggleFavorite
+// in utils/accountStore).
+export default function FavoriteButton({ slug, compact = false, title, className }) {
   const { favorites } = useAccount();
   if (!accountsEnabled) return null;
 
   const saved = Boolean(favorites?.includes(slug));
 
+  // A page of cards has many hearts, so the compact label names its recipe.
+  let label = saved ? 'Saved to your favorites. Tap to remove.' : 'Save to your favorites';
+  if (compact && title) {
+    label = saved ? `Remove ${title} from your favorites` : `Save ${title} to your favorites`;
+  }
+
+  const classes = [compact ? styles['favorite-heart'] : styles['favorite-button'], className].filter(Boolean).join(' ');
+
   return (
     <button
       type="button"
-      className={styles['favorite-button']}
+      className={classes}
       aria-pressed={saved}
-      aria-label={saved ? 'Saved to your favorites. Tap to remove.' : 'Save to your favorites'}
+      aria-label={label}
       onClick={() => toggleFavorite(slug)}
     >
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -26,7 +35,7 @@ export default function FavoriteButton({ slug }) {
           strokeLinejoin="round"
         />
       </svg>
-      {saved ? 'saved' : 'save'}
+      {!compact && (saved ? 'saved' : 'save')}
     </button>
   );
 }

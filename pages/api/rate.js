@@ -2,7 +2,12 @@ import { createHmac } from 'crypto';
 import { createClient } from '@supabase/supabase-js';
 
 const STRAPI_URL = process.env.STRAPIBASEURL;
-const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN;
+// `npm run dev:local` points STRAPIBASEURL at local Strapi, which has its own
+// API tokens and turns production's away with a 401. So a local Strapi gets
+// STRAPI_LOCAL_API_TOKEN when it's set (drafts/local-strapi-rating-token.js in
+// the parent folder makes one).
+const STRAPI_IS_LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(STRAPI_URL || '');
+const STRAPI_TOKEN = (STRAPI_IS_LOCAL && process.env.STRAPI_LOCAL_API_TOKEN) || process.env.STRAPI_API_TOKEN;
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -14,7 +19,9 @@ const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 // gets the whole total each time, never "add one", so if two votes land
 // together and one write is lost, the next vote puts it right.
 //
-// Signed in: one vote per recipe per account, changeable any time.
+// Signed in: one vote per recipe per account, changeable any time. Votes the
+// person cast signed out in the same browser are moved onto the account when
+// they sign in (claimRatings below).
 // Signed out: one vote per recipe per visitor per day, changeable for a few
 // minutes with the id this route hands back, and a daily cap across recipes.
 
@@ -67,9 +74,34 @@ function validSlug(slug) {
   return typeof slug === 'string' && /^[a-z0-9-]{1,200}$/.test(slug);
 }
 
+// GET /api/rate (no slug): every vote the signed-in person has cast, best
+// first and newest first within the same stars. The account home's "Your top
+// rated" row is built from this.
+async function getAllMyRatings(req, res) {
+  const userId = await requestUserId(req);
+  if (!userId) {
+    return res.status(401).json({ error: 'Sign in first' });
+  }
+  const { data, error } = await supabase()
+    .from('recipe_votes')
+    .select('recipe_slug, rating')
+    .eq('source', voteSource())
+    .eq('user_id', userId)
+    .order('rating', { ascending: false })
+    .order('updated_at', { ascending: false })
+    .limit(1000);
+  if (error) {
+    console.error('Ratings lookup failed:', error.message);
+    return res.status(502).json({ error: 'Could not look up your ratings' });
+  }
+  res.setHeader('Cache-Control', 'private, no-store');
+  return res.status(200).json({ ratings: data.map((vote) => ({ slug: vote.recipe_slug, rating: vote.rating })) });
+}
+
 // GET /api/rate?slug=... : the signed-in person's own vote on a recipe.
 async function getMyRating(req, res) {
   const { slug } = req.query;
+  if (slug === undefined) return getAllMyRatings(req, res);
   if (!validSlug(slug)) {
     return res.status(400).json({ error: 'A valid recipe slug is required' });
   }
@@ -146,7 +178,75 @@ async function saveVote({ req, source, slug, rating, voteId, userId }) {
   return { voteId: data.id };
 }
 
+const CLAIM_LIMIT = 50;
+
+// POST /api/rate with { claim: [{ slug, voteId }] }: someone has just signed
+// in, and these are the recipes their browser remembers rating while signed
+// out. Each of those votes that can be shown to be theirs is moved onto the
+// account. No vote is added or removed, so totals and Strapi stay as they are.
+async function claimRatings(req, res) {
+  const userId = await requestUserId(req);
+  if (!userId) {
+    return res.status(401).json({ error: 'Sign in first' });
+  }
+  // Every entry needs the vote's id: it's long and random, so having it is the
+  // proof the vote came from this browser. Nothing is ever matched on the
+  // visitor marker alone, or someone on the same network could take a
+  // stranger's vote.
+  const entries = req.body.claim
+    .filter((entry) => entry && validSlug(entry.slug) && typeof entry.voteId === 'string' && UUID.test(entry.voteId))
+    .slice(0, CLAIM_LIMIT);
+
+  const source = voteSource();
+  const ratings = {};
+  res.setHeader('Cache-Control', 'private, no-store');
+  if (entries.length === 0) {
+    return res.status(200).json({ ratings });
+  }
+
+  // A rating already on the account wins; the signed-out one stays anonymous.
+  // One lookup for all of them, then the moves run together, so a long list
+  // doesn't turn into a hundred round trips.
+  const { data: mine, error: mineError } = await supabase()
+    .from('recipe_votes')
+    .select('recipe_slug')
+    .eq('source', source)
+    .eq('user_id', userId)
+    .in(
+      'recipe_slug',
+      entries.map((entry) => entry.slug),
+    );
+  if (mineError) throw new Error(mineError.message);
+  const alreadyRated = new Set(mine.map((vote) => vote.recipe_slug));
+
+  await Promise.all(
+    entries
+      .filter((entry) => !alreadyRated.has(entry.slug))
+      .map(async ({ slug, voteId }) => {
+        // Only a signed-out vote can be claimed: no account on it, and still
+        // carrying a visitor marker (a deleted account's votes have neither).
+        const { data, error } = await supabase()
+          .from('recipe_votes')
+          .update({ user_id: userId, voter_hash: null, updated_at: new Date().toISOString() })
+          .eq('id', voteId)
+          .eq('source', source)
+          .eq('recipe_slug', slug)
+          .is('user_id', null)
+          .not('voter_hash', 'is', null)
+          .select('rating');
+        // 23505: another tab claimed one for this recipe a moment ago.
+        if (error?.code === '23505') return;
+        if (error) throw new Error(error.message);
+        if (data.length) ratings[slug] = data[0].rating;
+      }),
+  );
+
+  return res.status(200).json({ ratings });
+}
+
 async function postRating(req, res) {
+  if (Array.isArray(req.body?.claim)) return claimRatings(req, res);
+
   const { slug, rating, voteId } = req.body || {};
 
   if (!validSlug(slug)) {

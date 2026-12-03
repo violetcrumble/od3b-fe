@@ -54,3 +54,71 @@
   color: colors.$brand-orange-900;
   font-weight: bold;
 }
+
+.summary {
+  margin-bottom: 32px;
+}
+
+// Heading on the left, Edit button on the right; they stack on a narrow phone.
+.summary-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+
+  p {
+    margin: 0;
+  }
+}
+
+// "+3 recipes" beside a bottle that isn't in the bar yet.
+.unlock {
+  flex: none;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: colors.$brand-purple-100;
+  color: colors.$brand-purple-800;
+  font-size: 0.8125rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.away-heading {
+  margin: 20px 0 8px;
+}
+
+.away {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 480px;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid colors.$gray-lighter;
+  }
+
+  button {
+    padding: 8px 18px;
+  }
+}

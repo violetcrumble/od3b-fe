@@ -20,9 +20,12 @@ function readStoredRating(slug) {
   }
 }
 
-function storeRating(slug, value) {
+// The vote's id is kept too. If this visitor signs in later, it's what lets
+// the vote be moved onto their account (claimStoredRatings in utils/accountStore).
+function storeRating(slug, value, id) {
   try {
     window.localStorage.setItem(`recipe-rating-${slug}`, String(value));
+    if (id) window.localStorage.setItem(`recipe-vote-id-${slug}`, id);
   } catch {
     // Storage blocked: the server still remembers the vote for today.
   }
@@ -58,7 +61,13 @@ export default function RecipeRating({ slug, initialCount, initialTotal }) {
 
   let myRating;
   let status;
-  if (signedIn) {
+  if (signedIn && account.claimingRatings && storedRating && !accountRating) {
+    // Just signed in, and this browser rated this recipe while signed out. That
+    // vote is being moved onto the account. Until it has been, show it and hold
+    // the stars, or a tap now would be saved as a second vote from one person.
+    myRating = storedRating;
+    status = 'loading';
+  } else if (signedIn) {
     myRating = accountRating;
     // 'mine': their saved rating is showing and the stars stay live.
     if (sessionStatus === 'loading' || sessionStatus === 'error') status = sessionStatus;
@@ -107,7 +116,7 @@ export default function RecipeRating({ slug, initialCount, initialTotal }) {
     setCount(body.ratingCount);
     setTotal(body.ratingTotal);
     setMyRating(value);
-    storeRating(slug, value);
+    storeRating(slug, value, body.voteId);
     setStatus('grace');
     // is_change separates corrections made inside the grace window from
     // first-time votes, so neither inflates the other.

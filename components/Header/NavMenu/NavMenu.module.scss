@@ -36,6 +36,9 @@
   display: block;
   width: 100%;
   padding: 12px;
+  // A button doesn't pick up the page's font or line height by itself, which
+  // left these a few pixels shorter, and so higher, than the links beside them.
+  font: inherit;
   font-size: 16px;
   text-align: left;
   color: colors.$white;
@@ -45,6 +48,21 @@
     background: none;
     color: colors.$brand-purple;
   }
+}
+
+// A long first name is cut off with an ellipsis so it can't crowd the nav.
+.account-name {
+  display: inline-block;
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+// In the hamburger menu a rule sets the account row apart from the site links.
+.account-top-menu {
+  border-top: 1px solid colors.$brand-purple-700;
 }
 
 .top-level-menu-item > a.active {
@@ -165,6 +183,23 @@
       }
     }
   }
+  // The account item (Sign in, or the greeting) is an outlined pill so it reads
+  // as separate from the site links. Padding, border and margin add up to the
+  // same height as a link, which keeps the text on the links' baseline.
+  .account-top-menu {
+    border-top: none;
+  }
+  .account-top-menu > .menu-button,
+  .account-top-menu > .account-link {
+    width: auto;
+    margin: 5px 0 5px 8px;
+    padding: 6px 14px;
+    border: 1px solid colors.$brand-purple-300;
+    border-radius: 999px;
+    &:hover {
+      border-color: colors.$brand-purple;
+    }
+  }
   // Account is the last item, so its menu lines up with the right edge of the
   // header (the nearest positioned ancestor is .header-inner) instead of
   // hanging off the side of the page.
@@ -181,5 +216,10 @@
   .top-level-menu-item a,
   .top-level-menu-item .menu-button {
     padding: 12px;
+  }
+  .account-top-menu > .menu-button,
+  .account-top-menu > .account-link {
+    padding: 6px 14px;
+    margin-left: 12px;
   }
 }
