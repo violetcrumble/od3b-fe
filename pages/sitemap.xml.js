@@ -24,6 +24,8 @@ const STATIC_PATHS = [
   'cocktail-recipes/category/vodka',
   'cocktail-recipes/category/rum',
   'cocktail-recipes/category/whiskey',
+  'cocktail-recipes/category/bourbon',
+  'cocktail-recipes/category/rye-whiskey',
   'cocktail-recipes/category/gin',
   'cocktail-recipes/category/mezcal',
   'cocktail-recipes/category/cognac',

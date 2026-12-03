@@ -42,6 +42,24 @@ const CATEGORY_CONTENT = {
     intro:
       "Whiskey, or whisky depending who's pouring, is the backbone of some of the most iconic cocktails ever made, the Old Fashioned chief among them. These are the whiskey cocktails we've built on camera, with real measurements, not guesses.",
   },
+  bourbon: {
+    title: 'Bourbon Cocktail Recipes',
+    h1: 'Bourbon Cocktail Recipes',
+    metaDescription:
+      'Real bourbon cocktail recipes tested and filmed at home, from a Smoked Old Fashioned and a Mint Julep to bourbon espresso martinis.',
+    intro:
+      "Bourbon is the sweeter, rounder side of American whiskey, which is why it's the one most people reach for in an Old Fashioned or a Mint Julep. These are the bourbon cocktails we've made on camera, exact measurements included, from the classics to a few espresso martinis and smashes.",
+  },
+  // The Strapi spirit is "rye whiskey", with a space. `spirit` keeps the space out of the URL.
+  'rye-whiskey': {
+    spirit: 'rye whiskey',
+    title: 'Rye Whiskey Cocktail Recipes',
+    h1: 'Rye Whiskey Cocktail Recipes',
+    metaDescription:
+      'Real rye whiskey cocktail recipes tested and filmed at home: the Manhattan, Sazerac, Vieux Carré and Old Fashioned riffs, with exact measurements.',
+    intro:
+      "Rye is drier and spicier than bourbon, and it's what the Manhattan, the Sazerac and the Vieux Carré were built on. These are the rye cocktails we've made and filmed, exact recipes included, with a few Old Fashioned riffs along the way.",
+  },
   gin: {
     title: 'Gin Cocktail Recipes',
     h1: 'Gin Cocktail Recipes',
@@ -97,7 +115,10 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
   const data = await strapiQueryCached(GET_ALL_RECIPE_SUMMARIES);
 
-  const recipes = filterRecipesByCategory(params.categorySlug, data.recipes);
+  const recipes = filterRecipesByCategory(
+    CATEGORY_CONTENT[params.categorySlug].spirit || params.categorySlug,
+    data.recipes,
+  );
 
   return {
     props: {
