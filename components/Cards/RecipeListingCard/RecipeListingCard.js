@@ -2,7 +2,7 @@ import Image from 'next/image';
 import styles from './RecipeListingCard.module.scss';
 
 export default function RecipeListingCard(props) {
-  const sizes = props.sizes || '(max-width: 600px) 100vw, (max-width: 900px) 48vw, 29vw';
+  const sizes = props.sizes || '(max-width: 599px) 83vw, (max-width: 899px) 39vw, (max-width: 1599px) 24vw, 378px';
 
   return (
     <div className={styles['recipe-listing-card']}>
@@ -14,6 +14,7 @@ export default function RecipeListingCard(props) {
             fill
             sizes={sizes}
             priority={props.priority}
+            fetchPriority={props.priority ? 'high' : undefined}
           />
         </div>
       ) : (

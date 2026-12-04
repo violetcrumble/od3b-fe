@@ -163,7 +163,11 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
         </div>
         {/* end recipe header */}
 
+        {/* The key gives each recipe its own widget. Without it, clicking through
+            to a related recipe kept the last recipe's stars, count and
+            "Thanks for rating" lock, because the page component is reused. */}
         <RecipeRating
+          key={recipe.recipeUrlSlug}
           slug={recipe.recipeUrlSlug}
           initialCount={recipe.ratingCount || 0}
           initialTotal={recipe.ratingTotal || 0}

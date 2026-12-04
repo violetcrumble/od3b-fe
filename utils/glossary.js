@@ -63,16 +63,16 @@ export function getGlossaryJsonLd(terms, pageUrl, fallbackName) {
   };
 }
 
-// From the GET_GLOSSARY_HANDLES result: one entry per glossary that has a
-// published term, with the date its newest term changed (for the sitemap).
 export function glossaryPages(glossaryTerms) {
   const newest = new Map();
   (glossaryTerms || []).forEach((term) => {
     const handle = term.glossary?.handle;
     if (!handle) return;
-    if (!newest.has(handle) || term.updatedAt > newest.get(handle)) newest.set(handle, term.updatedAt);
+    const dates = [newest.get(handle), term.glossary.lastUpdated || term.glossary.datePublished, term.lastReviewed];
+    // The dates are all YYYY-MM-DD, so the latest one sorts last.
+    newest.set(handle, dates.filter(Boolean).sort().pop() || null);
   });
-  return [...newest].map(([handle, updatedAt]) => ({ handle, updatedAt }));
+  return [...newest].map(([handle, lastModified]) => ({ handle, lastModified }));
 }
 
 // schema.org Article for a glossary page: who wrote it and when it last
