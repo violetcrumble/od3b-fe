@@ -66,6 +66,12 @@ export default function Footer() {
               <Link href="/cocktail-recipes/category/whiskey">Whiskey Cocktail Recipes</Link>
             </li>
             <li>
+              <Link href="/cocktail-recipes/category/bourbon">Bourbon Cocktail Recipes</Link>
+            </li>
+            <li>
+              <Link href="/cocktail-recipes/category/rye-whiskey">Rye Cocktail Recipes</Link>
+            </li>
+            <li>
               <Link href="/cocktail-recipes/category/cognac">Cognac Cocktail Recipes</Link>
             </li>
             <li>

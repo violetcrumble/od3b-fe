@@ -29,6 +29,18 @@ export default function CategoryNavPills({ activeCategory = '' }) {
         Whiskey Cocktails
       </Link>
       <Link
+        href="/cocktail-recipes/category/bourbon"
+        className={activeCategory === 'bourbon' ? styles.active : undefined}
+      >
+        Bourbon Cocktails
+      </Link>
+      <Link
+        href="/cocktail-recipes/category/rye-whiskey"
+        className={activeCategory === 'rye-whiskey' ? styles.active : undefined}
+      >
+        Rye Cocktails
+      </Link>
+      <Link
         href="/cocktail-recipes/category/cognac"
         className={activeCategory === 'cognac' ? styles.active : undefined}
       >
