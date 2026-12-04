@@ -1,15 +1,14 @@
 const GET_ALL_RECIPE_SLUGS = `
   query {
-    recipes(pagination: { limit: 300 }) {
+    recipes(pagination: { limit: 1000 }) {
       recipeUrlSlug
-      updatedAt
     }
   }
 `;
 
 const GET_ALL_RECIPE_SUMMARIES = `
 query {
-  recipes(pagination: { limit: 300 }) {
+  recipes(pagination: { limit: 1000 }) {
     title
     recipeUrlSlug
     spirits {
@@ -64,7 +63,7 @@ query {
 
 const GET_ALL_THC_RECIPES = `
 query {
-  recipes(filters: { spirits: { spirit: { contains: "thc" } } }, pagination: { limit: 300 }) {
+  recipes(filters: { spirits: { spirit: { contains: "thc" } } }, pagination: { limit: 1000 }) {
     title
     recipeUrlSlug
     spirits {
@@ -147,7 +146,7 @@ const GET_INDIVIDUAL_RECIPE = `
 
 const GET_AMAZON_PRODUCTS = `
 query {
-  products(pagination: { limit: 300 }) {
+  products(pagination: { limit: 1000 }) {
     documentId
     AmazonLink
     AmazonASIN
@@ -190,15 +189,16 @@ query {
 
 const GET_ALL_BLOG_SLUGS = `
   query {
-    blogPosts(pagination: { limit: 300 }) {
+    blogPosts(pagination: { limit: 1000 }) {
       urlSlug
-      updatedAt
+      Date
+      lastUpdated
     }
   }
 `;
 
 const GET_ALL_BLOG_POSTS = `{
-  blogPosts(pagination: { limit: 300 }) {
+  blogPosts(pagination: { limit: 1000 }) {
     urlSlug
     Title
     Date
@@ -217,7 +217,7 @@ const GET_ALL_BLOG_POSTS = `{
 // apart from GET_ALL_BLOG_POSTS so the other pages that list posts don't
 // depend on these two fields.
 const GET_ARTICLES_PAGE_POSTS = `{
-  blogPosts(pagination: { limit: 300 }) {
+  blogPosts(pagination: { limit: 1000 }) {
     urlSlug
     Title
     Date
@@ -303,16 +303,17 @@ const GET_BLOG_POST = `
 
 const GET_ALL_REVIEW_SLUGS = `
   query {
-    reviews(pagination: { limit: 300 }) {
+    reviews(pagination: { limit: 1000 }) {
       reviewUrlSlug
       category
-      updatedAt
+      reviewDate
+      lastUpdated
     }
   }
 `;
 
 const GET_ALL_REVIEWS = `{
-  reviews(pagination: { limit: 300 }) {
+  reviews(pagination: { limit: 1000 }) {
     reviewUrlSlug
     category
     title
@@ -447,13 +448,16 @@ const GET_GLOSSARY_TERMS = `
 `;
 
 // Every published term with its glossary's handle: which glossary pages exist
-// (a glossary needs a published term to get a page) and when each last changed.
+// (a glossary needs a published term to get a page) and the hand-set dates
+// the sitemap reads to say when each last changed.
 const GET_GLOSSARY_HANDLES = `
   query {
     glossaryTerms(pagination: { limit: 1000 }) {
-      updatedAt
+      lastReviewed
       glossary {
         handle
+        datePublished
+        lastUpdated
       }
     }
   }

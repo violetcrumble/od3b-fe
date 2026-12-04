@@ -52,15 +52,14 @@ const STATIC_PATHS = [
 function urlEntry(loc, lastmod) {
   return `  <url>\n    <loc>${encodeURI(loc)}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}  </url>`;
 }
-
 function generateSiteMap(recipes, blogPosts, reviews, glossaries) {
   const entries = [
     urlEntry(URL),
     ...STATIC_PATHS.map((path) => urlEntry(`${URL}/${path}`)),
-    ...recipes.map((recipe) => urlEntry(`${URL}/cocktail-recipes/${recipe.slug}`, recipe.updatedAt)),
-    ...blogPosts.map((post) => urlEntry(`${URL}/blog/${post.slug}`, post.updatedAt)),
-    ...reviews.map((review) => urlEntry(`${URL}${reviewHref(review)}`, review.updatedAt)),
-    ...glossaries.map((glossary) => urlEntry(`${URL}/glossary/${glossary.handle}`, glossary.updatedAt)),
+    ...recipes.map((recipe) => urlEntry(`${URL}/cocktail-recipes/${recipe.slug}`)),
+    ...blogPosts.map((post) => urlEntry(`${URL}/blog/${post.slug}`, post.lastModified)),
+    ...reviews.map((review) => urlEntry(`${URL}${reviewHref(review)}`, review.lastModified)),
+    ...glossaries.map((glossary) => urlEntry(`${URL}/glossary/${glossary.handle}`, glossary.lastModified)),
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -80,18 +79,17 @@ export async function getServerSideProps({ res }) {
 
   const recipes = recipesData.recipes.map((recipe) => ({
     slug: recipe.recipeUrlSlug,
-    updatedAt: recipe.updatedAt,
   }));
   const blogPosts = blogData.blogPosts
     .filter((blogPost) => !REDIRECTED_BLOG_SLUGS.has(blogPost.urlSlug))
     .map((blogPost) => ({
       slug: blogPost.urlSlug,
-      updatedAt: blogPost.updatedAt,
+      lastModified: blogPost.lastUpdated || blogPost.Date,
     }));
   const reviews = reviewsData.reviews.map((review) => ({
     reviewUrlSlug: review.reviewUrlSlug,
     category: review.category,
-    updatedAt: review.updatedAt,
+    lastModified: review.lastUpdated || review.reviewDate,
   }));
 
   const sitemap = generateSiteMap(recipes, blogPosts, reviews, glossaryPages(glossaryData.glossaryTerms));
