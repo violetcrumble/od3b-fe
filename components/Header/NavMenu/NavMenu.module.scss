@@ -60,9 +60,27 @@
   vertical-align: bottom;
 }
 
-// In the hamburger menu a rule sets the account row apart from the site links.
-.account-top-menu {
-  border-top: 1px solid colors.$brand-purple-700;
+// The hamburger menu only. It's kept short enough to fit a phone screen: with
+// every spirit category listed it ran past the menu's max-height and the
+// account rows at the bottom were cut off.
+@media (max-width: (grids.$breakpoint-nav - 1px)) {
+  .menu {
+    display: flex;
+    flex-direction: column;
+  }
+  // Site sections are one link each here; only the account rows open up. The
+  // recipes page has the spirit categories as pills at the top, and the THC
+  // Drinks page links to each of its sections, so nothing becomes unreachable.
+  .cocktail-recipes-top-menu .sub-menu,
+  .thc-drinks-top-menu .sub-menu {
+    display: none;
+  }
+  // The account rows go first so Sign in is the first thing in the open menu,
+  // with a rule setting them apart from the site links below.
+  .account-top-menu {
+    order: -1;
+    border-bottom: 1px solid colors.$brand-purple-700;
+  }
 }
 
 .top-level-menu-item > a.active {
@@ -79,7 +97,10 @@
 .menu-icon {
   cursor: pointer;
   float: right;
-  padding: 28px 20px;
+  // 27 + the 3px icon bar + 28 = 58px, the header's height inside its 2px
+  // border. One pixel taller and the nav's black background covers half of
+  // that border.
+  padding: 27px 20px 28px;
   position: relative;
   user-select: none;
 }
@@ -186,9 +207,6 @@
   // The account item (Sign in, or the greeting) is an outlined pill so it reads
   // as separate from the site links. Padding, border and margin add up to the
   // same height as a link, which keeps the text on the links' baseline.
-  .account-top-menu {
-    border-top: none;
-  }
   .account-top-menu > .menu-button,
   .account-top-menu > .account-link {
     width: auto;
