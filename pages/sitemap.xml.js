@@ -46,6 +46,7 @@ const STATIC_PATHS = [
   'home-bar-supplies/filming-equipment',
   'friends',
   'newsletter',
+  'privacy',
 ];
 
 function urlEntry(loc, lastmod) {

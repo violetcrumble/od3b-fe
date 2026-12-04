@@ -1,0 +1,622 @@
+import { useSyncExternalStore } from 'react';
+import trackEvent from './analytics';
+
+// Who's signed in, kept outside React as a small external store and read with
+// useSyncExternalStore (same idea as BanCountdownBar). Every page is prebuilt,
+// so the server snapshot is always "unknown" and the real answer arrives right
+// after hydration, with no mismatch.
+//
+// The Supabase library is only downloaded when it's needed: a saved session
+// exists in this browser, the visitor asks to sign in, or they land on the
+// sign-in callback page.
+
+const STORAGE_KEY = 'cu-auth';
+
+// Without the env vars the account UI doesn't render at all, so the site still
+// builds and deploys before Supabase is set up.
+export const accountsEnabled = Boolean(
+  process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+);
+
+// status: 'unknown' (server and first paint), 'loading' (saved session found,
+// checking it), 'signedIn', 'signedOut'.
+// firstName: the person's first name when their sign-in carries one (Google
+// does, an email link doesn't), for the "Hi Bonnie" in the header. null otherwise.
+// claimingRatings: true from sign-in until ratings this browser made signed
+// out have been moved onto the account (see claimStoredRatings).
+// favorites: null until loaded for the signed-in person, then an array of
+// recipe slugs, newest first.
+// bar: null until loaded, then an object with a key for each ticked item.
+// Keys come from data/barItems.js. (The value is the bottle_name column,
+// which the page doesn't ask for yet, so it's '' for now.)
+// barError: true when the last My Bar change couldn't be saved.
+// ratings: the signed-in person's own star ratings, by recipe slug, filled in
+// one recipe at a time as recipe pages ask (0 means they haven't rated it).
+// ratedRecipes: null until the account home asks for it, then every recipe
+// they've rated as [{ slug, rating }], best first.
+const NO_RATINGS = Object.freeze({});
+const SERVER_STATE = Object.freeze({
+  status: 'unknown',
+  user: null,
+  firstName: null,
+  claimingRatings: false,
+  signInOpen: false,
+  favorites: null,
+  bar: null,
+  barError: false,
+  ratings: NO_RATINGS,
+  ratedRecipes: null,
+});
+
+let state = SERVER_STATE;
+let initialized = false;
+let clientPromise = null;
+const listeners = new Set();
+
+function setState(patch) {
+  state = { ...state, ...patch };
+  listeners.forEach((listener) => listener());
+}
+
+function hasStoredSession() {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) !== null;
+  } catch {
+    // Private mode or storage blocked: treated as signed out.
+    return false;
+  }
+}
+
+// Google sends given_name and full_name; an email-link account has neither.
+function firstNameOf(user) {
+  const meta = user?.user_metadata || {};
+  const name = meta.given_name || meta.full_name || meta.name || '';
+  return String(name).trim().split(/\s+/)[0] || null;
+}
+
+// The saved session holds the same user details, so the header can greet by
+// name on first paint instead of showing "Account" and then jumping to the name
+// once Supabase has loaded. If the stored shape ever changes this returns null
+// and the header just says "Account" for that moment.
+function storedFirstName() {
+  try {
+    return firstNameOf(JSON.parse(window.localStorage.getItem(STORAGE_KEY))?.user);
+  } catch {
+    return null;
+  }
+}
+
+function loadClient() {
+  if (!clientPromise) {
+    clientPromise = import('./supabaseClient')
+      .then(({ default: createBrowserClient }) => {
+        const client = createBrowserClient(STORAGE_KEY);
+        // Fires once straight away with the saved session (or none), then on
+        // every sign in, sign out and token refresh. Keep this callback free
+        // of awaits on the client: Supabase holds a lock while it runs.
+        client.auth.onAuthStateChange((_event, session) => {
+          const user = session?.user ? { id: session.user.id, email: session.user.email } : null;
+          const unchanged = (user?.id ?? null) === (state.user?.id ?? null) && state.status !== 'loading';
+          if (unchanged) return;
+          setState({
+            status: user ? 'signedIn' : 'signedOut',
+            user,
+            firstName: firstNameOf(session?.user),
+            claimingRatings: Boolean(user),
+            favorites: null,
+            bar: null,
+            barError: false,
+            ratings: NO_RATINGS,
+            ratedRecipes: null,
+            ...(user ? { signInOpen: false } : {}),
+          });
+          // Signed out: the next sign-in gets a fresh go at claiming ratings.
+          if (!user) forgetClaimAttempt();
+          // Deferred so the queries run after Supabase lets go of its lock.
+          if (user) {
+            // Kept as a promise so loadRatedRecipes can wait for ratings made
+            // signed out to land on the account before it lists them.
+            claimPromise = new Promise((resolve) => {
+              setTimeout(() => {
+                loadFavorites(client, user.id);
+                loadBar(client, user.id);
+                claimStoredRatings(user.id).finally(resolve);
+              }, 0);
+            });
+          }
+        });
+        return client;
+      })
+      .catch((error) => {
+        clientPromise = null;
+        setState({
+          status: 'signedOut',
+          user: null,
+          favorites: null,
+          bar: null,
+          barError: false,
+          ratings: NO_RATINGS,
+          ratedRecipes: null,
+        });
+        throw error;
+      });
+  }
+  return clientPromise;
+}
+
+// ---- Favorites ----
+
+// A signed-out visitor who taps the heart is asked to sign in. The recipe is
+// remembered here and saved once they're in, even if the email link opens in
+// a new tab. It lapses after an hour so an old tap can't save something later.
+const PENDING_FAVORITE_KEY = 'cu-pending-favorite';
+const PENDING_FAVORITE_MAX_AGE = 60 * 60 * 1000;
+
+function setPendingFavorite(slug) {
+  try {
+    window.localStorage.setItem(PENDING_FAVORITE_KEY, JSON.stringify({ slug, at: Date.now() }));
+  } catch {
+    // Storage blocked: they'll just need to tap the heart again after signing in.
+  }
+}
+
+function takePendingFavorite() {
+  try {
+    const stored = window.localStorage.getItem(PENDING_FAVORITE_KEY);
+    if (!stored) return null;
+    window.localStorage.removeItem(PENDING_FAVORITE_KEY);
+    const { slug, at } = JSON.parse(stored);
+    return typeof slug === 'string' && Date.now() - at < PENDING_FAVORITE_MAX_AGE ? slug : null;
+  } catch {
+    return null;
+  }
+}
+
+async function loadFavorites(client, userId) {
+  const { data, error } = await client
+    .from('favorites')
+    .select('recipe_slug')
+    .order('created_at', { ascending: false });
+  // Signed out, or someone else signed in, while this was loading.
+  if (state.user?.id !== userId) return;
+  setState({ favorites: error ? [] : data.map((row) => row.recipe_slug) });
+
+  const pending = takePendingFavorite();
+  if (pending && !state.favorites.includes(pending)) setFavorite(pending, true);
+}
+
+// Updates the heart straight away, then saves. If the save fails the heart
+// goes back to how it was.
+async function setFavorite(slug, shouldBeFavorite) {
+  const userId = state.user?.id;
+  const before = state.favorites || [];
+  setState({
+    favorites: shouldBeFavorite ? [slug, ...before.filter((s) => s !== slug)] : before.filter((s) => s !== slug),
+  });
+
+  let failed = false;
+  try {
+    const client = await loadClient();
+    const { error } = shouldBeFavorite
+      ? await client.from('favorites').insert({ recipe_slug: slug })
+      : await client.from('favorites').delete().eq('recipe_slug', slug);
+    // 23505 is "already saved" (say, from another tab), which is fine.
+    failed = Boolean(error) && error.code !== '23505';
+  } catch {
+    failed = true;
+  }
+
+  if (state.user?.id !== userId) return;
+  if (failed) {
+    // Undo this one recipe only, against the list as it is now. Other hearts
+    // tapped while this was saving have their own saves and stay as they are.
+    const now = (state.favorites || []).filter((s) => s !== slug);
+    if (!shouldBeFavorite && before.includes(slug)) now.splice(Math.min(before.indexOf(slug), now.length), 0, slug);
+    setState({ favorites: now });
+    return;
+  }
+  trackEvent('recipe_favorite', { recipe_slug: slug, action: shouldBeFavorite ? 'add' : 'remove' });
+}
+
+export function toggleFavorite(slug) {
+  if (!accountsEnabled) return;
+  if (state.status !== 'signedIn') {
+    setPendingFavorite(slug);
+    openSignIn({ returnHere: true });
+    return;
+  }
+  // Favorites still loading: ignore the tap rather than guess.
+  if (!state.favorites) return;
+  setFavorite(slug, !state.favorites.includes(slug));
+}
+
+// ---- My Bar ----
+
+async function loadBar(client, userId) {
+  const { data, error } = await client.from('bar_items').select('item_key, bottle_name');
+  if (state.user?.id !== userId) return;
+  setState({
+    bar: error ? {} : Object.fromEntries(data.map((row) => [row.item_key, row.bottle_name || ''])),
+    barError: Boolean(error),
+  });
+}
+
+// Puts one item back to how it was (ticked or not) without
+// touching changes made to other items in the meantime.
+function restoreBarItem(key, previous) {
+  const bar = { ...state.bar };
+  if (previous === undefined) delete bar[key];
+  else bar[key] = previous;
+  setState({ bar, barError: true });
+}
+
+// Ticks or unticks an item. The checkbox updates straight away, then saves.
+export async function setBarItem(key, owned) {
+  if (state.status !== 'signedIn' || !state.bar) return;
+  const userId = state.user.id;
+  const previous = state.bar[key];
+  if (owned === (previous !== undefined)) return;
+
+  const bar = { ...state.bar };
+  if (owned) bar[key] = '';
+  else delete bar[key];
+  setState({ bar, barError: false });
+
+  let failed = false;
+  try {
+    const client = await loadClient();
+    const { error } = owned
+      ? await client.from('bar_items').insert({ item_key: key })
+      : await client.from('bar_items').delete().eq('item_key', key);
+    // 23505 is "already ticked" (say, from another tab), which is fine.
+    failed = Boolean(error) && error.code !== '23505';
+  } catch {
+    failed = true;
+  }
+
+  if (state.user?.id !== userId) return;
+  if (failed) {
+    restoreBarItem(key, previous);
+    return;
+  }
+  trackEvent('bar_item', { item_key: key, action: owned ? 'add' : 'remove' });
+}
+
+// ---- Ratings ----
+
+// Votes are saved by /api/rate, never straight from the browser, because that
+// route also keeps the recipe's public total in step. A signed-in visitor's
+// request carries their sign-in token so the vote is saved against their
+// account; a signed-out visitor's doesn't.
+async function accessToken() {
+  const client = await loadClient();
+  const { data } = await client.auth.getSession();
+  return data.session?.access_token ?? null;
+}
+
+const ratingLookups = new Set();
+
+// Asks for the signed-in person's own rating of a recipe, once per page view.
+export async function loadMyRating(slug) {
+  if (state.status !== 'signedIn' || slug in state.ratings || ratingLookups.has(slug)) return;
+  const userId = state.user.id;
+  ratingLookups.add(slug);
+  try {
+    const token = await accessToken();
+    if (!token) return;
+    const res = await fetch(`/api/rate?slug=${encodeURIComponent(slug)}`, {
+      headers: { authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return;
+    const { rating } = await res.json();
+    // Signed out, someone else signed in, or they rated it while this loaded.
+    if (state.user?.id !== userId || slug in state.ratings) return;
+    setState({ ratings: { ...state.ratings, [slug]: rating || 0 } });
+  } catch {
+    // The stars still work; they just start out empty.
+  } finally {
+    ratingLookups.delete(slug);
+  }
+}
+
+// Sends a vote. voteId is only for a signed-out visitor changing the vote they
+// just cast. Resolves to { ok, body }, where body is what /api/rate sent back.
+export async function rateRecipe(slug, rating, voteId) {
+  const userId = state.status === 'signedIn' ? state.user.id : null;
+  try {
+    const headers = { 'content-type': 'application/json' };
+    if (userId) {
+      const token = await accessToken();
+      if (!token) return { ok: false, body: {} };
+      headers.authorization = `Bearer ${token}`;
+    }
+    const res = await fetch('/api/rate', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ slug, rating, ...(!userId && voteId && { voteId }) }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok && userId && state.user?.id === userId) {
+      setState({ ratings: { ...state.ratings, [slug]: rating } });
+    }
+    return { ok: res.ok, body };
+  } catch {
+    return { ok: false, body: {} };
+  }
+}
+
+let claimPromise = Promise.resolve();
+let ratedRecipesLoading = false;
+
+// Asks for every recipe the signed-in person has rated, for the account home.
+// Safe to call on each visit: it refreshes the list, so a rating changed on a
+// recipe page since last time shows up.
+export async function loadRatedRecipes() {
+  if (state.status !== 'signedIn' || ratedRecipesLoading) return;
+  const userId = state.user.id;
+  ratedRecipesLoading = true;
+  try {
+    // Ratings being moved over from signed-out voting should be in the list,
+    // but a slow claim doesn't get to hold the account home up for long.
+    await Promise.race([claimPromise, new Promise((resolve) => setTimeout(resolve, 4000))]);
+    const token = await accessToken();
+    if (!token) return;
+    const res = await fetch('/api/rate', { headers: { authorization: `Bearer ${token}` } });
+    if (!res.ok) return;
+    const { ratings: rated } = await res.json();
+    if (state.user?.id !== userId) return;
+    // Recipe pages read the same answers from `ratings`, so fill that in too.
+    const bySlug = Object.fromEntries(rated.map(({ slug, rating }) => [slug, rating]));
+    setState({ ratedRecipes: rated, ratings: { ...state.ratings, ...bySlug } });
+  } catch {
+    // The account home just leaves the row out.
+  } finally {
+    ratedRecipesLoading = false;
+  }
+}
+
+const STORED_RATING_PREFIX = 'recipe-rating-';
+const STORED_VOTE_ID_PREFIX = 'recipe-vote-id-';
+const CLAIMED = 'claimed';
+
+const CLAIM_TRIED_KEY = 'cu-ratings-claim-tried';
+
+function forgetClaimAttempt() {
+  try {
+    window.sessionStorage.removeItem(CLAIM_TRIED_KEY);
+  } catch {
+    // Storage blocked: nothing was remembered either.
+  }
+}
+
+// Run after sign-in. Ratings this browser made while signed out (kept in
+// localStorage by components/RecipeRating) are sent to /api/rate, which moves
+// them onto the account. Otherwise the account would show those recipes as
+// unrated and rating one again would count the person twice.
+//
+// Only a rating with its vote id can be moved: the id is the proof it's theirs.
+// Ratings from before ids were kept (December 2026) stay anonymous.
+async function claimStoredRatings(userId) {
+  try {
+    let entries = [];
+    try {
+      // One try per sign-in in this tab. Without this a claim that keeps
+      // failing would be sent again on every page load.
+      if (window.sessionStorage.getItem(CLAIM_TRIED_KEY)) return;
+      for (let i = 0; i < window.localStorage.length; i += 1) {
+        const name = window.localStorage.key(i);
+        if (!name.startsWith(STORED_RATING_PREFIX)) continue;
+        const slug = name.slice(STORED_RATING_PREFIX.length);
+        const voteId = window.localStorage.getItem(STORED_VOTE_ID_PREFIX + slug);
+        // No id to prove it with, or already sent on an earlier sign-in.
+        if (!voteId || voteId === CLAIMED) continue;
+        entries.push({ slug, voteId });
+      }
+      // The route takes 50 at a time; any more go on the next sign-in.
+      entries = entries.slice(0, 50);
+      if (entries.length === 0) return;
+      window.sessionStorage.setItem(CLAIM_TRIED_KEY, '1');
+    } catch {
+      // Storage blocked: nothing to claim.
+      return;
+    }
+
+    const token = await accessToken();
+    if (!token) return;
+    const res = await fetch('/api/rate', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+      body: JSON.stringify({ claim: entries }),
+    });
+    if (!res.ok) return;
+    const { ratings: claimed = {} } = await res.json();
+
+    // The star values stay put, so signed out this browser still says "you
+    // rated this". Only the ids are swapped for a marker so they aren't resent.
+    entries.forEach(({ slug }) => {
+      try {
+        window.localStorage.setItem(STORED_VOTE_ID_PREFIX + slug, CLAIMED);
+      } catch {
+        // Storage filled up or got blocked: it's resent next time, which is harmless.
+      }
+    });
+
+    if (state.user?.id !== userId) return;
+    // A rating they've made on the account in the meantime stays as it is.
+    const ratings = { ...claimed };
+    Object.entries(state.ratings).forEach(([slug, rating]) => {
+      if (rating || !(slug in ratings)) ratings[slug] = rating;
+    });
+    setState({ ratings });
+  } catch {
+    // Not claimed this time; the next sign-in tries again.
+  } finally {
+    // The rating widget holds its stars until this is false.
+    if (state.user?.id === userId && state.claimingRatings) setState({ claimingRatings: false });
+  }
+}
+
+function init() {
+  if (initialized || typeof window === 'undefined') return;
+  initialized = true;
+
+  if (!accountsEnabled) {
+    state = { ...state, status: 'signedOut' };
+    return;
+  }
+
+  if (hasStoredSession()) {
+    state = { ...state, status: 'loading', firstName: storedFirstName() };
+    loadClient().catch(() => {});
+  } else {
+    state = { ...state, status: 'signedOut' };
+  }
+
+  // Signing in on another tab writes the session to localStorage. Pick it up
+  // here so this tab's header updates too.
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY && event.newValue && !clientPromise) loadClient().catch(() => {});
+  });
+}
+
+function subscribe(listener) {
+  init();
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function getSnapshot() {
+  init();
+  return state;
+}
+
+function getServerSnapshot() {
+  return SERVER_STATE;
+}
+
+export function useAccount() {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
+// True when sign-in was opened part way through something (tapping a heart),
+// so the visitor comes back to the page they were on, not the account home.
+let signInReturnsHere = false;
+
+// Buttons pass this straight to onClick, so `options` is often a click event.
+// Only a real `returnHere: true` counts.
+export function openSignIn(options) {
+  if (!accountsEnabled) return;
+  signInReturnsHere = options?.returnHere === true;
+  setState({ signInOpen: true });
+}
+
+export function closeSignIn() {
+  if (state.signInOpen) setState({ signInOpen: false });
+}
+
+// Where the email link and Google send the visitor back to. The page to land on
+// rides along as ?next=. That's the account home, unless they were part way
+// through something (see signInReturnsHere) or already on an account page such
+// as My Bar, in which case they come back to where they were.
+function callbackUrl() {
+  const { origin, pathname, search } = window.location;
+  const onCallback = pathname.startsWith('/account/callback');
+  const stayHere = !onCallback && (signInReturnsHere || pathname.startsWith('/account/'));
+  const next = stayHere ? `${pathname}${search}` : '/account';
+  return `${origin}/account/callback?next=${encodeURIComponent(next)}`;
+}
+
+const GENERIC_ERROR = "Something went wrong and we couldn't start sign-in. Please try again.";
+
+// Both sign-in functions resolve to an error message for the visitor, or null.
+export async function signInWithEmail(email) {
+  try {
+    const client = await loadClient();
+    const { error } = await client.auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: callbackUrl() },
+    });
+    return error ? error.message || GENERIC_ERROR : null;
+  } catch {
+    return GENERIC_ERROR;
+  }
+}
+
+export async function signInWithGoogle() {
+  try {
+    const client = await loadClient();
+    // On success this navigates away to Google, so nothing after it runs.
+    const { error } = await client.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: callbackUrl() },
+    });
+    return error ? error.message || GENERIC_ERROR : null;
+  } catch {
+    return GENERIC_ERROR;
+  }
+}
+
+export async function signOut() {
+  try {
+    const client = await loadClient();
+    // 'local' signs out this browser only, not their phone too.
+    await client.auth.signOut({ scope: 'local' });
+  } catch {
+    // If Supabase can't be reached, still clear this browser's state.
+    setState({
+      status: 'signedOut',
+      user: null,
+      favorites: null,
+      bar: null,
+      barError: false,
+      ratings: NO_RATINGS,
+      ratedRecipes: null,
+    });
+  }
+}
+
+// Used by /account/callback. Loads the client, lets it read the session out of
+// the URL, and resolves to the full Supabase user, or null if the link was
+// expired or already used.
+export async function completeSignIn() {
+  const client = await loadClient();
+  const { data } = await client.auth.getSession();
+  return data.session?.user ?? null;
+}
+
+// Permanently deletes the signed-in person's login, favorites and bar through
+// /api/account/delete. Resolves to an error message for the visitor, or null.
+export async function deleteAccount() {
+  const fallback = "We couldn't delete your account. Please try again.";
+  try {
+    const client = await loadClient();
+    const { data } = await client.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) return 'Your sign-in has expired. Sign in again and retry.';
+
+    const res = await fetch('/api/account/delete', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      return body.error || fallback;
+    }
+
+    trackEvent('account_delete');
+    // The login no longer exists, so this just clears this browser's copy.
+    await client.auth.signOut({ scope: 'local' }).catch(() => {});
+    setState({
+      status: 'signedOut',
+      user: null,
+      favorites: null,
+      bar: null,
+      barError: false,
+      ratings: NO_RATINGS,
+      ratedRecipes: null,
+    });
+    return null;
+  } catch {
+    return fallback;
+  }
+}

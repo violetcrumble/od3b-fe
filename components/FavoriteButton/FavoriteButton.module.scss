@@ -1,0 +1,52 @@
+@use '../../styles/colors';
+
+// Matches the print and share buttons it sits beside on the recipe page.
+.favorite-button {
+  background-color: colors.$brand-orange;
+  color: colors.$white;
+  border: none;
+  border-radius: 0;
+  font: inherit;
+  font-weight: bold;
+  text-transform: uppercase;
+  height: 44px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: colors.$brand-purple;
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
+// The icon-only heart on recipe cards. 44px keeps it an easy tap on a phone.
+.favorite-heart {
+  background-color: rgba(colors.$white, 0.92);
+  color: colors.$brand-purple;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+
+  &:hover {
+    background-color: colors.$brand-purple-100;
+  }
+
+  @media print {
+    display: none;
+  }
+}

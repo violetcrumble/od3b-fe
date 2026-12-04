@@ -1,5 +1,4 @@
 import Head from 'next/head';
-import Link from 'next/link';
 import Image from 'next/image';
 import {
   GET_ALL_RECIPE_SLUGS,
@@ -28,6 +27,7 @@ import SITE_URL from '../../utils/siteUrl';
 import styles from '../../styles/pages/Recipe.module.scss';
 import printIcon from '../../public/icons/printer.svg';
 import ShareMenu from '../../components/ShareMenu/ShareMenu';
+import FavoriteButton from '../../components/FavoriteButton/FavoriteButton';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 
 // Multiple recipes often share one video at different timestamps (?t=137 or ?t=183s).
@@ -143,6 +143,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
         <div className={`${styles['recipe-header']}`}>
           <h1 className="text-brand-purple">{recipe.title} Recipe</h1>
           <div className={`${styles['recipe-share-buttons']}`}>
+            <FavoriteButton slug={recipe.recipeUrlSlug} />
             <button
               type="button"
               className={`${styles['print-button']}`}
@@ -310,13 +311,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
             <h2 className="text-brand-teal">You Might Also Like</h2>
             <div className="listings-3-col">
               {relatedRecipes.map((related) => (
-                <Link
-                  className="listing-card"
-                  key={related.recipeUrlSlug}
-                  href={`/cocktail-recipes/${related.recipeUrlSlug}`}
-                >
-                  <RecipeListingCard recipe={related} />
-                </Link>
+                <RecipeListingCard key={related.recipeUrlSlug} recipe={related} />
               ))}
             </div>
           </div>

@@ -1,9 +1,14 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { accountsEnabled, openSignIn, signOut, useAccount } from '../../../utils/accountStore';
 import styles from './NavMenu.module.scss';
 
 export default function NavMenu() {
   const { asPath } = useRouter();
+  const { status, firstName } = useAccount();
+  // 'loading' means a saved session was found and is being checked, so show
+  // the account menu straight away instead of flashing "Sign in" first.
+  const showAccount = status === 'signedIn' || status === 'loading';
   const currentPath = asPath.split(/[?#]/)[0];
   const activeClass = (href) =>
     currentPath === href || currentPath.startsWith(`${href}/`) ? styles.active : undefined;
@@ -90,6 +95,43 @@ export default function NavMenu() {
             Shop
           </Link>
         </li>
+        {accountsEnabled && (
+          <li className={`${styles['top-level-menu-item']} ${styles['account-top-menu']}`}>
+            {showAccount ? (
+              <>
+                <Link href="/account" className={styles['account-link']}>
+                  {firstName ? (
+                    <>
+                      Hi <span className={styles['account-name']}>{firstName}</span>
+                    </>
+                  ) : (
+                    'Account'
+                  )}
+                  <span className={styles.chevron} aria-hidden="true">
+                    ▾
+                  </span>
+                </Link>
+                <ul className={styles['sub-menu']}>
+                  <li>
+                    <Link href="/account/favorites">My Favorites</Link>
+                  </li>
+                  <li>
+                    <Link href="/account/my-bar">My Bar</Link>
+                  </li>
+                  <li>
+                    <button type="button" className={styles['menu-button']} onClick={signOut}>
+                      Sign out
+                    </button>
+                  </li>
+                </ul>
+              </>
+            ) : (
+              <button type="button" className={styles['menu-button']} onClick={openSignIn}>
+                Sign in
+              </button>
+            )}
+          </li>
+        )}
       </ul>
     </nav>
   );

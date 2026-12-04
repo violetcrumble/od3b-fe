@@ -120,7 +120,8 @@ export default function Footer() {
         <p>Copyright &copy; {currentTime.getFullYear()} Cocktail Underground</p>
       </div>
       <p className={styles['footer-disclosure']}>
-        As an Amazon Associate, Cocktail Underground earns from qualifying purchases.
+        As an Amazon Associate, Cocktail Underground earns from qualifying purchases.{' '}
+        <Link href="/privacy">Privacy</Link>
       </p>
     </footer>
   );

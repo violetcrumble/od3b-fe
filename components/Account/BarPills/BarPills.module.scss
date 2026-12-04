@@ -1,0 +1,77 @@
+@use '../../../styles/colors';
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    padding: 6px 14px;
+    border: 1px solid colors.$brand-teal;
+    border-radius: 999px;
+    color: colors.$brand-teal;
+    font-size: 0.9375rem;
+  }
+
+  // The x. Resets the site's default teal button.
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0 -8px 0 4px;
+    padding: 0;
+    border-radius: 50%;
+    background: none;
+    color: colors.$brand-teal;
+
+    &:hover,
+    &:focus-visible {
+      background-color: colors.$brand-teal;
+      color: colors.$white;
+    }
+  }
+}
+
+// With a mouse the x only shows on the pill being pointed at (or when the x has
+// keyboard focus), and takes no room until then so the pills don't look lopsided.
+@media (hover: hover) {
+  .removable li button {
+    width: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      width 0.15s,
+      margin 0.15s,
+      opacity 0.15s;
+  }
+
+  .removable li:hover button,
+  .removable li button:focus-visible {
+    width: 24px;
+    margin: 0 -8px 0 4px;
+    opacity: 1;
+  }
+}
+
+// A touch screen has no hover, so the x is always there, on a taller pill with
+// a bigger x so it's a fair target for a thumb.
+@media (hover: none) {
+  .removable li {
+    padding: 4px 6px 4px 14px;
+
+    button {
+      width: 36px;
+      height: 36px;
+      margin: 0 0 0 2px;
+    }
+  }
+}
