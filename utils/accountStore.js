@@ -27,8 +27,10 @@ export const accountsEnabled = Boolean(
 // favorites: null until loaded for the signed-in person, then an array of
 // recipe slugs, newest first.
 // bar: null until loaded, then an object with a key for each ticked item.
-// Keys come from data/barItems.js. (The value is the bottle_name column,
-// which the page doesn't ask for yet, so it's '' for now.)
+// Keys are Bar Item keys from Strapi. (The value is the bottle_name column,
+// which the page doesn't ask for yet, so it's '' for now.) Signed out it's the
+// bar kept in this browser (see "My Bar before sign-in" below), in the same
+// shape, so the page doesn't need to know which one it's showing.
 // barError: true when the last My Bar change couldn't be saved.
 // ratings: the signed-in person's own star ratings, by recipe slug, filled in
 // one recipe at a time as recipe pages ask (0 means they haven't rated it).
@@ -104,7 +106,8 @@ function loadClient() {
             firstName: firstNameOf(session?.user),
             claimingRatings: Boolean(user),
             favorites: null,
-            bar: null,
+            // Signed in, the account's bar loads below. Signed out, it's this browser's.
+            bar: user ? null : deviceBar(),
             barError: false,
             ratings: NO_RATINGS,
             ratedRecipes: null,
@@ -133,7 +136,7 @@ function loadClient() {
           status: 'signedOut',
           user: null,
           favorites: null,
-          bar: null,
+          bar: deviceBar(),
           barError: false,
           ratings: NO_RATINGS,
           ratedRecipes: null,
@@ -232,13 +235,79 @@ export function toggleFavorite(slug) {
 
 // ---- My Bar ----
 
+// My Bar before sign-in. A signed-out visitor's ticks are kept in this browser
+// as a list of Bar Item keys, so they can try My Bar without an account and
+// nothing is sent to Supabase (the library isn't even downloaded). When they
+// sign in, loadBar adds those bottles to the account and clears the list.
+// Unlike the pending favorite this never lapses: an email link opened on
+// another device leaves the list here, and it's added the next time they're
+// signed in on this one.
+const DEVICE_BAR_KEY = 'cu-local-bar';
+// localStorage can be edited by hand, so only things shaped like a key are
+// kept, and only so many. The checklist has well under a hundred items.
+const DEVICE_BAR_MAX = 200;
+
+function readDeviceBarKeys() {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(DEVICE_BAR_KEY));
+    if (!Array.isArray(stored)) return [];
+    const keys = stored.filter((key) => typeof key === 'string' && key.length >= 1 && key.length <= 80);
+    return [...new Set(keys)].slice(0, DEVICE_BAR_MAX);
+  } catch {
+    // Nothing saved, storage blocked, or not JSON: an empty bar.
+    return [];
+  }
+}
+
+function writeDeviceBarKeys(keys) {
+  try {
+    if (keys.length === 0) window.localStorage.removeItem(DEVICE_BAR_KEY);
+    else window.localStorage.setItem(DEVICE_BAR_KEY, JSON.stringify(keys));
+  } catch {
+    // Storage blocked (private mode): the ticks last for this page view only.
+  }
+}
+
+// This browser's bar in the shape `state.bar` uses.
+function deviceBar() {
+  return Object.fromEntries(readDeviceBarKeys().map((key) => [key, '']));
+}
+
 async function loadBar(client, userId) {
   const { data, error } = await client.from('bar_items').select('item_key, bottle_name');
   if (state.user?.id !== userId) return;
-  setState({
-    bar: error ? {} : Object.fromEntries(data.map((row) => [row.item_key, row.bottle_name || ''])),
-    barError: Boolean(error),
-  });
+  if (error) {
+    setState({ bar: {}, barError: true });
+    return;
+  }
+  const bar = Object.fromEntries(data.map((row) => [row.item_key, row.bottle_name || '']));
+
+  // Bottles ticked in this browser before signing in join the account's. The
+  // two are combined: signing in never unticks anything.
+  const deviceKeys = readDeviceBarKeys();
+  const toAdd = deviceKeys.filter((key) => !(key in bar));
+  if (toAdd.length > 0) {
+    // ignoreDuplicates so a bottle another tab added a moment ago doesn't fail the rest.
+    const { error: addError } = await client.from('bar_items').upsert(
+      toAdd.map((key) => ({ user_id: userId, item_key: key })),
+      { onConflict: 'user_id,item_key', ignoreDuplicates: true },
+    );
+    if (state.user?.id !== userId) return;
+    if (!addError) {
+      toAdd.forEach((key) => {
+        bar[key] = '';
+      });
+      trackEvent('bar_claim', { item_count: toAdd.length });
+    }
+    // On an error the list stays in this browser and the next sign-in or page
+    // load tries again. The account's own bottles still show.
+    if (!addError) writeDeviceBarKeys([]);
+  } else if (deviceKeys.length > 0) {
+    // Everything here is already on the account.
+    writeDeviceBarKeys([]);
+  }
+
+  setState({ bar, barError: false });
 }
 
 // Puts one item back to how it was (ticked or not) without
@@ -252,10 +321,24 @@ function restoreBarItem(key, previous) {
 
 // Ticks or unticks an item. The checkbox updates straight away, then saves.
 export async function setBarItem(key, owned) {
-  if (state.status !== 'signedIn' || !state.bar) return;
-  const userId = state.user.id;
+  if (!state.bar) return;
   const previous = state.bar[key];
   if (owned === (previous !== undefined)) return;
+
+  // Signed out: this browser's bar. No network, so nothing to undo.
+  if (state.status === 'signedOut') {
+    if (!accountsEnabled) return;
+    const deviceBarNow = { ...state.bar };
+    if (owned) deviceBarNow[key] = '';
+    else delete deviceBarNow[key];
+    setState({ bar: deviceBarNow, barError: false });
+    writeDeviceBarKeys(Object.keys(deviceBarNow));
+    trackEvent('bar_item', { item_key: key, action: owned ? 'add' : 'remove', signed_in: false });
+    return;
+  }
+
+  if (state.status !== 'signedIn') return;
+  const userId = state.user.id;
 
   const bar = { ...state.bar };
   if (owned) bar[key] = '';
@@ -469,7 +552,7 @@ function init() {
     state = { ...state, status: 'loading', firstName: storedFirstName() };
     loadClient().catch(() => {});
   } else {
-    state = { ...state, status: 'signedOut' };
+    state = { ...state, status: 'signedOut', bar: deviceBar() };
   }
 
   // Signing in on another tab writes the session to localStorage. Pick it up
@@ -567,7 +650,7 @@ export async function signOut() {
       status: 'signedOut',
       user: null,
       favorites: null,
-      bar: null,
+      bar: deviceBar(),
       barError: false,
       ratings: NO_RATINGS,
       ratedRecipes: null,
@@ -610,7 +693,7 @@ export async function deleteAccount() {
       status: 'signedOut',
       user: null,
       favorites: null,
-      bar: null,
+      bar: deviceBar(),
       barError: false,
       ratings: NO_RATINGS,
       ratedRecipes: null,

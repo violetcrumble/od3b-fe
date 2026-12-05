@@ -266,3 +266,13 @@
     margin-left: 12px;
   }
 }
+
+@media (min-width: grids.$breakpoint-nav) and (max-width: (grids.$breakpoint-nav-full - 1px)) {
+  .six-items .top-level-menu-item > a {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .my-bar-signed-in {
+    display: none;
+  }
+}

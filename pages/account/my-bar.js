@@ -16,7 +16,8 @@ import { accountsEnabled, openSignIn, setBarItem, useAccount } from '../../utils
 import styles from '../../styles/pages/MyBar.module.scss';
 
 // Prebuilt with the checklist and every recipe's title, slug, photo and the
-// bottles it needs. What this person owns comes from Supabase in the browser.
+// bottles it needs. What this person owns comes from Supabase in the browser,
+// or from this browser's own storage until they sign in (utils/accountStore).
 export async function getStaticProps() {
   const [{ recipes }, barItems] = await Promise.all([
     strapiQueryCached(GET_ALL_RECIPE_BAR_SUMMARIES),
@@ -207,19 +208,26 @@ export default function MyBar({ recipes, barGroups }) {
   } else if (barGroups.length === 0) {
     // The checklist couldn't be read from Strapi when the site was built.
     body = <p>My Bar isn&apos;t available right now. Check back soon.</p>;
-  } else if (status === 'signedOut') {
-    body = (
-      <>
-        <p>Sign in to keep track of the bottles and ingredients you have at home.</p>
-        <button type="button" onClick={openSignIn}>
-          Sign in
-        </button>
-      </>
-    );
-  } else if (status !== 'signedIn' || !bar) {
+  } else if ((status !== 'signedIn' && status !== 'signedOut') || !bar) {
     body = <p role="status">Loading your bar...</p>;
   } else {
-    body = <BarBody bar={bar} barError={barError} barGroups={barGroups} recipes={recipes} />;
+    body = (
+      <>
+        {/* Signed out, My Bar still works: the ticks are kept in this browser
+            and join the account at sign-in. */}
+        {status === 'signedOut' && (
+          <p className={styles.notice}>
+            Your bar is saved on this device.{' '}
+            <button type="button" onClick={openSignIn}>
+              Sign in
+            </button>{' '}
+            to keep it and use it anywhere.
+          </p>
+        )}
+        {/* Keyed so signing out starts again from the top, on this browser's bar. */}
+        <BarBody key={status} bar={bar} barError={barError} barGroups={barGroups} recipes={recipes} />
+      </>
+    );
   }
 
   return (

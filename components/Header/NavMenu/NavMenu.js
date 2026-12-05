@@ -9,6 +9,7 @@ export default function NavMenu() {
   // 'loading' means a saved session was found and is being checked, so show
   // the account menu straight away instead of flashing "Sign in" first.
   const showAccount = status === 'signedIn' || status === 'loading';
+  const showMyBarLink = accountsEnabled;
   const currentPath = asPath.split(/[?#]/)[0];
   const activeClass = (href) =>
     currentPath === href || currentPath.startsWith(`${href}/`) ? styles.active : undefined;
@@ -19,7 +20,7 @@ export default function NavMenu() {
       <label className={styles['menu-icon']} htmlFor="menu-btn" aria-hidden="true">
         <span className={styles.navicon}></span>
       </label>
-      <ul className={styles.menu}>
+      <ul className={`${styles.menu} ${showMyBarLink && !showAccount ? styles['six-items'] : ''}`}>
         <li className={`${styles['top-level-menu-item']} ${styles['cocktail-recipes-top-menu']}`}>
           <Link href="/cocktail-recipes" className={activeClass('/cocktail-recipes')}>
             Cocktail Recipes
@@ -95,6 +96,13 @@ export default function NavMenu() {
             Shop
           </Link>
         </li>
+        {showMyBarLink && (
+          <li className={`${styles['top-level-menu-item']} ${showAccount ? styles['my-bar-signed-in'] : ''}`}>
+            <Link href="/account/my-bar" className={activeClass('/account/my-bar')}>
+              My Bar
+            </Link>
+          </li>
+        )}
         {accountsEnabled && (
           <li className={`${styles['top-level-menu-item']} ${styles['account-top-menu']}`}>
             {showAccount ? (

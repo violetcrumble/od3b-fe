@@ -55,6 +55,30 @@
   font-weight: bold;
 }
 
+// "Your bar is saved on this device. Sign in to keep it..." for signed-out
+// visitors. The Sign in button reads as a link inside the sentence.
+.notice {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border-left: 4px solid colors.$brand-teal;
+  background-color: colors.$brand-teal-100;
+
+  button {
+    padding: 0;
+    font-size: inherit;
+    font-weight: bold;
+    color: colors.$brand-teal;
+    text-decoration: underline;
+    background: none;
+    border-radius: 0;
+
+    &:hover {
+      background: none;
+      color: colors.$brand-teal-700;
+    }
+  }
+}
+
 .summary {
   margin-bottom: 32px;
 }

@@ -40,6 +40,10 @@ export default function Privacy() {
 
         <h2 className="text-brand-teal">If you create an account</h2>
         <p>An account is optional. It lets you save favorite recipes and keep a list of what&apos;s in your bar.</p>
+        <p>
+          You can try My Bar without one. What you tick is kept in your browser on that device until you sign in, when
+          it&apos;s added to your account.
+        </p>
         <ul>
           <li>
             <strong>What&apos;s stored:</strong> your email address, the recipes you save, the recipes you rate, and the
