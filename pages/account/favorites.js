@@ -31,7 +31,7 @@ export default function Favorites({ recipes }) {
     body = (
       <>
         <p>Sign in to see the recipes you&apos;ve saved.</p>
-        <button type="button" onClick={openSignIn}>
+        <button type="button" onClick={() => openSignIn({ trigger: 'favorites_page' })}>
           Sign in
         </button>
       </>

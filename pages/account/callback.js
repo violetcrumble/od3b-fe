@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import ContentWrapper from '../../components/ContentWrapper.js';
 import trackEvent from '../../utils/analytics';
 import safeNextPath from '../../utils/safeNextPath';
-import { completeSignIn, openSignIn } from '../../utils/accountStore';
+import { completeSignIn, openSignIn, takeSignInOrigin } from '../../utils/accountStore';
 
 const EXPIRED_MESSAGE = "That sign-in link has expired or was already used. Ask for a new one and you'll be right in.";
 const FAILED_MESSAGE = "We couldn't finish signing you in. Please try again.";
@@ -57,7 +57,14 @@ export default function AccountCallback() {
           // can be long before it's clicked.
           const confirmedAt = Date.parse(user.email_confirmed_at || user.created_at);
           const isNewAccount = Date.now() - confirmedAt < 5 * 60 * 1000;
-          trackEvent(isNewAccount ? 'sign_up' : 'login', { method: user.app_metadata?.provider || 'email' });
+          // What prompted the sign-in and the page it started on, when it
+          // started in this browser.
+          const origin = takeSignInOrigin();
+          trackEvent(isNewAccount ? 'sign_up' : 'login', {
+            method: user.app_metadata?.provider || 'email',
+            sign_in_trigger: origin.trigger,
+            start_path: origin.path,
+          });
         }
         router.replace(next);
       })
@@ -82,7 +89,7 @@ export default function AccountCallback() {
                 <small>Details: {detail}</small>
               </p>
             )}
-            <button type="button" onClick={openSignIn}>
+            <button type="button" onClick={() => openSignIn({ trigger: 'retry' })}>
               Try again
             </button>
           </>

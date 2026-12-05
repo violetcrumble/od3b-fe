@@ -218,7 +218,7 @@ export default function MyBar({ recipes, barGroups }) {
         {status === 'signedOut' && (
           <p className={styles.notice}>
             Your bar is saved on this device.{' '}
-            <button type="button" onClick={openSignIn}>
+            <button type="button" onClick={() => openSignIn({ trigger: 'my_bar_notice' })}>
               Sign in
             </button>{' '}
             to keep it and use it anywhere.

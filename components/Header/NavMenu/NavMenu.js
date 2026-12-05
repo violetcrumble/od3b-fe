@@ -134,7 +134,7 @@ export default function NavMenu() {
                 </ul>
               </>
             ) : (
-              <button type="button" className={styles['menu-button']} onClick={openSignIn}>
+              <button type="button" className={styles['menu-button']} onClick={() => openSignIn({ trigger: 'nav' })}>
                 Sign in
               </button>
             )}

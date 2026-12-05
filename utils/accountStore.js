@@ -225,7 +225,7 @@ export function toggleFavorite(slug) {
   if (!accountsEnabled) return;
   if (state.status !== 'signedIn') {
     setPendingFavorite(slug);
-    openSignIn({ returnHere: true });
+    openSignIn({ returnHere: true, trigger: 'favorite' });
     return;
   }
   // Favorites still loading: ignore the tap rather than guess.
@@ -585,12 +585,56 @@ export function useAccount() {
 // so the visitor comes back to the page they were on, not the account home.
 let signInReturnsHere = false;
 
-// Buttons pass this straight to onClick, so `options` is often a click event.
-// Only a real `returnHere: true` counts.
+// What opened sign-in ('nav', 'favorite', 'my_bar_notice'...), for analytics.
+let signInTrigger = 'other';
+
+// Buttons may pass this straight to onClick, so `options` can be a click
+// event. Only a real `returnHere: true` and a string `trigger` count.
 export function openSignIn(options) {
   if (!accountsEnabled) return;
   signInReturnsHere = options?.returnHere === true;
+  signInTrigger = typeof options?.trigger === 'string' ? options.trigger : 'other';
+  if (!state.signInOpen) {
+    trackEvent('sign_in_open', { sign_in_trigger: signInTrigger, page_path: window.location.pathname });
+  }
   setState({ signInOpen: true });
+}
+
+// Sign-in finishes on /account/callback, after a trip to Google or an email
+// link, so what prompted it and the page it started on are kept in this
+// browser for the sign_up / login event to pick up. A link opened in another
+// browser simply has neither. The path has no query string.
+const SIGN_IN_ORIGIN_KEY = 'cu-sign-in-origin';
+const SIGN_IN_ORIGIN_MAX_AGE = 24 * 60 * 60 * 1000;
+
+function rememberSignInOrigin() {
+  try {
+    window.localStorage.setItem(
+      SIGN_IN_ORIGIN_KEY,
+      JSON.stringify({ trigger: signInTrigger, path: window.location.pathname, at: Date.now() }),
+    );
+  } catch {
+    // Storage is blocked: the event goes without them.
+  }
+}
+
+// Read once, then removed. Resolves to { trigger, path }, either of which can
+// be ''.
+export function takeSignInOrigin() {
+  const none = { trigger: '', path: '' };
+  try {
+    const stored = window.localStorage.getItem(SIGN_IN_ORIGIN_KEY);
+    if (!stored) return none;
+    window.localStorage.removeItem(SIGN_IN_ORIGIN_KEY);
+    const { trigger, path, at } = JSON.parse(stored);
+    if (typeof at !== 'number' || Date.now() - at > SIGN_IN_ORIGIN_MAX_AGE) return none;
+    return {
+      trigger: typeof trigger === 'string' && /^[a-z_]{1,40}$/.test(trigger) ? trigger : '',
+      path: typeof path === 'string' && path.startsWith('/') && path.length <= 200 ? path : '',
+    };
+  } catch {
+    return none;
+  }
 }
 
 export function closeSignIn() {
@@ -615,6 +659,7 @@ const GENERIC_ERROR = "Something went wrong and we couldn't start sign-in. Pleas
 export async function signInWithEmail(email) {
   try {
     const client = await loadClient();
+    rememberSignInOrigin();
     const { error } = await client.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: callbackUrl() },
@@ -628,6 +673,7 @@ export async function signInWithEmail(email) {
 export async function signInWithGoogle() {
   try {
     const client = await loadClient();
+    rememberSignInOrigin();
     // On success this navigates away to Google, so nothing after it runs.
     const { error } = await client.auth.signInWithOAuth({
       provider: 'google',

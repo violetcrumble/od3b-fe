@@ -191,7 +191,7 @@ export default function AccountHome({ recipes, barGroups }) {
         {accountsEnabled && status === 'signedOut' && (
           <>
             <p>Sign in to save your favorite recipes and keep track of what&apos;s in your bar.</p>
-            <button type="button" onClick={openSignIn}>
+            <button type="button" onClick={() => openSignIn({ trigger: 'account_home' })}>
               Sign in
             </button>
           </>

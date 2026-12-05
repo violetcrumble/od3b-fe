@@ -85,6 +85,7 @@ A blog body is split into chunks before it reaches react-markdown (`pages/blog/[
 - `AFFILIATE_LINK_PATTERN` in the same file is how markdown links are recognised as affiliate links (`utils/markdownLinkComponents.js` then adds `rel="sponsored"`, a new tab and the `affiliate-link` class). A partner on a new tracking domain needs adding to the pattern.
 - `utils/trackAffiliateClicks.js` listens for clicks on any `a[rel~="sponsored"]` and pushes an `affiliate_click` event. So every affiliate link needs `rel="sponsored"` or it won't be counted. Awin links can name their placement with `data-affiliate-placement` and `data-affiliate-campaign`.
 - `trackEvent` in `utils/analytics.js` pushes to the GTM dataLayer. Page views come from the direct GA4 tag in `pages/_app.js`, not GTM; don't remove it.
+- Account events: `sign_in_open` (with `sign_in_trigger`: nav, favorite, my_bar_notice, account_home, favorites_page, retry, or other) fires when the sign-in popup opens, so pass `openSignIn({ trigger: '...' })` from any new button. `sign_up` and `login` fire on `/account/callback` with `method`, `sign_in_trigger` and `start_path` (the page sign-in started on). Those two ride across the redirect in localStorage (`cu-sign-in-origin`), so they're empty when the email link is opened in another browser. Also `recipe_favorite`, `bar_item`, `bar_claim`, `recipe_rating`, `account_delete`. Each event name needs a trigger in GTM or it never reaches GA4.
 
 ## Images
 

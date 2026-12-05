@@ -9,6 +9,7 @@
   border-radius: 10px;
   color: colors.$brand-teal-900;
   background-color: colors.$white;
+  overflow: hidden;
 
   &::backdrop {
     background-color: rgba(colors.$black, 0.6);
@@ -19,7 +20,11 @@
 // isn't mistaken for a click on the backdrop.
 .content {
   position: relative;
+  box-sizing: border-box;
+  max-height: calc(100vh - 38px);
+  max-height: calc(100dvh - 38px);
   padding: 24px;
+  overflow-y: auto;
 
   h2 {
     margin: 0 32px 12px 0;
