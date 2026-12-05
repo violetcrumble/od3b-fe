@@ -15,8 +15,8 @@ export default function NavMenu() {
 
   return (
     <nav className={styles['nav-menu']}>
-      <input className={styles['menu-btn']} type="checkbox" id="menu-btn" />
-      <label className={styles['menu-icon']} htmlFor="menu-btn" aria-label="Toggle navigation menu">
+      <input className={styles['menu-btn']} type="checkbox" id="menu-btn" aria-label="Navigation menu" />
+      <label className={styles['menu-icon']} htmlFor="menu-btn" aria-hidden="true">
         <span className={styles.navicon}></span>
       </label>
       <ul className={styles.menu}>

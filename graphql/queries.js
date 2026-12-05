@@ -27,7 +27,7 @@ query {
 // summaries query so listing pages don't carry ingredient text they don't use.
 const GET_ALL_RECIPE_BAR_SUMMARIES = `
 query {
-  recipes(pagination: { limit: 300 }) {
+  recipes(pagination: { limit: 1000 }) {
     title
     recipeUrlSlug
     cocktailIngredients
@@ -46,7 +46,7 @@ query {
 // words recipes use for it (read at build time by utils/recipeBarNeeds.js).
 const GET_ALL_BAR_ITEMS = `
 query {
-  barItems(pagination: { limit: 300 }, sort: ["sortOrder:asc"]) {
+  barItems(pagination: { limit: 1000 }, sort: ["sortOrder:asc"]) {
     name
     key
     sortOrder

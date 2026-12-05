@@ -44,7 +44,8 @@ export default function Privacy() {
           <li>
             <strong>What&apos;s stored:</strong> your email address, the recipes you save, the recipes you rate, and the
             items you tick in My Bar. If you sign in with Google, Google also passes along the name and profile picture
-            on your Google account. We don&apos;t show or use those.
+            on your Google account. We use your first name to say hi in the menu, and only you see it. We don&apos;t
+            show or use the picture.
           </li>
           <li>
             <strong>What it&apos;s used for:</strong> signing you in and showing your saved things back to you.

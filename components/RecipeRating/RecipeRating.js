@@ -70,7 +70,7 @@ export default function RecipeRating({ slug, initialCount, initialTotal }) {
   } else if (signedIn) {
     myRating = accountRating;
     // 'mine': their saved rating is showing and the stars stay live.
-    if (sessionStatus === 'loading' || sessionStatus === 'error') status = sessionStatus;
+    if (sessionStatus === 'loading' || sessionStatus === 'error' || sessionStatus === 'locked') status = sessionStatus;
     else status = accountRating ? 'mine' : 'idle';
   } else {
     myRating = sessionRating || storedRating;
@@ -90,7 +90,9 @@ export default function RecipeRating({ slug, initialCount, initialTotal }) {
     }
     setCount(body.ratingCount);
     setTotal(body.ratingTotal);
-    setStatus('idle');
+    // No voteId means the vote was only added to the recipe's total (see
+    // countVoteInStrapiOnly in pages/api/rate.js), so it can't be changed.
+    setStatus(body.voteId ? 'idle' : 'locked');
     trackEvent('recipe_rating', { recipe_slug: slug, rating: value, is_change: isChange, signed_in: true });
   }
 
@@ -117,6 +119,11 @@ export default function RecipeRating({ slug, initialCount, initialTotal }) {
     setTotal(body.ratingTotal);
     setMyRating(value);
     storeRating(slug, value, body.voteId);
+    if (!body.voteId) {
+      setStatus('locked');
+      trackEvent('recipe_rating', { recipe_slug: slug, rating: value, is_change: false, signed_in: false });
+      return;
+    }
     setStatus('grace');
     // is_change separates corrections made inside the grace window from
     // first-time votes, so neither inflates the other.

@@ -10,26 +10,15 @@ const STRAPI_IS_LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(STRA
 const STRAPI_TOKEN = (STRAPI_IS_LOCAL && process.env.STRAPI_LOCAL_API_TOKEN) || process.env.STRAPI_API_TOKEN;
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-// Recipe star ratings.
-//
-// Every vote is a row in Supabase (supabase/schema.sql). After each one the
-// recipe is recounted from those rows and the result is written to Strapi,
-// which is where the recipe page and its structured data read it from. Strapi
-// gets the whole total each time, never "add one", so if two votes land
-// together and one write is lost, the next vote puts it right.
-//
-// Signed in: one vote per recipe per account, changeable any time. Votes the
-// person cast signed out in the same browser are moved onto the account when
-// they sign in (claimRatings below).
-// Signed out: one vote per recipe per visitor per day, changeable for a few
-// minutes with the id this route hands back, and a daily cap across recipes.
+const SUPABASE_READY = Boolean(SUPABASE_URL && SERVICE_ROLE_KEY);
 
 const SIGNED_OUT_DAILY_LIMIT = 30;
 // The widget lets a signed-out visitor change a vote for 8 seconds. The extra
 // is slack for a slow connection.
 const SIGNED_OUT_CHANGE_WINDOW_MS = 10 * 60 * 1000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// How Supabase says "that table doesn't exist": schema.sql hasn't been run.
+const MISSING_TABLE = new Set(['PGRST205', '42P01']);
 
 let admin = null;
 function supabase() {
@@ -244,6 +233,38 @@ async function claimRatings(req, res) {
   return res.status(200).json({ ratings });
 }
 
+// Every vote is 1 to 5 stars, so the total can't be under 1 per vote or over
+// 5 per vote. It never should be; this is a last guard on what Strapi shows.
+function withinStarRange(ratingTotal, ratingCount) {
+  return Math.min(Math.max(ratingTotal, ratingCount), ratingCount * 5);
+}
+
+// Writes a recipe's totals to Strapi. Resolves to whether it worked.
+async function writeTotalsToStrapi(recipe, ratingCount, ratingTotal) {
+  const updateRes = await fetch(`${STRAPI_URL}/api/recipes/${recipe.documentId}`, {
+    method: 'PUT',
+    headers: {
+      'content-type': 'application/json',
+      Authorization: `Bearer ${STRAPI_TOKEN}`,
+    },
+    body: JSON.stringify({ data: { ratingCount, ratingTotal } }),
+  });
+  if (!updateRes.ok) {
+    const detail = await updateRes.text().catch(() => '');
+    console.error(`Strapi update failed: ${updateRes.status} ${updateRes.statusText} — ${detail}`);
+  }
+  return updateRes.ok;
+}
+
+async function countVoteInStrapiOnly(res, recipe, rating) {
+  const ratingCount = (recipe.ratingCount || 0) + 1;
+  const ratingTotal = withinStarRange((recipe.ratingTotal || 0) + rating, ratingCount);
+  if (!(await writeTotalsToStrapi(recipe, ratingCount, ratingTotal))) {
+    return res.status(502).json({ error: 'Could not save rating' });
+  }
+  return res.status(200).json({ success: true, ratingCount, ratingTotal, voteId: null });
+}
+
 async function postRating(req, res) {
   if (Array.isArray(req.body?.claim)) return claimRatings(req, res);
 
@@ -259,7 +280,12 @@ async function postRating(req, res) {
     return res.status(400).json({ error: 'That rating can no longer be changed', code: 'change_expired' });
   }
 
-  const userId = await requestUserId(req);
+  // Without Supabase there's no way to check a sign-in or find an earlier
+  // vote, so every vote is a new, anonymous one and a change is turned away.
+  if (!SUPABASE_READY && voteId !== undefined) {
+    return res.status(409).json({ error: 'That rating can no longer be changed', code: 'change_expired' });
+  }
+  const userId = SUPABASE_READY ? await requestUserId(req) : null;
   if (userId === false) {
     return res.status(401).json({ error: 'Your sign-in has expired. Sign in again and retry.' });
   }
@@ -279,6 +305,8 @@ async function postRating(req, res) {
     return res.status(404).json({ error: 'Recipe not found' });
   }
 
+  if (!SUPABASE_READY) return countVoteInStrapiOnly(res, recipe, rating);
+
   const source = voteSource();
 
   // The first vote kept here for a recipe notes down what Strapi already had,
@@ -294,6 +322,10 @@ async function postRating(req, res) {
       },
       { onConflict: 'source,recipe_slug', ignoreDuplicates: true },
     );
+  if (baselineError && MISSING_TABLE.has(baselineError.code) && voteId === undefined) {
+    console.error('Rating tables are missing (run supabase/schema.sql). Counting this vote in Strapi only.');
+    return countVoteInStrapiOnly(res, recipe, rating);
+  }
   if (baselineError) throw new Error(baselineError.message);
 
   const saved = await saveVote({ req, source, slug, rating, voteId, userId });
@@ -307,24 +339,11 @@ async function postRating(req, res) {
   if (totalsError) throw new Error(totalsError.message);
 
   const ratingCount = totals.rating_count;
-  // Every vote is 1 to 5 stars, so the total can't be under 1 per vote or over
-  // 5 per vote. It never should be; this is a last guard on what Strapi shows.
-  const ratingTotal = Math.min(Math.max(totals.rating_total, ratingCount), ratingCount * 5);
+  const ratingTotal = withinStarRange(totals.rating_total, ratingCount);
 
-  const updateRes = await fetch(`${STRAPI_URL}/api/recipes/${recipe.documentId}`, {
-    method: 'PUT',
-    headers: {
-      'content-type': 'application/json',
-      Authorization: `Bearer ${STRAPI_TOKEN}`,
-    },
-    body: JSON.stringify({ data: { ratingCount, ratingTotal } }),
-  });
-  if (!updateRes.ok) {
-    // The vote itself is saved, so the visitor still gets a yes. Strapi
-    // catches up the next time anyone rates this recipe.
-    const detail = await updateRes.text().catch(() => '');
-    console.error(`Strapi update failed: ${updateRes.status} ${updateRes.statusText} — ${detail}`);
-  }
+  // If this write fails the vote itself is still saved, so the visitor gets a
+  // yes either way. Strapi catches up the next time anyone rates this recipe.
+  await writeTotalsToStrapi(recipe, ratingCount, ratingTotal);
 
   return res.status(200).json({ success: true, ratingCount, ratingTotal, voteId: saved.voteId });
 }
@@ -338,13 +357,17 @@ export default async function handler(req, res) {
   const config = {
     STRAPIBASEURL: STRAPI_URL,
     STRAPI_API_TOKEN: STRAPI_TOKEN,
-    NEXT_PUBLIC_SUPABASE_URL: SUPABASE_URL,
-    SUPABASE_SERVICE_ROLE_KEY: SERVICE_ROLE_KEY,
   };
   const missing = Object.keys(config).filter((name) => !config[name]);
   if (missing.length) {
     console.error(`Missing config: ${missing.join(', ')}`);
     return res.status(500).json({ error: 'Rating service is not configured' });
+  }
+  // Looking up or claiming an account's votes needs Supabase. Casting a vote
+  // doesn't: postRating counts it in Strapi alone when Supabase isn't set up.
+  const needsSupabase = req.method === 'GET' || Array.isArray(req.body?.claim);
+  if (!SUPABASE_READY && needsSupabase) {
+    return res.status(503).json({ error: "Account ratings aren't available right now", code: 'unavailable' });
   }
 
   try {

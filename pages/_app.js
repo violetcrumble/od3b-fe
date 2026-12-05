@@ -1,5 +1,6 @@
 import { montserrat } from '../utils/fonts';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
+import { useRouter } from 'next/router';
 import useAffiliateClickTracking from '../utils/trackAffiliateClicks';
 import useScrollDepthTracking from '../utils/trackScrollDepth';
 import SignInDialog from '../components/Account/SignInDialog/SignInDialog';
@@ -11,17 +12,28 @@ import '../styles/print.scss';
 const gtmId = process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER;
 const gtmEnabled = gtmId?.startsWith('GTM-');
 
+function urlHasSignInTokens(pathname) {
+  if (pathname === '/account/callback') return true;
+  return typeof window !== 'undefined' && /(^|[#&])(access_token|refresh_token)=/.test(window.location.hash);
+}
+
 function MyApp({ Component, pageProps }) {
+  const { pathname } = useRouter();
   useAffiliateClickTracking();
   useScrollDepthTracking();
+
+  // Once sign-in finishes the callback page moves on to a normal page, this
+  // turns false and the tags load there with a clean address. Events pushed in
+  // the meantime (login, sign_up) wait in the dataLayer and go out then.
+  const holdAnalytics = urlHasSignInTokens(pathname);
 
   return (
     <>
       <div className={montserrat.className}>
         <Component {...pageProps} />
         {accountsEnabled && <SignInDialog />}
-        <GoogleAnalytics gaId="G-DG1D4YR0Y6" />
-        {gtmEnabled && <GoogleTagManager gtmId={gtmId} />}
+        {!holdAnalytics && <GoogleAnalytics gaId="G-DG1D4YR0Y6" />}
+        {!holdAnalytics && gtmEnabled && <GoogleTagManager gtmId={gtmId} />}
       </div>
     </>
   );

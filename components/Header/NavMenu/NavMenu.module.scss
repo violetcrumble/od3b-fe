@@ -16,7 +16,10 @@
   overflow: hidden;
   clear: both;
   max-height: 0;
-  transition: max-height 0.2s ease-out;
+  visibility: hidden;
+  transition:
+    max-height 0.2s ease-out,
+    visibility 0s 0.2s;
 }
 
 .top-level-menu-item a {
@@ -133,12 +136,31 @@
   top: -8px;
 }
 
+// Hidden from view but not display: none, which would also take it away from
+// the keyboard and leave no way to open the menu without a mouse or a tap.
 .menu-btn {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+// The checkbox itself can't be seen, so its focus ring is drawn on the icon.
+.menu-btn:focus-visible ~ .menu-icon {
+  outline: 2px solid colors.$brand-purple-300;
+  outline-offset: -8px;
 }
 
 .menu-btn:checked ~ .menu {
   max-height: 950px;
+  visibility: visible;
+  transition:
+    max-height 0.2s ease-out,
+    visibility 0s;
 }
 
 .menu-btn:checked ~ .menu-icon .navicon {
@@ -182,7 +204,10 @@
     clear: none;
     float: right;
     max-height: none;
+    visibility: visible;
   }
+  // No hamburger at this width, so the checkbox shouldn't take focus either.
+  .menu-btn,
   .menu-icon {
     display: none;
   }
