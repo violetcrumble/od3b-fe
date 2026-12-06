@@ -4,15 +4,16 @@ import ContentWrapper from '../components/ContentWrapper.js';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
 import SITE_URL from '../utils/siteUrl';
 
-// DRAFT WORDING (2026-12-01), written by Claude for Bonnie to edit and approve
-// before this branch goes live. Keep it true to what the site really does: if
-// a service is added or dropped (analytics, email, accounts), update this page.
-const LAST_UPDATED = 'December 3, 2026';
+// DRAFT WORDING (2026-12-06) for the site as it is before accounts launch.
+// login-mvp carries a longer version of this page (accounts, Supabase, Resend,
+// the daily rating marker). When login-mvp merges, take its version and keep
+// the YouTube and browser storage lines from this one. Keep it true to what the
+// site really does: if a service is added or dropped, update this page.
+const LAST_UPDATED = 'December 6, 2026';
 const CONTACT_EMAIL = 'bonnie@cocktailunderground.com';
 
 export default function Privacy() {
-  const description =
-    'What Cocktail Underground collects, why, who helps us run the site, and how to delete your account.';
+  const description = 'What Cocktail Underground collects when you visit, why, and who helps run the site.';
 
   return (
     <ContentWrapper>
@@ -34,6 +35,7 @@ export default function Privacy() {
           <em>Last updated {LAST_UPDATED}</em>
         </p>
         <p>
+<<<<<<< HEAD
           Cocktail Underground is a one-person site. Here&apos;s what it collects and why, in plain words. You can read
           every recipe and review without an account.
         </p>
@@ -71,6 +73,12 @@ export default function Privacy() {
           </li>
         </ul>
 
+=======
+          Cocktail Underground is a one-person site. Here&apos;s what it collects and why, in plain words. There are no
+          accounts, and you can read every recipe and review without giving us anything.
+        </p>
+
+>>>>>>> main
         <h2 className="text-brand-teal">The newsletter</h2>
         <p>
           If you sign up, your email address is kept by our newsletter service so we can send you issues. Every issue
@@ -84,27 +92,52 @@ export default function Privacy() {
             It uses cookies and doesn&apos;t tell us who you are.
           </li>
           <li>
+<<<<<<< HEAD
             <strong>Recipe ratings:</strong> a star rating is added to that recipe&apos;s total without your name. To
             stop repeat votes we keep a scrambled marker made from your internet address and the date. It changes every
             day and can&apos;t be turned back into your address. If you&apos;re signed in, your rating is saved to your
             account so you can see it and change it later. If you rated recipes in this browser before signing in, those
             ratings move to your account when you sign in.
+=======
+            <strong>Recipe ratings:</strong> a star rating is added to that recipe&apos;s total without your name. Your
+            browser remembers which star you picked so the page can show it next time. That stays on your device.
+          </li>
+          <li>
+            <strong>Your browser:</strong> if you close a banner, your browser remembers that so it doesn&apos;t keep
+            coming back. Nothing about it is sent to us.
+          </li>
+          <li>
+            <strong>Videos:</strong> recipe videos are YouTube embeds in YouTube&apos;s privacy-enhanced mode. YouTube
+            doesn&apos;t set its cookies until you press play.
+>>>>>>> main
           </li>
           <li>
             <strong>Affiliate links:</strong> some links go to Amazon and to brands we work with. If you buy through
             one, we may earn a commission, and that store may set its own cookies to track the sale. What you do on
+<<<<<<< HEAD
             their sites is covered by their privacy policies.
+=======
+            their sites is covered by their privacy policies. There&apos;s more on how that works on the{' '}
+            <Link href="/disclosure">how this site makes money</Link> page.
+>>>>>>> main
           </li>
         </ul>
 
         <h2 className="text-brand-teal">Who helps run this</h2>
         <p>These companies handle data for us so the site can work. We don&apos;t sell your information to anyone.</p>
         <ul>
+<<<<<<< HEAD
           <li>Supabase: stores accounts, favorites, My Bar and recipe ratings</li>
           <li>Google: sign-in with Google, and site analytics</li>
           <li>Resend: sends the sign-in emails</li>
           <li>Beehiiv: sends the newsletter</li>
           <li>Vercel: hosts the site</li>
+=======
+          <li>Google: site analytics, and YouTube for the videos</li>
+          <li>Beehiiv: sends the newsletter</li>
+          <li>Vercel: hosts the site</li>
+          <li>Cloudinary: serves the photos</li>
+>>>>>>> main
         </ul>
 
         <h2 className="text-brand-teal">Questions</h2>

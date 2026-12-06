@@ -149,10 +149,14 @@ const THC_STATE_LEGALITY = [
     status: 'legal',
     summary: 'Legal at retail. Tried to regulate, has not managed it yet.',
     details:
-      'Hemp drinks under 0.3% delta-9 THC are sold to adults 21+ under the state hemp program. Lawmakers have tried repeatedly to pass a beverage framework, and the 2026 session ended with every hemp beverage bill dead.',
+      'Hemp drinks under 0.3% delta-9 THC are sold to adults 21+ under the state hemp program. Lawmakers have tried repeatedly to pass a beverage framework, and the 2026 session ended with every hemp beverage bill dead. That open shelf has an end date now. On December 4, 2026 the state Department of Agriculture and Consumer Services told food establishments that, unless something changes at the federal level, any hemp product the new federal definition turns into a controlled substance will be treated as adulterated under Florida law starting December 11, with stop-sale orders and possible fines. That’s nearly every THC drink sold here today.',
     shipping: 'Yes. Florida is one of the easiest states to order into, and most national brands ship here.',
-    lastReviewed: '2026-08-03',
+    lastReviewed: '2026-12-06',
     sources: [
+      {
+        label: 'Florida Department of Agriculture notice to food establishments, December 4, 2026',
+        url: 'https://foodpermit.fdacs.gov/Documents/Notice-December-2026.pdf',
+      },
       {
         label: 'CSG South hemp beverage overview',
         url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
@@ -872,11 +876,15 @@ const THC_STATE_LEGALITY = [
     status: 'legal',
     summary: 'Legal at retail, and the fight is not over.',
     details:
-      'Low-dose delta-9 drinks remain legal under TABC oversight. The July 31, 2026 crackdown put delta-8, delta-10, THCP, and THCA flower on the state Schedule 1 list, with felony penalties for possession, but it left compliant delta-9 beverages alone. That covers the brands people ask us about by name: yes, Crescent 9 is legal in Texas, and so is Willie’s Remedy. This round came from a May 2026 Texas Supreme Court ruling rather than new legislation, and hemp industry groups sued on August 4 to block it. On August 10 a federal judge turned down their emergency request to pause the ban, ruling they had not shown irreparable harm, so the ban stands while the case goes on. The broader request for a preliminary injunction is still pending, and four more hemp retailers filed a separate federal suit on August 21 arguing the health department overstepped its authority, so the delta-8 and THCA side of this could move again. A third case is running in state court, where hemp distributors sued the health department in Travis County over the enforcement standard it has applied since July. On September 6, 2026 Judge Maria Cantu Hexsel denied their request for a temporary restraining order and set a hearing on a temporary injunction for October 30, which was then pushed to November 2. That hearing went ahead, and as of November 8 no ruling has been reported. A fourth fight is over the health department’s rule that counts THCA toward the THC limit in finished hemp products. A Travis County judge blocked that rule in May, the Fifteenth Court of Appeals put the block on hold in June, and on October 5 it set oral arguments for December 8 in Austin, so the rule stays in force through the federal deadline. Low-dose delta-9 drinks were never part of the ban and are not part of any of these fights.',
+      'Low-dose delta-9 drinks remain legal under TABC oversight. The July 31, 2026 crackdown put delta-8, delta-10, THCP, and THCA flower on the state Schedule 1 list, with felony penalties for possession, but it left compliant delta-9 beverages alone. That covers the brands people ask us about by name: yes, Crescent 9 is legal in Texas, and so is Willie’s Remedy. This round came from a May 2026 Texas Supreme Court ruling rather than new legislation, and hemp industry groups sued on August 4 to block it. On August 10 a federal judge turned down their emergency request to pause the ban, ruling they had not shown irreparable harm, so the ban stands while the case goes on. The broader request for a preliminary injunction is still pending, and four more hemp retailers filed a separate federal suit on August 21 arguing the health department overstepped its authority, so the delta-8 and THCA side of this could move again. A third case is running in state court, where hemp distributors sued the health department in Travis County over the enforcement standard it has applied since July. On September 6, 2026 Judge Maria Cantu Hexsel denied their request for a temporary restraining order and set a hearing on a temporary injunction for October 30, which was then pushed to November 2. That hearing went ahead, and as of December 6 no ruling has been reported. A fourth fight is over the health department’s rule that counts THCA toward the THC limit in finished hemp products. A Travis County judge blocked that rule in May, the Fifteenth Court of Appeals put the block on hold in June, and the oral arguments it had set for December 8 were cancelled on November 5, two days after voters replaced all three of the court’s justices. The court says it’ll reset the case, with no new date yet, so the rule stays in force through the federal deadline. Low-dose delta-9 drinks were never part of the ban and are not part of any of these fights.',
     shipping:
       'Yes. Texas remains a major direct-to-consumer market, and compliant low-dose delta-9 drinks ship here under TABC-era rules. [Crescent Canna](https://www.awin1.com/cread.php?awinmid=129383&awinaffid=2989155&ued=https%3A%2F%2Fwww.crescentcanna.com%2F&clickref=legal_states_inline_legal-states_texas) ships Crescent 9 to Texas addresses (21+, no medical card needed), and the cans are on store shelves around the state too.',
-    lastReviewed: '2026-11-08',
+    lastReviewed: '2026-12-06',
     sources: [
+      {
+        label: 'Insurance Journal on the cancelled December 8 arguments',
+        url: 'https://www.insurancejournal.com/news/southcentral/2026/11/09/892163.htm',
+      },
       {
         label: 'Cannabis Business Times on the hearing moving to November 2',
         url: 'https://www.cannabisbusinesstimes.com/us-states/texas/news/16125212/court-hearing-set-for-nov-2-on-texas-hemp-businesses-lawsuit-against-department-of-state-health-services',

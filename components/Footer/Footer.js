@@ -42,10 +42,26 @@ export default function Footer() {
               <Link href="/home-bar-supplies">Shop</Link>
             </li>
             <li>
+              {/* The storefront address carries no tag, so it's marked sponsored by hand.
+                  That's also what gets its clicks counted as affiliate clicks. */}
+              <a
+                href="https://www.amazon.com/shop/onedrinkthree"
+                target="_blank"
+                rel="sponsored noopener"
+                data-affiliate-placement="footer"
+                data-affiliate-campaign="amazon-storefront"
+              >
+                Amazon Storefront
+              </a>
+            </li>
+            <li>
               <Link href="/glossary/functional-beverages">Functional Beverage Glossary</Link>
             </li>
             <li>
               <Link href="/friends">Our Friends</Link>
+            </li>
+            <li>
+              <Link href="/about">About</Link>
             </li>
           </ul>
         </nav>
@@ -121,7 +137,7 @@ export default function Footer() {
       </div>
       <p className={styles['footer-disclosure']}>
         As an Amazon Associate, Cocktail Underground earns from qualifying purchases.{' '}
-        <Link href="/privacy">Privacy</Link>
+        <Link href="/privacy">Privacy</Link> &middot; <Link href="/disclosure">Affiliate Disclosure</Link>
       </p>
     </footer>
   );

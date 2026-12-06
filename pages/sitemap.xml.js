@@ -32,6 +32,8 @@ const STATIC_PATHS = [
   'cocktail-recipes/category/cachaça',
   'cocktail-recipes/category/thc',
   'blog',
+  'about',
+  'disclosure',
   'thc-drinks',
   'thc-drinks/recipes',
   'thc-drinks/reviews',
@@ -63,7 +65,7 @@ function generateSiteMap(recipes, blogPosts, reviews, glossaries) {
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries.join('\n')}
 </urlset>
 `;

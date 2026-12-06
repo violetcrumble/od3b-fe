@@ -31,6 +31,7 @@ import NegroniFamilyTree, {
   NEGRONI_FAMILY_TREE_SRC_PATTERN,
 } from '../../components/NegroniFamilyTree/NegroniFamilyTree';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
+import authorSchema from '../../utils/authorSchema';
 
 // The family tree PNG in the post body becomes the clickable SVG; every other image renders as-is.
 // Tables get a scroll wrapper so wide comparisons don't break the phone layout.
@@ -93,11 +94,7 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
       // updatedAt is deliberately not used here: it bumps on any save, including migrations
       // and image swaps, which would overstate freshness to Google.
       dateModified: blogPost.lastUpdated || blogPost.Date,
-      genre: ['SEO', 'JSON-LD'],
-      author: {
-        '@type': 'Person',
-        name: blogPost.blog_authors[0].AuthorName,
-      },
+      author: authorSchema(blogPost.blog_authors[0]?.AuthorName),
     };
     return { __html: JSON.stringify(jsonLd) };
   }

@@ -24,15 +24,37 @@ const heroes = {
     heading: 'Halloween cocktails from the basement',
     cta: { key: 'halloween', label: 'Halloween Cocktails', href: '/blog/halloween-cocktails' },
   },
+  christmas: {
+    image:
+      'https://res.cloudinary.com/onedrinkthreebars/image/upload/v1796584777/homepage_hero_christmas_desktop_d903e4a1c2.jpg',
+    mobileImage:
+      'https://res.cloudinary.com/onedrinkthreebars/image/upload/v1796584778/homepage_hero_christmas_mobile_e0291312e1.jpg',
+    alt: 'Christmas martini with a Santa ornament on the basement bar, with a lava lamp and tree lights',
+    heading: 'Christmas cocktails from the basement',
+    cta: {
+      key: 'christmas',
+      label: 'Christmas Cocktail Videos',
+      href: 'https://www.youtube.com/playlist?list=PLJxZHY_2ov3comBRz_5zMKXuc6M0pYVnu',
+      external: true,
+    },
+  },
 };
 
-// Set to 'halloween' for October; the entry above stays for next year.
-const activeHero = 'default';
+// Set to 'halloween' for October and 'christmas' for December; the entries above stay for next year.
+const activeHero = 'christmas';
 const hero = heroes[activeHero];
 const heroBanner = hero.image;
 
+// The homepage's social preview uses the same photo, cropped to the 1200x630 card.
+export const heroShareImage = heroBanner.replace('/upload/', '/upload/c_fill,w_1200,h_630,q_auto,f_auto/');
+
 // deviceSizes stops at 1200; the hero is the one image that needs its full 1600.
 const heroFull = cloudinaryImageLoader({ src: heroBanner, width: 1600 });
+
+// Phones (below the 900px desktop breakpoint) get the hero's own mobile crop when it has one.
+const heroMobileSrcSet = hero.mobileImage
+  ? [640, 828, 1080, 1200].map((w) => `${cloudinaryImageLoader({ src: hero.mobileImage, width: w })} ${w}w`).join(', ')
+  : null;
 
 export default function HeroImage() {
   const { props: heroProps } = getImageProps({
@@ -46,14 +68,16 @@ export default function HeroImage() {
 
   return (
     <div className={`${styles.hero} ${styles[activeHero] || ''}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        {...heroProps}
-        fetchpriority="high"
-        srcSet={`${heroProps.srcSet}, ${heroFull} 1600w`}
-        src={heroFull}
-        alt={hero.alt}
-      />
+      <picture>
+        {heroMobileSrcSet && <source media="(max-width: 899px)" srcSet={heroMobileSrcSet} sizes="100vw" />}
+        <img
+          {...heroProps}
+          fetchpriority="high"
+          srcSet={`${heroProps.srcSet}, ${heroFull} 1600w`}
+          src={heroFull}
+          alt={hero.alt}
+        />
+      </picture>
 
       <div className={styles.heroContent}>
         <h1>{hero.heading}</h1>
