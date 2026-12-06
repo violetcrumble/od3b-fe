@@ -93,7 +93,6 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
       // updatedAt is deliberately not used here: it bumps on any save, including migrations
       // and image swaps, which would overstate freshness to Google.
       dateModified: blogPost.lastUpdated || blogPost.Date,
-      genre: ['SEO', 'JSON-LD'],
       author: {
         '@type': 'Person',
         name: blogPost.blog_authors[0].AuthorName,

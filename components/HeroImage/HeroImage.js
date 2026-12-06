@@ -31,6 +31,9 @@ const activeHero = 'default';
 const hero = heroes[activeHero];
 const heroBanner = hero.image;
 
+// The homepage's social preview uses the same photo, cropped to the 1200x630 card.
+export const heroShareImage = heroBanner.replace('/upload/', '/upload/c_fill,w_1200,h_630,q_auto,f_auto/');
+
 // deviceSizes stops at 1200; the hero is the one image that needs its full 1600.
 const heroFull = cloudinaryImageLoader({ src: heroBanner, width: 1600 });
 

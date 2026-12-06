@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import ContentWrapper from '../components/ContentWrapper';
 import HomePage from '../components/HomePage/Home';
+import { heroShareImage } from '../components/HeroImage/HeroImage';
 import { GET_ALL_RECIPE_SUMMARIES, GET_ALL_THC_RECIPES, GET_LATEST_RECIPES } from '../graphql/queries';
 import { strapiQuery, strapiQueryCached } from '../utils/strapiQuery';
 import SITE_URL from '../utils/siteUrl';
@@ -26,17 +27,60 @@ export async function getStaticProps(context) {
   };
 }
 
+const PAGE_TITLE = 'Cocktail Underground: Craft Cocktail Recipes to Make at Home';
+const PAGE_DESCRIPTION =
+  'Craft cocktail recipes tested and filmed at home: classic drinks, THC cocktails, honest product reviews, and home bar tips from Cocktail Underground.';
+
+// Tells search engines and AI answer engines who runs the site and that the
+// YouTube channel and socials are the same brand (sameAs).
+const SITE_JSON_LD = {
+  __html: JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'Cocktail Underground',
+        url: SITE_URL,
+        logo: `${SITE_URL}/logo.svg`,
+        founder: { '@type': 'Person', name: 'Bonnie Mellott' },
+        sameAs: [
+          'https://www.youtube.com/@CocktailUnderground',
+          'https://www.instagram.com/cocktail_underground/',
+          'https://www.tiktok.com/@cocktailunderground',
+          'https://www.facebook.com/cocktailunderground/',
+          'https://www.pinterest.com/onedrinkthreebars',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        name: 'Cocktail Underground',
+        url: SITE_URL,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+    ],
+  }),
+};
+
 export default function Home({ recipes, thcRecipes, latestRecipe }) {
   return (
     <ContentWrapper showCallout quoteTag="any">
       <Head>
-        <title>Cocktail Underground</title>
-        <meta
-          name="description"
-          content="Craft cocktail recipes tested and filmed at home: classic drinks, THC cocktails, honest product reviews, and home bar tips from Cocktail Underground."
-        />
+        <title>{PAGE_TITLE}</title>
+        <meta name="description" content={PAGE_DESCRIPTION} />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={SITE_URL} />
+        <meta property="og:title" content={PAGE_TITLE} />
+        <meta property="og:type" content="website" />
+        <meta property="og:description" content={PAGE_DESCRIPTION} />
+        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:image" content={heroShareImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:site_name" content="Cocktail Underground" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={SITE_JSON_LD} key="site-jsonld" />
       </Head>
 
       <HomePage recipes={recipes} thcRecipes={thcRecipes} latestRecipe={latestRecipe} />
