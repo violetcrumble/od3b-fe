@@ -15,6 +15,7 @@ import cloudinaryOptimize from '../../../utils/cloudinaryOptimize';
 import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/Review.module.scss';
 import Breadcrumb from '../../Breadcrumb/Breadcrumb';
+import authorSchema from '../../../utils/authorSchema';
 
 // One template for every review. `section` (from utils/reviewSections) sets
 // the canonical URL, the breadcrumb trail and which sidebar to show.
@@ -53,10 +54,7 @@ export default function ReviewPage({ review, section, affiliates = [] }) {
         bestRating: 5,
         worstRating: 1,
       },
-      author: {
-        '@type': 'Person',
-        name: authorName,
-      },
+      author: authorSchema(authorName),
       datePublished: review.reviewDate,
       // Hand-set in Strapi for genuine revisions. Strapi's updatedAt bumps on any save,
       // so it would overstate freshness here the same way it did on blog posts.

@@ -87,6 +87,10 @@
     color: colors.$gray;
     font-size: 12px;
     text-align: center;
+
+    a {
+      color: inherit;
+    }
   }
 
   @media (min-width: grids.$breakpoint-md) {

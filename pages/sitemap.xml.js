@@ -32,6 +32,8 @@ const STATIC_PATHS = [
   'cocktail-recipes/category/cachaça',
   'cocktail-recipes/category/thc',
   'blog',
+  'about',
+  'disclosure',
   'thc-drinks',
   'thc-drinks/recipes',
   'thc-drinks/reviews',
@@ -46,6 +48,7 @@ const STATIC_PATHS = [
   'home-bar-supplies/filming-equipment',
   'friends',
   'newsletter',
+  'privacy',
 ];
 
 function urlEntry(loc, lastmod) {

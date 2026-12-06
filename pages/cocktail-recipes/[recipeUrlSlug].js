@@ -17,6 +17,7 @@ import { linkifyAffiliateIngredients, selectRecipeAffiliates } from '../../utils
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../utils/partnerCategory';
 import getArticle from '../../utils/getArticle';
 import { getRecipeSteps, stripMarkdown } from '../../utils/recipeSteps';
+import { BONNIE } from '../../utils/authorSchema';
 import cloudinaryOptimize, { cloudinarySocialImage, cloudinarySchemaCrop43 } from '../../utils/cloudinaryOptimize';
 import getRelatedRecipes from '../../utils/getRelatedRecipes';
 import NewsletterSignup from '../../components/NewsletterSignup/NewsletterSignup';
@@ -93,11 +94,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
             ),
           }
         : undefined,
-      author: {
-        '@type': 'Person',
-        name: 'Bonnie Mellott',
-        url: SITE_URL,
-      },
+      author: BONNIE,
       ...(recipe.ratingCount > 0 && {
         aggregateRating: {
           '@type': 'AggregateRating',

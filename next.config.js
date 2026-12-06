@@ -45,6 +45,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // There's no separate contact page; the email lives on About.
+      { source: '/contact', destination: '/about#contact', permanent: true },
       {
         source: '/:path*',
         has: [

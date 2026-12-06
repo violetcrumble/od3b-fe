@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import styles from './AboutSection.module.scss';
 
 export default function AboutSection() {
@@ -21,6 +22,9 @@ export default function AboutSection() {
             camera rolling the whole time
           </a>
           . Everything here is something I&apos;ve actually made and tried myself.
+        </p>
+        <p className={styles['more-link']}>
+          <Link href="/about">More about me</Link>
         </p>
       </div>
     </div>

@@ -60,6 +60,9 @@ export default function Footer() {
             <li>
               <Link href="/friends">Our Friends</Link>
             </li>
+            <li>
+              <Link href="/about">About</Link>
+            </li>
           </ul>
         </nav>
 
@@ -133,7 +136,8 @@ export default function Footer() {
         <p>Copyright &copy; {currentTime.getFullYear()} Cocktail Underground</p>
       </div>
       <p className={styles['footer-disclosure']}>
-        As an Amazon Associate, Cocktail Underground earns from qualifying purchases.
+        As an Amazon Associate, Cocktail Underground earns from qualifying purchases.{' '}
+        <Link href="/privacy">Privacy</Link> &middot; <Link href="/disclosure">Affiliate Disclosure</Link>
       </p>
     </footer>
   );
