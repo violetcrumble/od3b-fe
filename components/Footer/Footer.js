@@ -42,6 +42,19 @@ export default function Footer() {
               <Link href="/home-bar-supplies">Shop</Link>
             </li>
             <li>
+              {/* The storefront address carries no tag, so it's marked sponsored by hand.
+                  That's also what gets its clicks counted as affiliate clicks. */}
+              <a
+                href="https://www.amazon.com/shop/onedrinkthree"
+                target="_blank"
+                rel="sponsored noopener"
+                data-affiliate-placement="footer"
+                data-affiliate-campaign="amazon-storefront"
+              >
+                Amazon Storefront
+              </a>
+            </li>
+            <li>
               <Link href="/glossary/functional-beverages">Functional Beverage Glossary</Link>
             </li>
             <li>
