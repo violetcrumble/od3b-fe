@@ -11,6 +11,59 @@
     object-position: center;
   }
 
+  &.christmas {
+    .heroImg {
+      object-position: center top;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        rgba(0, 0, 0, 0.6) 0%,
+        rgba(0, 0, 0, 0.15) 32%,
+        rgba(0, 0, 0, 0) 50%,
+        rgba(0, 0, 0, 0.2) 72%,
+        rgba(0, 0, 0, 0.6) 100%
+      );
+    }
+
+    .heroContent {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 64px;
+
+      h1 {
+        font-size: 32px;
+        padding: 0;
+        margin: calc(55vw - 113px) auto 0;
+
+        // Under 360px the heading wraps to three lines, so start it one line higher.
+        @media (max-width: 359px) {
+          margin-top: calc(55vw - 153px);
+        }
+      }
+    }
+
+    @media (min-width: grids.$breakpoint-sm) and (max-width: calc(grids.$breakpoint-md - 1px)) {
+      height: 640px;
+
+      .heroImg {
+        object-position: center 45%;
+      }
+
+      .heroContent h1 {
+        font-size: 40px;
+        margin-top: 40px;
+        text-wrap: balance;
+      }
+    }
+  }
+
   &.halloween {
     .heroImg {
       object-position: center 40%;
@@ -91,6 +144,33 @@
 @media (min-width: grids.$breakpoint-md) {
   .hero {
     height: 60vh;
+    &.christmas {
+      .heroImg {
+        object-position: center 45%;
+      }
+
+      &::after {
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0) 66%);
+      }
+
+      // Same full-height column as phones, but centered top to bottom.
+      .heroContent {
+        top: 0;
+        bottom: 0;
+        left: max(3vw, calc(37% - 310px));
+        right: auto;
+        width: min(620px, 94vw);
+        max-width: none;
+        margin: 0;
+        padding-bottom: 0;
+        justify-content: center;
+
+        h1 {
+          font-size: 56px;
+          margin: 0 auto 28px;
+        }
+      }
+    }
 
     &.halloween {
       height: 65vh;
