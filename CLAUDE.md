@@ -120,5 +120,5 @@ A blog body is split into chunks before it reaches react-markdown (`pages/blog/[
 
 - Bonnie creates branches, commits, pushes and deploys. Make the change, leave it uncommitted, and let her review locally.
 - Site copy: no em dashes, never the word "smooth", use contractions.
-- Code comments here explain why, in plain language. Keep that up when a change has a non-obvious reason.
+- Write new code without comments. The code should read clearly without them; explain anything non-obvious in the chat reply instead. Leave existing comments alone unless asked.
 - Notes, drafts and scripts go in the parent `drafts/` folder, not this repo.
