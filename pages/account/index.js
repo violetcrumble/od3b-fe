@@ -11,7 +11,7 @@ import { strapiQueryCached } from '../../utils/strapiQuery';
 import matchRecipesToBar from '../../utils/matchRecipesToBar';
 import { recipesWithBarNeeds } from '../../utils/recipeBarNeeds';
 import groupBarItems from '../../utils/barItems';
-import { accountsEnabled, loadRatedRecipes, openSignIn, useAccount } from '../../utils/accountStore';
+import { accountsEnabled, loadRatedRecipes, openSignIn, reloadFavorites, useAccount } from '../../utils/accountStore';
 import styles from '../../styles/pages/AccountHome.module.scss';
 
 // How many recipe cards each section previews before linking to its full page.
@@ -47,7 +47,7 @@ export async function getStaticProps() {
 
 // favorites is null while it's still loading. The band is there either way, so
 // the page doesn't jump when the list arrives.
-function FavoritesBand({ favorites, recipes }) {
+function FavoritesBand({ favorites, favoritesError, recipes }) {
   const bySlug = new Map(recipes.map((recipe) => [recipe.recipeUrlSlug, recipe]));
   // Saved order, newest first. A recipe that's since been unpublished just drops out.
   const saved = favorites ? favorites.map((slug) => bySlug.get(slug)).filter(Boolean) : [];
@@ -55,6 +55,20 @@ function FavoritesBand({ favorites, recipes }) {
   let content;
   if (!favorites) {
     content = <p role="status">Loading your favorites...</p>;
+  } else if (favoritesError) {
+    // Not "Nothing saved yet": their favorites are fine, the list just didn't arrive.
+    content = (
+      <>
+        <p role="alert">
+          We couldn&apos;t load your favorites. They&apos;re still saved. Check your connection and try again.
+        </p>
+        <p className={styles['band-last']}>
+          <button type="button" onClick={reloadFavorites}>
+            Try again
+          </button>
+        </p>
+      </>
+    );
   } else if (saved.length === 0) {
     content = (
       <p className={styles['band-last']}>
@@ -166,7 +180,7 @@ function TopRatedBand({ ratedRecipes, favorites, recipes }) {
 }
 
 export default function AccountHome({ recipes, barGroups }) {
-  const { status, firstName, favorites, bar, ratedRecipes } = useAccount();
+  const { status, firstName, favorites, favoritesError, bar, ratedRecipes } = useAccount();
   const signedIn = status === 'signedIn';
   useEffect(() => {
     if (signedIn) loadRatedRecipes();
@@ -202,10 +216,10 @@ export default function AccountHome({ recipes, barGroups }) {
       {/* The bands sit outside the page column so they run edge to edge. */}
       {signedIn && (
         <>
-          <FavoritesBand favorites={favorites} recipes={recipes} />
+          <FavoritesBand favorites={favorites} favoritesError={favoritesError} recipes={recipes} />
           {/* No checklist means Strapi couldn't be read at build time: leave My Bar out. */}
           {barGroups.length > 0 && <BarSection bar={bar} barGroups={barGroups} recipes={recipes} />}
-          {favorites && ratedRecipes && (
+          {favorites && !favoritesError && ratedRecipes && (
             <TopRatedBand ratedRecipes={ratedRecipes} favorites={favorites} recipes={recipes} />
           )}
         </>

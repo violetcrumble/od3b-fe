@@ -1,5 +1,6 @@
 import Head from 'next/head';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   GET_ALL_RECIPE_SLUGS,
   GET_ALL_RECIPE_SUMMARIES,
@@ -29,6 +30,7 @@ import styles from '../../styles/pages/Recipe.module.scss';
 import printIcon from '../../public/icons/printer.svg';
 import ShareMenu from '../../components/ShareMenu/ShareMenu';
 import FavoriteButton from '../../components/FavoriteButton/FavoriteButton';
+import { accountsEnabled } from '../../utils/accountStore';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 
 // Multiple recipes often share one video at different timestamps (?t=137 or ?t=183s).
@@ -181,6 +183,15 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
                   : recipe.ingredients}
               </Markdown>
             </div>
+
+            {/* Most visitors land here from search and never open the menu, so
+                this is how they find My Bar. It works without an account. Left
+                off THC recipes, which My Bar never matches. */}
+            {accountsEnabled && !isThcRecipe && (
+              <p className={styles['my-bar-prompt']}>
+                Got a few bottles at home? <Link href="/account/my-bar">See what else you can make with My Bar</Link>.
+              </p>
+            )}
 
             {/* Crescent Canna's buy one get one: only on recipes that use Ellora or Crescent 9, only while it runs */}
             {/ellora|crescent ?9/i.test(recipe.ingredients) && <CrescentSaleBox slug={recipe.recipeUrlSlug} />}

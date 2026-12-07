@@ -26,6 +26,9 @@ export const accountsEnabled = Boolean(
 // out have been moved onto the account (see claimStoredRatings).
 // favorites: null until loaded for the signed-in person, then an array of
 // recipe slugs, newest first.
+// favoritesError: true when the saved list couldn't be loaded. `favorites` is
+// then an empty list so the hearts still work, and the account pages say the
+// list didn't load instead of "Nothing saved yet".
 // bar: null until loaded, then an object with a key for each ticked item.
 // Keys are Bar Item keys from Strapi. (The value is the bottle_name column,
 // which the page doesn't ask for yet, so it's '' for now.) Signed out it's the
@@ -44,6 +47,7 @@ const SERVER_STATE = Object.freeze({
   claimingRatings: false,
   signInOpen: false,
   favorites: null,
+  favoritesError: false,
   bar: null,
   barError: false,
   ratings: NO_RATINGS,
@@ -106,6 +110,7 @@ function loadClient() {
             firstName: firstNameOf(session?.user),
             claimingRatings: Boolean(user),
             favorites: null,
+            favoritesError: false,
             // Signed in, the account's bar loads below. Signed out, it's this browser's.
             bar: user ? null : deviceBar(),
             barError: false,
@@ -182,10 +187,22 @@ async function loadFavorites(client, userId) {
     .order('created_at', { ascending: false });
   // Signed out, or someone else signed in, while this was loading.
   if (state.user?.id !== userId) return;
-  setState({ favorites: error ? [] : data.map((row) => row.recipe_slug) });
+  setState({ favorites: error ? [] : data.map((row) => row.recipe_slug), favoritesError: Boolean(error) });
 
   const pending = takePendingFavorite();
   if (pending && !state.favorites.includes(pending)) setFavorite(pending, true);
+}
+
+// The "Try again" button the account pages show when the list didn't load.
+export async function reloadFavorites() {
+  if (state.status !== 'signedIn') return;
+  const userId = state.user.id;
+  setState({ favorites: null, favoritesError: false });
+  try {
+    await loadFavorites(await loadClient(), userId);
+  } catch {
+    if (state.user?.id === userId) setState({ favorites: [], favoritesError: true });
+  }
 }
 
 // Updates the heart straight away, then saves. If the save fails the heart
