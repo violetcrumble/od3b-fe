@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
 import RecipeListingCard from '../../components/Cards/RecipeListingCard/RecipeListingCard';
 import CategoryNavPills from '../../components/CategoryNavPills/CategoryNavPills';
 import { GET_ALL_RECIPE_SUMMARIES } from '../../graphql/queries.js';
@@ -61,13 +60,7 @@ export default function Recipes({ recipes }) {
 
         <div className="listings-3-col">
           {visibleRecipes.map((recipe, index) => (
-            <Link
-              className="listing-card"
-              key={recipe.recipeUrlSlug}
-              href={`/cocktail-recipes/${recipe.recipeUrlSlug}`}
-            >
-              <RecipeListingCard recipe={recipe} priority={index === 0} />
-            </Link>
+            <RecipeListingCard key={recipe.recipeUrlSlug} recipe={recipe} priority={index === 0} />
           ))}
         </div>
       </div>

@@ -22,6 +22,45 @@ query {
 }
 `;
 
+// For My Bar and the account home: the summary fields plus the ingredient
+// lines, which utils/recipeBarNeeds.js reads at build time. Kept apart from the
+// summaries query so listing pages don't carry ingredient text they don't use.
+const GET_ALL_RECIPE_BAR_SUMMARIES = `
+query {
+  recipes(pagination: { limit: 1000 }) {
+    title
+    recipeUrlSlug
+    cocktailIngredients
+    spirits {
+      spirit
+    }
+    PhotoMain {
+      url
+      caption
+    }
+  }
+}
+`;
+
+// The My Bar checklist: every bottle and ingredient someone can tick, with the
+// words recipes use for it (read at build time by utils/recipeBarNeeds.js).
+const GET_ALL_BAR_ITEMS = `
+query {
+  barItems(pagination: { limit: 1000 }, sort: ["sortOrder:asc"]) {
+    name
+    key
+    sortOrder
+    matchWords
+    excludeWords
+    barGroup {
+      name
+      handle
+      sortOrder
+    }
+  }
+}
+`;
+
 const GET_ALL_THC_RECIPES = `
 query {
   recipes(filters: { spirits: { spirit: { contains: "thc" } } }, pagination: { limit: 1000 }) {
@@ -470,6 +509,8 @@ const GET_GLOSSARY_PAGE = `
 export {
   GET_ALL_RECIPE_SLUGS,
   GET_ALL_RECIPE_SUMMARIES,
+  GET_ALL_RECIPE_BAR_SUMMARIES,
+  GET_ALL_BAR_ITEMS,
   GET_ALL_THC_RECIPES,
   GET_LATEST_RECIPES,
   GET_INDIVIDUAL_RECIPE,

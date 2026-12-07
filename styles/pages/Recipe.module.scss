@@ -93,6 +93,14 @@
     }
   }
 
+  .my-bar-prompt {
+    margin: 16px 0 0;
+    padding: 10px 14px;
+    border-left: 4px solid colors.$brand-teal;
+    background-color: colors.$brand-teal-100;
+    font-size: 0.95rem;
+  }
+
   .disclaimer {
     margin-top: 24px;
     color: colors.$gray-darker;
@@ -136,6 +144,7 @@
     .recipe-page-col-2,
     .related-recipes,
     .disclaimer,
+    .my-bar-prompt,
     :global(.recipe-intro) {
       display: none;
     }

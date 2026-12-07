@@ -16,7 +16,10 @@
   overflow: hidden;
   clear: both;
   max-height: 0;
-  transition: max-height 0.2s ease-out;
+  visibility: hidden;
+  transition:
+    max-height 0.2s ease-out,
+    visibility 0s 0.2s;
 }
 
 .top-level-menu-item a {
@@ -27,6 +30,59 @@
   color: colors.$white;
   &:hover {
     color: colors.$brand-purple;
+  }
+}
+
+// Sign in, Account and Sign out are buttons, not links. This strips the site's
+// default teal button and makes them match the nav links above.
+.top-level-menu-item .menu-button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  // A button doesn't pick up the page's font or line height by itself, which
+  // left these a few pixels shorter, and so higher, than the links beside them.
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  color: colors.$white;
+  background: none;
+  border-radius: 0;
+  &:hover {
+    background: none;
+    color: colors.$brand-purple;
+  }
+}
+
+// A long first name is cut off with an ellipsis so it can't crowd the nav.
+.account-name {
+  display: inline-block;
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+// The hamburger menu only. It's kept short enough to fit a phone screen: with
+// every spirit category listed it ran past the menu's max-height and the
+// account rows at the bottom were cut off.
+@media (max-width: (grids.$breakpoint-nav - 1px)) {
+  .menu {
+    display: flex;
+    flex-direction: column;
+  }
+  // Site sections are one link each here; only the account rows open up. The
+  // recipes page has the spirit categories as pills at the top, and the THC
+  // Drinks page links to each of its sections, so nothing becomes unreachable.
+  .cocktail-recipes-top-menu .sub-menu,
+  .thc-drinks-top-menu .sub-menu {
+    display: none;
+  }
+  // The account rows go first so Sign in is the first thing in the open menu,
+  // with a rule setting them apart from the site links below.
+  .account-top-menu {
+    order: -1;
+    border-bottom: 1px solid colors.$brand-purple-700;
   }
 }
 
@@ -44,7 +100,10 @@
 .menu-icon {
   cursor: pointer;
   float: right;
-  padding: 28px 20px;
+  // 27 + the 3px icon bar + 28 = 58px, the header's height inside its 2px
+  // border. One pixel taller and the nav's black background covers half of
+  // that border.
+  padding: 27px 20px 28px;
   position: relative;
   user-select: none;
 }
@@ -77,12 +136,31 @@
   top: -8px;
 }
 
+// Hidden from view but not display: none, which would also take it away from
+// the keyboard and leave no way to open the menu without a mouse or a tap.
 .menu-btn {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+// The checkbox itself can't be seen, so its focus ring is drawn on the icon.
+.menu-btn:focus-visible ~ .menu-icon {
+  outline: 2px solid colors.$brand-purple-300;
+  outline-offset: -8px;
 }
 
 .menu-btn:checked ~ .menu {
   max-height: 950px;
+  visibility: visible;
+  transition:
+    max-height 0.2s ease-out,
+    visibility 0s;
 }
 
 .menu-btn:checked ~ .menu-icon .navicon {
@@ -118,14 +196,18 @@
   .top-level-menu-item {
     float: left;
   }
-  .top-level-menu-item a {
+  .top-level-menu-item a,
+  .top-level-menu-item .menu-button {
     padding: 12px 8px;
   }
   .menu {
     clear: none;
     float: right;
     max-height: none;
+    visibility: visible;
   }
+  // No hamburger at this width, so the checkbox shouldn't take focus either.
+  .menu-btn,
   .menu-icon {
     display: none;
   }
@@ -138,7 +220,8 @@
     display: none;
   }
   .cocktail-recipes-top-menu,
-  .thc-drinks-top-menu {
+  .thc-drinks-top-menu,
+  .account-top-menu {
     &:hover,
     &:focus-within {
       .sub-menu {
@@ -146,13 +229,50 @@
       }
     }
   }
+  // The account item (Sign in, or the greeting) is an outlined pill so it reads
+  // as separate from the site links. Padding, border and margin add up to the
+  // same height as a link, which keeps the text on the links' baseline.
+  .account-top-menu > .menu-button,
+  .account-top-menu > .account-link {
+    width: auto;
+    margin: 5px 0 5px 8px;
+    padding: 6px 14px;
+    border: 1px solid colors.$brand-purple-300;
+    border-radius: 999px;
+    &:hover {
+      border-color: colors.$brand-purple;
+    }
+  }
+  // Account is the last item, so its menu lines up with the right edge of the
+  // header (the nearest positioned ancestor is .header-inner) instead of
+  // hanging off the side of the page.
+  .account-top-menu .sub-menu {
+    right: 0;
+    margin-left: 0;
+  }
   .chevron {
     display: inline;
   }
 }
 
 @media (min-width: grids.$breakpoint-nav-full) {
-  .top-level-menu-item a {
+  .top-level-menu-item a,
+  .top-level-menu-item .menu-button {
     padding: 12px;
+  }
+  .account-top-menu > .menu-button,
+  .account-top-menu > .account-link {
+    padding: 6px 14px;
+    margin-left: 12px;
+  }
+}
+
+@media (min-width: grids.$breakpoint-nav) and (max-width: (grids.$breakpoint-nav-full - 1px)) {
+  .six-items .top-level-menu-item > a {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .my-bar-signed-in {
+    display: none;
   }
 }

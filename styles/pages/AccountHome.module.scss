@@ -1,0 +1,66 @@
+@use '../colors';
+
+// Laid out like the Articles and Shop pages: the title on the page background,
+// then dark bands (components/Shop/Band) alternating with plain sections.
+
+.hero {
+  margin-bottom: 8px;
+}
+
+// A plain section between bands (My Bar). Same spacing as "Browse by Topic" on
+// the Articles page.
+.section {
+  margin: 40px 0 44px;
+
+  h2 {
+    margin: 0 0 16px 0;
+  }
+
+  h3 {
+    margin: 24px 0 12px;
+  }
+}
+
+// A link to another page on the site, as the site's regular teal button. Same
+// look as "See all supplies" on the Shop page.
+.see-all {
+  text-align: center;
+  margin: 8px 0 0;
+
+  a:link,
+  a:visited {
+    display: inline-block;
+    background-color: colors.$brand-teal;
+    color: colors.$white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+
+  a:hover,
+  a:active {
+    background-color: colors.$brand-teal-700;
+  }
+
+  a:focus-visible {
+    outline: 2px solid colors.$brand-teal;
+    outline-offset: 2px;
+  }
+}
+
+// Inside a band. The band gives paragraphs a bottom margin and each card one
+// too (from the listing grid); the last thing in a band drops its own so the
+// band's padding is the same above and below. The class is doubled so this
+// beats the band's own "p" rule whichever stylesheet loads first.
+.band-last.band-last {
+  margin-bottom: 0;
+}
+
+.band-last-cards {
+  margin-bottom: -28px;
+}
+
+// The "see all" link in a band keeps the band's link color and just gets bolder.
+.band-more {
+  font-weight: bold;
+}

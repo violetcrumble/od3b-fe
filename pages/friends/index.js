@@ -103,8 +103,8 @@ export default function Friends() {
           <a href="https://www.instagram.com/cocktail_underground/" target="_blank" rel="noopener noreferrer">
             Instagram
           </a>
-          , or email me at <a href="mailto:bonnie@cocktailunderground.com">bonnie@cocktailunderground.com</a> and
-          let&apos;s talk.
+          , or email me at <a href="mailto:bonnie@cocktailunderground.com">bonnie@cocktailunderground.com</a>
+          {" and let's talk."}
         </p>
       </div>
     </ContentWrapper>

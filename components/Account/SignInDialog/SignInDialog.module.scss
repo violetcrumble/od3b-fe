@@ -1,0 +1,135 @@
+@use '../../../styles/colors';
+
+.dialog {
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 420px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  color: colors.$brand-teal-900;
+  background-color: colors.$white;
+  overflow: hidden;
+
+  &::backdrop {
+    background-color: rgba(colors.$black, 0.6);
+  }
+}
+
+// Padding sits on this inner box, not the dialog, so a click in the padding
+// isn't mistaken for a click on the backdrop.
+.content {
+  position: relative;
+  box-sizing: border-box;
+  max-height: calc(100vh - 38px);
+  max-height: calc(100dvh - 38px);
+  padding: 24px;
+  overflow-y: auto;
+
+  h2 {
+    margin: 0 32px 12px 0;
+  }
+
+  p {
+    margin: 0 0 16px;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: colors.$gray-darker;
+  background: none;
+
+  &:hover {
+    background: none;
+    color: colors.$black;
+  }
+}
+
+.google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  color: colors.$gray-darker;
+  background-color: colors.$white;
+  border: 1px solid colors.$gray;
+
+  &:hover {
+    background-color: colors.$gray-lighter;
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: colors.$gray-darker;
+  font-size: 0.875rem;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid colors.$gray-lighter;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  > label:first-child {
+    font-weight: bold;
+    font-size: 0.875rem;
+  }
+
+  input[type='email'] {
+    padding: 10px;
+    border: 1px solid colors.$brand-teal-300;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.875rem;
+  cursor: pointer;
+
+  input {
+    margin-top: 3px;
+  }
+}
+
+.dialog button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.sent {
+  line-height: 1.6;
+}
+
+.error {
+  margin-top: 16px;
+  color: colors.$brand-orange-900;
+}
+
+.content .fine-print {
+  margin: 16px 0 0;
+  font-size: 0.8125rem;
+  color: colors.$gray-darker;
+}

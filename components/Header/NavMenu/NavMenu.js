@@ -1,20 +1,26 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { accountsEnabled, openSignIn, signOut, useAccount } from '../../../utils/accountStore';
 import styles from './NavMenu.module.scss';
 
 export default function NavMenu() {
   const { asPath } = useRouter();
+  const { status, firstName } = useAccount();
+  // 'loading' means a saved session was found and is being checked, so show
+  // the account menu straight away instead of flashing "Sign in" first.
+  const showAccount = status === 'signedIn' || status === 'loading';
+  const showMyBarLink = accountsEnabled;
   const currentPath = asPath.split(/[?#]/)[0];
   const activeClass = (href) =>
     currentPath === href || currentPath.startsWith(`${href}/`) ? styles.active : undefined;
 
   return (
     <nav className={styles['nav-menu']}>
-      <input className={styles['menu-btn']} type="checkbox" id="menu-btn" />
-      <label className={styles['menu-icon']} htmlFor="menu-btn" aria-label="Toggle navigation menu">
+      <input className={styles['menu-btn']} type="checkbox" id="menu-btn" aria-label="Navigation menu" />
+      <label className={styles['menu-icon']} htmlFor="menu-btn" aria-hidden="true">
         <span className={styles.navicon}></span>
       </label>
-      <ul className={styles.menu}>
+      <ul className={`${styles.menu} ${showMyBarLink && !showAccount ? styles['six-items'] : ''}`}>
         <li className={`${styles['top-level-menu-item']} ${styles['cocktail-recipes-top-menu']}`}>
           <Link href="/cocktail-recipes" className={activeClass('/cocktail-recipes')}>
             Cocktail Recipes
@@ -90,6 +96,50 @@ export default function NavMenu() {
             Shop
           </Link>
         </li>
+        {showMyBarLink && (
+          <li className={`${styles['top-level-menu-item']} ${showAccount ? styles['my-bar-signed-in'] : ''}`}>
+            <Link href="/account/my-bar" className={activeClass('/account/my-bar')}>
+              My Bar
+            </Link>
+          </li>
+        )}
+        {accountsEnabled && (
+          <li className={`${styles['top-level-menu-item']} ${styles['account-top-menu']}`}>
+            {showAccount ? (
+              <>
+                <Link href="/account" className={styles['account-link']}>
+                  {firstName ? (
+                    <>
+                      Hi <span className={styles['account-name']}>{firstName}</span>
+                    </>
+                  ) : (
+                    'Account'
+                  )}
+                  <span className={styles.chevron} aria-hidden="true">
+                    ▾
+                  </span>
+                </Link>
+                <ul className={styles['sub-menu']}>
+                  <li>
+                    <Link href="/account/favorites">My Favorites</Link>
+                  </li>
+                  <li>
+                    <Link href="/account/my-bar">My Bar</Link>
+                  </li>
+                  <li>
+                    <button type="button" className={styles['menu-button']} onClick={signOut}>
+                      Sign out
+                    </button>
+                  </li>
+                </ul>
+              </>
+            ) : (
+              <button type="button" className={styles['menu-button']} onClick={() => openSignIn({ trigger: 'nav' })}>
+                Sign in
+              </button>
+            )}
+          </li>
+        )}
       </ul>
     </nav>
   );
