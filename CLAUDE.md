@@ -1,13 +1,13 @@
 # od3b-fe, the Cocktail Underground frontend
 
-The site at www.cocktailunderground.com. Business context, accounts, the CMS and how Bonnie works are in the parent `Documents/cocktail-underground/CLAUDE.md`; this file covers only the code in this repo.
+The site at www.cocktailunderground.com. This file covers only the code in this repo.
 
 ## Stack
 
 - Next.js 16, Pages Router, plain JavaScript (no TypeScript), React via Next.
 - Sass: CSS modules beside each component, shared partials in `styles/`.
 - Content comes from Strapi 5 over GraphQL. Markdown bodies render with react-markdown, remark-gfm and rehype-slug.
-- Supabase for visitor accounts (branch `login-mvp`, not on main yet as of 2026-12-02).
+- Supabase for visitor accounts.
 - Deployed on Vercel. No test suite.
 
 ## Commands
@@ -118,7 +118,5 @@ A blog body is split into chunks before it reaches react-markdown (`pages/blog/[
 
 ## Working in this repo
 
-- Bonnie creates branches, commits, pushes and deploys. Make the change, leave it uncommitted, and let her review locally.
-- Site copy: no em dashes, never the word "smooth", use contractions.
 - Write new code without comments. The code should read clearly without them; explain anything non-obvious in the chat reply instead. Leave existing comments alone unless asked.
-- Notes, drafts and scripts go in the parent `drafts/` folder, not this repo.
+- Notes, drafts and one-off scripts don't belong in this repo.

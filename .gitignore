@@ -8,3 +8,4 @@ node_modules
 .env*
 scripts/check-amazon-products.py
 blood-bags-2-script.md
+CLAUDE.local.md
