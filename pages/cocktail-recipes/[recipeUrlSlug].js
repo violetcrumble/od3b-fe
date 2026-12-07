@@ -184,9 +184,6 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
               </Markdown>
             </div>
 
-            {/* Most visitors land here from search and never open the menu, so
-                this is how they find My Bar. It works without an account. Left
-                off THC recipes, which My Bar never matches. */}
             {accountsEnabled && !isThcRecipe && (
               <p className={styles['my-bar-prompt']}>
                 Got a few bottles at home? <Link href="/account/my-bar">See what else you can make with My Bar</Link>.

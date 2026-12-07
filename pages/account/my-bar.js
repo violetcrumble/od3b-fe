@@ -15,9 +15,8 @@ import { SPIRITS_GROUP } from '../../data/barIngredientRules';
 import { accountsEnabled, openSignIn, setBarItem, useAccount } from '../../utils/accountStore';
 import styles from '../../styles/pages/MyBar.module.scss';
 
-// Prebuilt with the checklist and every recipe's title, slug, photo and the
-// bottles it needs. What this person owns comes from Supabase in the browser,
-// or from this browser's own storage until they sign in (utils/accountStore).
+const FEEDBACK_MAILTO = `mailto:bonnie@cocktailunderground.com?subject=${encodeURIComponent('My Bar feedback')}`;
+
 export async function getStaticProps() {
   const [{ recipes }, barItems] = await Promise.all([
     strapiQueryCached(GET_ALL_RECIPE_BAR_SUMMARIES),
@@ -73,15 +72,8 @@ function Checklist({ groups, bar, unlocks }) {
   ));
 }
 
-// Only mounted once the bar has loaded, so the starting view can depend on it:
-// an empty bar opens on the spirits to tick ('setup'), anything else opens on
-// the summary. The view is kept in state, not worked out from the bar on each
-// render, or ticking a first spirit would flip the page to the summary.
-// 'edit' is the full checklist.
 function BarBody({ bar, barError, barGroups, recipes }) {
   const allItems = barGroups.flatMap((group) => group.items);
-  // Only bottles still on the checklist count. One that's been taken out of
-  // Strapi since it was ticked would otherwise be counted with no pill to show.
   const ownedKeys = allItems.filter((item) => bar[item.key] !== undefined).map((item) => item.key);
   const [view, setView] = useState(() => (ownedKeys.length === 0 ? 'setup' : 'summary'));
   const matches = matchRecipesToBar(ownedKeys, recipes);
@@ -195,6 +187,12 @@ function BarBody({ bar, barError, barGroups, recipes }) {
           </div>
         </>
       )}
+
+      <p className={styles.feedback}>
+        Something look off? If My Bar shows a recipe you can&apos;t make, or leaves out one you can,{' '}
+        <a href={FEEDBACK_MAILTO}>tell me</a>
+        {" and I'll fix it."}
+      </p>
     </>
   );
 }

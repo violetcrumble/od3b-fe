@@ -48,28 +48,28 @@ export default function Privacy() {
         </p>
         <ul>
           <li>
-            <strong>What&apos;s stored:</strong> your email address, the recipes you save, the recipes you rate, and the
+            <strong>What&apos;s stored: </strong>your email address, the recipes you save, the recipes you rate, and the
             items you tick in My Bar. If you sign in with Google, Google also passes along the name and profile picture
             on your Google account. We use your first name to say hi in the menu, and only you see it. We don&apos;t
             show or use the picture.
           </li>
           <li>
-            <strong>What it&apos;s used for:</strong> signing you in and showing your saved things back to you.
+            <strong>What it&apos;s used for: </strong>signing you in and showing your saved things back to you.
             That&apos;s all. Creating an account doesn&apos;t add you to the newsletter unless you tick that box.
           </li>
           <li>
-            <strong>No passwords:</strong> you sign in with a link sent to your email or with Google, so we never see or
+            <strong>No passwords: </strong>you sign in with a link sent to your email or with Google, so we never see or
             store a password.
           </li>
           <li>
-            <strong>Deleting it:</strong> use <em>Delete my account</em> at the bottom of{' '}
+            <strong>Deleting it: </strong>use <em>Delete my account</em> at the bottom of{' '}
             <Link href="/account/my-bar">My Bar</Link> or <Link href="/account/favorites">My Favorites</Link>. It
             removes your login and everything saved with it straight away. Star ratings you gave stay in each
             recipe&apos;s total, but they&apos;re no longer tied to you. You can also email us and we&apos;ll do it for
             you.
           </li>
           <li>
-            <strong>Age:</strong> accounts are for people 21 and older.
+            <strong>Age: </strong>accounts are for people 21 and older.
           </li>
         </ul>
 
@@ -82,11 +82,11 @@ export default function Privacy() {
         <h2 className="text-brand-teal">Visiting the site</h2>
         <ul>
           <li>
-            <strong>Analytics:</strong> we use Google Analytics to see which pages get read and which links get clicked.
+            <strong>Analytics: </strong>we use Google Analytics to see which pages get read and which links get clicked.
             It uses cookies and doesn&apos;t tell us who you are.
           </li>
           <li>
-            <strong>Recipe ratings:</strong> a star rating is added to that recipe&apos;s total without your name. To
+            <strong>Recipe ratings: </strong>a star rating is added to that recipe&apos;s total without your name. To
             stop repeat votes we keep a scrambled marker made from your internet address and the date. It changes every
             day and can&apos;t be turned back into your address. If you&apos;re signed out, your browser remembers which
             star you picked so the page can show it next time. If you&apos;re signed in, your rating is saved to your
@@ -94,16 +94,16 @@ export default function Privacy() {
             ratings move to your account when you sign in.
           </li>
           <li>
-            <strong>Your browser:</strong> if you close a banner, your browser remembers that so it doesn&apos;t keep
+            <strong>Your browser: </strong>if you close a banner, your browser remembers that so it doesn&apos;t keep
             coming back. If you sign in, your browser keeps you signed in until you sign out. Neither is used to track
             you.
           </li>
           <li>
-            <strong>Videos:</strong> recipe videos are YouTube embeds in YouTube&apos;s privacy-enhanced mode. YouTube
+            <strong>Videos: </strong>recipe videos are YouTube embeds in YouTube&apos;s privacy-enhanced mode. YouTube
             doesn&apos;t set its cookies until you press play.
           </li>
           <li>
-            <strong>Affiliate links:</strong> some links go to Amazon and to brands we work with. If you buy through
+            <strong>Affiliate links: </strong>some links go to Amazon and to brands we work with. If you buy through
             one, we may earn a commission, and that store may set its own cookies to track the sale. What you do on
             their sites is covered by their privacy policies. There&apos;s more on how that works on the{' '}
             <Link href="/disclosure">how this site makes money</Link> page.

@@ -39,7 +39,6 @@ export default function Favorites({ recipes }) {
   } else if (status !== 'signedIn' || !favorites) {
     body = <p role="status">Loading your favorites...</p>;
   } else if (favoritesError) {
-    // Not "Nothing saved yet": their favorites are fine, the list just didn't arrive.
     body = (
       <>
         <p role="alert">

@@ -56,7 +56,6 @@ function FavoritesBand({ favorites, favoritesError, recipes }) {
   if (!favorites) {
     content = <p role="status">Loading your favorites...</p>;
   } else if (favoritesError) {
-    // Not "Nothing saved yet": their favorites are fine, the list just didn't arrive.
     content = (
       <>
         <p role="alert">

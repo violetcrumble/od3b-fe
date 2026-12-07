@@ -193,7 +193,6 @@ async function loadFavorites(client, userId) {
   if (pending && !state.favorites.includes(pending)) setFavorite(pending, true);
 }
 
-// The "Try again" button the account pages show when the list didn't load.
 export async function reloadFavorites() {
   if (state.status !== 'signedIn') return;
   const userId = state.user.id;
