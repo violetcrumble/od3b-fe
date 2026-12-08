@@ -187,7 +187,13 @@ export default function CategoryRecipes({ categorySlug, recipes }) {
 
         <div className="listings-3-col">
           {visibleRecipes.map((recipe, index) => (
-            <RecipeListingCard key={recipe.recipeUrlSlug} recipe={recipe} priority={index === 0} />
+            <Link
+              className="listing-card"
+              key={recipe.recipeUrlSlug}
+              href={`/cocktail-recipes/${recipe.recipeUrlSlug}`}
+            >
+              <RecipeListingCard recipe={recipe} priority={index === 0} />
+            </Link>
           ))}
         </div>
       </div>
