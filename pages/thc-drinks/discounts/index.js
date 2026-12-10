@@ -73,7 +73,7 @@ export default function THCDiscounts({ partners: strapiPartners }) {
         <title>Cocktail Underground - THC Drinks - Discount Codes</title>
         <meta
           name="description"
-          content="Working discount codes for THC drinks and beverages, tested by us. Save on Grind, Crescent 9, Artet and more, with honest reviews to help you pick."
+          content="Working discount codes for THC drinks and beverages, tested by us, with honest reviews to help you pick. Updated as brands close ahead of the December 11, 2026 federal ban."
         />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/thc-drinks/discounts`} />
