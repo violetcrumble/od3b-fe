@@ -60,9 +60,12 @@ export default function NavMenu() {
         </li>
         <li className={`${styles['top-level-menu-item']} ${styles['thc-drinks-top-menu']}`}>
           <Link
-            href="/thc-drinks"
+            href="/alcohol-alternatives"
             className={
-              activeClass('/thc-drinks') || activeClass('/glossary/functional-beverages') || activeClass('/discounts')
+              activeClass('/alcohol-alternatives') ||
+              activeClass('/thc-drinks') ||
+              activeClass('/glossary/functional-beverages') ||
+              activeClass('/discounts')
             }
           >
             Alcohol Alternatives
