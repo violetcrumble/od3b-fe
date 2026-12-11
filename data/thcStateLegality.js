@@ -146,12 +146,12 @@ const THC_STATE_LEGALITY = [
   {
     code: 'FL',
     name: 'Florida',
-    status: 'legal',
-    summary: 'Legal at retail. Tried to regulate, has not managed it yet.',
+    status: 'restricted',
+    summary: 'The state began treating hemp THC drinks as adulterated on December 11, 2026, with stop-sale orders.',
     details:
-      'Hemp drinks under 0.3% delta-9 THC are sold to adults 21+ under the state hemp program. Lawmakers have tried repeatedly to pass a beverage framework, and the 2026 session ended with every hemp beverage bill dead. That open shelf has an end date now. On December 4, 2026 the state Department of Agriculture and Consumer Services told food establishments that, unless something changes at the federal level, any hemp product the new federal definition turns into a controlled substance will be treated as adulterated under Florida law starting December 11, with stop-sale orders and possible fines. That’s nearly every THC drink sold here today.',
+      'Hemp drinks under 0.3% delta-9 THC are sold to adults 21+ under the state hemp program. Lawmakers have tried repeatedly to pass a beverage framework, and the 2026 session ended with every hemp beverage bill dead. That open shelf ended on December 11, 2026. On December 4, 2026 the state Department of Agriculture and Consumer Services told food establishments that, unless something changes at the federal level, any hemp product the new federal definition turns into a controlled substance will be treated as adulterated under Florida law starting December 11, with stop-sale orders and possible fines. That’s nearly every THC drink that was sold here.',
     shipping: 'Yes. Florida is one of the easiest states to order into, and most national brands ship here.',
-    lastReviewed: '2026-12-06',
+    lastReviewed: '2026-12-11',
     sources: [
       {
         label: 'Florida Department of Agriculture notice to food establishments, December 4, 2026',
@@ -286,14 +286,19 @@ const THC_STATE_LEGALITY = [
   {
     code: 'IA',
     name: 'Iowa',
-    status: 'legal',
-    summary: 'Legal at retail, but only truly low-dose drinks qualify.',
+    status: 'restricted',
+    summary:
+      'The state says its hemp registration doesn’t cover anything over the federal limit as of December 11, 2026.',
     details:
-      'Iowa’s 2024 consumable hemp law allows drinks up to 4mg THC per serving and 10mg per container, 21+. That keeps the lightest seltzers legal and pushes anything stronger off the shelf.',
+      'Iowa’s 2024 consumable hemp law allows drinks up to 4mg THC per serving and 10mg per container, 21+. That keeps the lightest seltzers legal and pushes anything stronger off the shelf. The federal cap of 0.4mg per container, in effect since December 11, 2026, is far below that. The state health department says “An Iowa consumable hemp registration does not authorize the sale of products prohibited under federal law,” and that federal law gives no sell-through period for what’s already on shelves.',
     shipping:
       "Only low-dose products. Iowa's 4mg per serving and 10mg per container caps apply to anything sold into the state, which rules out most standard 5mg and 10mg drinks.",
-    lastReviewed: '2026-08-03',
+    lastReviewed: '2026-12-11',
     sources: [
+      {
+        label: 'Iowa HHS FAQ on the federal hemp law changes',
+        url: 'https://hhs.iowa.gov/health-prevention/consumable-hemp/consumable-hemp-federal-hemp-law-changes-faqs',
+      },
       {
         label: 'CSG Midwest hemp products overview',
         url: 'https://csgmidwest.org/2026/06/04/farm-bill-loophole-has-led-to-a-booming-industry-for-hemp-derived-products-and-a-mix-of-state-laws-a-new-federal-framework-is-coming-soon/',
@@ -336,14 +341,19 @@ const THC_STATE_LEGALITY = [
   {
     code: 'LA',
     name: 'Louisiana',
-    status: 'legal',
-    summary: 'Legal at retail with a 5mg serving cap.',
+    status: 'restricted',
+    summary:
+      'The state health department is taking drinks over the federal limit off its registry as of December 11, 2026.',
     details:
       'Louisiana allows consumable hemp products at up to 5mg THC per serving, 21+, with testing and labeling enforced through the Office of Alcohol and Tobacco Control.',
     shipping:
       'Yes, but only drinks with 5mg or less per serving. Crescent Canna, for example, shipped its 5mg products into Louisiana but not its stronger cans, until it stopped selling its drinks ahead of the December 11 federal ban.',
-    lastReviewed: '2026-12-10',
+    lastReviewed: '2026-12-11',
     sources: [
+      {
+        label: 'KALB on the Louisiana Department of Health notice, December 10, 2026',
+        url: 'https://www.kalb.com/2026/12/10/louisiana-department-health-warns-new-federal-hemp-restrictions/',
+      },
       {
         label: 'CSG South hemp beverage overview',
         url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
@@ -458,13 +468,14 @@ const THC_STATE_LEGALITY = [
   {
     code: 'MO',
     name: 'Missouri',
-    status: 'legal',
-    summary: 'Drinks legal until December 11, 2026. Other hemp THC products end November 12.',
+    status: 'restricted',
+    summary:
+      'Hemp THC drinks ended at ordinary retail on December 11, 2026. Other hemp THC products ended November 12.',
     details:
       'Missouri drinks are legal right now. HB 2641 (signed April 2026) adopts the federal 0.4mg total THC cap, and because the Missouri law carves out beverages specifically, Missouri tracks the federal date for drinks rather than fixing its own. That wrinkle now pays off: the federal delay signed on September 2, 2026 moved the drinks deadline to December 11, 2026, so Missouri beverages get the extra month too. Everything else intoxicating and hemp-derived still comes off the shelf on November 12, 2026, since the products made from cannabinoids the plant cannot produce on its own were left out of the delay entirely. The court challenge is over, at least for now. On November 4, 2026 a federal judge in the Western District of Missouri, M. Douglas Harpool, dismissed the suit the Missouri Hemp Trade Association, Lifted Liquids and MNG 2005 filed in July, rejecting their preemption, vagueness and interstate commerce arguments, and the plaintiffs say they’re weighing an appeal. The same day Attorney General Catherine Hanaway sued four shops in Aurora, Des Peres, Independence and Rock Port for selling what the state says was marijuana labeled as hemp flower, and promised more suits once the law gives her office its full powers on November 12. None of that touches compliant drinks before December 11, but it tells you how the state plans to enforce.',
     shipping:
       'Yes, until December 11, 2026 for drinks, when the 0.4mg cap ends ordinary sales, shipped or otherwise. Non-beverage intoxicating hemp products lose their legal basis a month earlier, on November 12.',
-    lastReviewed: '2026-11-08',
+    lastReviewed: '2026-12-11',
     sources: [
       {
         label: 'CSG South hemp beverage overview',
@@ -552,13 +563,13 @@ const THC_STATE_LEGALITY = [
   {
     code: 'NJ',
     name: 'New Jersey',
-    status: 'legal',
-    summary: 'Legal in liquor stores at 5mg until the federal cutoff on December 11, 2026.',
+    status: 'restricted',
+    summary: 'Dispensary-only since December 11, 2026. Liquor stores could sell 5mg drinks until then.',
     details:
       'New Jersey’s 2026 laws let licensed liquor retailers and cannabis stores sell hemp drinks capped at 5mg per serving and 10mg per container. Those same laws set November 13, 2026 as the day anything over the new federal 0.4mg line would become cannabis and move to dispensaries only, but that date moved. Senate President Nicholas Scutari introduced S 4635 on October 1, 2026 to swap the fixed November 13 cutoff for the federal one, December 11 or later if Congress delays again. On October 15, 2026 the Senate Judiciary Committee and the Assembly State and Local Government Committee both advanced the bills without a no vote. On October 22 the full Senate passed S 4635 37 to 0, and on October 29 the Assembly substituted it for its own A 5604 and passed it 75 to 2, and Governor Sherrill signed it on November 12, the day before the old cutoff. So liquor stores and cannabis stores can keep selling 5mg drinks until the federal ban lands on December 11, 2026, and after that anything over 0.4mg is dispensary-only cannabis.',
     shipping:
       "Officially no. New Jersey's 2026 law bans online sales of intoxicating hemp products outright, and licensed liquor stores and dispensaries are the only legal route. In practice, some national brands still ship here; expect that window to close for good on December 11, 2026, the date New Jersey now uses after Governor Sherrill signed the extension bill on November 12.",
-    lastReviewed: '2026-11-15',
+    lastReviewed: '2026-12-11',
     sources: [
       {
         label: 'NJ Cannabis Regulatory Commission FAQ',
@@ -876,11 +887,15 @@ const THC_STATE_LEGALITY = [
     status: 'legal',
     summary: 'Legal at retail, and the fight is not over.',
     details:
-      'Low-dose delta-9 drinks remain legal under TABC oversight. The July 31, 2026 crackdown put delta-8, delta-10, THCP, and THCA flower on the state Schedule 1 list, with felony penalties for possession, but it left compliant delta-9 beverages alone. That covers the brands people ask us about by name: yes, Crescent 9 is legal in Texas, and so is Willie’s Remedy. This round came from a May 2026 Texas Supreme Court ruling rather than new legislation, and hemp industry groups sued on August 4 to block it. On August 10 a federal judge turned down their emergency request to pause the ban, ruling they had not shown irreparable harm, so the ban stands while the case goes on. The broader request for a preliminary injunction is still pending, and four more hemp retailers filed a separate federal suit on August 21 arguing the health department overstepped its authority, so the delta-8 and THCA side of this could move again. A third case is running in state court, where hemp distributors sued the health department in Travis County over the enforcement standard it has applied since July. On September 6, 2026 Judge Maria Cantu Hexsel denied their request for a temporary restraining order and set a hearing on a temporary injunction for October 30, which was then pushed to November 2. That hearing went ahead, and as of December 6 no ruling has been reported. A fourth fight is over the health department’s rule that counts THCA toward the THC limit in finished hemp products. A Travis County judge blocked that rule in May, the Fifteenth Court of Appeals put the block on hold in June, and the oral arguments it had set for December 8 were cancelled on November 5, two days after voters replaced all three of the court’s justices. The court says it’ll reset the case, with no new date yet, so the rule stays in force through the federal deadline. Low-dose delta-9 drinks were never part of the ban and are not part of any of these fights.',
+      'Low-dose delta-9 drinks remain legal under TABC oversight. The July 31, 2026 crackdown put delta-8, delta-10, THCP, and THCA flower on the state Schedule 1 list, with felony penalties for possession, but it left compliant delta-9 beverages alone. That covers the brands people ask us about by name: yes, Crescent 9 is legal in Texas, and so is Willie’s Remedy. This round came from a May 2026 Texas Supreme Court ruling rather than new legislation, and hemp industry groups sued on August 4 to block it. On August 10 a federal judge turned down their emergency request to pause the ban, ruling they had not shown irreparable harm, so the ban stands while the case goes on. The broader request for a preliminary injunction is still pending, and four more hemp retailers filed a separate federal suit on August 21 arguing the health department overstepped its authority, so the delta-8 and THCA side of this could move again. A third case is running in state court, where hemp distributors sued the health department in Travis County over the enforcement standard it has applied since July. On September 6, 2026 Judge Maria Cantu Hexsel denied their request for a temporary restraining order and set a hearing on a temporary injunction for October 30, which was then pushed to November 2. That hearing went ahead, and as of December 6 no ruling has been reported. A fourth fight is over the health department’s rule that counts THCA toward the THC limit in finished hemp products. A Travis County judge blocked that rule in May, the Fifteenth Court of Appeals put the block on hold in June, and the oral arguments it had set for December 8 were cancelled on November 5, two days after voters replaced all three of the court’s justices. The court says it’ll reset the case, with no new date yet, so the rule stays in force through the federal deadline. Low-dose delta-9 drinks were never part of the ban and are not part of any of these fights. On December 10, 2026 the health department and TABC told licensees in a joint letter that existing Texas hemp laws remain in effect and that both agencies will enforce Texas law as it currently exists, unless the legislature or a court directs otherwise. The federal cap took effect the next day, and the letter says enforcing it isn’t the state’s call.',
     shipping:
       'Yes. Texas remains a major direct-to-consumer market, and compliant low-dose delta-9 drinks ship here under TABC-era rules. Crescent Canna shipped Crescent 9 to Texas addresses until it stopped selling its drinks ahead of the December 11 federal ban.',
-    lastReviewed: '2026-12-10',
+    lastReviewed: '2026-12-11',
     sources: [
+      {
+        label: 'Texas DSHS and TABC joint letter to licensees, December 10, 2026',
+        url: 'https://www.dshs.texas.gov/sites/default/files/CP-Hemp/docs/pdf/dshs-tabc-hemp-notice.pdf',
+      },
       {
         label: 'Insurance Journal on the cancelled December 8 arguments',
         url: 'https://www.insurancejournal.com/news/southcentral/2026/11/09/892163.htm',
