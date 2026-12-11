@@ -73,7 +73,7 @@ export default function THCDiscounts({ partners: strapiPartners }) {
         <title>Cocktail Underground - THC Drinks - Discount Codes</title>
         <meta
           name="description"
-          content="Working discount codes for THC drinks and beverages, tested by us, with honest reviews to help you pick. Updated as brands close ahead of the December 11, 2026 federal ban."
+          content="THC drink discounts from brands we've tested, with honest reviews. Most brands stopped taking online orders when the federal ban took effect December 11, 2026."
         />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/thc-drinks/discounts`} />
@@ -86,11 +86,11 @@ export default function THCDiscounts({ partners: strapiPartners }) {
         <h1 className="text-brand-purple">THC Drink Discount Codes</h1>
 
         <p>
-          Current discount codes for the THC drink brands we have actually tried. Every code on this page is one we use
-          ourselves, and where we have published a full review, it is linked so you can read our honest take before you
-          buy. Not sure which bottle to use a code on? The{' '}
-          <Link href="/blog/willies-remedy-alternatives">Willie&apos;s Remedy alternatives</Link> post ranks them by
-          cost per milligram.
+          Most of the THC drink brands we tried stopped taking online orders around December 11, 2026, when the federal
+          hemp ban took effect. What&apos;s left is below, and where we have published a full review, it is linked so
+          you can read our honest take before you buy. The{' '}
+          <Link href="/blog/willies-remedy-alternatives">Willie&apos;s Remedy alternatives</Link> post ranks every
+          bottle we tested by cost per milligram.
         </p>
         <p>
           This site contains product affiliate links. We may receive a commission if you make a purchase after clicking
