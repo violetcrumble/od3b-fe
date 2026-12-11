@@ -33,9 +33,6 @@ export default function Footer() {
               <Link href="/cocktail-recipes">Cocktail Recipes</Link>
             </li>
             <li>
-              <Link href="/thc-drinks">THC Drinks</Link>
-            </li>
-            <li>
               <Link href="/blog">Articles</Link>
             </li>
             <li>
@@ -53,9 +50,6 @@ export default function Footer() {
               >
                 Amazon Storefront
               </a>
-            </li>
-            <li>
-              <Link href="/glossary/functional-beverages">Functional Beverage Glossary</Link>
             </li>
             <li>
               <Link href="/friends">Our Friends</Link>
@@ -105,11 +99,11 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <nav className={styles['footer-nav']} aria-label="THC drinks">
-          <h3>THC Drinks</h3>
+        <nav className={styles['footer-nav']} aria-label="Alcohol alternatives">
+          <h3>Alcohol Alternatives</h3>
           <ul>
             <li>
-              <Link href="/blog/best-thc-drinks">Best THC Drinks</Link>
+              <Link href="/thc-drinks">THC Drinks</Link>
             </li>
             <li>
               <Link href="/thc-drinks/reviews">THC Drink Reviews</Link>
@@ -119,6 +113,18 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/thc-drinks/guides">THC Guides</Link>
+            </li>
+            <li>
+              <Link href="/blog/kava-drinks">Kava Drinks</Link>
+            </li>
+            <li>
+              <Link href="/glossary/functional-beverages">Functional Beverage Glossary</Link>
+            </li>
+            <li>
+              <Link href="/discounts">Discount Codes</Link>
+            </li>
+            <li>
+              <Link href="/blog/best-thc-drinks">Best THC Drinks</Link>
             </li>
             <li>
               <Link href="/thc-drinks/discounts">THC Discount Codes</Link>
