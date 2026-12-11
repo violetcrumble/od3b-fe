@@ -13,11 +13,14 @@ export default function HomePage({ recipes, thcRecipes, latestRecipe }) {
       <div className="constrained-content">
         <div className={styles['thc-grid']}>
           <div className={styles['thc-panel']}>
-            <h2 className="text-brand-purple">THC Drinks</h2>
+            <h2 className="text-brand-purple">Alcohol Alternatives</h2>
             <p className={styles['intro-text']}>
-              Curious about THC drinks but not sure where to begin? We test THC cocktail recipes, THC seltzers, and more
-              so you don&apos;t have to guess. Explore our <Link href="/thc-drinks">THC drinks hub</Link> or check out
-              all of our <Link href="/thc-drinks/recipes">THC cocktail recipes</Link>.
+              Most THC drinks stopped shipping when the federal hemp ban took effect on December 11, 2026, so we&apos;re
+              trying what&apos;s left. Start with <Link href="/blog/thc-drink-alternatives">what to drink instead</Link>{' '}
+              or <Link href="/blog/kava-drinks">kava drinks</Link>, look up what&apos;s in the can with the{' '}
+              <Link href="/glossary/functional-beverages">functional drinks glossary</Link>, or grab a{' '}
+              <Link href="/discounts">discount code</Link>. Our{' '}
+              <Link href="/thc-drinks/recipes">THC cocktail recipes</Link> are all still here.
             </p>
             <div className={styles['thc-recipe-cards']}>
               {thcRecipes.map((recipe, index) => (

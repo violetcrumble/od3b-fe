@@ -3,7 +3,7 @@ import styles from './CategoryNavPills.module.scss';
 
 export default function CategoryNavPills({ activeCategory = '' }) {
   return (
-    <div className={styles['category-nav-pills']}>
+    <div className={`${styles['category-nav-pills']} ${styles['single-row']}`}>
       <Link href="/cocktail-recipes" className={activeCategory === '' ? styles.active : undefined}>
         All Cocktails
       </Link>

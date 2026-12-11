@@ -6,9 +6,9 @@ const THC_STATE_GUIDES = [
     metaDescription:
       'THC drinks are legal to possess in Arizona but sold only through dispensaries. What the law says, where to buy, and whether anyone ships here.',
     heading: 'Are THC Drinks Legal in Arizona?',
-    updated: '2026-09-03',
+    updated: '2026-12-11',
     quickAnswer:
-      'Yes to drinking them, no to buying them at the corner store. Arizona treats every intoxicating THC product as marijuana, so THC drinks are legal for adults 21 and up but only sold through licensed dispensaries. No hemp brand has a legal way to ship here, though some do it anyway.',
+      'Yes to drinking them, no to buying them at the corner store. Arizona treats every intoxicating THC product as marijuana, so THC drinks are legal for adults 21 and up but only sold through licensed dispensaries. No hemp brand has a legal way to ship here, and most stopped taking online orders when the federal ban took effect on December 11, 2026.',
     sections: [
       {
         heading: 'What Arizona law actually says',
@@ -20,11 +20,11 @@ const THC_STATE_GUIDES = [
       },
       {
         heading: 'Will anyone ship THC drinks to Arizona?',
-        body: 'Officially, no. There is no legal channel for shipping THC drinks to an Arizona address, and dispensaries cannot mail product either.\n\nIn practice, some national hemp brands ship to Arizona anyway. If you are wondering whether you are the one breaking the law by ordering, the risk sits almost entirely with the seller: the AG letters target unlicensed sales, and adults 21 and up can legally possess far more THC under Prop 207 than any seltzer contains. Every brand maintains its own ship-to list, so the checkout page of [a brand we have vetted](/thc-drinks/discounts) is the final word for your address.',
+        body: 'Officially, no. There is no legal channel for shipping THC drinks to an Arizona address, and dispensaries cannot mail product either.\n\nIn practice, some national hemp brands shipped to Arizona anyway until the federal ban took effect on December 11, 2026, and most have stopped taking online orders since. If you ordered and are wondering whether you broke the law, the risk sat almost entirely with the seller: the AG letters target unlicensed sales, and adults 21 and up can legally possess far more THC under Prop 207 than any seltzer contains. What’s left is on our [discounts page](/thc-drinks/discounts).',
       },
       {
         heading: 'The December 2026 federal ban',
-        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and the date moved on September 2, 2026 when the president signed the funding bill carrying the delay. For drinks it now lands **December 11, 2026** rather than November 12. That ends the hemp mail-order era nationally. The delay is not blanket, though: delta-8, delta-10 and other cannabinoids the plant cannot produce on its own still lose hemp status on **November 12, 2026**, so if you buy those rather than naturally derived delta-9 drinks, your deadline is the earlier one. Arizona dispensary drinks are unaffected either way, since they are sold under state marijuana law, not hemp law. We cover the whole picture in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
+        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and the date moved on September 2, 2026 when the president signed the funding bill carrying the delay. For drinks it landed on **December 11, 2026** rather than November 12. That ended the hemp mail-order era nationally. The delay was not blanket, though: products containing cannabinoids the plant cannot produce on its own lost hemp status on **November 12, 2026**, the original date. Arizona dispensary drinks are unaffected either way, since they are sold under state marijuana law, not hemp law. We cover the whole picture in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
       },
     ],
     faqs: [
@@ -36,7 +36,7 @@ const THC_STATE_GUIDES = [
       {
         question: 'Can you order THC drinks online in Arizona?',
         answer:
-          'There is no legal sales channel for shipping THC drinks into Arizona. Some national hemp brands ship here anyway; that compliance risk sits with the seller, and each brand’s checkout page is the final word for your address.',
+          'There is no legal sales channel for shipping THC drinks into Arizona. Some national hemp brands shipped here anyway, and most stopped taking online orders when the federal ban took effect on December 11, 2026.',
       },
       {
         question: 'Why did THC seltzers disappear from Arizona stores?',
@@ -44,7 +44,7 @@ const THC_STATE_GUIDES = [
           'On March 24, 2025, Arizona’s Attorney General declared THC-infused product sales by non-licensed retailers illegal and directed enforcement to begin April 24, 2025. The drinks moved behind dispensary counters rather than leaving the state.',
       },
       {
-        question: 'Does the November 2026 federal ban affect Arizona dispensary drinks?',
+        question: 'Does the December 2026 federal ban affect Arizona dispensary drinks?',
         answer:
           'No. The federal ban rewrites hemp law. Arizona dispensary beverages are sold under state marijuana law and are not affected.',
       },
@@ -63,13 +63,13 @@ const THC_STATE_GUIDES = [
   {
     slug: 'ohio',
     code: 'OH',
-    seoTitle: 'Can You Still Buy THC Drinks in Ohio? Yes, From These Brands',
+    seoTitle: 'Can You Still Buy THC Drinks in Ohio?',
     metaDescription:
-      'Yes, from a court-protected list of brands. A federal injunction lets Crescent Canna and others ship THC drinks to Ohio despite the 2026 ban. Who qualifies and what SB 56 still blocks.',
+      'Only in dispensaries. Ohio’s 0.4mg law has applied since March 2026, the court-protected brand list was cut back in October, and the federal cap is in effect.',
     heading: 'Can You Still Buy THC Drinks in Ohio?',
-    updated: '2026-10-05',
+    updated: '2026-12-11',
     quickAnswer:
-      'Yes, from a short list of brands. Since March 20, 2026, Ohio treats anything over 0.4mg of total THC per container as marijuana, which ended retail sales of hemp THC drinks statewide, and dispensaries cannot pick up the hemp brands either. The way around it is a federal court case. Since September 4, 2026 a preliminary injunction lets a named list of brands, including four Ohio breweries and [Crescent Canna](https://www.awin1.com/cread.php?awinmid=129383&awinaffid=2989155&ued=https%3A%2F%2Fwww.crescentcanna.com%2F&clickref=legal_states_inline_legal-states_ohio), sell and ship here again, and it protects anyone buying or holding their drinks. Possession is legal for adults 21 and up regardless, and some national brands outside that list still ship here despite the ban.',
+      'Only in licensed dispensaries. Since March 20, 2026, Ohio treats anything over 0.4mg of total THC per container as marijuana, which ended retail sales of hemp THC drinks statewide, and dispensaries cannot pick up the hemp brands either. For a few months a federal court case let a named list of brands, including four Ohio breweries and Crescent Canna, sell and ship here. The courts cut that back in the fall, and the federal 0.4mg cap took effect on December 11, 2026. Possession is legal for adults 21 and up regardless.',
     sections: [
       {
         heading: 'What Senate Bill 56 changed',
@@ -80,23 +80,23 @@ const THC_STATE_GUIDES = [
         body: 'The natural assumption is that the hemp seltzers just moved behind dispensary counters. They did not. Ohio dispensaries may only sell marijuana products from Ohio-licensed cultivators and processors, and the state’s Division of Cannabis Control has said plainly that hemp products cannot migrate over. What you will find in an Ohio dispensary is marijuana-derived beverages made in-state, not the national brands you knew.\n\nThe drink in the can is the same idea either way: delta-9 THC at familiar 5mg and 10mg doses. If you are switching from a hemp brand to a dispensary equivalent, our [dosage guide](/blog/thc-drink-dosage-guide) translates the numbers.',
       },
       {
-        heading: 'The court case punching holes in the ban',
-        body: 'A group of hemp drink makers sued the state in federal court, arguing SB 56 discriminates against out-of-state businesses. On July 13, 2026 Judge Jeffrey Helmick agreed they were likely to win and barred Ohio from enforcing the ban against the first ten plaintiffs. On August 7 he added fourteen more under a temporary restraining order, including Rhinegeist, Fifty West, Seventh Son, and Great Lakes Brewing, and their drinks were back on shelves within days.\n\nOn September 4, 2026 that restraining order became a preliminary injunction in Delta Beverages v. Canepa. It covers the named plaintiffs, a list that includes Delta Beverages, Crescent Canna, Cheech & Chong’s, Torch, Hometown Hero, Uncle Arnie’s, and those four breweries, and it also protects anyone possessing, selling, distributing, or consuming their products, as long as the product is legal hemp under federal law.\n\nRead the fine print, though. The injunction protects the brands named in the case, not every can on every shelf, and the appeals court has started trimming. On September 26, 2026 the Sixth Circuit partially stayed the July order in Titan Logistics v. Tischler, so those ten companies now need approval from Ohio’s marijuana regulators to sell here, though the state still cannot turn them down for being out of state. That ruling does not touch the September 4 Delta Beverages injunction, so Crescent Canna and the other brands on that list are still covered for now. Expect the state to point to the September 26 ruling when it argues to narrow this one too, so the list can still move with the docket.',
+        heading: 'The court case that punched holes in the ban',
+        body: 'A group of hemp drink makers sued the state in federal court, arguing SB 56 discriminates against out-of-state businesses. On July 13, 2026 Judge Jeffrey Helmick agreed they were likely to win and barred Ohio from enforcing the ban against the first ten plaintiffs. On August 7 he added fourteen more under a temporary restraining order, including Rhinegeist, Fifty West, Seventh Son, and Great Lakes Brewing, and their drinks were back on shelves within days.\n\nOn September 4, 2026 that restraining order became a preliminary injunction in Delta Beverages v. Canepa. It covers the named plaintiffs, a list that includes Delta Beverages, Crescent Canna, Cheech & Chong’s, Torch, Hometown Hero, Uncle Arnie’s, and those four breweries, and it also protects anyone possessing, selling, distributing, or consuming their products, as long as the product is legal hemp under federal law.\n\nRead the fine print, though. The injunction protects the brands named in the case, not every can on every shelf, and the appeals court has started trimming. On September 26, 2026 the Sixth Circuit partially stayed the July order in Titan Logistics v. Tischler, so those ten companies now need approval from Ohio’s marijuana regulators to sell here, though the state still cannot turn them down for being out of state. The Delta Beverages order was cut back the same way. Ohio appealed it on October 5, and on October 7 Judge Helmick stayed his own injunction except for the part that blocks Ohio’s in-state sourcing rule, so Crescent Canna and the other brands on that list also needed approval from Ohio’s marijuana regulators to sell here.\n\nThen the federal date arrived. The injunction only ever covered products that are legal hemp under federal law, and since December 11, 2026 a drink over 0.4mg of THC per container isn’t.',
       },
       {
         heading: 'Will anyone ship THC drinks to Ohio?',
-        body: 'Yes, from the brands named in that federal case. [Crescent Canna](https://www.awin1.com/cread.php?awinmid=129383&awinaffid=2989155&ued=https%3A%2F%2Fwww.crescentcanna.com%2F&clickref=legal_states_inline_legal-states_ohio) and the other plaintiffs can ship to Ohio under the September 4 injunction, and the order protects you as the buyer too. For everyone else, selling THC beverages to Ohio consumers outside dispensaries is still illegal on paper, and that covers mail order.\n\nIn practice, some national brands outside the case are still shipping to Ohio addresses months into the ban. [Grind With Gratitude](https://grindwithgratitude.com/collections?ref=cocktailunderground&utm_source=cocktailunderground&utm_medium=legal_states_inline&utm_campaign=legal-states-ohio), the brand we have reviewed most, is worth checking, and their checkout page is the final word for your address. The legal exposure there belongs to the seller, not to you: the ban regulates sales, and adults 21 and up can legally possess THC in Ohio under the 2023 legalization vote. Ship-to lists change without notice, so treat the checkout of [any brand we have vetted](/thc-drinks/discounts) as the last word for where it can go.',
+        body: 'Not legally, and mostly not at all now. For a few weeks in the fall, Crescent Canna and the other plaintiffs could ship to Ohio under the September 4 injunction. That ended when the order was stayed on October 7, Crescent Canna stopped selling Crescent 9 and Ellora ahead of the December 11 federal ban, and most national brands have stopped taking online orders since. Selling THC beverages to Ohio consumers outside dispensaries is illegal under SB 56, and that covers mail order.\n\nIf you ordered while brands were still shipping, the legal exposure belonged to the seller, not to you: the ban regulates sales, and adults 21 and up can legally possess THC in Ohio under the 2023 legalization vote. What’s left is on our [discounts page](/thc-drinks/discounts).',
       },
       {
-        heading: 'The federal ban makes Ohio the preview',
-        body: 'Ohio’s 0.4mg line is the same threshold the federal government adopted. The national version for drinks lands **December 11, 2026**, pushed back from November 12 by the funding bill signed on September 2, 2026, and on that date every state gets Ohio’s rules: hemp THC drinks gone from retail and mail order, dispensary drinks unaffected. Products built on lab-made cannabinoids like delta-8 do not get that extra month and still lose hemp status on November 12. Ohio just got there eight months early either way. The full picture is in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
+        heading: 'The federal ban made Ohio the preview',
+        body: 'Ohio’s 0.4mg line is the same threshold the federal government adopted. The national version for drinks landed on **December 11, 2026**, pushed back from November 12 by the funding bill signed on September 2, 2026. Federally, hemp THC drinks lost their legal footing that day; dispensary drinks are unaffected. Some states are keeping their own rules, which we track in our [state-by-state list](/blog/where-thc-drinks-are-still-legal-after-december-11). Products containing cannabinoids the plant cannot produce on its own did not get that extra month and lost hemp status on November 12. Ohio just got there eight months early either way. The full picture is in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
       },
     ],
     faqs: [
       {
         question: 'Can you still buy THC drinks in Ohio?',
         answer:
-          'Yes, from the brands covered by the September 4, 2026 federal injunction, including Crescent Canna and four Ohio breweries, which can sell and ship here while the case plays out. Everywhere else the ban holds: since March 20, 2026, any drink over 0.4mg of total THC per container is classified as marijuana and cannot be sold outside licensed dispensaries, and dispensaries can only sell Ohio-licensed marijuana products, not hemp brands.',
+          'Only in licensed dispensaries. Since March 20, 2026, any drink over 0.4mg of total THC per container is classified as marijuana and cannot be sold outside licensed dispensaries, and dispensaries can only sell Ohio-licensed marijuana products, not hemp brands. A federal injunction let a list of brands sell here from September 4, 2026, but it was stayed on October 7, and the federal 0.4mg cap took effect on December 11.',
       },
       {
         question: 'Is it illegal to have THC drinks in Ohio?',
@@ -106,12 +106,12 @@ const THC_STATE_GUIDES = [
       {
         question: 'Do any brands still ship THC drinks to Ohio?',
         answer:
-          'Yes. The plaintiffs in the federal case, Crescent Canna among them, can ship to Ohio under the September 4, 2026 injunction. Outside that list there is no legal channel on paper, though some national brands still ship to Ohio addresses anyway. That compliance risk belongs to the seller, and each brand’s checkout page is the final word for your address.',
+          'Not legally. The plaintiffs in the federal case, Crescent Canna among them, could ship to Ohio under the September 4, 2026 injunction until it was stayed on October 7. Most national brands stopped taking online orders around December 11, 2026, when the federal cap took effect.',
       },
       {
         question: 'Will the Ohio THC drink ban be repealed?',
         answer:
-          'Unlikely soon. A repeal effort failed to make the ballot, and the federal ban uses the same 0.4mg threshold, which locks the policy in nationally. That federal deadline is now December 11, 2026 for drinks, moved back from November 12 by the spending bill signed on September 2, though products made with lab-derived cannabinoids such as delta-8 still lose hemp status on November 12.',
+          'Unlikely soon. A repeal effort failed to make the ballot, and the federal ban uses the same 0.4mg threshold, which locks the policy in nationally. That federal cap took effect on December 11, 2026 for drinks, moved back from November 12 by the spending bill signed on September 2, and products containing cannabinoids the plant cannot produce on its own lost hemp status on November 12.',
       },
     ],
     sources: [
@@ -138,52 +138,56 @@ const THC_STATE_GUIDES = [
     code: 'FL',
     seoTitle: 'Are THC Drinks Legal in Florida?',
     metaDescription:
-      'Yes. Hemp THC drinks are legal at retail in Florida for adults 21 and up, and most brands ship here. What the law says and how long the window stays open.',
+      'Not anymore. Florida began treating hemp THC drinks as adulterated on December 11, 2026, with stop-sale orders. What changed and what it means for you.',
     heading: 'Are THC Drinks Legal in Florida?',
-    updated: '2026-09-03',
+    updated: '2026-12-11',
     quickAnswer:
-      'Yes. Florida sells hemp-derived THC drinks at ordinary retail to adults 21 and up, and it is one of the easiest states in the country to have them shipped to. The legislature keeps trying to tighten the rules and keeps failing, so for now the market runs wide open. The real deadline is federal, and it moved on September 2, 2026: drinks now have until December 11, 2026, while delta-8 and other lab-made cannabinoids still end on November 12.',
+      'Not anymore. Until December 11, 2026 Florida sold hemp-derived THC drinks at ordinary retail to adults 21 and up, and it was one of the easiest states in the country to have them shipped to. That day the federal hemp cap took effect, and the state agriculture department had already told stores that anything the federal law turns into a controlled substance would be treated as adulterated under Florida law, with stop-sale orders and possible fines. That covers nearly every THC drink that was sold here.',
     sections: [
       {
         heading: 'What Florida law actually says',
-        body: 'Florida follows the federal hemp definition: drinks under 0.3% delta-9 THC by weight are hemp, not marijuana, and the state hemp program allows their sale to adults 21 and up. That percentage threshold is why a full-strength 5mg or 10mg seltzer is perfectly legal here; against the weight of a whole can, the THC content is a rounding error.\n\nThere is no beverage-specific framework on top of that. No serving caps, no special licensing, no limit on where they can be sold. Liquor stores, smoke shops, and grocery chains all carry them.',
+        body: 'Until December 11, 2026, Florida followed the old federal hemp definition: drinks under 0.3% delta-9 THC by weight were hemp, not marijuana, and the state hemp program allowed their sale to adults 21 and up. That percentage threshold is why a full-strength 5mg or 10mg seltzer was legal here; against the weight of a whole can, the THC content is a rounding error.\n\nThere was no beverage-specific framework on top of that. No serving caps, no special licensing, no limit on where they could be sold. Liquor stores, smoke shops, and grocery chains all carried them.',
       },
       {
         heading: 'Florida keeps trying to regulate, and keeps failing',
-        body: 'Lawmakers have run at this repeatedly. A 2024 bill that would have capped drink potency drew a veto from Governor DeSantis, and the sessions since have ended the same way: the 2026 session opened with bills to license THC beverages through the state alcohol regulator and closed with every one of them dead.\n\nFor drinkers, the practical meaning is that the status quo holds. For anyone tracking the category, it means Florida still has not decided what it wants these drinks to be before the federal government decides for everyone.',
+        body: 'Lawmakers have run at this repeatedly. A 2024 bill that would have capped drink potency drew a veto from Governor DeSantis, and the sessions since have ended the same way: the 2026 session opened with bills to license THC beverages through the state alcohol regulator and closed with every one of them dead.\n\nSo the state never wrote its own rules for these drinks, and when the federal government decided for everyone, Florida’s regulators followed it.',
       },
       {
         heading: 'Do brands ship THC drinks to Florida?',
-        body: 'Yes, freely. Florida is a standard ship-to state for essentially every national brand, and ordering online is as routine here as ordering wine. Ship-to lists do change without notice, so the checkout page of [a brand we have vetted](/thc-drinks/discounts) is the final word for your address.',
+        body: 'Not anymore, in practice. Florida was a standard ship-to state for essentially every national brand until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most brands have stopped taking online orders, and what’s left is on our [discounts page](/thc-drinks/discounts).',
       },
       {
-        heading: 'How long does this last? The December 2026 federal ban',
-        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and for drinks it now lands **December 11, 2026**, a month later than the original November 12 date after the president signed the funding bill carrying the delay on September 2, 2026. That ends retail and mail-order hemp THC drinks in Florida along with everywhere else, and Florida has no recreational marijuana system to absorb them; the state remains medical-only, so there is no dispensary fallback here. Delta-8 and other cannabinoids the plant cannot make on its own were left out of the delay and still lose hemp status on **November 12, 2026**. If these drinks are part of your routine, we cover what the deadline means in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
+        heading: 'What changed: the December 2026 federal ban',
+        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and for drinks it took effect on **December 11, 2026**, a month later than the original November 12 date after the president signed the funding bill carrying the delay on September 2, 2026. Florida’s Department of Agriculture and Consumer Services told food establishments on December 4 that from that date, any hemp product the federal law classifies as a controlled substance “will be deemed adulterated under Florida Law,” with stop-sale orders and possible fines. Florida has no recreational marijuana system to absorb these drinks; the state remains medical-only, so there is no dispensary fallback here. Products containing cannabinoids the plant cannot produce on its own were left out of the delay and lost hemp status on **November 12, 2026**. We cover the federal law in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
       },
     ],
     faqs: [
       {
         question: 'Are THC drinks legal in Florida?',
         answer:
-          'Yes. Hemp-derived THC drinks under 0.3% delta-9 THC by weight are legal at ordinary retail in Florida for adults 21 and up, with no beverage-specific state restrictions on top of the hemp program.',
+          'Not at ordinary retail since December 11, 2026. Before that, hemp-derived THC drinks under 0.3% delta-9 THC by weight were legal for adults 21 and up. Florida’s agriculture department now treats products over the federal 0.4mg per container cap as adulterated, with stop-sale orders.',
       },
       {
         question: 'Is Willie’s Remedy legal in Florida?',
         answer:
-          'Yes. Willie’s Remedy drinks are hemp-derived delta-9 products under the 0.3% threshold, which makes them legal to buy and ship in Florida, the same as other compliant hemp THC drinks.',
+          'Not at ordinary retail since December 11, 2026. Willie’s Remedy drinks are hemp-derived delta-9 products well over the federal 0.4mg per container cap, which Florida now enforces through stop-sale orders.',
       },
       {
         question: 'Do brands ship THC drinks to Florida?',
         answer:
-          'Yes. Florida is one of the easiest states to order into, and most national brands ship here. Each brand’s checkout page is the final word for your address.',
+          'Not anymore, in practice. Florida was one of the easiest states to order into until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most brands have stopped taking online orders.',
       },
       {
         question: 'Will THC drinks stay legal in Florida?',
         answer:
-          'The state keeps failing to pass new restrictions, so state law is stable. The real deadline is federal, and it is now December 11, 2026 for drinks, moved back from November 12 by the spending bill signed on September 2. It caps hemp products at 0.4mg of total THC per container. Delta-8 and similar lab-made cannabinoids did not get the extra month and still end on November 12.',
+          'No. State law never changed, but the federal cap of 0.4mg of total THC per container took effect on December 11, 2026, moved back from November 12 by the spending bill signed on September 2, and Florida’s agriculture department is enforcing it through stop-sale orders. Products containing cannabinoids the plant cannot produce on its own did not get the extra month and ended on November 12.',
       },
     ],
     sources: [
+      {
+        label: 'Florida Department of Agriculture notice to food establishments, December 4, 2026',
+        url: 'https://foodpermit.fdacs.gov/Documents/Notice-December-2026.pdf',
+      },
       {
         label: 'Greenspoon Marder Florida 2026 outlook',
         url: 'https://www.gmlaw.com/news/florida-marijuana-and-hemp-outlook-for-2026-key-legal-and-market-developments/',
@@ -199,15 +203,15 @@ const THC_STATE_GUIDES = [
     code: 'IN',
     seoTitle: 'Are THC Drinks Legal in Indiana?',
     metaDescription:
-      'Yes. Delta-9 hemp drinks are legal in Indiana under the federal default and brands ship here. What the delta-8 legal fog means and what changes in December 2026.',
+      'Indiana’s own hemp law hasn’t changed, but the federal cap took effect December 11, 2026 and shipping has mostly stopped. What that means for THC drinks here.',
     heading: 'Are THC Drinks Legal in Indiana?',
-    updated: '2026-09-03',
+    updated: '2026-12-11',
     quickAnswer:
-      'Yes. Indiana has no beverage-specific law, so hemp-derived delta-9 drinks under the federal 0.3% threshold are sold openly and shipped in freely. The legal fog you may have heard about is a delta-8 fight, not a delta-9 one, and it does not touch the seltzers on the shelf. The date that does is December 11, 2026, moved back from November 12 by the spending bill signed on September 2. Delta-8 itself was left out of that delay and still ends on November 12.',
+      'Under Indiana law, still yes. Under federal law, not since December 11, 2026. Indiana has no beverage-specific law, so hemp-derived delta-9 drinks under the 0.3% threshold were sold openly and shipped in freely, and a bill to match the new federal cap died in the legislature. But the federal cap of 0.4mg per container took effect on December 11, most brands have stopped shipping, and what stays on the shelf is up to each store. The legal fog you may have heard about is a delta-8 fight, not a delta-9 one.',
     sections: [
       {
         heading: 'What Indiana law actually says',
-        body: 'Indiana never wrote a THC beverage law, so the federal hemp definition is the whole rulebook: a drink under 0.3% delta-9 THC by weight is hemp, and hemp is legal to sell. That threshold comfortably covers real 5mg and 10mg drinks, which is why you will find them at liquor stores and wellness shops across the state without any dispensary involved. Indiana has no dispensaries to involve; the state has no medical or recreational marijuana program at all.',
+        body: 'Indiana never wrote a THC beverage law. Its hemp definition, a drink under 0.3% delta-9 THC by weight is hemp, matches the old federal one and is written into state code, so it didn’t change when the federal definition did on December 11, 2026. That threshold comfortably covers real 5mg and 10mg drinks, which is why you found them at liquor stores and wellness shops across the state without any dispensary involved. Indiana has no dispensaries to involve; the state has no medical or recreational marijuana program at all.',
       },
       {
         heading: 'The delta-8 fog, and why your seltzer is fine',
@@ -215,23 +219,23 @@ const THC_STATE_GUIDES = [
       },
       {
         heading: 'Do brands ship THC drinks to Indiana?',
-        body: 'Yes. Brands ship to Indiana under the same federal default that covers in-store sales, and it is a routine ship-to state for the national names. [Grind With Gratitude](https://grindwithgratitude.com/collections?ref=cocktailunderground&utm_source=cocktailunderground&utm_medium=legal_states_inline&utm_campaign=legal-states-indiana), the brand we have reviewed most, ships here, and their checkout page is the final word for your address. Ship-to lists change without notice, so it is worth checking that against [anything else we have vetted](/thc-drinks/discounts) before you order.',
+        body: 'Not anymore, in practice. Indiana was a routine ship-to state for the national names until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most of the brands we have reviewed have stopped taking online orders, so check [what is still open](/thc-drinks/discounts).',
       },
       {
         heading: 'The December 2026 federal ban',
-        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and for drinks it now lands **December 11, 2026** rather than November 12, after the president signed the funding bill carrying the delay on September 2, 2026. Because Indiana leans entirely on the federal definition and has no marijuana program as a fallback, this hits harder here than almost anywhere: no retail, no shipping, no dispensary alternative. Indiana goes from one of the easiest states to one of the hardest overnight. The delta-8 products at the centre of Indiana’s long legal fight did not get the extra month and still lose hemp status on **November 12, 2026**.\n\nIf you want a stock of something you already like before that date, the two we have tested at this dose are [Grind With Gratitude](https://grindwithgratitude.com/collections?ref=cocktailunderground&utm_source=cocktailunderground&utm_medium=legal_states_inline&utm_campaign=legal-states-indiana&utm_content=ban_stockup) and [Crescent Canna](https://www.awin1.com/cread.php?awinmid=129383&awinaffid=2989155&ued=https%3A%2F%2Fwww.crescentcanna.com%2F&clickref=legal_states_inline_legal-states_indiana_ban_stockup). The full picture is in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
+        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and for drinks it took effect on **December 11, 2026** rather than November 12, after the president signed the funding bill carrying the delay on September 2, 2026. Indiana has no marijuana program as a fallback, so this hits harder here than almost anywhere: shipping has mostly stopped and there’s no dispensary alternative. State law is a different question. The attorney general wrote in February 2026 that “Indiana law must change” to match the federal rule, and the bill to do that died, so the state’s own definition stands for now. We track where that leaves Indiana in our [state-by-state list](/blog/where-thc-drinks-are-still-legal-after-december-11). Products containing cannabinoids the plant cannot produce on its own did not get the extra month and lost hemp status on **November 12, 2026**.\n\nGrind With Gratitude and Crescent Canna, the two we tested most at this dose, have both stopped taking online orders, and PoolSide stopped on December 11. [Tempter’s](https://tempters.sjv.io/B5gAYq?subId1=thc-state-indiana) was still taking orders the last time we checked. The full picture is in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
       },
     ],
     faqs: [
       {
         question: 'Are THC drinks legal in Indiana?',
         answer:
-          'Yes. Indiana has no beverage-specific law, so hemp-derived drinks under 0.3% delta-9 THC by weight are legal to sell and buy under the federal hemp definition.',
+          'Under Indiana law, yes: the state’s hemp definition still allows drinks under 0.3% delta-9 THC by weight. Under federal law, anything over 0.4mg of THC per container stopped being hemp on December 11, 2026, and most brands have stopped shipping.',
       },
       {
         question: 'Is Willie’s Remedy legal in Indiana?',
         answer:
-          'Yes. Willie’s Remedy drinks are hemp-derived delta-9 products under the 0.3% threshold, which makes them legal to buy and ship in Indiana, the same as other compliant hemp THC drinks.',
+          'Under Indiana’s own hemp definition, yes. Federally, Willie’s Remedy drinks are well over the 0.4mg per container cap that took effect December 11, 2026, so they can’t ship across state lines as hemp anymore.',
       },
       {
         question: 'Is delta-8 legal in Indiana?',
@@ -241,7 +245,7 @@ const THC_STATE_GUIDES = [
       {
         question: 'Do brands ship THC drinks to Indiana?',
         answer:
-          'Yes. Indiana is a routine ship-to state for national brands under the federal default. Each brand’s checkout page is the final word for your address.',
+          'Not anymore, in practice. Indiana was a routine ship-to state until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most brands have stopped taking online orders.',
       },
     ],
     sources: [
@@ -262,9 +266,9 @@ const THC_STATE_GUIDES = [
     metaDescription:
       'New York caps hemp drinks at 1mg of THC per can, so the 5mg seltzers you see online cannot legally be sold here. Where the real 10mg drinks actually are.',
     heading: 'Are THC Drinks Legal in New York?',
-    updated: '2026-09-06',
+    updated: '2026-12-11',
     quickAnswer:
-      'Yes, but not the ones you are shopping for. New York allows hemp drinks only at 1mg of THC per serving, at a 15:1 CBD-to-THC ratio, and beverages have to be single-serving, so the legal ceiling is 1mg a can. Every mainstream 5mg and 10mg seltzer misses that by a wide margin and cannot lawfully be sold to a New Yorker. The state does have real THC drinks at 10mg a serving, and they are sitting in licensed dispensaries. Possession is legal for adults 21 and up, and some national hemp brands ship here regardless of the rule.',
+      'Yes, but not the ones you are shopping for. New York allows hemp drinks only at 1mg of THC per serving, at a 15:1 CBD-to-THC ratio, and beverages have to be single-serving, so the legal ceiling is 1mg a can. Every mainstream 5mg and 10mg seltzer misses that by a wide margin and cannot lawfully be sold to a New Yorker. The state does have real THC drinks at 10mg a serving, and they are sitting in licensed dispensaries. Possession is legal for adults 21 and up, and the national hemp brands that shipped here regardless of the rule have mostly stopped since the federal ban took effect on December 11, 2026.',
     sections: [
       {
         heading: 'What New York law actually says',
@@ -276,11 +280,11 @@ const THC_STATE_GUIDES = [
       },
       {
         heading: 'Will anyone ship THC drinks to New York?',
-        body: 'Officially no, not at a normal dose. A 5mg drink cannot lawfully be sold to a New York address whether it arrives by truck or by mail, and the state has been active about enforcement: the Office of Cannabis Management has run well over a thousand inspections of unlicensed sellers and seized tens of millions of dollars in product.\n\nIn practice, plenty of national hemp brands ship into New York anyway. If you are wondering whether you are the one breaking the law by ordering, the exposure sits with the seller: Part 114 writes rules about selling, and possession is legal for adults 21 and up. Whether a given brand will actually ship to your address is its own decision and changes without notice, so the checkout page of [a brand we have vetted](/thc-drinks/discounts) is the final word.',
+        body: 'Officially no, not at a normal dose. A 5mg drink cannot lawfully be sold to a New York address whether it arrives by truck or by mail, and the state has been active about enforcement: the Office of Cannabis Management has run well over a thousand inspections of unlicensed sellers and seized tens of millions of dollars in product.\n\nIn practice, plenty of national hemp brands shipped into New York anyway until the federal ban took effect on December 11, 2026, and most have stopped taking online orders since. The exposure sat with the seller: Part 114 writes rules about selling, and possession is legal for adults 21 and up. What’s left is on our [discounts page](/thc-drinks/discounts).',
       },
       {
         heading: 'The December 2026 federal ban',
-        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and the date moved on September 2, 2026 when the president signed the funding bill carrying the delay. For drinks it now lands **December 11, 2026** rather than November 12. That ends the hemp mail-order era nationally, including the brands currently shipping into New York against state rules. The delay is not blanket: delta-8, delta-10 and other cannabinoids the plant cannot produce on its own still lose hemp status on **November 12, 2026**.\n\nNew York is better placed for what comes next than most states. Dispensary drinks are sold under state marijuana law, not hemp law, so December 11 does not touch them. A New Yorker who liked hemp seltzers has somewhere to go; a reader in a state with no dispensaries does not. We cover the whole picture in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
+        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and the date moved on September 2, 2026 when the president signed the funding bill carrying the delay. For drinks it landed on **December 11, 2026** rather than November 12. That ended the hemp mail-order era nationally, including for the brands that were shipping into New York against state rules. The delay was not blanket: products containing cannabinoids the plant cannot produce on its own lost hemp status on **November 12, 2026**.\n\nNew York is better placed for what comes next than most states. Dispensary drinks are sold under state marijuana law, not hemp law, so December 11 does not touch them. A New Yorker who liked hemp seltzers has somewhere to go; a reader in a state with no dispensaries does not. We cover the whole picture in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
       },
     ],
     faqs: [
@@ -292,12 +296,12 @@ const THC_STATE_GUIDES = [
       {
         question: 'Is Willie’s Remedy legal in New York?',
         answer:
-          'Not to sell. Willie’s Remedy drinks are hemp-derived products at doses above New York’s 1mg per serving cap, so they cannot lawfully be sold to a New York address. Possession is not the problem; the sale is, and that exposure sits with the seller. Some hemp brands ship here regardless of the rule.',
+          'Not to sell. Willie’s Remedy drinks are hemp-derived products at doses above New York’s 1mg per serving cap, so they cannot lawfully be sold to a New York address. Possession is not the problem; the sale is, and that exposure sits with the seller. Some hemp brands shipped here regardless of the rule until the federal ban took effect on December 11, 2026.',
       },
       {
         question: 'Can you order THC drinks online in New York?',
         answer:
-          'There is no lawful channel for shipping a standard-dose hemp THC drink into New York. Some national brands ship here anyway; that compliance risk sits with the seller, and each brand’s checkout page is the final word for your address.',
+          'There is no lawful channel for shipping a standard-dose hemp THC drink into New York. Some national brands shipped here anyway, and most stopped taking online orders when the federal ban took effect on December 11, 2026.',
       },
       {
         question: 'Is delta-8 legal in New York?',
@@ -307,7 +311,7 @@ const THC_STATE_GUIDES = [
       {
         question: 'Does the December 2026 federal ban affect New York dispensary drinks?',
         answer:
-          'No. The federal ban rewrites hemp law. New York dispensary beverages are sold under state marijuana law and are untouched by it. The hemp drinks currently shipping into New York are the ones that end.',
+          'No. The federal ban rewrites hemp law. New York dispensary beverages are sold under state marijuana law and are untouched by it. The hemp drinks that were shipping into New York are the ones that ended.',
       },
     ],
     sources: [

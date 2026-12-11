@@ -13,7 +13,7 @@ export default function PickCard({ number, pick }) {
   const isAffiliate = AFFILIATE_LINK_PATTERN.test(pick.link || '');
 
   return (
-    <section id={pickAnchor(number)} className={styles['pick-card']}>
+    <section id={pickAnchor(number)} className={`${styles['pick-card']} ${photoSrc ? '' : styles['no-photo']}`}>
       {photoSrc && (
         <div className={styles['pick-photo']}>
           <img

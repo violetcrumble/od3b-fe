@@ -48,6 +48,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  &.no-photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .pick-photo img {
     display: block;
     width: 100%;

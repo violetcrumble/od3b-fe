@@ -16,31 +16,40 @@ const CATEGORY_CONTENT = {
     title: 'Tequila Cocktail Recipes',
     h1: 'Tequila Cocktail Recipes',
     metaDescription:
-      'Real tequila cocktail recipes tested and filmed at home: margaritas, palomas, and more, with exact measurements.',
+      'Real tequila cocktail recipes tested and filmed at home: margaritas, Palomas, and more, with exact measurements.',
     intro:
-      "Tequila's the one spirit almost every home bar already has, and it's capable of a lot more than a margarita. These are the tequila cocktails we've actually made on camera, exact measurements included, from classic margaritas and palomas to a few weirder ones worth trying.",
+      "Most home bars have a bottle of tequila, and it can do a lot more than a margarita. These are the tequila cocktails we've made on camera, exact measurements included, from classic margaritas and Palomas to Ranch Water and a Tequila Old Fashioned.",
   },
   vodka: {
     title: 'Vodka Cocktail Recipes',
     h1: 'Vodka Cocktail Recipes',
-    metaDescription: 'Real vodka cocktail recipes tested and filmed at home, with exact measurements.',
+    metaDescription:
+      'Real vodka cocktail recipes tested and filmed at home, from the Cosmopolitan and Espresso Martini to Lemon Drops, with exact measurements.',
     intro:
-      'Vodka gets a bad rap as the "flavorless" spirit, but that\'s exactly what makes it a blank canvas: it lets whatever else is in the glass do the talking. These are the vodka cocktails we\'ve built and filmed, real recipes with real measurements.',
+      "Vodka doesn't bring much flavor of its own, which is why it works in everything from a Cosmopolitan to an Espresso Martini. These are the vodka cocktails we've built and filmed, exact measurements included, with a lot of Lemon Drops and a few made with Fruity Pebbles.",
   },
   rum: {
     title: 'Rum Cocktail Recipes',
     h1: 'Rum Cocktail Recipes',
-    metaDescription: 'Real rum cocktail recipes tested and filmed at home, from tiki classics to simple highballs.',
+    metaDescription:
+      'Real rum cocktail recipes tested and filmed at home, from the Mai Tai and Painkiller to the Daiquiri and Mojito.',
     intro:
-      "From tiki classics to a simple rum and coke done right, rum covers more ground than almost any other spirit on this list. These are the rum cocktails we've actually tested and filmed, exact recipes included.",
+      "Rum is the spirit behind most tiki drinks, and it's also what goes in a Daiquiri and a Mojito. These are the rum cocktails we've tested and filmed, exact recipes included, from the Mai Tai, Painkiller and Jungle Bird to a few of our own.",
   },
   whiskey: {
     title: 'Whiskey (Whisky) Cocktail Recipes',
     h1: 'Whiskey Cocktail Recipes',
     metaDescription:
       'Real whiskey and whisky cocktail recipes tested and filmed at home, from the Old Fashioned on up.',
-    intro:
-      "Whiskey, or whisky depending who's pouring, is the backbone of some of the most iconic cocktails ever made, the Old Fashioned chief among them. These are the whiskey cocktails we've built on camera, with real measurements, not guesses.",
+    intro: (
+      <>
+        Whiskey, or whisky depending on who&apos;s pouring, covers a lot: bourbon, rye, Tennessee, Irish and Canadian.
+        This page has all of them, from the Old Fashioned and Whiskey Sour to Lynchburg Lemonades made with Jack
+        Daniel&apos;s. If you only want one kind, there are separate pages for{' '}
+        <Link href="/cocktail-recipes/category/bourbon">bourbon</Link> and{' '}
+        <Link href="/cocktail-recipes/category/rye-whiskey">rye</Link>.
+      </>
+    ),
   },
   bourbon: {
     title: 'Bourbon Cocktail Recipes',
@@ -58,14 +67,15 @@ const CATEGORY_CONTENT = {
     metaDescription:
       'Real rye whiskey cocktail recipes tested and filmed at home: the Manhattan, Sazerac, Vieux Carré and Old Fashioned riffs, with exact measurements.',
     intro:
-      "Rye is drier and spicier than bourbon, and it's what the Manhattan, the Sazerac and the Vieux Carré were built on. These are the rye cocktails we've made and filmed, exact recipes included, with a few Old Fashioned riffs along the way.",
+      "Rye is drier and spicier than bourbon, and it's the whiskey in a Manhattan, a Sazerac and a Vieux Carré. These are the rye cocktails we've made and filmed, exact recipes included, with a few Old Fashioned riffs along the way.",
   },
   gin: {
     title: 'Gin Cocktail Recipes',
     h1: 'Gin Cocktail Recipes',
-    metaDescription: 'Real gin cocktail recipes tested and filmed at home, with exact measurements.',
+    metaDescription:
+      'Real gin cocktail recipes tested and filmed at home, from the Negroni and French 75 to the Ramos Gin Fizz, with exact measurements.',
     intro:
-      "Gin's botanical, herbal edge makes it one of the most versatile spirits behind the bar, equally at home in a classic martini or something a lot weirder. These are the gin cocktails we've actually made and filmed, exact recipes included.",
+      "Gin is in more classic cocktails than just about any other spirit: the Negroni, the Martini, the French 75, the Last Word. These are the gin cocktails we've made and filmed, exact recipes included, classics first and then a few stranger ones like a Bloody Ramos Gin Fizz.",
   },
   mezcal: {
     title: 'Mezcal Drinks & Cocktails',
@@ -73,7 +83,7 @@ const CATEGORY_CONTENT = {
     metaDescription:
       'Real mezcal cocktail recipes: smoky, agave-forward drinks tested and filmed at home, with exact measurements.',
     intro:
-      "Mezcal and tequila are both distilled from agave, but they're made differently. Tequila can only come from blue Weber agave, cooked in industrial ovens for a clean, sweet base. Mezcal can be made from dozens of agave varieties and is traditionally roasted in earthen pits lined with lava rock, which is where its signature smokiness comes from. These are the mezcal drinks we've built and filmed, real recipes included.",
+      "Mezcal and tequila are both distilled from agave, but they're made differently. Tequila can only be made from blue Weber agave, which is usually steamed in brick ovens or autoclaves, so you taste the cooked agave without any smoke. Mezcal can be made from dozens of agave varieties, and it's traditionally roasted in earthen pits over wood fires and hot stones. That's where its smokiness comes from. These are the mezcal drinks we've built and filmed, with the real recipes.",
   },
   cognac: {
     title: 'Cognac Drinks & Cocktails',
@@ -88,7 +98,7 @@ const CATEGORY_CONTENT = {
     metaDescription:
       "Caipirinha and other cachaça cocktail recipes with Brazil's signature spirit, tested and filmed at home with exact measurements.",
     intro:
-      "Cachaça is Brazil's answer to rum, and its signature cocktail, the caipirinha, deserves way more attention outside Brazil than it gets. These are the cachaça drinks we've built and filmed, caipirinhas included.",
+      "Cachaça is Brazil's sugarcane spirit. It's distilled from fresh cane juice instead of molasses, so it tastes grassier and funkier than most rum. It's what goes in a Caipirinha, and it's great in a Mai Tai or a Daiquiri too. These are the cachaça drinks we've built and filmed, exact recipes included.",
   },
   thc: {
     title: 'THC Cocktail Recipes',

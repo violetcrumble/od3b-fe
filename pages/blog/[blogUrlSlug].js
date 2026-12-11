@@ -23,6 +23,7 @@ import cloudinaryOptimize from '../../utils/cloudinaryOptimize';
 import markdownLinkComponents from '../../utils/markdownLinkComponents';
 import PickCard from '../../components/Roundup/PickCard';
 import QuickPicks from '../../components/Roundup/QuickPicks';
+import { hasProductsMarker, splitProductsBody, stripProductsMarker } from '../../utils/productsMarker';
 import { splitRoundupBody, stripRoundupMarkers } from '../../utils/roundup';
 import { blogPartnerCategory, partnersInCategory } from '../../utils/partnerCategory';
 import Glossary from '../../components/Glossary/Glossary';
@@ -79,13 +80,33 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
   const canonicalUrl = `${SITE_URL}/blog/${blogPost.urlSlug}`;
   const metaDescription = blogPost.seoDescription || blogPost.TextPreviewSnippet;
 
+  const productsInBody = hasProductsMarker(blogPost.BlogPostBody);
+
+  function productCards(className) {
+    if (!blogPost.relatedProducts?.length) return null;
+    return (
+      <div className={styles[className]}>
+        {blogPost.relatedProducts.map((product) => (
+          <AmazonListingCard
+            key={product.AmazonASIN || product.ProductName}
+            productName={product.ProductName}
+            productCategory={product.ProductCategory}
+            amazonLink={product.AmazonLink}
+            amazonASIN={product.AmazonASIN}
+            amazonPhotoURL={product.AmazonPhotoURL}
+          />
+        ))}
+      </div>
+    );
+  }
+
   function addBlogJsonLd() {
     const jsonLd = {
       '@context': 'https://schema.org/',
       '@type': 'BlogPosting',
       headline: blogPost.Title,
       image: [cloudinaryOptimize(blogPost.ListingCardImage?.url, 1200) || `${SITE_URL}/pic-not-available.gif`],
-      articleBody: stripGlossaryMarker(stripRoundupMarkers(blogPost.BlogPostBody)),
+      articleBody: stripProductsMarker(stripGlossaryMarker(stripRoundupMarkers(blogPost.BlogPostBody))),
       keywords: blogPost.seoKeywords,
       description: metaDescription,
       datePublished: blogPost.Date,
@@ -144,7 +165,9 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
           {/* A glossary post's [[glossary handle]] marker becomes that glossary's terms from Strapi. */}
           {splitRoundupBody(blogPost.BlogPostBody, blogPost.roundupPicks)
             .flatMap((part) => (part.type === 'markdown' ? splitGlossaryBody(part.text) : part))
+            .flatMap((part) => (part.type === 'markdown' ? splitProductsBody(part.text) : part))
             .map((part, i) => {
+              if (part.type === 'products') return <div key="products">{productCards('inline-products')}</div>;
               if (part.type === 'glossary') return <Glossary key="glossary" terms={glossaryTerms} />;
               if (part.type === 'quickPicks') return <QuickPicks key="quick-picks" picks={blogPost.roundupPicks} />;
               if (part.type === 'pick')
@@ -167,19 +190,8 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
             Links marked with a cart icon and the product links in the sidebar are affiliate links. We may earn a
             commission if you buy through one, at no extra cost to you.
           </p>
-          {blogPost.relatedProducts?.length ? (
-            <div className={styles['sidebar-products']}>
-              {blogPost.relatedProducts.map((product) => (
-                <AmazonListingCard
-                  key={product.AmazonASIN || product.ProductName}
-                  productName={product.ProductName}
-                  productCategory={product.ProductCategory}
-                  amazonLink={product.AmazonLink}
-                  amazonASIN={product.AmazonASIN}
-                  amazonPhotoURL={product.AmazonPhotoURL}
-                />
-              ))}
-            </div>
+          {blogPost.relatedProducts?.length && !productsInBody ? (
+            productCards('sidebar-products')
           ) : (
             <ThcAffiliateCTAs affiliates={affiliates} campaign={blogPost.urlSlug} />
           )}
