@@ -13,14 +13,16 @@ function partnerKeywords(partner) {
   return BRAND_KEYWORDS[partner.name] || [partner.name.toLowerCase()];
 }
 
+export function matchRecipeAffiliates(recipeAttrs, allPartners) {
+  const recipeText = `${recipeAttrs.title} ${recipeAttrs.ingredients}`.toLowerCase();
+  return allPartners.filter((partner) => partnerKeywords(partner).some((keyword) => recipeText.includes(keyword)));
+}
+
 // Picks which partners a recipe page should feature: only the partner(s) whose
 // product the recipe actually uses, or every partner when none match (e.g. a
 // Willie's Remedy recipe, where we have no affiliate program yet).
 export function selectRecipeAffiliates(recipeAttrs, allPartners) {
-  const recipeText = `${recipeAttrs.title} ${recipeAttrs.ingredients}`.toLowerCase();
-  const matched = allPartners.filter((partner) =>
-    partnerKeywords(partner).some((keyword) => recipeText.includes(keyword)),
-  );
+  const matched = matchRecipeAffiliates(recipeAttrs, allPartners);
   return matched.length ? matched : allPartners;
 }
 

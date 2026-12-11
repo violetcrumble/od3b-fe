@@ -13,7 +13,11 @@ import Markdown from 'react-markdown';
 import AmazonListingCard from '../../components/Cards/AmazonListingCard/AmazonListingCard';
 import RecipeListingCard from '../../components/Cards/RecipeListingCard/RecipeListingCard';
 import markdownLinkComponents from '../../utils/markdownLinkComponents';
-import { linkifyAffiliateIngredients, selectRecipeAffiliates } from '../../utils/affiliateIngredients';
+import {
+  linkifyAffiliateIngredients,
+  matchRecipeAffiliates,
+  selectRecipeAffiliates,
+} from '../../utils/affiliateIngredients';
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../utils/partnerCategory';
 import getArticle from '../../utils/getArticle';
 import { getRecipeSteps, stripMarkdown } from '../../utils/recipeSteps';
@@ -349,19 +353,15 @@ export async function getStaticProps({ params }) {
 
   const relatedRecipes = getRelatedRecipes(attrs, allRecipesData.recipes);
 
-  // THC recipes get affiliate CTA boxes in the sidebar; other spirits don't,
-  // since the partner lineup is all THC brands. Each recipe shows only the
+  // THC recipes get affiliate CTA boxes in the sidebar. Each shows only the
   // partner whose product it actually uses; if no partner matches (e.g. a
   // Willie's Remedy recipe, where we have no affiliate program), show all.
+  // Any other recipe gets a box only for a drinks partner whose product it uses.
   const isThcRecipe = attrs.spirits.some((spirit) => spirit.spirit === 'thc');
-  let affiliates = [];
-  if (isThcRecipe) {
-    const affiliatesData = await strapiQueryCached(GET_ALL_AFFILIATE_PARTNERS);
-    affiliates = selectRecipeAffiliates(
-      attrs,
-      partnersInCategory(affiliatesData.affiliatePartners, PARTNER_CATEGORIES.thc),
-    );
-  }
+  const affiliatesData = await strapiQueryCached(GET_ALL_AFFILIATE_PARTNERS);
+  const affiliates = isThcRecipe
+    ? selectRecipeAffiliates(attrs, partnersInCategory(affiliatesData.affiliatePartners, PARTNER_CATEGORIES.thc))
+    : matchRecipeAffiliates(attrs, partnersInCategory(affiliatesData.affiliatePartners, PARTNER_CATEGORIES.drinks));
 
   return {
     props: {

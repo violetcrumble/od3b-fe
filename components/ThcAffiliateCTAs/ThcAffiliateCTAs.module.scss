@@ -1,3 +1,4 @@
+@use '../../styles/affiliateLinks';
 @use '../../styles/colors';
 
 .thc-ctas {
@@ -68,6 +69,11 @@
     padding: 12px;
     border-radius: 24px;
     font-weight: bold;
+  }
+
+  a::after {
+    @include affiliateLinks.cart-icon;
+    margin-left: 6px;
   }
 
   a:hover,

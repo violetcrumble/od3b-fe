@@ -25,6 +25,17 @@
       gap: 24px;
     }
   }
+  .inline-products {
+    clear: both;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+
+    @media (min-width: grids.$breakpoint-md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
   h2,
   h3 {
     color: colors.$brand-teal;
@@ -39,12 +50,19 @@
   .blog-post-content h3 {
     font-size: 26px;
   }
+  .blog-post-content .inline-products h3 {
+    font-size: 1rem;
+    clear: none;
+  }
   @media screen and (max-width: 768px) {
     .blog-post-content h2 {
       font-size: 28px;
     }
     .blog-post-content h3 {
       font-size: 24px;
+    }
+    .blog-post-content .inline-products h3 {
+      font-size: 1rem;
     }
   }
   p {

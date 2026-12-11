@@ -34,6 +34,7 @@ const STATIC_PATHS = [
   'blog',
   'about',
   'disclosure',
+  'discounts',
   'thc-drinks',
   'thc-drinks/recipes',
   'thc-drinks/reviews',
