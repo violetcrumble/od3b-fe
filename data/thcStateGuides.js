@@ -201,7 +201,7 @@ const THC_STATE_GUIDES = [
     metaDescription:
       'Yes. Delta-9 hemp drinks are legal in Indiana under the federal default and brands ship here. What the delta-8 legal fog means and what changes in December 2026.',
     heading: 'Are THC Drinks Legal in Indiana?',
-    updated: '2026-12-10',
+    updated: '2026-12-11',
     quickAnswer:
       'Yes. Indiana has no beverage-specific law, so hemp-derived delta-9 drinks under the federal 0.3% threshold are sold openly and shipped in freely. The legal fog you may have heard about is a delta-8 fight, not a delta-9 one, and it does not touch the seltzers on the shelf. The date that does is December 11, 2026, moved back from November 12 by the spending bill signed on September 2. Delta-8 itself was left out of that delay and still ends on November 12.',
     sections: [
@@ -219,7 +219,7 @@ const THC_STATE_GUIDES = [
       },
       {
         heading: 'The December 2026 federal ban',
-        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and for drinks it now lands **December 11, 2026** rather than November 12, after the president signed the funding bill carrying the delay on September 2, 2026. Because Indiana leans entirely on the federal definition and has no marijuana program as a fallback, this hits harder here than almost anywhere: no retail, no shipping, no dispensary alternative. Indiana goes from one of the easiest states to one of the hardest overnight. The delta-8 products at the centre of Indiana’s long legal fight did not get the extra month and still lose hemp status on **November 12, 2026**.\n\nGrind With Gratitude and Crescent Canna, the two we tested most at this dose, have both stopped taking online orders. [PoolSide](https://drinkpoolside.com/BONNIE78409) was still taking orders as of December 10. The full picture is in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
+        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and for drinks it now lands **December 11, 2026** rather than November 12, after the president signed the funding bill carrying the delay on September 2, 2026. Because Indiana leans entirely on the federal definition and has no marijuana program as a fallback, this hits harder here than almost anywhere: no retail, no shipping, no dispensary alternative. Indiana goes from one of the easiest states to one of the hardest overnight. The delta-8 products at the centre of Indiana’s long legal fight did not get the extra month and still lose hemp status on **November 12, 2026**.\n\nGrind With Gratitude and Crescent Canna, the two we tested most at this dose, have both stopped taking online orders, and PoolSide stopped on December 11. [Tempter’s](https://tempters.sjv.io/B5gAYq?subId1=thc-state-indiana) was still taking orders the last time we checked. The full picture is in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
       },
     ],
     faqs: [
