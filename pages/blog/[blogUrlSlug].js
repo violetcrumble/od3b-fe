@@ -85,7 +85,7 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
   function productCards(className) {
     if (!blogPost.relatedProducts?.length) return null;
     return (
-      <div className={styles[className]}>
+      <div key={className} className={styles[className]}>
         {blogPost.relatedProducts.map((product) => (
           <AmazonListingCard
             key={product.AmazonASIN || product.ProductName}
@@ -167,7 +167,7 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
             .flatMap((part) => (part.type === 'markdown' ? splitGlossaryBody(part.text) : part))
             .flatMap((part) => (part.type === 'markdown' ? splitProductsBody(part.text) : part))
             .map((part, i) => {
-              if (part.type === 'products') return <div key="products">{productCards('inline-products')}</div>;
+              if (part.type === 'products') return productCards('inline-products');
               if (part.type === 'glossary') return <Glossary key="glossary" terms={glossaryTerms} />;
               if (part.type === 'quickPicks') return <QuickPicks key="quick-picks" picks={blogPost.roundupPicks} />;
               if (part.type === 'pick')
@@ -187,8 +187,8 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
 
         <div className={`${styles['sidebar']}`}>
           <p className={styles.disclaimer}>
-            Links marked with a cart icon and the product links in the sidebar are affiliate links. We may earn a
-            commission if you buy through one, at no extra cost to you.
+            Links marked with a cart icon and the product links {productsInBody ? 'on this page' : 'in the sidebar'} are
+            affiliate links. We may earn a commission if you buy through one, at no extra cost to you.
           </p>
           {blogPost.relatedProducts?.length && !productsInBody ? (
             productCards('sidebar-products')

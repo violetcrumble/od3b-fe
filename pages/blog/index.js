@@ -15,7 +15,7 @@ import styles from '../../components/Articles/Articles.module.scss';
 const PAGE_URL = `${SITE_URL}/blog`;
 const PAGE_TITLE = 'Cocktail Underground - Cocktail Blog Posts and Cocktail Articles';
 const PAGE_DESCRIPTION =
-  'Cocktail articles from Cocktail Underground: THC drink news and laws, drink guides, product picks, and stories from the home bar.';
+  'Cocktail articles from Cocktail Underground: drink guides, alcohol alternatives, THC drink news and laws, product picks, and stories from the home bar.';
 
 // The page has no visible breadcrumb, but search engines still get its trail.
 const BREADCRUMB_JSON_LD = getBreadcrumbJsonLd([{ name: 'Home', url: '/' }, { name: 'Articles' }]);

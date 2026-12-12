@@ -66,8 +66,13 @@ export default function NavMenu() {
         </li>
         <li className={`${styles['top-level-menu-item']} ${styles['thc-drinks-top-menu']}`}>
           <Link
-            href="/thc-drinks"
-            className={activeClass('/thc-drinks') || activeClass('/glossary/functional-beverages')}
+            href="/alcohol-alternatives"
+            className={
+              activeClass('/alcohol-alternatives') ||
+              activeClass('/thc-drinks') ||
+              activeClass('/glossary/functional-beverages') ||
+              activeClass('/discounts')
+            }
           >
             Alcohol Alternatives
             <span className={styles.chevron} aria-hidden="true">

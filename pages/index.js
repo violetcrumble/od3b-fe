@@ -29,7 +29,7 @@ export async function getStaticProps(context) {
 
 const PAGE_TITLE = 'Cocktail Underground: Craft Cocktail Recipes to Make at Home';
 const PAGE_DESCRIPTION =
-  'Craft cocktail recipes tested and filmed at home: classic drinks, THC cocktails, honest product reviews, and home bar tips from Cocktail Underground.';
+  'Craft cocktail recipes tested and filmed at home: classic drinks, alcohol-free cocktails, honest product reviews, and home bar tips from Cocktail Underground.';
 
 // Tells search engines and AI answer engines who runs the site and that the
 // YouTube channel and socials are the same brand (sameAs).

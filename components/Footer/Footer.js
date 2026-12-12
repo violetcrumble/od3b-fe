@@ -103,6 +103,12 @@ export default function Footer() {
           <h3>Alcohol Alternatives</h3>
           <ul>
             <li>
+              <Link href="/alcohol-alternatives">Alcohol Alternatives</Link>
+            </li>
+            <li>
+              <Link href="/blog/thc-drink-alternatives">What to Drink Instead</Link>
+            </li>
+            <li>
               <Link href="/thc-drinks">THC Drinks</Link>
             </li>
             <li>
@@ -125,9 +131,6 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/blog/best-thc-drinks">Best THC Drinks</Link>
-            </li>
-            <li>
-              <Link href="/thc-drinks/discounts">THC Discount Codes</Link>
             </li>
           </ul>
         </nav>

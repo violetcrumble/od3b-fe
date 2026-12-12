@@ -33,6 +33,7 @@ const STATIC_PATHS = [
   'cocktail-recipes/category/thc',
   'blog',
   'about',
+  'alcohol-alternatives',
   'disclosure',
   'discounts',
   'thc-drinks',

@@ -15,7 +15,7 @@ export default function Newsletter({ affiliates }) {
         <title>Cocktail Underground - Newsletter Signup</title>
         <meta
           name="description"
-          content="Sign up for the Cocktail Underground newsletter: cocktail recipes, THC drink picks, and home bar finds every two weeks."
+          content="Sign up for the Cocktail Underground newsletter: cocktail recipes, alcohol-free picks, and home bar finds every two weeks."
         />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/newsletter`} />
@@ -25,8 +25,8 @@ export default function Newsletter({ affiliates }) {
           <h1 className="text-brand-purple">The Cocktail Underground Newsletter</h1>
 
           <p>
-            Every two weeks I send out a short email with new cocktail recipes, THC drink picks, discount codes, and the
-            home bar gear I&apos;m actually using. No spam, and you can unsubscribe any time.
+            Every two weeks I send out a short email with new cocktail recipes, alcohol-free picks, discount codes, and
+            the home bar gear I&apos;m actually using. No spam, and you can unsubscribe any time.
           </p>
 
           <NewsletterSignup />

@@ -73,7 +73,7 @@ export default function THCDiscounts({ partners: strapiPartners }) {
         <title>Cocktail Underground - THC Drinks - Discount Codes</title>
         <meta
           name="description"
-          content="THC drink discounts from brands we've tested, with honest reviews. Most brands stopped taking online orders when the federal ban took effect December 11, 2026."
+          content="THC drink discount codes from brands we've tested. Our partner brands stopped taking online orders when the federal hemp ban took effect December 11, 2026."
         />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/thc-drinks/discounts`} />
@@ -86,16 +86,39 @@ export default function THCDiscounts({ partners: strapiPartners }) {
         <h1 className="text-brand-purple">THC Drink Discount Codes</h1>
 
         <p>
-          Most of the THC drink brands we tried stopped taking online orders around December 11, 2026, when the federal
-          hemp ban took effect. What&apos;s left is below, and where we have published a full review, it is linked so
-          you can read our honest take before you buy. The{' '}
-          <Link href="/blog/willies-remedy-alternatives">Willie&apos;s Remedy alternatives</Link> post ranks every
-          bottle we tested by cost per milligram.
+          The THC drink brands we partnered with stopped taking online orders around December 11, 2026, when the federal
+          hemp ban took effect. If one of them reopens, its discount code will be listed here, along with our review so
+          you can read our honest take before you buy.
         </p>
         <p>
           This site contains product affiliate links. We may receive a commission if you make a purchase after clicking
           on one of these links.
         </p>
+
+        {partners.length === 0 && (
+          <div className={styles['no-discounts']}>
+            <h2 className="text-brand-teal">No THC discount codes right now</h2>
+            <p>
+              Every brand that was on this page has stopped taking orders, so there&apos;s nothing to link to at the
+              moment. We&apos;ll put codes back up if that changes.
+            </p>
+            <p>In the meantime:</p>
+            <ul>
+              <li>
+                <Link href="/blog/where-thc-drinks-are-still-legal-after-december-11">
+                  Where THC drinks are still legal
+                </Link>{' '}
+                after the ban
+              </li>
+              <li>
+                <Link href="/alcohol-alternatives">Alcohol alternatives</Link> to drink instead
+              </li>
+              <li>
+                <Link href="/discounts">Discount codes</Link> for our other partners
+              </li>
+            </ul>
+          </div>
+        )}
 
         <div className={styles['discount-list']}>
           {partners.map((partner) => (

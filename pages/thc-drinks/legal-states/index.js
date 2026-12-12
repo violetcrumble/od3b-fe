@@ -88,8 +88,8 @@ export default function LegalStates({ affiliates }) {
           <p>
             Each entry also covers mail order, because &quot;legal in stores&quot; and &quot;someone will ship it to
             you&quot; are different questions. A few states allow retail but ban direct shipping, and every brand
-            maintains its own ship-to list at checkout, so treat the checkout page of{' '}
-            <Link href="/thc-drinks/discounts">a brand we have vetted</Link> as the final word for your address.
+            maintains its own ship-to list at checkout, so treat the checkout page of the brand you&apos;re ordering
+            from as the final word for your address.
           </p>
 
           <div className={styles['federal-callout']}>

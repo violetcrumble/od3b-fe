@@ -15,7 +15,7 @@ import styles from '../styles/pages/Discounts.module.scss';
 
 const PAGE_TITLE = 'Discount Codes for Alcohol Alternatives | Cocktail Underground';
 const PAGE_DESCRIPTION =
-  'Discount codes and links for the alcohol-free drinks we mix with at Cocktail Underground: kava, functional sodas, and booze-free cocktails.';
+  'Discount codes and links for the alcohol-free drink brands Cocktail Underground works with: kava, functional sodas, and booze-free cocktails.';
 
 export async function getStaticProps() {
   const data = await strapiQueryCached(GET_AFFILIATE_DISCOUNTS);
@@ -35,9 +35,13 @@ function CopyCodeButton({ code }) {
       type="button"
       className={styles['copy-btn']}
       onClick={() => {
-        navigator.clipboard.writeText(code);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+        navigator.clipboard
+          ?.writeText(code)
+          .then(() => {
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+          })
+          .catch(() => {});
       }}
     >
       {copied ? 'Copied!' : 'Copy code'}
