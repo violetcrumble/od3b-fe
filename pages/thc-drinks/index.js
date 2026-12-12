@@ -36,7 +36,7 @@ export default function THCMain({ recipes, guides, reviews }) {
         <title>Cocktail Underground - THC Drinks</title>
         <meta
           name="description"
-          content="THC drinks explained: tested cocktail recipes, honest reviews of hemp-derived seltzers and tonics, and dosage guides to help you pour with confidence."
+          content="THC drink recipes, reviews and guides from before the December 11, 2026 federal hemp ban, plus where THC drinks are still legal and what to drink now."
         />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/thc-drinks`} />
@@ -44,8 +44,10 @@ export default function THCMain({ recipes, guides, reviews }) {
       <div className={`${styles['thc-page']} constrained-content`}>
         <h1 className="text-brand-purple">THC Drinks, Recipes and Reviews</h1>
         <p>
-          Curious about THC drinks but not sure where to begin? Explore tested THC cocktail recipes, honest canned-drink
-          reviews, dosage guides, and practical answers about hemp-derived THC beverages.
+          Most hemp THC drink brands stopped shipping when the federal ban took effect on December 11, 2026. The
+          recipes, reviews and guides are all still here, along with{' '}
+          <Link href="/blog/where-thc-drinks-are-still-legal-after-december-11">where THC drinks are still legal</Link>.
+          For what we&apos;re drinking now, see <Link href="/alcohol-alternatives">alcohol alternatives</Link>.
         </p>
 
         <h2 className="text-brand-teal">THC Drink Reviews</h2>
@@ -73,11 +75,11 @@ export default function THCMain({ recipes, guides, reviews }) {
 
         <h2 className="text-brand-teal">THC Drink Discount Codes</h2>
         <p>
-          Ready to try one? We keep a current list of discount codes for the THC drink brands we have reviewed, so you
-          can save on your first order.
+          The brands we reviewed have stopped taking orders, so there are no codes right now. If one reopens, its code
+          goes back up on the discount codes page.
         </p>
         <Link href="/thc-drinks/discounts">
-          <button>View All Discount Codes</button>
+          <button>THC Discount Codes Page</button>
         </Link>
 
         <hr></hr>

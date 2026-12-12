@@ -132,9 +132,6 @@ export default function Footer() {
             <li>
               <Link href="/blog/best-thc-drinks">Best THC Drinks</Link>
             </li>
-            <li>
-              <Link href="/thc-drinks/discounts">THC Discount Codes</Link>
-            </li>
           </ul>
         </nav>
 

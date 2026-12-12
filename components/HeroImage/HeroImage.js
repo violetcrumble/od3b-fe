@@ -83,11 +83,11 @@ export default function HeroImage() {
         <h1>{hero.heading}</h1>
         <div className={styles['hero-buttons']}>
           <Link
-            href="/thc-drinks/discounts"
+            href="/alcohol-alternatives"
             className={styles['thc-button']}
-            onClick={() => trackEvent('hero_cta_click', { cta: 'thc_discounts' })}
+            onClick={() => trackEvent('hero_cta_click', { cta: 'alcohol_alternatives' })}
           >
-            THC Discount Codes
+            Alcohol Alternatives
           </Link>
           <Link
             href={hero.cta.href}
