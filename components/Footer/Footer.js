@@ -39,6 +39,9 @@ export default function Footer() {
               <Link href="/home-bar-supplies">Shop</Link>
             </li>
             <li>
+              <Link href="/reviews">Reviews</Link>
+            </li>
+            <li>
               {/* The storefront address carries no tag, so it's marked sponsored by hand.
                   That's also what gets its clicks counted as affiliate clicks. */}
               <a
