@@ -378,7 +378,7 @@ export async function setBarItem(key, owned) {
     restoreBarItem(key, previous);
     return;
   }
-  trackEvent('bar_item', { item_key: key, action: owned ? 'add' : 'remove' });
+  trackEvent('bar_item', { item_key: key, action: owned ? 'add' : 'remove', signed_in: true });
 }
 
 // ---- Ratings ----
