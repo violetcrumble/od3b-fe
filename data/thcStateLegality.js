@@ -279,11 +279,19 @@ const THC_STATE_LEGALITY = [
     status: 'legal',
     summary: 'Legal at retail, with some legal fog around the edges.',
     details:
-      'Hemp drinks are widely sold under the federal farm bill definition and there is no beverage-specific state law. The attorney general has taken a hostile view of delta-8 products, so the broader hemp market has some legal fog, but delta-9 drinks under 0.3% are on shelves.',
+      'Hemp drinks are widely sold under the federal farm bill definition and there is no beverage-specific state law. The attorney general has taken a hostile view of delta-8 products, so the broader hemp market has some legal fog, but delta-9 drinks under 0.3% are on shelves. On December 11, 2026 the Alcohol and Tobacco Commission said it and the State Excise Police won’t enforce the new federal hemp definition, because that’s the federal government’s job, and that Indiana law hasn’t changed. It also said that doesn’t stop federal authorities from enforcing it.',
     shipping:
       'Not anymore, in practice. Brands shipped to Indiana under the federal default until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most brands have stopped taking online orders.',
-    lastReviewed: '2026-12-10',
+    lastReviewed: '2026-12-13',
     sources: [
+      {
+        label: 'WTHR on the Alcohol and Tobacco Commission statement, December 11, 2026',
+        url: 'https://www.wthr.com/article/money/consumer/indiana-atc-says-it-will-not-enforce-federal-hemp-ban-thc-marijuana-law-regulation-delta-8-delta-9-products/531-1f4eb379-b09e-4420-9fba-65ceef9552ca',
+      },
+      {
+        label: '21Alive on the commission and State Excise Police',
+        url: 'https://www.21alivenews.com/2026/12/12/indiana-atc-state-excise-police-say-they-wont-enforce-federal-thc-restrictions/',
+      },
       {
         label: 'Marijuana Herald 50-state status',
         url: 'https://themarijuanaherald.com/2025/11/legal-status-of-hemp-derived-thc-products-in-all-50-states-november-2025/',
@@ -669,11 +677,19 @@ const THC_STATE_LEGALITY = [
     status: 'legal',
     summary: 'Legal at retail with minimal state rules.',
     details:
-      'North Carolina follows the federal 0.3% delta-9 standard with little extra regulation, and hemp drinks are widely available. Lawmakers keep debating tighter rules, so this could change.',
+      'North Carolina follows the federal 0.3% delta-9 standard with little extra regulation, and hemp drinks are widely available. Lawmakers keep debating tighter rules, so this could change. The federal cap that took effect December 11, 2026 didn’t change state law. In a message to police chiefs reported on December 10, the director of Alcohol Law Enforcement said North Carolina hasn’t adopted the new federal standards, and that a product that stops being hemp under federal law doesn’t automatically become marijuana under North Carolina law. House Bill 328, which would write the 0.4mg per container limit into state law, has been sitting in the House Rules Committee since July 30, 2026.',
     shipping:
       'Not anymore, in practice. North Carolina was an easy ship-to state for national brands until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most brands have stopped taking online orders.',
-    lastReviewed: '2026-08-03',
+    lastReviewed: '2026-12-13',
     sources: [
+      {
+        label: 'WCCB Charlotte on the Alcohol Law Enforcement message, December 10, 2026',
+        url: 'https://www.wccbcharlotte.com/2026/12/10/federal-thc-ban-starts-but-state-law-remains-unchanged/',
+      },
+      {
+        label: 'Carolina Journal on the federal cap and House Bill 328',
+        url: 'https://www.carolinajournal.com/federal-hemp-ban-set-to-limit-legal-products-in-nc/',
+      },
       {
         label: 'CSG South hemp beverage overview',
         url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
@@ -707,11 +723,15 @@ const THC_STATE_LEGALITY = [
     summary:
       'Gray area. Banned on paper since March 20, 2026. A federal injunction let named brands, Crescent Canna included, sell here until the courts cut it back in October.',
     details:
-      'Senate Bill 56 reclassified anything over 0.4mg total THC per container as marijuana, and the governor vetoed a carve-out that would have spared drinks. Since March 20, 2026, THC beverages can only be sold through licensed dispensaries. A repeal effort failed to make the ballot. The courts have been punching holes in it since. On July 13, 2026 a federal judge issued a preliminary injunction barring the state from enforcing the ban against ten hemp beverage companies, ruling that it likely discriminates against out-of-state businesses. On August 7 the same judge granted a second temporary restraining order covering fourteen more, including Ohio breweries like Rhinegeist, Fifty West, Seventh Son, and Great Lakes Brewing, and their drinks started turning up on shelves again around August 10. On September 4 Judge Jeffrey Helmick replaced that restraining order with a preliminary injunction in Delta Beverages v. Canepa. It bars the state from enforcing SB 56’s hemp definition against the named plaintiffs, a list that includes Delta Beverages, Crescent Canna, Cheech & Chong’s, Torch, Hometown Hero, Uncle Arnie’s, and those four breweries, and it also covers anyone possessing, selling, distributing, or consuming their products, as long as the product is legal hemp under federal law. Read the fine print, though. The injunction protects the brands named in the case, not every can on every shelf, and the appeals court has started trimming. On September 26, 2026 the Sixth Circuit partially stayed the July order in Titan Logistics v. Tischler, so those ten companies now need approval from Ohio’s marijuana regulators to sell here, though the state still cannot turn them down for being out of state. The Delta Beverages order has now been cut back the same way. Ohio appealed it on October 5, 2026, and on October 7 Judge Helmick stayed his own September 4 injunction except for the part that blocks Ohio’s in-state sourcing rule, saying he saw no reason to think the Sixth Circuit would treat this case differently. He turned down the plaintiffs’ request to reconsider on October 14, while noting he still thinks the narrower remedy is too thin because Ohio is unlikely to write rules letting out-of-state companies in before the federal date. So as of October 7, Crescent Canna and the other brands named in that case need approval from Ohio’s marijuana regulators to sell here, just like the Titan Logistics plaintiffs, and the state can’t turn them down for being out of state. The Sixth Circuit heard Ohio’s full appeal of the July order on October 22, 2026 and no ruling had been reported when the federal cap took effect on December 11, 2026.',
+      'Senate Bill 56 reclassified anything over 0.4mg total THC per container as marijuana, and the governor vetoed a carve-out that would have spared drinks. Since March 20, 2026, THC beverages can only be sold through licensed dispensaries. A repeal effort failed to make the ballot. The courts have been punching holes in it since. On July 13, 2026 a federal judge issued a preliminary injunction barring the state from enforcing the ban against ten hemp beverage companies, ruling that it likely discriminates against out-of-state businesses. On August 7 the same judge granted a second temporary restraining order covering fourteen more, including Ohio breweries like Rhinegeist, Fifty West, Seventh Son, and Great Lakes Brewing, and their drinks started turning up on shelves again around August 10. On September 4 Judge Jeffrey Helmick replaced that restraining order with a preliminary injunction in Delta Beverages v. Canepa. It bars the state from enforcing SB 56’s hemp definition against the named plaintiffs, a list that includes Delta Beverages, Crescent Canna, Cheech & Chong’s, Torch, Hometown Hero, Uncle Arnie’s, and those four breweries, and it also covers anyone possessing, selling, distributing, or consuming their products, as long as the product is legal hemp under federal law. Read the fine print, though. The injunction protects the brands named in the case, not every can on every shelf, and the appeals court has started trimming. On September 26, 2026 the Sixth Circuit partially stayed the July order in Titan Logistics v. Tischler, so those ten companies now need approval from Ohio’s marijuana regulators to sell here, though the state still cannot turn them down for being out of state. The Delta Beverages order has now been cut back the same way. Ohio appealed it on October 5, 2026, and on October 7 Judge Helmick stayed his own September 4 injunction except for the part that blocks Ohio’s in-state sourcing rule, saying he saw no reason to think the Sixth Circuit would treat this case differently. He turned down the plaintiffs’ request to reconsider on October 14, while noting he still thinks the narrower remedy is too thin because Ohio is unlikely to write rules letting out-of-state companies in before the federal date. So as of October 7, Crescent Canna and the other brands named in that case need approval from Ohio’s marijuana regulators to sell here, just like the Titan Logistics plaintiffs, and the state can’t turn them down for being out of state. The Sixth Circuit heard Ohio’s full appeal of the July order on October 22, 2026, and on December 10 it threw that injunction out. The panel said the ten companies hadn’t shown they had standing to sue, didn’t decide whether the law discriminates against out-of-state businesses, and sent the case back to the district court. The federal cap took effect the next day, December 11, 2026.',
     shipping:
       'Officially no, since October 7, 2026. The stay means even the brands named in the federal case, Crescent Canna included, need approval from Ohio’s marijuana regulators before they can legally sell or ship here, and none has been reported. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
-    lastReviewed: '2026-11-02',
+    lastReviewed: '2026-12-13',
     sources: [
+      {
+        label: 'Sixth Circuit opinion in Titan Logistics v. Tischler, December 10, 2026',
+        url: 'https://www.opn.ca6.uscourts.gov/opinions.pdf/26a0510n-06.pdf',
+      },
       {
         label: 'Ohio Capital Journal on SB 56',
         url: 'https://ohiocapitaljournal.com/2026/03/20/new-ohio-law-banning-intoxicating-hemp-products-thc-and-cbd-beverages-takes-effect/',
