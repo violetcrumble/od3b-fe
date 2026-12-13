@@ -5,7 +5,7 @@ import CategoryNavPills from '../CategoryNavPills/CategoryNavPills';
 import AboutSection from '../AboutSection/AboutSection';
 import styles from './Home.module.scss';
 
-export default function HomePage({ recipes, thcRecipes, latestRecipe }) {
+export default function HomePage({ recipes, alternativeRecipes, latestRecipe }) {
   return (
     <div className={styles['home-page']}>
       <HeroImage />
@@ -23,11 +23,10 @@ export default function HomePage({ recipes, thcRecipes, latestRecipe }) {
               <Link href="/thc-drinks/recipes">THC cocktail recipes</Link> are all still here.
             </p>
             <div className={styles['thc-recipe-cards']}>
-              {thcRecipes.map((recipe, index) => (
+              {alternativeRecipes.map((recipe) => (
                 <RecipeListingCard
                   key={recipe.recipeUrlSlug}
                   recipe={recipe}
-                  priority={index === 0}
                   sizes="(max-width: 599px) 90vw, (max-width: 899px) 45vw, (max-width: 1599px) 30vw, 460px"
                 />
               ))}

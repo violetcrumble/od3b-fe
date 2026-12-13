@@ -121,16 +121,19 @@ export default function StateGuide({ guide, stateEntry, affiliates }) {
           <p className={styles.disclaimer}>
             This page is our best good-faith reading of a fast-moving area of law, written for drinkers, not lawyers. It
             is not legal advice, and a state can change its rules faster than we can update a website. When it matters,
-            check your state&apos;s own guidance or talk to an attorney. This site contains product affiliate links; we
-            may receive a commission if you make a purchase after clicking one.
+            check your state&apos;s own guidance or talk to an attorney.
+            {affiliates.length > 0 &&
+              ' This site contains product affiliate links; we may receive a commission if you make a purchase after clicking one.'}
           </p>
         </div>
 
         <div className={styles.sidebar}>
-          <p className={styles.disclaimer}>
-            Links marked with a cart icon are affiliate links. We may earn a commission if you buy through one, at no
-            extra cost to you.
-          </p>
+          {affiliates.length > 0 && (
+            <p className={styles.disclaimer}>
+              Links marked with a cart icon are affiliate links. We may earn a commission if you buy through one, at no
+              extra cost to you.
+            </p>
+          )}
           <ThcAffiliateCTAs affiliates={affiliates} campaign={`legal-states-${guide.slug}`} />
           <NewsletterSignup />
         </div>

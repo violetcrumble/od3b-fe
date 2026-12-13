@@ -2,26 +2,27 @@ import Head from 'next/head';
 import ContentWrapper from '../components/ContentWrapper';
 import HomePage from '../components/HomePage/Home';
 import { heroShareImage } from '../components/HeroImage/HeroImage';
-import { GET_ALL_RECIPE_SUMMARIES, GET_ALL_THC_RECIPES, GET_LATEST_RECIPES } from '../graphql/queries';
+import { GET_ALL_RECIPE_SUMMARIES, GET_LATEST_RECIPES } from '../graphql/queries';
 import { strapiQuery, strapiQueryCached } from '../utils/strapiQuery';
 import SITE_URL from '../utils/siteUrl';
-import shuffleArray from '../utils/shuffleArray';
+
+const ALTERNATIVE_RECIPE_SLUGS = ['cranberry-yuzu-kava-cocktail', 'corona-sunrise-mocktail'];
 
 export async function getStaticProps(context) {
-  const [data, thcData, latestData] = await Promise.all([
+  const [data, latestData] = await Promise.all([
     strapiQueryCached(GET_ALL_RECIPE_SUMMARIES),
-    strapiQueryCached(GET_ALL_THC_RECIPES),
     strapiQuery(GET_LATEST_RECIPES),
   ]);
 
-  const thcRecipes = shuffleArray(thcData.recipes).slice(0, 2);
-  const thcSlugs = thcRecipes.map((recipe) => recipe.recipeUrlSlug);
-  const latestRecipe = latestData.recipes.find((recipe) => !thcSlugs.includes(recipe.recipeUrlSlug));
+  const alternativeRecipes = ALTERNATIVE_RECIPE_SLUGS.map((slug) =>
+    data.recipes.find((recipe) => recipe.recipeUrlSlug === slug),
+  ).filter(Boolean);
+  const latestRecipe = latestData.recipes.find((recipe) => !ALTERNATIVE_RECIPE_SLUGS.includes(recipe.recipeUrlSlug));
 
   return {
     props: {
       recipes: data.recipes,
-      thcRecipes,
+      alternativeRecipes,
       latestRecipe: latestRecipe || null,
     },
   };
@@ -63,7 +64,7 @@ const SITE_JSON_LD = {
   }),
 };
 
-export default function Home({ recipes, thcRecipes, latestRecipe }) {
+export default function Home({ recipes, alternativeRecipes, latestRecipe }) {
   return (
     <ContentWrapper showCallout quoteTag="any">
       <Head>
@@ -83,7 +84,7 @@ export default function Home({ recipes, thcRecipes, latestRecipe }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={SITE_JSON_LD} key="site-jsonld" />
       </Head>
 
-      <HomePage recipes={recipes} thcRecipes={thcRecipes} latestRecipe={latestRecipe} />
+      <HomePage recipes={recipes} alternativeRecipes={alternativeRecipes} latestRecipe={latestRecipe} />
     </ContentWrapper>
   );
 }

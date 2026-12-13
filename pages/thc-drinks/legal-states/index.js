@@ -87,22 +87,21 @@ export default function LegalStates({ affiliates }) {
           </p>
           <p>
             Each entry also covers mail order, because &quot;legal in stores&quot; and &quot;someone will ship it to
-            you&quot; are different questions. A few states allow retail but ban direct shipping, and every brand
-            maintains its own ship-to list at checkout, so treat the checkout page of the brand you&apos;re ordering
-            from as the final word for your address.
+            you&quot; are different questions. Since the federal ban took effect, most brands have stopped taking online
+            orders, so in most states the store shelf is the only place left to look.
           </p>
 
           <div className={styles['federal-callout']}>
             <h2 className="text-brand-purple">
-              First, the big one: the federal ban arrives {FEDERAL_BAN.effectiveDate}
+              First, the big one: the federal ban took effect {FEDERAL_BAN.effectiveDate}
             </h2>
             <p>
               {FEDERAL_BAN.summary} We cover what that means and what you can do about it in{' '}
               <Link href={FEDERAL_BAN.postUrl}>our federal THC drink ban explainer</Link>.
             </p>
             <p>
-              That date doesn&apos;t clear every shelf, though. Regulators in Tennessee and Minnesota have said their
-              licensed stores keep selling under state law, and we sorted the rest in{' '}
+              That date didn&apos;t clear every shelf, though. Kentucky, Tennessee, Minnesota, Texas and North Carolina
+              have each said their own state rules still apply, and we sorted the rest in{' '}
               <Link href="/blog/where-thc-drinks-are-still-legal-after-december-11">
                 where THC drinks are still legal after December 11
               </Link>
@@ -210,16 +209,19 @@ export default function LegalStates({ affiliates }) {
           <p className={styles.disclaimer}>
             This page is our best good-faith reading of a fast-moving patchwork of laws, written for drinkers, not
             lawyers. It is not legal advice, and a state can change its rules faster than we can update a website. When
-            it matters, check your state&apos;s own guidance or talk to an attorney. This site contains product
-            affiliate links; we may receive a commission if you make a purchase after clicking one.
+            it matters, check your state&apos;s own guidance or talk to an attorney.
+            {affiliates.length > 0 &&
+              ' This site contains product affiliate links; we may receive a commission if you make a purchase after clicking one.'}
           </p>
         </div>
 
         <div className={styles.sidebar}>
-          <p className={styles.disclaimer}>
-            Links marked with a cart icon are affiliate links. We may earn a commission if you buy through one, at no
-            extra cost to you.
-          </p>
+          {affiliates.length > 0 && (
+            <p className={styles.disclaimer}>
+              Links marked with a cart icon are affiliate links. We may earn a commission if you buy through one, at no
+              extra cost to you.
+            </p>
+          )}
           <ThcAffiliateCTAs affiliates={affiliates} campaign="legal-states" />
           <NewsletterSignup />
         </div>

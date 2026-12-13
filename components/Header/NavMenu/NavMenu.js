@@ -81,6 +81,12 @@ export default function NavMenu() {
           </Link>
           <ul className={styles['sub-menu']}>
             <li>
+              <Link href="/blog/kava-drinks">Kava Drinks</Link>
+            </li>
+            <li>
+              <Link href="/glossary/functional-beverages">Functional Drinks Glossary</Link>
+            </li>
+            <li>
               <Link href="/thc-drinks">THC Drinks</Link>
             </li>
             <li>
@@ -91,12 +97,6 @@ export default function NavMenu() {
             </li>
             <li>
               <Link href="/thc-drinks/guides">THC Guides</Link>
-            </li>
-            <li>
-              <Link href="/blog/kava-drinks">Kava Drinks</Link>
-            </li>
-            <li>
-              <Link href="/glossary/functional-beverages">Functional Drinks Glossary</Link>
             </li>
             <li>
               <Link href="/discounts">Discount Codes</Link>
