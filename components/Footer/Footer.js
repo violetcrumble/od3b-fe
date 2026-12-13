@@ -60,6 +60,9 @@ export default function Footer() {
             <li>
               <Link href="/about">About</Link>
             </li>
+            <li>
+              <Link href="/newsletter">Newsletter</Link>
+            </li>
           </ul>
         </nav>
 

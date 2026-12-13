@@ -8,7 +8,6 @@ import { GET_AFFILIATE_DISCOUNTS } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import affiliateLink from '../../../utils/affiliateLink';
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../../utils/partnerCategory';
-import { SALE_CODE, isCrescentPartner, saleHref, useSaleStage } from '../../../utils/crescentSale';
 import SITE_URL from '../../../utils/siteUrl';
 import thcStyles from '../../../styles/pages/THC.module.scss';
 import styles from '../../../styles/pages/Discounts.module.scss';
@@ -42,31 +41,7 @@ function CopyCodeButton({ code }) {
   );
 }
 
-export default function THCDiscounts({ partners: strapiPartners }) {
-  // Crescent Canna's buy one get one: while it runs, the Crescent card shows the
-  // sale, the code and the campaign link, with no change to the partner in Strapi.
-  // It also moves to the front of this page for those days only (Bonnie's call,
-  // Nov 17 2026). The rest keep their Strapi order, and so does the sidebar,
-  // where Mission Farms stays first.
-  const saleStage = useSaleStage();
-  const orderedPartners = saleStage
-    ? [...strapiPartners.filter(isCrescentPartner), ...strapiPartners.filter((partner) => !isCrescentPartner(partner))]
-    : strapiPartners;
-  const partners = orderedPartners.map((partner) =>
-    saleStage && isCrescentPartner(partner)
-      ? {
-          ...partner,
-          discountCode: SALE_CODE,
-          discountDetails:
-            saleStage === 'last_day'
-              ? 'Ends tonight: buy one, get one free on Ellora and Crescent 9 seltzers'
-              : 'Buy one, get one free on Ellora and Crescent 9 seltzers through Monday, Nov 30',
-          cta: 'Shop the sale',
-          saleHref: saleHref('discounts_page', 'gwbogo'),
-        }
-      : partner,
-  );
-
+export default function THCDiscounts({ partners }) {
   return (
     <ContentWrapper>
       <Head>
@@ -155,14 +130,11 @@ export default function THCDiscounts({ partners: strapiPartners }) {
 
               <a
                 className={styles['cta-link']}
-                href={
-                  partner.saleHref ||
-                  affiliateLink(partner.baseUrl, {
-                    medium: 'discounts_page',
-                    campaign: 'thc_discounts',
-                    content: partner.name.toLowerCase().replace(/\s+/g, '_'),
-                  })
-                }
+                href={affiliateLink(partner.baseUrl, {
+                  medium: 'discounts_page',
+                  campaign: 'thc_discounts',
+                  content: partner.name.toLowerCase().replace(/\s+/g, '_'),
+                })}
                 target="_blank"
                 rel="sponsored noopener noreferrer"
               >

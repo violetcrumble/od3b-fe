@@ -4,8 +4,6 @@ import CreatorCard from '../../components/Cards/CreatorCard/CreatorCard';
 import allaboutthecocktail from '../../public/friends/allaboutthecocktail.jpg';
 import killdevill from '../../public/friends/killdevill.jpg';
 import gnome from '../../public/friends/gnome.jpeg';
-import mybartender from '../../public/friends/mybartender.jpg';
-import subourbondad from '../../public/friends/subourbondad.gif';
 import waxseal from '../../public/friends/waxseal.jpg';
 import styles from '../../styles/pages/Friends.module.scss';
 import SITE_URL from '../../utils/siteUrl';
@@ -36,18 +34,6 @@ export default function Friends() {
             facebookURL="https://www.facebook.com/Its-all-about-the-cocktail-1940245666008915"
             bio="Ray explores and simplifies cocktails, their ingredients, and their culture with how-to videos, tips, and cocktail, beer, and spirit reviews. Not a bartender, just a cocktail enthusiast showing how easily drinks can be made at home, which saves you time and money and lessens the possibility of drinking and driving."
             creatorImage={allaboutthecocktail}
-            websiteURL="https://www.itsallaboutthecocktail.com"
-          />
-
-          <CreatorCard
-            id="my-bartender"
-            name="My Bartender"
-            youTubeURL="https://www.youtube.com/@mybartender"
-            instagramURL="https://www.instagram.com/_mybartender/"
-            facebookURL="https://www.facebook.com/mybartenderblog"
-            bio="As a leading digital media company and online magazine, we delve deep into the vibrant world of cocktails and liquors, offering our audience an intoxicating blend of engaging content, expert insights, and curated reviews."
-            creatorImage={mybartender}
-            websiteURL="https://www.mybartender.com"
           />
 
           <CreatorCard
@@ -79,16 +65,6 @@ export default function Friends() {
             facebookURL="https://www.facebook.com/killdivill"
             bio="I am a rum-lover, cocktail hobbyist, and craft/local spirit enthusiast, and I hope to share what I know to learn even more."
             creatorImage={killdevill}
-          />
-
-          <CreatorCard
-            id="the-subourbon-dad"
-            name="The Subourbon Dad"
-            youTubeURL="https://www.youtube.com/@TheSubourbonDad"
-            instagramURL="https://www.instagram.com/the.subourbondad"
-            facebookURL="https://www.facebook.com/TheSubourbonDad"
-            bio="Juggling baby bottles and whiskey glasses while mastering the ins and outs of bourbon. I may still be figuring out how to raise kids, but I've learned a thing or two about bourbon."
-            creatorImage={subourbondad}
           />
 
           <div className="listing-card listing-card-ph">&nbsp;</div>

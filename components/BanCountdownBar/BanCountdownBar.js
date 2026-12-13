@@ -2,7 +2,6 @@ import { useSyncExternalStore } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import trackEvent from '../../utils/analytics';
-import { SALE_CODE, currentTime, saleHref, saleStage } from '../../utils/crescentSale';
 import SITE_URL from '../../utils/siteUrl';
 import isThcPath from '../../utils/thcPath';
 import styles from './BanCountdownBar.module.scss';
@@ -16,15 +15,9 @@ const easternDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_Yo
 const COUNTDOWN_HREF = '/thc-drinks/discounts';
 const AFTER_BAN_HREF = '/blog/willies-remedy-alternatives';
 
-// While Crescent Canna's buy one get one runs (utils/crescentSale.js), the bar
-// shows the sale in place of the countdown and links straight to the campaign
-// link, with the code beside it.
-const SALE_HREF = saleHref('ban_countdown_bar', 'gwbogo');
-
 // One localStorage key holds the messages that were dismissed, comma separated.
-// Each message has its own name (countdown, sale, sale_last_day, after_ban), so
-// closing one never hides a message the reader hasn't seen yet, and closing the
-// sale doesn't bring the countdown back.
+// Each message has its own name (countdown, after_ban), so closing one never
+// hides a message the reader hasn't seen yet.
 const STORAGE_KEY = 'banCountdownBarDismissed';
 
 // Whole days from today's Eastern date to Dec 11: 1 on Dec 10, 0 on Dec 11.
@@ -58,12 +51,9 @@ function dismissedMessages() {
 }
 
 function getSnapshot() {
-  const now = currentTime();
-  const days = daysUntilBan(now);
-  const stage = saleStage(now);
-  const phase = stage ? 'sale' : days > 0 ? 'countdown' : 'after_ban';
-  const message = stage === 'last_day' ? 'sale_last_day' : phase;
-  return `${phase}|${days}|${dismissedMessages().includes(message) ? 'dismissed' : ''}|${message}`;
+  const days = daysUntilBan(new Date());
+  const phase = days > 0 ? 'countdown' : 'after_ban';
+  return `${phase}|${days}|${dismissedMessages().includes(phase) ? 'dismissed' : ''}`;
 }
 
 function getServerSnapshot() {
@@ -87,42 +77,8 @@ export default function BanCountdownBar({ thcPage = false }) {
 
   if (snapshot === null || !(thcPage || isThcPath(asPath))) return null;
 
-  const [phase, daysText, dismissedFlag, message] = snapshot.split('|');
-  const lastDay = message === 'sale_last_day';
+  const [phase, daysText, dismissedFlag] = snapshot.split('|');
   if (dismissedFlag) return null;
-
-  if (phase === 'sale') {
-    // rel="sponsored" hands the click to utils/trackAffiliateClicks.js, like
-    // every other partner link, so there's no handler here. The data attributes
-    // give it the same placement the countdown link reports, with the phase as
-    // the campaign.
-    return (
-      <div className={styles['ban-bar']} role="region" aria-label="THC drink sale notice">
-        <p>
-          <strong>{lastDay ? 'Ends tonight: buy' : 'Buy'} one, get one free on Ellora and Crescent 9.</strong>{' '}
-          {!lastDay && <span className={styles.detail}>Through Monday, Nov 30. </span>}
-          Code <span className={styles.code}>{SALE_CODE}</span>{' '}
-          <a
-            href={SALE_HREF}
-            target="_blank"
-            rel="sponsored noopener noreferrer"
-            data-affiliate-placement="ban_countdown_bar"
-            data-affiliate-campaign={phase}
-          >
-            Shop the sale &rarr;
-          </a>
-        </p>
-        <button
-          type="button"
-          className={styles.dismiss}
-          onClick={() => dismiss(message)}
-          aria-label="Dismiss this notice"
-        >
-          &times;
-        </button>
-      </div>
-    );
-  }
 
   const days = Number(daysText);
   const href = phase === 'countdown' ? COUNTDOWN_HREF : AFTER_BAN_HREF;
@@ -164,12 +120,7 @@ export default function BanCountdownBar({ thcPage = false }) {
           </>
         )}
       </p>
-      <button
-        type="button"
-        className={styles.dismiss}
-        onClick={() => dismiss(message)}
-        aria-label="Dismiss this notice"
-      >
+      <button type="button" className={styles.dismiss} onClick={() => dismiss(phase)} aria-label="Dismiss this notice">
         &times;
       </button>
     </div>

@@ -43,7 +43,6 @@ const STATIC_PATHS = [
   'home-bar-supplies',
   'home-bar-supplies/all',
   ...PRODUCT_CATEGORIES.map((category) => `home-bar-supplies/${category.slug}`),
-  'home-bar-supplies/filming-equipment',
   'friends',
   'newsletter',
   'privacy',

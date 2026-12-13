@@ -25,7 +25,7 @@ Env vars are listed in `.env.example`. The site builds without the Supabase ones
 
 Every page is static. `getStaticProps` and `getStaticPaths` run at build time with `fallback: false` and no `revalidate`, so a Strapi change, or an edit to a file in `data/`, only reaches the site on the next Vercel build. The one exception is `pages/sitemap.xml.js`, which is server rendered on each request.
 
-Anything that has to change without a rebuild is worked out in the browser from a fixed date in the code: the THC ban countdown (`components/BanCountdownBar`) and the Crescent sale window (`utils/crescentSale.js`). Both use `useSyncExternalStore` with an empty server snapshot so hydration never mismatches. Follow that pattern for anything time or visitor dependent.
+Anything that has to change without a rebuild, like the THC ban countdown (`components/BanCountdownBar`), is worked out in the browser from a fixed date in the code. It uses `useSyncExternalStore` with an empty server snapshot so hydration never mismatches. Follow that pattern for anything time or visitor dependent.
 
 ## Reading from Strapi
 
@@ -44,7 +44,7 @@ Anything that has to change without a rebuild is worked out in the browser from 
 | `/reviews`, `/reviews/[reviewUrlSlug]`                                                                                                               | gear and non-THC drink reviews                     |
 | `/thc-drinks` and `/recipes`, `/reviews`, `/reviews/[reviewUrlSlug]`, `/guides`, `/discounts`, `/legal-states`, `/legal-states/[stateSlug]` under it | the THC section                                    |
 | `/glossary/[handle]`                                                                                                                                 | one page per Strapi glossary with a published term |
-| `/home-bar-supplies`, `/all`, `/[categorySlug]`, `/filming-equipment`                                                                                | Amazon product shop                                |
+| `/home-bar-supplies`, `/all`, `/[categorySlug]`                                                                                                      | Amazon product shop                                |
 | `/friends`, `/newsletter`, `/privacy`, `404`                                                                                                         | one-off pages                                      |
 | `/account`, `/account/callback`, `/account/favorites`, `/account/my-bar`                                                                             | visitor accounts                                   |
 | `/api/subscribe`, `/api/rate`, `/api/account/delete`                                                                                                 | Beehiiv signup, recipe rating, account deletion    |
@@ -53,7 +53,7 @@ Both review routes render `components/Review/ReviewPage`. `utils/reviewSections.
 
 A new static path has to be added to `STATIC_PATHS` in `pages/sitemap.xml.js` by hand. Recipes, posts, reviews and glossaries are picked up from Strapi.
 
-`next.config.js` holds the redirects (old onedrinkthreebars.com hosts, `/en/*`, two blog posts that became reviews, `/discounts` to the Shop page's `#partners` section, which renders `components/PartnerCards`) and the security headers. A blog slug that redirects must also go in `utils/redirectedBlogSlugs.js`, which keeps it out of the sitemap and `/blog`.
+`next.config.js` holds the redirects (old onedrinkthreebars.com hosts, `/en/*`, two blog posts that became reviews, `/discounts` to the Shop page's `#partners` section, which renders `components/PartnerCards`, and the removed `/home-bar-supplies/filming-equipment` page to the Shop page) and the security headers. A blog slug that redirects must also go in `utils/redirectedBlogSlugs.js`, which keeps it out of the sitemap and `/blog`.
 
 ## Lists in code that content depends on
 
@@ -64,7 +64,6 @@ Publishing in Strapi isn't always enough. These hand-kept lists decide where thi
 - `utils/partnerCategory.js`: partner category handles (`thc`, `gear`, `drinks`). Blog sidebars (`blogSidebarPartners`): THC Drinks posts show THC partners, or drink partners when none are published; other posts show gear partners then drink partners, except the alcohol-free slugs in `ALCOHOL_FREE_BLOG_SLUGS`, which show drink partners only. THC recipes fall back to drink partners the same way; other recipes show any drinks or gear partner whose name appears in the recipe. Nothing counts as THC by default: a review or partner with no category is treated as non-THC.
 - `utils/articleTopics.js`: topic sections on `/blog`, matched to the Strapi `topic` field.
 - `utils/productCategories.js`: shop categories, their slugs, intros and the Strapi `ProductCategory` values they cover.
-- `utils/crescentSale.js`: sale dates, code, and which posts and reviews get the sale box. The blog placement is keyed to an h2 id from rehype-slug, so rewording that heading in Strapi drops the box.
 - `utils/affiliateIngredients.js`: brand keywords that link a recipe to a partner (a stopgap until Strapi has a recipe to partner relation).
 - `components/Callout/quotes.js`: the quote callout, tagged `alcohol`, `thc` or `na`.
 - `data/thcStateLegality.js` and `data/thcStateGuides.js`: the legal states pages. This content lives in the repo, not Strapi; each entry has its own `lastReviewed` or `updated` date.

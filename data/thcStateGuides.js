@@ -120,8 +120,8 @@ const THC_STATE_GUIDES = [
         url: 'https://com.ohio.gov/about-us/media-center/news/intoxicating-hemp-ban-in-effect',
       },
       {
-        label: 'Ohio Senate on SB 56',
-        url: 'https://www.ohiosenate.gov/news/on-the-record/update-governor-signs-senate-bill-56-reforming-ohios-marijuana-and-intoxicating-hemp-laws',
+        label: 'Senate Bill 56 on the Ohio Legislature site',
+        url: 'https://www.legislature.ohio.gov/legislation/136/sb56',
       },
       {
         label: 'Ohio Capital Journal on the July injunction',
