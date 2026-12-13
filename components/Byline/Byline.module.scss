@@ -9,18 +9,45 @@
 
   img {
     border-radius: 50%;
+    flex-shrink: 0;
   }
 
-  .author {
-    font-weight: 600;
+  .date,
+  .updated,
+  .published {
+    white-space: nowrap;
   }
 
+  .author,
   .updated {
     font-weight: 600;
+  }
 
+  .withUpdated {
+    @media screen and (max-width: 600px) {
+      .author,
+      .updated {
+        display: block;
+      }
+
+      .sep {
+        display: none;
+      }
+    }
+  }
+
+  .published {
     &::before {
       content: '· ';
-      font-weight: 400;
+    }
+
+    @media screen and (max-width: 600px) {
+      display: block;
+      font-size: 0.8rem;
+
+      &::before {
+        content: none;
+      }
     }
   }
 }

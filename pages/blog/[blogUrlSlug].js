@@ -18,6 +18,7 @@ import CrescentSaleBox from '../../components/CrescentSaleBox/CrescentSaleBox';
 import { SALE_BOX_BLOG_HEADINGS } from '../../utils/crescentSale';
 import AmazonListingCard from '../../components/Cards/AmazonListingCard/AmazonListingCard';
 import Byline from '../../components/Byline/Byline';
+import { stripMarkdown } from '../../utils/recipeSteps';
 import SITE_URL from '../../utils/siteUrl';
 import cloudinaryOptimize from '../../utils/cloudinaryOptimize';
 import markdownLinkComponents from '../../utils/markdownLinkComponents';
@@ -106,7 +107,9 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
       '@type': 'BlogPosting',
       headline: blogPost.Title,
       image: [cloudinaryOptimize(blogPost.ListingCardImage?.url, 1200) || `${SITE_URL}/pic-not-available.gif`],
-      articleBody: stripProductsMarker(stripGlossaryMarker(stripRoundupMarkers(blogPost.BlogPostBody))),
+      articleBody: stripMarkdown(stripProductsMarker(stripGlossaryMarker(stripRoundupMarkers(blogPost.BlogPostBody))))
+        .replace(/\[\]\([^)]*\)/g, '')
+        .replace(/\n{3,}/g, '\n\n'),
       keywords: blogPost.seoKeywords,
       description: metaDescription,
       datePublished: blogPost.Date,
@@ -116,6 +119,13 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
       // and image swaps, which would overstate freshness to Google.
       dateModified: blogPost.lastUpdated || blogPost.Date,
       author: authorSchema(blogPost.blog_authors[0]?.AuthorName),
+      publisher: {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'Cocktail Underground',
+        url: SITE_URL,
+        logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.svg` },
+      },
     };
     return { __html: JSON.stringify(jsonLd) };
   }
