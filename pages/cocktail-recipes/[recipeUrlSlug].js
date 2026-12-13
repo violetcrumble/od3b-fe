@@ -44,7 +44,14 @@ function getYouTubeStartSeconds(youTubeLink) {
   return match ? parseInt(match[1], 10) : null;
 }
 
+function recipePageTitle(title) {
+  if (/recipe/i.test(title)) return title;
+  if (/\b(cocktail|mocktail|drink)\b/i.test(title)) return `${title} recipe`;
+  return `${title} cocktail recipe`;
+}
+
 export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe }) {
+  const pageTitle = recipePageTitle(recipe.title);
   // Related Products is Amazon-only: THC partner products are promoted via the
   // affiliate CTA boxes and ingredient links instead, not listed twice.
   const amazonProducts = recipe.relatedProducts.filter((product) =>
@@ -116,11 +123,11 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
   return (
     <ContentWrapper thcPage={isThcRecipe} showCallout>
       <Head>
-        <title>{`${recipe.title} cocktail recipe`}</title>
+        <title>{pageTitle}</title>
         <meta name="description" content={description} />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/cocktail-recipes/${recipe.recipeUrlSlug}`} />
-        <meta property="og:title" content={`${recipe.title} cocktail recipe`} />
+        <meta property="og:title" content={pageTitle} />
         <meta property="og:type" content="article" />
         <meta property="og:description" content={description} />
         <meta
@@ -160,7 +167,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
             </button>
             <ShareMenu
               url={`${SITE_URL}/cocktail-recipes/${recipe.recipeUrlSlug}`}
-              title={`${recipe.title} cocktail recipe`}
+              title={pageTitle}
               image={cloudinaryOptimize(recipe.PhotoPinterest?.url || recipe.PhotoMain[0].url)}
               showPinterest={!isThcRecipe}
             />
@@ -301,7 +308,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
             {recipe.PhotoPinterest?.url && (
               <Image
                 src={recipe.PhotoPinterest.url}
-                alt={recipe.PhotoPinterest.alternativeText || `${recipe.title} cocktail recipe`}
+                alt={recipe.PhotoPinterest.alternativeText || pageTitle}
                 width="256"
                 height="370"
                 style={{
