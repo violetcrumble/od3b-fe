@@ -18,7 +18,7 @@ import {
   matchRecipeAffiliates,
   selectRecipeAffiliates,
 } from '../../utils/affiliateIngredients';
-import { PARTNER_CATEGORIES, partnersInCategory } from '../../utils/partnerCategory';
+import { PARTNER_CATEGORIES, partnersInCategory, partnersOrDrinks } from '../../utils/partnerCategory';
 import getArticle from '../../utils/getArticle';
 import { getRecipeSteps, stripMarkdown } from '../../utils/recipeSteps';
 import { BONNIE } from '../../utils/authorSchema';
@@ -363,8 +363,11 @@ export async function getStaticProps({ params }) {
   const isThcRecipe = attrs.spirits.some((spirit) => spirit.spirit === 'thc');
   const affiliatesData = await strapiQueryCached(GET_ALL_AFFILIATE_PARTNERS);
   const affiliates = isThcRecipe
-    ? selectRecipeAffiliates(attrs, partnersInCategory(affiliatesData.affiliatePartners, PARTNER_CATEGORIES.thc))
-    : matchRecipeAffiliates(attrs, partnersInCategory(affiliatesData.affiliatePartners, PARTNER_CATEGORIES.drinks));
+    ? selectRecipeAffiliates(attrs, partnersOrDrinks(affiliatesData.affiliatePartners, PARTNER_CATEGORIES.thc))
+    : matchRecipeAffiliates(attrs, [
+        ...partnersInCategory(affiliatesData.affiliatePartners, PARTNER_CATEGORIES.drinks),
+        ...partnersInCategory(affiliatesData.affiliatePartners, PARTNER_CATEGORIES.gear),
+      ]);
 
   return {
     props: {

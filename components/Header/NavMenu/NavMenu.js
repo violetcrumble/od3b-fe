@@ -70,8 +70,7 @@ export default function NavMenu() {
             className={
               activeClass('/alcohol-alternatives') ||
               activeClass('/thc-drinks') ||
-              activeClass('/glossary/functional-beverages') ||
-              activeClass('/discounts')
+              activeClass('/glossary/functional-beverages')
             }
           >
             Alcohol Alternatives
@@ -99,7 +98,7 @@ export default function NavMenu() {
               <Link href="/thc-drinks/guides">THC Guides</Link>
             </li>
             <li>
-              <Link href="/discounts">Discount Codes</Link>
+              <Link href="/home-bar-supplies#partners">Shop My Partners</Link>
             </li>
           </ul>
         </li>

@@ -23,6 +23,15 @@ export function partnersOrDrinks(partners, handle) {
   return inCategory.length ? inCategory : partnersInCategory(partners, PARTNER_CATEGORIES.drinks);
 }
 
+const ALCOHOL_FREE_BLOG_SLUGS = ['kava-drinks'];
+
+export function blogSidebarPartners(partners, blogPost) {
+  if (blogPost.topic === THC_BLOG_TOPIC) return partnersOrDrinks(partners, PARTNER_CATEGORIES.thc);
+  const drinks = partnersInCategory(partners, PARTNER_CATEGORIES.drinks);
+  if (ALCOHOL_FREE_BLOG_SLUGS.includes(blogPost.urlSlug)) return drinks;
+  return [...partnersInCategory(partners, PARTNER_CATEGORIES.gear), ...drinks];
+}
+
 export function blogPartnerCategory(blogPost) {
   return blogPost.topic === THC_BLOG_TOPIC ? PARTNER_CATEGORIES.thc : PARTNER_CATEGORIES.drinks;
 }

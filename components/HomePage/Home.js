@@ -18,8 +18,8 @@ export default function HomePage({ recipes, alternativeRecipes, latestRecipe }) 
               Most THC drinks stopped shipping when the federal hemp ban took effect on December 11, 2026, so we&apos;re
               trying what&apos;s left. Start with <Link href="/blog/thc-drink-alternatives">what to drink instead</Link>{' '}
               or <Link href="/blog/kava-drinks">kava drinks</Link>, look up what&apos;s in the can with the{' '}
-              <Link href="/glossary/functional-beverages">functional drinks glossary</Link>, or grab a{' '}
-              <Link href="/discounts">discount code</Link>. Our{' '}
+              <Link href="/glossary/functional-beverages">functional drinks glossary</Link>, or{' '}
+              <Link href="/home-bar-supplies#partners">shop my partners</Link>. Our{' '}
               <Link href="/thc-drinks/recipes">THC cocktail recipes</Link> are all still here.
             </p>
             <div className={styles['thc-recipe-cards']}>

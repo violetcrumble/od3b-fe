@@ -10,12 +10,15 @@ import {
   GET_AMAZON_PRODUCTS,
   GET_FEATURED_PRODUCTS,
   GET_NEWEST_PRODUCTS,
+  GET_AFFILIATE_DISCOUNTS,
 } from '../../graphql/queries';
 import { strapiQueryCached } from '../../utils/strapiQuery';
 import { REVIEW_SECTIONS, reviewsInSection } from '../../utils/reviewSections';
 import PRODUCT_CATEGORIES from '../../utils/productCategories';
 import SITE_URL from '../../utils/siteUrl';
 import getBreadcrumbJsonLd from '../../utils/breadcrumbJsonLd';
+import PartnerCards from '../../components/PartnerCards/PartnerCards';
+import { PARTNER_CATEGORIES, partnersInCategory } from '../../utils/partnerCategory';
 import styles from '../../components/Shop/Shop.module.scss';
 
 // The same picks as an Amazon idea list, for people who'd rather shop them in one place.
@@ -51,11 +54,12 @@ const NEWEST_COUNT = 4;
 const REVIEW_COUNT = 3;
 
 export async function getStaticProps() {
-  const [data, featured, newest, reviewData] = await Promise.all([
+  const [data, featured, newest, reviewData, partnerData] = await Promise.all([
     strapiQueryCached(GET_AMAZON_PRODUCTS),
     strapiQueryCached(GET_FEATURED_PRODUCTS),
     strapiQueryCached(GET_NEWEST_PRODUCTS),
     strapiQueryCached(GET_ALL_REVIEWS),
+    strapiQueryCached(GET_AFFILIATE_DISCOUNTS),
   ]);
 
   // One card per category, with an item count and a product photo to stand in
@@ -82,11 +86,23 @@ export async function getStaticProps() {
       featuredProducts: featured.products,
       newestProducts: newest.products.slice(0, NEWEST_COUNT),
       reviews,
+      partnerGroups: [
+        {
+          heading: 'Bar Gear',
+          campaign: 'gear',
+          partners: partnersInCategory(partnerData.affiliatePartners, PARTNER_CATEGORIES.gear),
+        },
+        {
+          heading: 'Alcohol-Free Drinks',
+          campaign: 'drinks',
+          partners: partnersInCategory(partnerData.affiliatePartners, PARTNER_CATEGORIES.drinks),
+        },
+      ].filter((group) => group.partners.length > 0),
     },
   };
 }
 
-export default function Shop({ categories, totalCount, featuredProducts, newestProducts, reviews }) {
+export default function Shop({ categories, totalCount, featuredProducts, newestProducts, reviews, partnerGroups }) {
   return (
     <ContentWrapper>
       <Head>
@@ -119,6 +135,24 @@ export default function Shop({ categories, totalCount, featuredProducts, newestP
           variant is the color: orange, purple, seafoam, white, pale-purple,
           pale-seafoam or night. */}
       <StartHere products={featuredProducts} listUrl={ESSENTIALS_LIST_URL} variant="night" />
+
+      {partnerGroups.length > 0 && (
+        <div className="constrained-content">
+          <section id="partners" className={styles.partners}>
+            <h2 className="text-brand-purple">Shop My Partners</h2>
+            <p>
+              Brands I work with directly. Where one has a code for you, it&apos;s on the card. These are affiliate
+              links, so I may earn a commission if you buy through one, at no extra cost to you.
+            </p>
+            {partnerGroups.map((group) => (
+              <div key={group.campaign} className={styles['partner-group']}>
+                <h3 className="text-brand-purple">{group.heading}</h3>
+                <PartnerCards partners={group.partners} campaign={group.campaign} headingLevel="h4" />
+              </div>
+            ))}
+          </section>
+        </div>
+      )}
 
       <div className="constrained-content">
         <section className={styles.categories}>

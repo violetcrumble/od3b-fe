@@ -35,7 +35,6 @@ const STATIC_PATHS = [
   'about',
   'alcohol-alternatives',
   'disclosure',
-  'discounts',
   'thc-drinks',
   'thc-drinks/recipes',
   'thc-drinks/reviews',

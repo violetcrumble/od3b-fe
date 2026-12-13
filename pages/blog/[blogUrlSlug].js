@@ -26,7 +26,7 @@ import PickCard from '../../components/Roundup/PickCard';
 import QuickPicks from '../../components/Roundup/QuickPicks';
 import { hasProductsMarker, splitProductsBody, stripProductsMarker } from '../../utils/productsMarker';
 import { splitRoundupBody, stripRoundupMarkers } from '../../utils/roundup';
-import { PARTNER_CATEGORIES, blogPartnerCategory, partnersOrDrinks } from '../../utils/partnerCategory';
+import { PARTNER_CATEGORIES, blogPartnerCategory, blogSidebarPartners } from '../../utils/partnerCategory';
 import DrinkingNowBox from '../../components/DrinkingNowBox/DrinkingNowBox';
 import Glossary from '../../components/Glossary/Glossary';
 import { getGlossaryJsonLd, glossaryHandle, splitGlossaryBody, stripGlossaryMarker } from '../../utils/glossary';
@@ -240,7 +240,7 @@ export async function getStaticProps({ params }) {
   const handle = glossaryHandle(attrs.BlogPostBody);
   const glossaryTerms = handle ? (await strapiQuery(GET_GLOSSARY_TERMS, { handle })).glossaryTerms : null;
   // Posts show the drink partners; the ones with the THC Drinks topic show the THC partners.
-  const affiliates = partnersOrDrinks(affiliatesData.affiliatePartners, blogPartnerCategory(attrs));
+  const affiliates = blogSidebarPartners(affiliatesData.affiliatePartners, attrs);
 
   return {
     props: {

@@ -47,6 +47,7 @@ const nextConfig = {
     return [
       // There's no separate contact page; the email lives on About.
       { source: '/contact', destination: '/about#contact', permanent: true },
+      { source: '/discounts', destination: '/home-bar-supplies#partners', permanent: true },
       {
         source: '/:path*',
         has: [

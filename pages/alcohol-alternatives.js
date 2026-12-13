@@ -32,9 +32,9 @@ const LINKS = [
     text: 'Kava, kanna, ashwagandha and the rest: what each one is and what to know before you try it.',
   },
   {
-    href: '/discounts',
-    title: 'Discount Codes',
-    text: 'Codes and links for the alcohol-free drink brands we work with.',
+    href: '/home-bar-supplies#partners',
+    title: 'Shop My Partners',
+    text: 'Links and codes for the alcohol-free drink brands and bar gear shops we work with.',
   },
   {
     href: '/thc-drinks',

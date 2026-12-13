@@ -53,7 +53,7 @@ Both review routes render `components/Review/ReviewPage`. `utils/reviewSections.
 
 A new static path has to be added to `STATIC_PATHS` in `pages/sitemap.xml.js` by hand. Recipes, posts, reviews and glossaries are picked up from Strapi.
 
-`next.config.js` holds the redirects (old onedrinkthreebars.com hosts, `/en/*`, two blog posts that became reviews) and the security headers. A blog slug that redirects must also go in `REDIRECTED_BLOG_SLUGS` in the sitemap.
+`next.config.js` holds the redirects (old onedrinkthreebars.com hosts, `/en/*`, two blog posts that became reviews, `/discounts` to the Shop page's `#partners` section, which renders `components/PartnerCards`) and the security headers. A blog slug that redirects must also go in `REDIRECTED_BLOG_SLUGS` in the sitemap.
 
 ## Lists in code that content depends on
 
@@ -61,7 +61,7 @@ Publishing in Strapi isn't always enough. These hand-kept lists decide where thi
 
 - `utils/thcGuideSlugs.js`: blog posts that make up the THC guides section.
 - `utils/thcPath.js`: which URLs are THC pages (ban bar, THC quotes). `/thc-drinks/*` plus listed blog slugs. A THC page elsewhere passes `thcPage` to `ContentWrapper`.
-- `utils/partnerCategory.js`: partner category handles (`thc`, `gear`, `drinks`). Blog sidebars show drink partners unless the post's Strapi topic is THC Drinks. Nothing counts as THC by default: a review or partner with no category is treated as non-THC.
+- `utils/partnerCategory.js`: partner category handles (`thc`, `gear`, `drinks`). Blog sidebars (`blogSidebarPartners`): THC Drinks posts show THC partners, or drink partners when none are published; other posts show gear partners then drink partners, except the alcohol-free slugs in `ALCOHOL_FREE_BLOG_SLUGS`, which show drink partners only. THC recipes fall back to drink partners the same way; other recipes show any drinks or gear partner whose name appears in the recipe. Nothing counts as THC by default: a review or partner with no category is treated as non-THC.
 - `utils/articleTopics.js`: topic sections on `/blog`, matched to the Strapi `topic` field.
 - `utils/productCategories.js`: shop categories, their slugs, intros and the Strapi `ProductCategory` values they cover.
 - `utils/crescentSale.js`: sale dates, code, and which posts and reviews get the sale box. The blog placement is keyed to an h2 id from rehype-slug, so rewording that heading in Strapi drops the box.

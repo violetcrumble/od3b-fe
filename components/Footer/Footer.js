@@ -127,9 +127,6 @@ export default function Footer() {
               <Link href="/glossary/functional-beverages">Functional Beverage Glossary</Link>
             </li>
             <li>
-              <Link href="/discounts">Discount Codes</Link>
-            </li>
-            <li>
               <Link href="/blog/best-thc-drinks">Best THC Drinks</Link>
             </li>
           </ul>
