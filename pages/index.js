@@ -17,7 +17,11 @@ export async function getStaticProps(context) {
   const alternativeRecipes = ALTERNATIVE_RECIPE_SLUGS.map((slug) =>
     data.recipes.find((recipe) => recipe.recipeUrlSlug === slug),
   ).filter(Boolean);
-  const latestRecipe = latestData.recipes.find((recipe) => !ALTERNATIVE_RECIPE_SLUGS.includes(recipe.recipeUrlSlug));
+  const latestRecipe = latestData.recipes.find(
+    (recipe) =>
+      !ALTERNATIVE_RECIPE_SLUGS.includes(recipe.recipeUrlSlug) &&
+      !recipe.spirits?.some((entry) => entry.spirit === 'thc'),
+  );
 
   return {
     props: {
@@ -66,7 +70,7 @@ const SITE_JSON_LD = {
 
 export default function Home({ recipes, alternativeRecipes, latestRecipe }) {
   return (
-    <ContentWrapper showCallout quoteTag="any">
+    <ContentWrapper showCallout quoteTag="alcohol">
       <Head>
         <title>{PAGE_TITLE}</title>
         <meta name="description" content={PAGE_DESCRIPTION} />

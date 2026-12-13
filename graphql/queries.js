@@ -79,10 +79,13 @@ query {
 
 const GET_LATEST_RECIPES = `
 query {
-  recipes(pagination: { limit: 5 }, sort: "createdAt:desc") {
+  recipes(pagination: { limit: 20 }, sort: "createdAt:desc") {
     title
     recipeUrlSlug
     createdAt
+    spirits {
+      spirit
+    }
     PhotoMain {
       url
       caption

@@ -17,6 +17,7 @@ import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/Review.module.scss';
 import Breadcrumb from '../../Breadcrumb/Breadcrumb';
 import authorSchema from '../../../utils/authorSchema';
+import { isThcReview } from '../../../utils/reviewSections';
 
 // One template for every review. `section` (from utils/reviewSections) sets
 // the canonical URL, the breadcrumb trail and which sidebar to show.
@@ -45,9 +46,10 @@ export default function ReviewPage({ review, section, affiliates = [] }) {
           bestRating: 5,
           worstRating: 1,
         },
-        ...(review.price && {
-          offers: { '@type': 'Offer', price: review.price, priceCurrency: 'USD', url: review.buyUrl },
-        }),
+        ...(review.price &&
+          !isThcReview(review) && {
+            offers: { '@type': 'Offer', price: review.price, priceCurrency: 'USD', url: review.buyUrl },
+          }),
       },
       reviewRating: {
         '@type': 'Rating',
