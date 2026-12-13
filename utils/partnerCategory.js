@@ -18,6 +18,11 @@ export function partnersInCategory(partners, handle) {
   return (partners || []).filter((partner) => (partner.category?.handle || PARTNER_CATEGORIES.drinks) === handle);
 }
 
+export function partnersOrDrinks(partners, handle) {
+  const inCategory = partnersInCategory(partners, handle);
+  return inCategory.length ? inCategory : partnersInCategory(partners, PARTNER_CATEGORIES.drinks);
+}
+
 export function blogPartnerCategory(blogPost) {
   return blogPost.topic === THC_BLOG_TOPIC ? PARTNER_CATEGORIES.thc : PARTNER_CATEGORIES.drinks;
 }

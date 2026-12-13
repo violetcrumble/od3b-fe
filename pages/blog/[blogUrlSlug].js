@@ -26,7 +26,8 @@ import PickCard from '../../components/Roundup/PickCard';
 import QuickPicks from '../../components/Roundup/QuickPicks';
 import { hasProductsMarker, splitProductsBody, stripProductsMarker } from '../../utils/productsMarker';
 import { splitRoundupBody, stripRoundupMarkers } from '../../utils/roundup';
-import { blogPartnerCategory, partnersInCategory } from '../../utils/partnerCategory';
+import { PARTNER_CATEGORIES, blogPartnerCategory, partnersOrDrinks } from '../../utils/partnerCategory';
+import DrinkingNowBox from '../../components/DrinkingNowBox/DrinkingNowBox';
 import Glossary from '../../components/Glossary/Glossary';
 import { getGlossaryJsonLd, glossaryHandle, splitGlossaryBody, stripGlossaryMarker } from '../../utils/glossary';
 import NegroniFamilyTree, {
@@ -170,6 +171,9 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
             date={blogPost.Date}
             updatedDate={blogPost.lastUpdated}
           />
+          {blogPartnerCategory(blogPost) === PARTNER_CATEGORIES.thc && (
+            <DrinkingNowBox partners={affiliates} campaign={blogPost.urlSlug} />
+          )}
           {/* rehype-slug gives every heading an id so posts can carry in-page jump links. */}
           {/* Roundup posts split the body at [[pick N]] markers; other posts come back as one markdown chunk. */}
           {/* A glossary post's [[glossary handle]] marker becomes that glossary's terms from Strapi. */}
@@ -236,7 +240,7 @@ export async function getStaticProps({ params }) {
   const handle = glossaryHandle(attrs.BlogPostBody);
   const glossaryTerms = handle ? (await strapiQuery(GET_GLOSSARY_TERMS, { handle })).glossaryTerms : null;
   // Posts show the drink partners; the ones with the THC Drinks topic show the THC partners.
-  const affiliates = partnersInCategory(affiliatesData.affiliatePartners, blogPartnerCategory(attrs));
+  const affiliates = partnersOrDrinks(affiliatesData.affiliatePartners, blogPartnerCategory(attrs));
 
   return {
     props: {

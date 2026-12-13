@@ -10,6 +10,7 @@ import ReviewRatingBadge from '../ReviewRatingBadge/ReviewRatingBadge';
 import ReviewVerdictBox from '../ReviewVerdictBox/ReviewVerdictBox';
 import ReviewProsCons from '../ReviewProsCons/ReviewProsCons';
 import Byline from '../../Byline/Byline';
+import DrinkingNowBox from '../../DrinkingNowBox/DrinkingNowBox';
 import markdownLinkComponents from '../../../utils/markdownLinkComponents';
 import cloudinaryOptimize from '../../../utils/cloudinaryOptimize';
 import SITE_URL from '../../../utils/siteUrl';
@@ -90,6 +91,10 @@ export default function ReviewPage({ review, section, affiliates = [] }) {
 
           <ReviewRatingBadge rating={review.rating} />
           <ReviewVerdictBox verdict={review.verdict} />
+
+          {section.sidebar === 'thc_partners' && (
+            <DrinkingNowBox partners={affiliates} campaign={review.reviewUrlSlug} />
+          )}
 
           {/* Crescent Canna's buy one get one, only while it runs: on Crescent's own products, and on the reviews listed in utils/crescentSale.js */}
           {/ellora|crescent ?9/i.test(`${review.productName} ${review.title}`) ? (
