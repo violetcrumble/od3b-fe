@@ -23,8 +23,17 @@ function splitSentences(paragraph) {
     .filter(Boolean);
 }
 
+const NOTE_PARAGRAPH = /^\s*(\*\*|__)[^*_\n]+?([:?]\1|\1:)/;
+
+function withoutTrailingNotes(recipebody) {
+  const paragraphs = (recipebody || '').split(/\n+/).filter((paragraph) => paragraph.trim());
+  let end = paragraphs.length;
+  while (end > 0 && NOTE_PARAGRAPH.test(paragraphs[end - 1])) end -= 1;
+  return (end > 0 ? paragraphs.slice(0, end) : paragraphs).join('\n');
+}
+
 export function getRecipeSteps(recipebody) {
-  return stripMarkdown(recipebody)
+  return stripMarkdown(withoutTrailingNotes(recipebody))
     .split(/\n+/)
     .flatMap(splitSentences)
     .map((text) => ({ '@type': 'HowToStep', text }));
