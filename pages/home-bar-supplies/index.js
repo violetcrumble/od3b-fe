@@ -22,7 +22,7 @@ import { PARTNER_CATEGORIES, partnersInCategory } from '../../utils/partnerCateg
 import styles from '../../components/Shop/Shop.module.scss';
 
 // The same picks as an Amazon idea list, for people who'd rather shop them in one place.
-const ESSENTIALS_LIST_URL = 'https://a.co/d/0f0wpw4v';
+const ESSENTIALS_LIST_URL = 'https://www.amazon.com/shop/onedrinkthree/list/2K4NI2OS65O49?tag=onedrinkthree-20';
 
 const PAGE_URL = `${SITE_URL}/home-bar-supplies`;
 const PAGE_TITLE = 'Home Bar Supplies and Cocktail Gear I Use | Cocktail Underground';

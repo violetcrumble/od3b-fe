@@ -10,6 +10,7 @@ import { strapiQueryCached } from '../../utils/strapiQuery';
 import { featuredPosts, groupPostsByTopic, newestFirst } from '../../utils/articleTopics';
 import SITE_URL from '../../utils/siteUrl';
 import getBreadcrumbJsonLd from '../../utils/breadcrumbJsonLd';
+import REDIRECTED_BLOG_SLUGS from '../../utils/redirectedBlogSlugs';
 import styles from '../../components/Articles/Articles.module.scss';
 
 const PAGE_URL = `${SITE_URL}/blog`;
@@ -35,6 +36,7 @@ export async function getStaticProps() {
     blogPosts = (await strapiQueryCached(GET_ALL_BLOG_POSTS)).blogPosts;
     hasTopics = false;
   }
+  blogPosts = blogPosts.filter((post) => !REDIRECTED_BLOG_SLUGS.has(post.urlSlug));
 
   const glossaryData = await strapiQueryCached(GET_GLOSSARY_LINKS).catch(() => ({ glossaryTerms: [] }));
   const glossaries = new Map();

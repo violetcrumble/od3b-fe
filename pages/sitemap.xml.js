@@ -11,12 +11,9 @@ import PRODUCT_CATEGORIES from '../utils/productCategories';
 import THC_STATE_GUIDES from '../data/thcStateGuides';
 import { reviewHref } from '../utils/reviewSections';
 import { glossaryPages } from '../utils/glossary';
+import REDIRECTED_BLOG_SLUGS from '../utils/redirectedBlogSlugs';
 
 const URL = 'https://www.cocktailunderground.com';
-
-// Blog slugs that permanently redirect elsewhere (see redirects in next.config.js).
-// They must stay out of the sitemap, or Google reports them as "Page with redirect".
-const REDIRECTED_BLOG_SLUGS = new Set(['crescent-9-thc-seltzer', 'willies-remedy-review']);
 
 const STATIC_PATHS = [
   'cocktail-recipes',

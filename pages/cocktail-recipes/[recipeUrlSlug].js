@@ -162,6 +162,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
               url={`${SITE_URL}/cocktail-recipes/${recipe.recipeUrlSlug}`}
               title={`${recipe.title} cocktail recipe`}
               image={cloudinaryOptimize(recipe.PhotoPinterest?.url || recipe.PhotoMain[0].url)}
+              showPinterest={!isThcRecipe}
             />
           </div>
         </div>

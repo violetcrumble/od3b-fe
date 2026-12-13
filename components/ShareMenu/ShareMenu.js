@@ -6,7 +6,7 @@ import shareIcon from '../../public/icons/share.svg';
 import facebookIcon from '../../public/facebook.svg';
 import pinterestIcon from '../../public/pinterest.svg';
 
-export default function ShareMenu({ url, title, image }) {
+export default function ShareMenu({ url, title, image, showPinterest = true }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const menuRef = useRef(null);
@@ -61,17 +61,19 @@ export default function ShareMenu({ url, title, image }) {
             <Image src={facebookIcon} alt="" height={24} width={24} unoptimized />
             Share on Facebook
           </a>
-          <a
-            href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}${
-              image ? `&media=${encodeURIComponent(image)}` : ''
-            }&description=${encodeURIComponent(title)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackShare('pinterest')}
-          >
-            <Image src={pinterestIcon} alt="" height={24} width={24} unoptimized />
-            Pin on Pinterest
-          </a>
+          {showPinterest && (
+            <a
+              href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}${
+                image ? `&media=${encodeURIComponent(image)}` : ''
+              }&description=${encodeURIComponent(title)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackShare('pinterest')}
+            >
+              <Image src={pinterestIcon} alt="" height={24} width={24} unoptimized />
+              Pin on Pinterest
+            </a>
+          )}
           <div className={styles['copy-link-row']}>
             <input type="text" readOnly value={url} aria-label="Link to this page" onFocus={(e) => e.target.select()} />
             <button type="button" onClick={handleCopy}>

@@ -53,7 +53,7 @@ Both review routes render `components/Review/ReviewPage`. `utils/reviewSections.
 
 A new static path has to be added to `STATIC_PATHS` in `pages/sitemap.xml.js` by hand. Recipes, posts, reviews and glossaries are picked up from Strapi.
 
-`next.config.js` holds the redirects (old onedrinkthreebars.com hosts, `/en/*`, two blog posts that became reviews, `/discounts` to the Shop page's `#partners` section, which renders `components/PartnerCards`) and the security headers. A blog slug that redirects must also go in `REDIRECTED_BLOG_SLUGS` in the sitemap.
+`next.config.js` holds the redirects (old onedrinkthreebars.com hosts, `/en/*`, two blog posts that became reviews, `/discounts` to the Shop page's `#partners` section, which renders `components/PartnerCards`) and the security headers. A blog slug that redirects must also go in `utils/redirectedBlogSlugs.js`, which keeps it out of the sitemap and `/blog`.
 
 ## Lists in code that content depends on
 
