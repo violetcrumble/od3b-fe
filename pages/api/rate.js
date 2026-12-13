@@ -241,7 +241,7 @@ function withinStarRange(ratingTotal, ratingCount) {
 
 // Writes a recipe's totals to Strapi. Resolves to whether it worked.
 async function writeTotalsToStrapi(recipe, ratingCount, ratingTotal) {
-  const updateRes = await fetch(`${STRAPI_URL}/api/recipes/${recipe.documentId}`, {
+  const updateRes = await fetch(`${STRAPI_URL}/api/recipes/${recipe.documentId}/rating-totals`, {
     method: 'PUT',
     headers: {
       'content-type': 'application/json',

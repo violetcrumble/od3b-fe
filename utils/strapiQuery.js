@@ -7,6 +7,14 @@ const PREVIEW_PLACEHOLDER_PHOTO = {
 };
 const PREVIEW_PLACEHOLDER_AUTHOR = { AuthorName: 'Author not set (draft preview)' };
 
+function requestHeaders() {
+  const headers = { 'content-type': 'application/json' };
+  if (PREVIEW_DRAFTS && process.env.STRAPI_PREVIEW_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.STRAPI_PREVIEW_TOKEN}`;
+  }
+  return headers;
+}
+
 function askForDrafts(query) {
   return query.replace(/\b(recipes|blogPosts|glossaryTerms)\(/g, '$1(status: DRAFT, ');
 }
@@ -30,7 +38,7 @@ export async function strapiQuery(query, variables) {
   if (PREVIEW_DRAFTS) query = askForDrafts(query);
   const res = await fetch(`${URL}/graphql`, {
     method: 'post',
-    headers: { 'content-type': 'application/json' },
+    headers: requestHeaders(),
     body: JSON.stringify(variables ? { query, variables } : { query }),
   });
   if (!res.ok) {
