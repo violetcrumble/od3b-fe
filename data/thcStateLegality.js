@@ -335,11 +335,19 @@ const THC_STATE_LEGALITY = [
     status: 'legal',
     summary: 'Legal at retail with a 5mg serving cap.',
     details:
-      'Kentucky regulates hemp beverages through Alcoholic Beverage Control: 21+, 5mg of intoxicating cannabinoids per 12oz serving, with testing and labeling requirements.',
+      'Kentucky regulates hemp beverages through Alcoholic Beverage Control: 21+, 5mg of intoxicating cannabinoids per 12 oz serving, sold in licensed liquor stores, with testing and labeling requirements. On December 11, 2026, the day the federal cap started, Governor Andy Beshear signed an executive order telling state agencies to keep enforcing Kentucky’s hemp laws. It covers only what’s grown, made and sold inside Kentucky, and these drinks are still illegal under federal law.',
     shipping:
       'Not anymore, in practice. Compliant brands shipped to Kentucky within its 5mg serving cap until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most brands have stopped taking online orders.',
-    lastReviewed: '2026-08-03',
+    lastReviewed: '2026-12-13',
     sources: [
+      {
+        label: 'Executive Order 2026-818, December 11, 2026',
+        url: 'https://governor.ky.gov/attachments/2026_12_11_Executive_Order_2026_818%20Re-Hemp.pdf',
+      },
+      {
+        label: 'Alcoholic Beverage Control memo to license holders, December 11, 2026',
+        url: 'https://governor.ky.gov/attachments/2026_12_11_ABC_CIB_Guidance.pdf',
+      },
       {
         label: 'CSG South hemp beverage overview',
         url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
