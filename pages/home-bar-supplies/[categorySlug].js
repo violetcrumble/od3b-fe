@@ -1,4 +1,6 @@
 import Head from 'next/head';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import ContentWrapper from '../../components/ContentWrapper';
 import AmazonListingCard from '../../components/Cards/AmazonListingCard/AmazonListingCard';
 import ProductCategoryPills from '../../components/ProductCategoryPills/ProductCategoryPills';
@@ -7,6 +9,7 @@ import { strapiQueryCached } from '../../utils/strapiQuery';
 import PRODUCT_CATEGORIES from '../../utils/productCategories';
 import SITE_URL from '../../utils/siteUrl';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
+import markdownLinkComponents from '../../utils/markdownLinkComponents';
 
 export async function getStaticPaths() {
   return {
@@ -64,6 +67,15 @@ export default function ProductCategory({ category, products }) {
           <div className="listing-card"></div>
           <div className="listing-card"></div>
         </div>
+
+        {category.guide && (
+          <section className="category-guide">
+            <h2>{category.guideHeading}</h2>
+            <Markdown components={markdownLinkComponents} remarkPlugins={[remarkGfm]}>
+              {category.guide}
+            </Markdown>
+          </section>
+        )}
       </div>
     </ContentWrapper>
   );
