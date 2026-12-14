@@ -37,13 +37,6 @@ export default function ReviewPage({ review, section, affiliates = [] }) {
         '@type': 'Product',
         name: review.productName,
         image: [listingImageUrl ? cloudinaryOptimize(listingImageUrl) : `${SITE_URL}/pic-not-available.gif`],
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: review.rating,
-          reviewCount: 1,
-          bestRating: 5,
-          worstRating: 1,
-        },
         ...(review.price &&
           !isThcReview(review) && {
             offers: { '@type': 'Offer', price: review.price, priceCurrency: 'USD', url: review.buyUrl },

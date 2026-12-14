@@ -33,9 +33,8 @@ const heroes = {
     heading: 'Christmas cocktails from the basement',
     cta: {
       key: 'christmas',
-      label: 'Christmas Cocktail Videos',
-      href: 'https://www.youtube.com/playlist?list=PLJxZHY_2ov3comBRz_5zMKXuc6M0pYVnu',
-      external: true,
+      label: 'Christmas Cocktails',
+      href: '/blog/christmas-cocktails',
     },
   },
 };
