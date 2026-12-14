@@ -108,6 +108,7 @@ const GET_INDIVIDUAL_RECIPE = `
       YouTubeLink
       youTubeID
       videoUploadDate
+      createdAt
       ratingCount
       ratingTotal
       spirits {

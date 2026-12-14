@@ -91,6 +91,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
         ? recipe.keywords
         : 'cocktail recipes, easy cocktails to make at home, alcoholic drink recipes',
       recipeCategory: 'Cocktail',
+      datePublished: recipe.videoUploadDate || recipe.createdAt,
       video: recipe.YouTubeLink
         ? {
             '@type': 'VideoObject',
