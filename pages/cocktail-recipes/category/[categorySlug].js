@@ -100,6 +100,19 @@ const CATEGORY_CONTENT = {
     intro:
       "Cachaça is Brazil's sugarcane spirit. It's distilled from fresh cane juice instead of molasses, so it tastes grassier and funkier than most rum. It's what goes in a Caipirinha, and it's great in a Mai Tai or a Daiquiri too. These are the cachaça drinks we've built and filmed, exact recipes included.",
   },
+  'alcohol-free': {
+    title: 'Alcohol-Free Drink Recipes',
+    h1: 'Alcohol-Free Drink Recipes',
+    metaDescription:
+      'Alcohol-free drink recipes tested and filmed at home: kava drinks and mocktails, with exact measurements.',
+    intro: (
+      <>
+        Drinks with no alcohol in them, made and filmed the same way as everything else here, exact measurements
+        included. For more on kava and other things to drink instead, see{' '}
+        <Link href="/alcohol-alternatives">Alcohol Alternatives</Link>.
+      </>
+    ),
+  },
   thc: {
     title: 'THC Cocktail Recipes',
     h1: 'THC Cocktail Recipes',

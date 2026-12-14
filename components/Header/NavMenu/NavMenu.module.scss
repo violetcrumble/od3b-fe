@@ -74,8 +74,20 @@
   // Site sections are one link each here; only the account rows open up. The
   // recipes page has the spirit categories as pills at the top, and the THC
   // Drinks page links to each of its sections, so nothing becomes unreachable.
-  .cocktail-recipes-top-menu .sub-menu,
+  .cocktail-recipes-top-menu .sub-menu {
+    display: none;
+  }
   .thc-drinks-top-menu .sub-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      padding: 8px 12px 8px 28px;
+      font-size: 15px;
+    }
+  }
+  .wide-only {
     display: none;
   }
   // The account rows go first so Sign in is the first thing in the open menu,

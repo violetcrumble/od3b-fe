@@ -7,8 +7,11 @@ export default function CategoryNavPills({ activeCategory = '' }) {
       <Link href="/cocktail-recipes" className={activeCategory === '' ? styles.active : undefined}>
         All Cocktails
       </Link>
-      <Link href="/cocktail-recipes/category/thc" className={activeCategory === 'thc' ? styles.active : undefined}>
-        THC Drinks
+      <Link
+        href="/cocktail-recipes/category/alcohol-free"
+        className={activeCategory === 'alcohol-free' ? styles.active : undefined}
+      >
+        Alcohol-Free
       </Link>
       <Link
         href="/cocktail-recipes/category/mezcal"
@@ -60,6 +63,9 @@ export default function CategoryNavPills({ activeCategory = '' }) {
       </Link>
       <Link href="/cocktail-recipes/category/vodka" className={activeCategory === 'vodka' ? styles.active : undefined}>
         Vodka Cocktails
+      </Link>
+      <Link href="/cocktail-recipes/category/thc" className={activeCategory === 'thc' ? styles.active : undefined}>
+        THC Drinks
       </Link>
     </div>
   );

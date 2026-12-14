@@ -27,6 +27,7 @@ const STATIC_PATHS = [
   'cocktail-recipes/category/mezcal',
   'cocktail-recipes/category/cognac',
   'cocktail-recipes/category/cachaça',
+  'cocktail-recipes/category/alcohol-free',
   'cocktail-recipes/category/thc',
   'blog',
   'about',

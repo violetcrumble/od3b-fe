@@ -70,9 +70,6 @@ export default function Footer() {
           <h3>Recipes by Spirit</h3>
           <ul>
             <li>
-              <Link href="/cocktail-recipes/category/thc">THC Drink Recipes</Link>
-            </li>
-            <li>
               <Link href="/cocktail-recipes/category/tequila">Tequila Cocktail Recipes</Link>
             </li>
             <li>
@@ -101,6 +98,12 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/cocktail-recipes/category/vodka">Vodka Cocktail Recipes</Link>
+            </li>
+            <li>
+              <Link href="/cocktail-recipes/category/alcohol-free">Alcohol-Free Recipes</Link>
+            </li>
+            <li>
+              <Link href="/cocktail-recipes/category/thc">THC Drink Recipes</Link>
             </li>
           </ul>
         </nav>

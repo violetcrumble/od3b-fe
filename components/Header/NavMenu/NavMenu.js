@@ -30,9 +30,6 @@ export default function NavMenu() {
           </Link>
           <ul className={styles['sub-menu']}>
             <li>
-              <Link href="/cocktail-recipes/category/thc">THC Cocktail Recipes</Link>
-            </li>
-            <li>
               <Link href="/cocktail-recipes/category/tequila">Tequila Cocktail Recipes</Link>
             </li>
             <li>
@@ -62,6 +59,12 @@ export default function NavMenu() {
             <li>
               <Link href="/cocktail-recipes/category/vodka">Vodka Cocktail Recipes</Link>
             </li>
+            <li>
+              <Link href="/cocktail-recipes/category/alcohol-free">Alcohol-Free Recipes</Link>
+            </li>
+            <li>
+              <Link href="/cocktail-recipes/category/thc">THC Cocktail Recipes</Link>
+            </li>
           </ul>
         </li>
         <li className={`${styles['top-level-menu-item']} ${styles['thc-drinks-top-menu']}`}>
@@ -88,13 +91,13 @@ export default function NavMenu() {
             <li>
               <Link href="/thc-drinks">THC Drinks</Link>
             </li>
-            <li>
+            <li className={styles['wide-only']}>
               <Link href="/thc-drinks/reviews">THC Drink Reviews</Link>
             </li>
-            <li>
+            <li className={styles['wide-only']}>
               <Link href="/thc-drinks/recipes">THC Drink Recipes</Link>
             </li>
-            <li>
+            <li className={styles['wide-only']}>
               <Link href="/thc-drinks/guides">THC Guides</Link>
             </li>
             <li>
@@ -150,7 +153,15 @@ export default function NavMenu() {
                 </ul>
               </>
             ) : (
-              <button type="button" className={styles['menu-button']} onClick={() => openSignIn({ trigger: 'nav' })}>
+              <button
+                type="button"
+                className={styles['menu-button']}
+                onClick={() => {
+                  const menuToggle = document.getElementById('menu-btn');
+                  if (menuToggle) menuToggle.checked = false;
+                  openSignIn({ trigger: 'nav' });
+                }}
+              >
                 Sign in
               </button>
             )}

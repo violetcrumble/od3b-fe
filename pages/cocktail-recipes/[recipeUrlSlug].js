@@ -218,10 +218,34 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
                 <iframe
                   src={youTubeEmbedUrl}
                   title={`How to make ${getArticle(recipe.title)}${recipe.title}`}
+                  width="560"
+                  height="315"
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                 />
+              </div>
+            )}
+
+            {youTubeEmbedUrl && (
+              <div className={styles['made-on-camera']}>
+                <Image src="/bonnie-mellott-about.jpg" alt="" width={40} height={40} unoptimized />
+                <p>
+                  Made on camera by <Link href="/about">Bonnie Mellott</Link>
+                </p>
+                <a
+                  href="https://www.youtube.com/@CocktailUnderground?sub_confirmation=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles['subscribe-button']}
+                  aria-label="Subscribe on YouTube"
+                >
+                  <svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true">
+                    <rect width="28" height="20" rx="5" fill="#fff" />
+                    <path d="M11 5.5v9l8-4.5z" fill="#cc0000" />
+                  </svg>
+                  Subscribe
+                </a>
               </div>
             )}
 

@@ -3,6 +3,10 @@ import Link from 'next/link';
 import ContentWrapper from '../components/ContentWrapper';
 import NewsletterSignup from '../components/NewsletterSignup/NewsletterSignup';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
+import RecipeBand from '../components/RecipeBand/RecipeBand';
+import filterRecipesByCategory from '../utils/filterRecipesByCategory';
+import { GET_ALL_RECIPE_SUMMARIES } from '../graphql/queries';
+import { strapiQueryCached } from '../utils/strapiQuery';
 import SITE_URL from '../utils/siteUrl';
 import thcStyles from '../styles/pages/THC.module.scss';
 
@@ -22,11 +26,6 @@ const LINKS = [
     text: 'What kava tastes like, what it feels like, and how I mix it.',
   },
   {
-    href: '/cocktail-recipes/cranberry-yuzu-kava-cocktail',
-    title: 'Cranberry Yuzu Kava Cocktail',
-    text: 'The first kava mocktail I made, with no alcohol in it.',
-  },
-  {
     href: '/glossary/functional-beverages',
     title: 'Functional Drinks Glossary',
     text: 'Kava, kanna, ashwagandha and the rest: what each one is and what to know before you try it.',
@@ -43,7 +42,17 @@ const LINKS = [
   },
 ];
 
-export default function AlcoholAlternatives() {
+export async function getStaticProps() {
+  const data = await strapiQueryCached(GET_ALL_RECIPE_SUMMARIES);
+
+  return {
+    props: {
+      recipes: filterRecipesByCategory('alcohol-free', data.recipes),
+    },
+  };
+}
+
+export default function AlcoholAlternatives({ recipes }) {
   return (
     <ContentWrapper>
       <Head>
@@ -65,7 +74,18 @@ export default function AlcoholAlternatives() {
           we&apos;re keeping everything about what to drink now: kava, functional drinks, and NA beer and wine.
           We&apos;ll add to it as we try more.
         </p>
+      </div>
 
+      <RecipeBand
+        id="alcohol-free-recipes"
+        heading="Alcohol-Free Recipes"
+        text="Drinks I've made on camera with no alcohol in them."
+        recipes={recipes}
+        moreHref="/cocktail-recipes/category/alcohol-free"
+        moreLabel="See all alcohol-free recipes"
+      />
+
+      <div className={`${thcStyles['thc-page']} constrained-content`}>
         {LINKS.map((link) => (
           <div key={link.href}>
             <h2>

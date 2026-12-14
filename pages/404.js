@@ -21,7 +21,7 @@ export default function NotFound() {
         <p>Either way, the bar is still open.</p>
         <div className={styles.links}>
           <Link href="/cocktail-recipes">Cocktail Recipes</Link>
-          <Link href="/thc-drinks">THC Drinks</Link>
+          <Link href="/alcohol-alternatives">Alcohol Alternatives</Link>
           <Link href="/">Homepage</Link>
         </div>
       </div>
