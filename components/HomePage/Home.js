@@ -5,7 +5,7 @@ import CategoryNavPills from '../CategoryNavPills/CategoryNavPills';
 import AboutSection from '../AboutSection/AboutSection';
 import styles from './Home.module.scss';
 
-export default function HomePage({ recipes, alternativeRecipes, latestRecipe }) {
+export default function HomePage({ alternativeRecipes, latestRecipe }) {
   return (
     <div className={styles['home-page']}>
       <HeroImage />

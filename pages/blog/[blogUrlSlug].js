@@ -151,7 +151,7 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
           />
           <h1 className="text-brand-purple">{blogPost.Title}</h1>
           <Byline
-            authorName={blogPost.blog_authors[0].AuthorName}
+            authorName={blogPost.blog_authors[0]?.AuthorName}
             date={blogPost.Date}
             updatedDate={blogPost.lastUpdated}
           />

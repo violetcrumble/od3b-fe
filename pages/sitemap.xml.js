@@ -94,6 +94,7 @@ export async function getServerSideProps({ res }) {
   const sitemap = generateSiteMap(recipes, blogPosts, reviews, glossaryPages(glossaryData.glossaryTerms));
 
   res.setHeader('Content-Type', 'text/xml');
+  res.setHeader('Cache-Control', 's-maxage=86400, stale-while-revalidate');
   res.write(sitemap);
   res.end();
 

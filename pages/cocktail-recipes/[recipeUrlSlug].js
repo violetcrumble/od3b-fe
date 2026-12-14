@@ -51,6 +51,7 @@ function recipePageTitle(title) {
 
 export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe }) {
   const pageTitle = recipePageTitle(recipe.title);
+  const mainPhotoUrl = recipe.PhotoMain?.[0]?.url || `${SITE_URL}/pic-not-available.gif`;
   // Related Products is Amazon-only: THC partner products are promoted via the
   // affiliate CTA boxes and ingredient links instead, not listed twice.
   const amazonProducts = recipe.relatedProducts.filter((product) =>
@@ -76,9 +77,9 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
       '@type': 'Recipe',
       name: recipe.title,
       image: [
-        cloudinaryOptimize(recipe.PhotoMain[0].url),
+        cloudinaryOptimize(mainPhotoUrl),
         ...schemaCrops.map((photo) => cloudinaryOptimize(photo.url)),
-        ...(has43Crop ? [] : [cloudinarySchemaCrop43(recipe.PhotoMain[0].url)]),
+        ...(has43Crop ? [] : [cloudinarySchemaCrop43(mainPhotoUrl)]),
       ],
       recipeIngredient: recipe.cocktailIngredients.ingredients,
       recipeYield: '1 cocktail',
@@ -102,9 +103,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
             ...(recipe.videoUploadDate && {
               uploadDate: recipe.videoUploadDate,
             }),
-            thumbnailUrl: cloudinaryOptimize(
-              recipe.videoThumbnail ? recipe.videoThumbnail.url : recipe.PhotoMain[0].url,
-            ),
+            thumbnailUrl: cloudinaryOptimize(recipe.videoThumbnail ? recipe.videoThumbnail.url : mainPhotoUrl),
           }
         : undefined,
       author: BONNIE,
@@ -130,10 +129,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
         <meta property="og:title" content={pageTitle} />
         <meta property="og:type" content="article" />
         <meta property="og:description" content={description} />
-        <meta
-          property="og:image"
-          content={cloudinarySocialImage(recipe.PhotoOGSocial?.url || recipe.PhotoMain[0].url)}
-        />
+        <meta property="og:image" content={cloudinarySocialImage(recipe.PhotoOGSocial?.url || mainPhotoUrl)} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:site_name" content="Cocktail Underground" />
@@ -162,13 +158,13 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
                 window.print();
               }}
             >
-              <Image priority src={printIcon} alt="" height={24} width={24} unoptimized />
+              <Image src={printIcon} alt="" height={24} width={24} unoptimized />
               print
             </button>
             <ShareMenu
               url={`${SITE_URL}/cocktail-recipes/${recipe.recipeUrlSlug}`}
               title={pageTitle}
-              image={cloudinaryOptimize(recipe.PhotoPinterest?.url || recipe.PhotoMain[0].url)}
+              image={cloudinaryOptimize(recipe.PhotoPinterest?.url || mainPhotoUrl)}
               showPinterest={!isThcRecipe}
             />
           </div>
@@ -186,6 +182,20 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
         />
 
         <div className={`${styles['recipe-page-col-container']}`}>
+          {recipe.PhotoMain?.[0]?.url && (
+            <div className={styles['recipe-main-photo']}>
+              <Image
+                src={recipe.PhotoMain[0].url}
+                alt={recipe.PhotoMain[0].alternativeText ? recipe.PhotoMain[0].alternativeText : recipe.title}
+                width="487"
+                height="487"
+                style={{ objectFit: 'contain', width: '100%', height: 'auto' }}
+                loading="eager"
+                fetchPriority="high"
+                sizes="(min-width: 1600px) 500px, (min-width: 768px) 35vw, 90vw"
+              />
+            </div>
+          )}
           <div className={`${styles['recipe-page-col-1']}`}>
             <h2 className={`${styles['recipe-ingredients-heading']} text-teal`}>{recipe.title} Ingredients</h2>
             <div className={`${styles['recipe-ingredients']}`}>
@@ -223,23 +233,6 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
               <Markdown components={markdownLinkComponents}>{recipe.recipebody}</Markdown>
             </div>
 
-            {recipe.PhotoMain?.[0]?.url && (
-              <div className="mobile-recipe-pic-container">
-                <Image
-                  src={recipe.PhotoMain[0].url}
-                  alt={recipe.PhotoMain[0].alternativeText ? recipe.PhotoMain[0].alternativeText : recipe.title}
-                  width="487"
-                  height="487"
-                  className={styles['mobile-recipe-image']}
-                  style={{ objectFit: 'contain', width: '100%', height: 'auto' }}
-                  // eager because this is also the print-page photo: on desktop it's
-                  // display:none, and a lazy hidden image never loads, printing blank
-                  loading="eager"
-                  sizes="(min-width: 768px) 500px, 90vw"
-                />
-              </div>
-            )}
-
             {recipe.RecipeIntro && (
               <div className="recipe-intro">
                 <Markdown components={markdownLinkComponents}>{recipe.RecipeIntro}</Markdown>
@@ -249,18 +242,6 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
           {/* end column 1 */}
 
           <div className={`${styles['recipe-page-col-2']}`}>
-            {recipe.PhotoMain?.[0]?.url && (
-              <Image
-                src={recipe.PhotoMain[0].url}
-                alt={recipe.PhotoMain[0].alternativeText ? recipe.PhotoMain[0].alternativeText : recipe.title}
-                width="487"
-                height="487"
-                style={{ objectFit: 'contain', width: '100%', height: 'auto' }}
-                loading="eager"
-                fetchPriority="high"
-                sizes="(min-width: 1600px) 500px, 35vw"
-              />
-            )}
             {recipe.PhotoMain?.[1]?.url && (
               <Image
                 src={recipe.PhotoMain[1].url}

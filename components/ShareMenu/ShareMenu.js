@@ -47,7 +47,7 @@ export default function ShareMenu({ url, title, image, showPinterest = true }) {
   return (
     <div className={styles['share-menu']} ref={menuRef}>
       <button type="button" className={styles['share-button']} aria-expanded={open} onClick={() => setOpen(!open)}>
-        <Image priority src={shareIcon} alt="" height={24} width={24} unoptimized />
+        <Image src={shareIcon} alt="" height={24} width={24} unoptimized />
         share
       </button>
       {open && (

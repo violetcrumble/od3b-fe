@@ -32,7 +32,7 @@ export default function ReviewPage({ review, section, affiliates = [] }) {
       '@type': 'Review',
       name: review.title,
       // Verdict may contain markdown links; structured data wants plain text.
-      reviewBody: review.verdict.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'),
+      reviewBody: (review.verdict || '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'),
       itemReviewed: {
         '@type': 'Product',
         name: review.productName,

@@ -25,7 +25,6 @@ export async function getStaticProps(context) {
 
   return {
     props: {
-      recipes: data.recipes,
       alternativeRecipes,
       latestRecipe: latestRecipe || null,
     },

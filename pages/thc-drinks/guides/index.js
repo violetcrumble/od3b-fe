@@ -52,7 +52,7 @@ export default function THCGuides({ guides }) {
             <Link className="listing-card" key={guide.urlSlug} href={`/blog/${guide.urlSlug}`}>
               <ListingCard
                 title={guide.Title}
-                authorName={guide.blog_authors[0].AuthorName}
+                authorName={guide.blog_authors[0]?.AuthorName}
                 date={guide.Date}
                 imageUrl={guide.ListingCardImage?.url}
                 imageCaption={guide.ListingCardImage?.caption}

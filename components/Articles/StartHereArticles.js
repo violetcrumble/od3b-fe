@@ -15,12 +15,18 @@ export default function StartHereArticles({ posts, variant = 'night' }) {
       <p>New around here? These are the ones I&apos;d read first.</p>
 
       <ul className={`grid-2-4 ${styles.picks}`}>
-        {posts.map((post) => (
+        {posts.map((post, index) => (
           <li key={post.urlSlug}>
             <Link href={`/blog/${post.urlSlug}`} className={styles.pick}>
               <span className={styles['pick-photo']}>
                 {post.ListingCardImage?.url && (
-                  <Image alt="" fill sizes="(max-width: 899px) 45vw, 22vw" src={post.ListingCardImage.url} />
+                  <Image
+                    alt=""
+                    fill
+                    sizes="(max-width: 899px) 45vw, 22vw"
+                    src={post.ListingCardImage.url}
+                    priority={index < 2}
+                  />
                 )}
               </span>
               <span className={styles['pick-title']}>{post.Title}</span>

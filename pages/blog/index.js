@@ -126,7 +126,7 @@ export default function BlogListing({ topics, featured, referenceLinks }) {
                 <Link className="listing-card" key={blogPost.urlSlug} href={`/blog/${blogPost.urlSlug}`}>
                   <ListingCard
                     title={blogPost.Title}
-                    authorName={blogPost.blog_authors[0].AuthorName}
+                    authorName={blogPost.blog_authors[0]?.AuthorName}
                     date={blogPost.Date}
                     imageUrl={blogPost.ListingCardImage?.url}
                     imageCaption={blogPost.ListingCardImage?.caption}
