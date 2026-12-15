@@ -40,7 +40,7 @@ const heroes = {
 };
 
 // Set to 'halloween' for October and 'christmas' for December; the entries above stay for next year.
-const activeHero = 'christmas';
+export const activeHero = 'christmas';
 const hero = heroes[activeHero];
 const heroBanner = hero.image;
 

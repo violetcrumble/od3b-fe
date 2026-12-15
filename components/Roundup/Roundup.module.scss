@@ -135,3 +135,42 @@
     vertical-align: top;
   }
 }
+
+.gift-callout {
+  position: relative;
+  display: flow-root;
+  margin: 24px 0;
+  padding: 16px 20px;
+  border-left: 6px solid colors.$brand-purple;
+  border-radius: 12px;
+  background-color: colors.$brand-purple-100;
+
+  &.gift-festive {
+    margin-top: 44px;
+  }
+
+  p {
+    margin: 0 0 8px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  .gift-hat {
+    position: absolute;
+    top: -34px;
+    left: -16px;
+    transform: rotate(-18deg);
+  }
+
+  .gift-hat-cone {
+    fill: #d1202f;
+  }
+
+  .gift-hat-trim {
+    fill: colors.$white;
+    stroke: colors.$gray;
+    stroke-width: 1.5;
+  }
+}
