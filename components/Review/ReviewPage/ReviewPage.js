@@ -29,31 +29,31 @@ export default function ReviewPage({ review, section, affiliates = [] }) {
   function addReviewJsonLd() {
     const jsonLd = {
       '@context': 'https://schema.org/',
-      '@type': 'Review',
-      name: review.title,
-      // Verdict may contain markdown links; structured data wants plain text.
-      reviewBody: (review.verdict || '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'),
-      itemReviewed: {
-        '@type': 'Product',
-        name: review.productName,
-        image: [listingImageUrl ? cloudinaryOptimize(listingImageUrl) : `${SITE_URL}/pic-not-available.gif`],
-        ...(review.price &&
-          !isThcReview(review) && {
-            offers: { '@type': 'Offer', price: review.price, priceCurrency: 'USD', url: review.buyUrl },
-          }),
+      '@type': 'Product',
+      name: review.productName,
+      image: [listingImageUrl ? cloudinaryOptimize(listingImageUrl) : `${SITE_URL}/pic-not-available.gif`],
+      ...(review.price &&
+        !isThcReview(review) && {
+          offers: { '@type': 'Offer', price: review.price, priceCurrency: 'USD', url: review.buyUrl },
+        }),
+      review: {
+        '@type': 'Review',
+        name: review.title,
+        // Verdict may contain markdown links; structured data wants plain text.
+        reviewBody: (review.verdict || '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'),
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: review.rating,
+          bestRating: 5,
+          worstRating: 1,
+        },
+        author: authorSchema(authorName),
+        datePublished: review.reviewDate,
+        // Hand-set in Strapi for genuine revisions. Strapi's updatedAt bumps on any save,
+        // so it would overstate freshness here the same way it did on blog posts.
+        dateModified: review.lastUpdated || review.reviewDate,
+        publisher: { '@type': 'Organization', name: 'Cocktail Underground' },
       },
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: review.rating,
-        bestRating: 5,
-        worstRating: 1,
-      },
-      author: authorSchema(authorName),
-      datePublished: review.reviewDate,
-      // Hand-set in Strapi for genuine revisions. Strapi's updatedAt bumps on any save,
-      // so it would overstate freshness here the same way it did on blog posts.
-      dateModified: review.lastUpdated || review.reviewDate,
-      publisher: { '@type': 'Organization', name: 'Cocktail Underground' },
     };
     return { __html: JSON.stringify(jsonLd) };
   }
