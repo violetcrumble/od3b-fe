@@ -197,7 +197,7 @@ export default function LegalStates({ affiliates }) {
                 {state.sources.map((source, index) => (
                   <span key={source.url}>
                     {index > 0 && ', '}
-                    <a href={source.url} target="_blank" rel="noopener noreferrer">
+                    <a href={source.url} className="new-tab-link" target="_blank" rel="noopener noreferrer">
                       {source.label}
                     </a>
                   </span>

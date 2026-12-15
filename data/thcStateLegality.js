@@ -900,11 +900,11 @@ const THC_STATE_LEGALITY = [
     code: 'OR',
     name: 'Oregon',
     status: 'restricted',
-    summary: 'Dispensary only.',
+    summary: 'Dispensary only for anything over 2mg per serving.',
     details:
-      'Oregon banned intoxicating hemp products outside its regulated cannabis market. THC drinks are easy to find, but only in dispensaries. On December 7, 2026 the agriculture department and the Liquor and Cannabis Commission said Oregon’s hemp definition “is not changing at this time” and that “Neither ODA nor OLCC enforces federal law regarding hemp.” They also warned that a state registration doesn’t make a product legal under federal law.',
+      'Oregon keeps full-strength THC drinks inside its regulated cannabis market. Outside dispensaries, licensed stores can sell hemp drinks with up to 2mg of THC per serving, so a 5mg or 10mg drink is easy to find, but only in a dispensary. On December 7, 2026 the agriculture department and the Liquor and Cannabis Commission said Oregon’s hemp definition “is not changing at this time” and that “Neither ODA nor OLCC enforces federal law regarding hemp.” They also warned that a state registration doesn’t make a product legal under federal law.',
     shipping:
-      'Officially no. Oregon is dispensary-only, and dispensaries cannot mail THC. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
+      'Officially no. Anything over 2mg per serving is dispensary-only, and dispensaries cannot mail THC. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
     lastReviewed: '2026-12-15',
     sources: [
       {
@@ -912,6 +912,10 @@ const THC_STATE_LEGALITY = [
         url: 'https://content.govdelivery.com/accounts/ORODA/bulletins/435793e',
       },
       { label: 'BudPop 50-state guide', url: 'https://budpop.com/are-thc-drinks-legal-in-my-state/' },
+      {
+        label: 'OLCC hemp-derived beverage guidance',
+        url: 'https://www.oregon.gov/olcc/marijuana/Pages/Hemp-Beverage-Guidance.aspx',
+      },
     ],
   },
   {

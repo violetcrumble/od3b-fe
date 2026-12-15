@@ -1,9 +1,14 @@
 import { AFFILIATE_LINK_PATTERN } from './affiliateLink';
 
+const OUTSIDE_LINK_PATTERN =
+  /^https?:\/\/(?!([a-z0-9-]+\.)*(cocktailunderground|onedrinkthreebars)\.com(?=[\/:?#]|$))/i;
+
 const markdownLinkComponents = {
   a: ({ node, ...props }) =>
     AFFILIATE_LINK_PATTERN.test(props.href || '') ? (
       <a {...props} className="affiliate-link" target="_blank" rel="sponsored noopener noreferrer" />
+    ) : OUTSIDE_LINK_PATTERN.test(props.href || '') ? (
+      <a {...props} className="new-tab-link" target="_blank" rel="noopener noreferrer" />
     ) : (
       <a {...props} />
     ),

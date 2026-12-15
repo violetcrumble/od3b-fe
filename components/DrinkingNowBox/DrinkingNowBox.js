@@ -15,8 +15,8 @@ export default function DrinkingNowBox({ partners = [], campaign }) {
     <aside className={styles.box} aria-label="What I'm drinking now">
       <p className={styles.headline}>What I&apos;m drinking now</p>
       <p>
-        THC drinks are gone since the federal ban hit on December 11, so I&apos;ve been trying other stuff that takes
-        the edge off without alcohol. Kava&apos;s been my favorite so far. Here&apos;s where I&apos;d start:
+        Most THC brands stopped shipping when the federal ban hit on December 11, so I&apos;ve been trying other stuff
+        that takes the edge off without alcohol. Kava&apos;s been my favorite so far. Here&apos;s where I&apos;d start:
       </p>
       <ul>
         {LINKS.map((link) => (
