@@ -1,10 +1,12 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import trackEvent from '../../utils/analytics';
 import SITE_URL from '../../utils/siteUrl';
 import isThcPath from '../../utils/thcPath';
-import styles from './BanCountdownBar.module.scss';
+import affiliateLink from '../../utils/affiliateLink';
+import THC_SHIPPING_PARTNER from '../../data/thcShippingPartner';
+import styles from './ThcNoticeBar.module.scss';
 
 // The federal hemp THC ban takes effect Dec 11, 2026. The count is in calendar
 // days on the US Eastern date, fixed here so it never needs a rebuild.
@@ -16,9 +18,11 @@ const COUNTDOWN_HREF = '/thc-drinks/discounts';
 const AFTER_BAN_HREF = '/blog/willies-remedy-alternatives';
 
 // One localStorage key holds the messages that were dismissed, comma separated.
-// Each message has its own name (countdown, after_ban), so closing one never
+// Each message has its own name (countdown, after_ban, shipping_states), so closing one never
 // hides a message the reader hasn't seen yet.
 const STORAGE_KEY = 'banCountdownBarDismissed';
+const REGION_KEY = 'visitorRegion';
+const SHIPPING_MESSAGE = 'shipping_states';
 
 // Whole days from today's Eastern date to Dec 11: 1 on Dec 10, 0 on Dec 11.
 export function daysUntilBan(now = new Date()) {
@@ -34,6 +38,48 @@ export function daysUntilBan(now = new Date()) {
 const listeners = new Set();
 // Fallback so the X still works for this page view when localStorage is unavailable.
 let dismissedThisPageView = '';
+
+let region = '';
+let regionSettled = !THC_SHIPPING_PARTNER.active;
+let regionRequested = false;
+
+function validRegion(value) {
+  const code = (value || '').toUpperCase();
+  return /^[A-Z]{2}$/.test(code) ? code : '';
+}
+
+function settleRegion(value) {
+  region = validRegion(value);
+  regionSettled = true;
+  listeners.forEach((listener) => listener());
+}
+
+function loadRegion() {
+  if (regionRequested || regionSettled) return;
+  regionRequested = true;
+  const preview = validRegion(new URLSearchParams(window.location.search).get('preview_state'));
+  if (preview) {
+    settleRegion(preview);
+    return;
+  }
+  try {
+    const stored = window.sessionStorage.getItem(REGION_KEY);
+    if (stored !== null) {
+      settleRegion(stored);
+      return;
+    }
+  } catch {}
+  fetch('/api/region', { signal: AbortSignal.timeout(3000) })
+    .then((response) => response.json())
+    .then((data) => {
+      const value = validRegion(typeof data.region === 'string' ? data.region : '');
+      try {
+        window.sessionStorage.setItem(REGION_KEY, value);
+      } catch {}
+      settleRegion(value);
+    })
+    .catch(() => settleRegion(''));
+}
 
 function subscribe(listener) {
   listeners.add(listener);
@@ -52,8 +98,10 @@ function dismissedMessages() {
 
 function getSnapshot() {
   const days = daysUntilBan(new Date());
-  const phase = days > 0 ? 'countdown' : 'after_ban';
-  return `${phase}|${days}|${dismissedMessages().includes(phase) ? 'dismissed' : ''}`;
+  const shipsHere = THC_SHIPPING_PARTNER.active && Boolean(THC_SHIPPING_PARTNER.states[region]);
+  const phase = days > 0 ? 'countdown' : shipsHere ? SHIPPING_MESSAGE : 'after_ban';
+  const waiting = days <= 0 && !regionSettled;
+  return `${phase}|${days}|${dismissedMessages().includes(phase) ? 'dismissed' : ''}|${region}|${waiting ? 'waiting' : ''}`;
 }
 
 function getServerSnapshot() {
@@ -71,14 +119,20 @@ function dismiss(message) {
   listeners.forEach((listener) => listener());
 }
 
-export default function BanCountdownBar({ thcPage = false }) {
+export default function ThcNoticeBar({ thcPage = false }) {
   const { asPath } = useRouter();
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  if (snapshot === null || !(thcPage || isThcPath(asPath))) return null;
+  const onThcPage = thcPage || isThcPath(asPath);
 
-  const [phase, daysText, dismissedFlag] = snapshot.split('|');
-  if (dismissedFlag) return null;
+  useEffect(() => {
+    if (onThcPage) loadRegion();
+  }, [onThcPage]);
+
+  if (snapshot === null || !onThcPage) return null;
+
+  const [phase, daysText, dismissedFlag, regionCode, waiting] = snapshot.split('|');
+  if (dismissedFlag || waiting) return null;
 
   const days = Number(daysText);
   const href = phase === 'countdown' ? COUNTDOWN_HREF : AFTER_BAN_HREF;
@@ -99,9 +153,29 @@ export default function BanCountdownBar({ thcPage = false }) {
   }
 
   return (
-    <div className={styles['ban-bar']} role="region" aria-label="THC ban notice">
+    <div className={styles['notice-bar']} role="region" aria-label="THC drinks notice">
       <p>
-        {phase === 'countdown' ? (
+        {phase === SHIPPING_MESSAGE ? (
+          <>
+            <span className={styles.detail}>The federal hemp THC ban took effect Dec 11. </span>
+            <strong>
+              {THC_SHIPPING_PARTNER.name} was shipping within {THC_SHIPPING_PARTNER.states[regionCode]} again the last
+              time we checked.
+            </strong>{' '}
+            <a
+              href={affiliateLink(THC_SHIPPING_PARTNER.url, {
+                medium: 'ban_countdown_bar',
+                campaign: `${SHIPPING_MESSAGE}_${regionCode.toLowerCase()}`,
+                content: 'tempters',
+              })}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              Shop the THC seltzers &rarr;
+            </a>{' '}
+            (affiliate link)
+          </>
+        ) : phase === 'countdown' ? (
           <>
             <strong>
               {days} {days === 1 ? 'day' : 'days'} left for THC drinks.

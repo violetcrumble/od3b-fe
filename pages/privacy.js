@@ -9,7 +9,7 @@ import SITE_URL from '../utils/siteUrl';
 // branch with the YouTube, browser storage and Cloudinary lines from main.
 // Keep it true to what the site really does: if a service is added or dropped
 // (analytics, email, accounts, video, images), update this page.
-const LAST_UPDATED = 'December 6, 2026';
+const LAST_UPDATED = 'December 16, 2026';
 const CONTACT_EMAIL = 'bonnie@cocktailunderground.com';
 
 export default function Privacy() {
@@ -97,6 +97,11 @@ export default function Privacy() {
             <strong>Your browser: </strong>if you close a banner, your browser remembers that so it doesn&apos;t keep
             coming back. If you sign in, your browser keeps you signed in until you sign out. Neither is used to track
             you.
+          </li>
+          <li>
+            <strong>Your location: </strong>on THC pages we use your internet address to work out which US state
+            you&apos;re probably in, so we can show a notice that applies there. We don&apos;t save it on our side, and
+            your browser only remembers the state until you close the tab.
           </li>
           <li>
             <strong>Videos: </strong>recipe videos are YouTube embeds in YouTube&apos;s privacy-enhanced mode. YouTube

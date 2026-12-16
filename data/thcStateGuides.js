@@ -223,7 +223,7 @@ const THC_STATE_GUIDES = [
       },
       {
         heading: 'The December 2026 federal ban',
-        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and for drinks it took effect on **December 11, 2026** rather than November 12, after the president signed the funding bill carrying the delay on September 2, 2026. Indiana has no marijuana program as a fallback, so this hits harder here than almost anywhere: shipping has mostly stopped and there’s no dispensary alternative. State law is a different question. The attorney general wrote in February 2026 that “Indiana law must change” to match the federal rule, and the bill to do that died, so the state’s own definition stands for now. We track where that leaves Indiana in our [state-by-state list](/blog/where-thc-drinks-are-still-legal-after-december-11). Products containing cannabinoids the plant cannot produce on its own did not get the extra month and lost hemp status on **November 12, 2026**.\n\nGrind With Gratitude and Crescent Canna, the two we tested most at this dose, have both stopped taking online orders, and so have PoolSide and Tempter’s. The full picture is in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
+        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and for drinks it took effect on **December 11, 2026** rather than November 12, after the president signed the funding bill carrying the delay on September 2, 2026. Indiana has no marijuana program as a fallback, so this hits harder here than almost anywhere: shipping has mostly stopped and there’s no dispensary alternative. State law is a different question. The attorney general wrote in February 2026 that “Indiana law must change” to match the federal rule, and the bill to do that died, so the state’s own definition stands for now. We track where that leaves Indiana in our [state-by-state list](/blog/where-thc-drinks-are-still-legal-after-december-11). Products containing cannabinoids the plant cannot produce on its own did not get the extra month and lost hemp status on **November 12, 2026**.\n\nGrind With Gratitude and Crescent Canna, the two we tested most at this dose, have both stopped taking online orders, and so has PoolSide. Tempter’s was shipping again the last time we checked, but only within Texas, Georgia, and North Carolina. The full picture is in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
       },
     ],
     faqs: [
@@ -322,6 +322,130 @@ const THC_STATE_GUIDES = [
       {
         label: 'New York Office of Cannabis Management cannabinoid hemp program',
         url: 'https://cannabis.ny.gov/cannabinoid-hemp',
+      },
+    ],
+  },
+  {
+    slug: 'texas',
+    code: 'TX',
+    seoTitle: 'Are THC Drinks Legal in Texas?',
+    metaDescription:
+      'Texas regulators say the state’s hemp laws are still in effect after the federal ban of December 11, 2026. What you can buy, what got banned in July, and who still ships within Texas.',
+    heading: 'Are THC Drinks Legal in Texas?',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Under Texas law, yes. Under federal law, not since December 11, 2026. Hemp-derived delta-9 THC drinks are still sold in Texas under the state’s hemp program, and the day before the federal cap took effect, the health department and the alcohol commission told licensed hemp businesses in writing that Texas hemp laws "remain in effect." What Texas banned in July 2026 was delta-8 and the other THCs that aren’t delta-9, not delta-9 drinks. Shipping is the part that changed most: nearly every national brand has stopped taking online orders. The one exception we know of is [Tempter’s](https://tempters.sjv.io/B5gAYq?subId1=legal-states-texas-guide), which was shipping within Texas the last time we checked. We earn a commission if you buy through that link.',
+    sections: [
+      {
+        heading: 'What Texas law actually says',
+        body: 'Hemp-derived delta-9 drinks are legal to sell in Texas under the state’s consumable hemp program, which the Department of State Health Services runs, with the Texas Alcoholic Beverage Commission overseeing the stores it licenses. Texas has no recreational marijuana system, so these drinks have always been sold as hemp, at ordinary retail.\n\nYou have to be 21 to buy them. Anyone selling a hemp product has to check a government-issued ID first, whether it’s a liquor store under TABC’s rules or a smoke shop under the health department’s. Both sets of rules started as emergency rules in the fall of 2025.\n\nTexas doesn’t cap THC drinks by the milligram. The only potency limit in state rules is the old hemp line: no more than 0.3% total delta-9 THC, a number that has counted THCA since March 31, 2026. Against the weight of a whole can, a 5mg or 10mg drink sits far under that, which is why full-strength seltzers are legal under Texas law. The label has to list the serving size in milligrams and the servings per container, so read it, because nothing in Texas law stops a can from holding more than you want in one sitting.\n\nCans and bottles aren’t exempt from the packaging rules either. Every hemp product has to be in tamper-evident, child-resistant packaging, and anything with more than one serving has to reseal.',
+      },
+      {
+        heading: 'What the July 2026 ban covered, and what it didn’t',
+        body: 'On July 31, 2026, Texas put delta-8 and the other THCs that aren’t delta-9 on the state’s Schedule 1 list. News reports name delta-10 and THCP too, and the Texas Tribune quoted cannabis experts saying possession could be charged as a felony. That came out of a May 2026 Texas Supreme Court ruling, not a new law. It left compliant delta-9 drinks alone.\n\nTHCA flower is a separate story. It’s restricted through a health department rule, in force since March 31, 2026, that counts THCA toward the 0.3% limit.\n\nThat’s where most of the confusion comes from. If you saw "Texas bans THC" in a headline this summer, it was about those products. Delta-9 drinks were never part of the ban.\n\nThe ban is being fought in court on several fronts:\n\n- Two hemp retailers and a distributor sued in federal court on July 31. A judge turned down their emergency request on August 9, and we haven’t seen a ruling on their request for a longer pause.\n- Four more hemp retailers filed a separate federal suit on August 19, arguing the health department overstepped its authority.\n- Hemp distributors sued in state court in Travis County. A judge denied a temporary restraining order in early September and set a hearing for November 2. we haven’t found a report of a ruling as of December 16.\n- A separate fight is over that THCA rule. A Travis County judge blocked it in May, an appeals court put that block on hold in June, and the arguments set for December 8 were cancelled, with no new date yet.\n\nNone of these cases is about delta-9 drinks.\n\nThere’s also a federal case against the national ban itself, filed in Texas on December 9. A judge in Lubbock turned down the emergency request to block the ban on December 10, the day before it took effect. The longer request is still pending, and the judge said he’d set a schedule for it in a separate order.',
+      },
+      {
+        heading: 'What Texas said when the federal ban arrived',
+        body: 'On December 10, 2026, the day before the federal cap took effect, the interim health commissioner and the TABC executive director sent a joint letter to licensed hemp manufacturers, distributors, and retailers. It says existing Texas hemp laws "remain in effect" and that the two agencies will focus on enforcing Texas law as it stands, unless the legislature or a court directs otherwise.\n\nThe same letter says "Implementation and enforcement of the federal law cannot be determined by the State of Texas," warns that the federal change may affect shipping across state lines and financing, and encourages licensees to get legal advice and comply with federal requirements.\n\nSo "Texas won’t enforce the ban" is a headline, not something a Texas official has said. The state is keeping its own law. It hasn’t said federal law doesn’t apply. We go through what each state said in [Are states really refusing to enforce the hemp ban?](/blog/states-not-enforcing-hemp-ban)',
+      },
+      {
+        heading: 'Can you still buy THC drinks in Texas stores?',
+        body: 'Yes, under state law, but expect less on the shelf. Reporting from North Texas in mid-December described a Denton drink maker that had shut down and restarted after the letter, and a Fort Worth retailer whose bank asked for proof of compliance and who’s looking into Texas farmers because out-of-state hemp is riskier now. Katharine Neill Harris, a drug policy fellow at Rice University’s Baker Institute, told the Texas Tribune that mainstream retailers like liquor stores, bars, and national chains are unlikely to want the legal risk.\n\nIn other words, what you find depends on the store. Smaller shops that buy from Texas makers are the likeliest to still have them.',
+      },
+      {
+        heading: 'Do brands ship THC drinks to Texas?',
+        body: 'Mostly not anymore. Texas was a major mail-order market until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most brands have stopped taking online orders.\n\nThe one exception we know of is Tempter’s, which was shipping within Texas the last time we checked. It’s a seltzer with 10mg of THC and 10mg of CBD in every can, and the Citrus Spritz is our favorite of the three flavors. **[Shop Tempter’s seltzers](https://tempters.sjv.io/B5gAYq?subId1=legal-states-texas-guide)**\n\nWe earn a commission if you buy through that link.\n\nTexas does have a path for online sellers under its own rules: the health department says an online retailer, including one based outside Texas, needs a retail hemp registration. That’s state law only, and it doesn’t change the federal picture. We don’t know whether Tempter’s has one, or how it’s shipping within the state.',
+      },
+      {
+        heading: 'What changed: the December 2026 federal ban',
+        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and for drinks it took effect on **December 11, 2026**, a month later than the original November 12 date after the president signed the funding bill carrying the delay on September 2, 2026. A standard 5mg or 10mg drink is far over that cap. Texas didn’t change its own law to match, which is why the drinks are still legal under state law and not under federal law. We cover the federal law in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Are THC drinks legal in Texas?',
+        answer:
+          'Under Texas law, yes, for adults 21 and over. Delta-9 drinks are sold under the state’s hemp program, and state regulators said on December 10, 2026 that Texas hemp laws remain in effect. Under federal law they’ve been over the 0.4mg per container cap since December 11, 2026.',
+      },
+      {
+        question: 'How old do you have to be to buy THC drinks in Texas?',
+        answer: '21. Sellers have to check a government-issued ID before the sale.',
+      },
+      {
+        question: 'Is there a THC limit on drinks in Texas?',
+        answer:
+          'Not in milligrams. State rules cap hemp products at 0.3% total delta-9 THC, and a 5mg or 10mg drink is far under that.',
+      },
+      {
+        question: 'Did Texas ban THC drinks in 2026?',
+        answer:
+          'No. The July 31, 2026 ban covered delta-8 and the other THCs that aren’t delta-9. It left compliant delta-9 drinks alone.',
+      },
+      {
+        question: 'Is Texas refusing to enforce the federal hemp ban?',
+        answer:
+          'No Texas official has said that. The health department and TABC said they’ll keep enforcing Texas hemp law, and that enforcing the federal law isn’t the state’s decision to make.',
+      },
+      {
+        question: 'Do brands ship THC drinks to Texas?',
+        answer:
+          'Mostly not anymore. Most brands stopped taking online orders when federal protection for interstate shipping ended on December 11, 2026. Tempter’s was shipping within Texas the last time we checked.',
+      },
+      {
+        question: 'Is Willie’s Remedy legal in Texas?',
+        answer: 'Willie’s Remedy isn’t sold anymore, in Texas or anywhere else.',
+      },
+      {
+        question: 'Will THC drinks stay legal in Texas?',
+        answer:
+          'Nobody knows yet. State law hasn’t changed, but the joint letter says the agencies’ position holds only until the legislature or a court directs otherwise, and the federal cap applies no matter what Texas does. Texas’s own hemp rules also point back to federal law in places, so "legal under Texas law" is the agencies’ position, not something a court has tested.',
+      },
+    ],
+    sources: [
+      {
+        label: 'Texas DSHS and TABC joint letter to licensees, December 10, 2026',
+        url: 'https://www.dshs.texas.gov/sites/default/files/CP-Hemp/docs/pdf/dshs-tabc-hemp-notice.pdf',
+      },
+      { label: 'Texas DSHS Consumable Hemp Program', url: 'https://www.dshs.texas.gov/consumable-hemp-program' },
+      {
+        label: 'Texas DSHS consumable hemp FAQ',
+        url: 'https://www.dshs.texas.gov/consumable-hemp-program/consumable-hemp-products-frequently-asked-questions',
+      },
+      {
+        label: 'Texas hemp program rules, 25 TAC Chapter 300 as effective March 31, 2026',
+        url: 'https://www.dshs.texas.gov/sites/default/files/CP-Hemp/docs/chapter-300-chp-rules-3.31.26.pdf',
+      },
+      {
+        label: 'Texas Hemp Business Council on where its lawsuit stands',
+        url: 'https://texashempbusinesscouncil.com/thbc-v-dshs-where-the-lawsuit-stands/',
+      },
+      {
+        label: 'TABC on consumable hemp products',
+        url: 'https://www.tabc.texas.gov/texas-alcohol-laws-regulations/consumable-hemp-products/',
+      },
+      {
+        label: 'Marijuana Moment on the federal lawsuit after the December 10 ruling',
+        url: 'https://www.marijuanamoment.net/hemp-industry-lawyers-see-roadmap-to-victory-in-judges-ruling-that-rejected-their-bid-to-block-federal-thc-ban/',
+      },
+      {
+        label: 'Texas Tribune on Texas and the federal ban, December 11, 2026',
+        url: 'https://texastribune.org/2026/12/11/texas-hemp-ban-federal-state/',
+      },
+      {
+        label: 'KERA/TPR on what the letter means for THC businesses, December 14, 2026',
+        url: 'https://www.tpr.org/economy-and-labor/2026-12-14/what-does-the-announcement-that-texas-wont-enforce-the-federal-hemp-ban-mean-for-thc-businesses',
+      },
+      {
+        label: 'Texas Tribune on the July 2026 rules',
+        url: 'https://www.texastribune.org/2026/07/30/texas-thc-cannabis-ban-delta-9-8-marijuana/',
+      },
+      {
+        label: 'Texas Tribune on the denied emergency motion',
+        url: 'https://www.texastribune.org/2026/08/10/texas-hemp-thc-ban-federal-court-emergency/',
+      },
+      {
+        label: 'Insurance Journal on the cancelled December 8 arguments',
+        url: 'https://www.insurancejournal.com/news/southcentral/2026/11/09/892163.htm',
       },
     ],
   },

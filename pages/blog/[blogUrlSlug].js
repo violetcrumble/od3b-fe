@@ -26,7 +26,12 @@ import GiftCallout from '../../components/Roundup/GiftCallout';
 import { hasProductsMarker, splitProductsBody, stripProductsMarker } from '../../utils/productsMarker';
 import { splitRoundupBody, stripRoundupMarkers } from '../../utils/roundup';
 import { splitGiftBody, stripGiftMarkers } from '../../utils/giftCallout';
-import { PARTNER_CATEGORIES, blogPartnerCategory, blogSidebarPartners } from '../../utils/partnerCategory';
+import {
+  PARTNER_CATEGORIES,
+  blogPartnerCategory,
+  blogSidebarPartners,
+  drinkingNowPartners,
+} from '../../utils/partnerCategory';
 import DrinkingNowBox from '../../components/DrinkingNowBox/DrinkingNowBox';
 import Glossary from '../../components/Glossary/Glossary';
 import { getGlossaryJsonLd, glossaryHandle, splitGlossaryBody, stripGlossaryMarker } from '../../utils/glossary';
@@ -63,7 +68,7 @@ function createBlogMarkdownComponents(firstImageSrc) {
   };
 }
 
-export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
+export default function BlogPost({ blogPost, affiliates, boxPartners, glossaryTerms }) {
   const blogMarkdownComponents = createBlogMarkdownComponents(blogPost.BlogPostBody?.match(FIRST_MARKDOWN_IMAGE)?.[1]);
   const canonicalUrl = `${SITE_URL}/blog/${blogPost.urlSlug}`;
   const metaDescription = blogPost.seoDescription || blogPost.TextPreviewSnippet;
@@ -160,7 +165,7 @@ export default function BlogPost({ blogPost, affiliates, glossaryTerms }) {
             updatedDate={blogPost.lastUpdated}
           />
           {blogPartnerCategory(blogPost) === PARTNER_CATEGORIES.thc && (
-            <DrinkingNowBox partners={affiliates} campaign={blogPost.urlSlug} />
+            <DrinkingNowBox partners={boxPartners} campaign={blogPost.urlSlug} />
           )}
           {/* rehype-slug gives every heading an id so posts can carry in-page jump links. */}
           {/* Roundup posts split the body at [[pick N]] markers; other posts come back as one markdown chunk. */}
@@ -236,6 +241,7 @@ export async function getStaticProps({ params }) {
     props: {
       blogPost: attrs,
       affiliates,
+      boxPartners: drinkingNowPartners(affiliatesData.affiliatePartners),
       glossaryTerms,
     },
   };

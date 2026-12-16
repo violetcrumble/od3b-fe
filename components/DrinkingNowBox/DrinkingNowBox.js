@@ -17,7 +17,24 @@ export default function DrinkingNowBox({ partners = [], campaign }) {
       <p className={styles.headline}>What I&apos;m drinking now</p>
       <p>
         Most THC brands stopped shipping when the federal ban hit on December 11, so I&apos;ve been trying other stuff
-        that takes the edge off without alcohol. Kava&apos;s been my favorite so far. Here&apos;s where I&apos;d start:
+        that takes the edge off without alcohol.{' '}
+        {kava ? (
+          <a
+            className="affiliate-link"
+            href={affiliateLink(kava.baseUrl, {
+              medium: 'drinking_now_box',
+              campaign,
+              content: 'kava_haven',
+            })}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            Kava
+          </a>
+        ) : (
+          'Kava'
+        )}
+        &apos;s been my favorite so far. Here&apos;s where I&apos;d start:
       </p>
       <ul>
         {LINKS.map((link) => (
@@ -28,7 +45,7 @@ export default function DrinkingNowBox({ partners = [], campaign }) {
       </ul>
       {tempters && (
         <p>
-          If you&apos;re in Texas, Georgia or North Carolina,{' '}
+          If you&apos;re in Texas, Georgia, or North Carolina,{' '}
           <a
             className="affiliate-link"
             href={affiliateLink(tempters.baseUrl, {
@@ -44,20 +61,6 @@ export default function DrinkingNowBox({ partners = [], campaign }) {
           is the one THC drink I can still point you to. It was shipping within those three states the last time I
           checked.
         </p>
-      )}
-      {kava && (
-        <a
-          className={styles['cta-link']}
-          href={affiliateLink(kava.baseUrl, {
-            medium: 'drinking_now_box',
-            campaign,
-            content: 'kava_haven',
-          })}
-          target="_blank"
-          rel="sponsored noopener noreferrer"
-        >
-          {kava.cta}
-        </a>
       )}
     </aside>
   );

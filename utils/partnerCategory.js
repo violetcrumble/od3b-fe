@@ -23,6 +23,13 @@ export function partnersOrDrinks(partners, handle) {
   return inCategory.length ? inCategory : partnersInCategory(partners, PARTNER_CATEGORIES.drinks);
 }
 
+export function drinkingNowPartners(partners) {
+  return [
+    ...partnersInCategory(partners, PARTNER_CATEGORIES.thc),
+    ...partnersInCategory(partners, PARTNER_CATEGORIES.drinks),
+  ];
+}
+
 const ALCOHOL_FREE_BLOG_SLUGS = ['kava-drinks'];
 
 export function blogSidebarPartners(partners, blogPost) {

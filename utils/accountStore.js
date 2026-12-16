@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import trackEvent from './analytics';
 
 // Who's signed in, kept outside React as a small external store and read with
-// useSyncExternalStore (same idea as BanCountdownBar). Every page is prebuilt,
+// useSyncExternalStore (same idea as ThcNoticeBar). Every page is prebuilt,
 // so the server snapshot is always "unknown" and the real answer arrives right
 // after hydration, with no mismatch.
 //

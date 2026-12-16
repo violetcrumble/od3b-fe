@@ -25,7 +25,7 @@ Env vars are listed in `.env.example`. The site builds without the Supabase ones
 
 Every page is static. `getStaticProps` and `getStaticPaths` run at build time with `fallback: false` and no `revalidate`, so a Strapi change, or an edit to a file in `data/`, only reaches the site on the next Vercel build. The one exception is `pages/sitemap.xml.js`, which is server rendered on each request.
 
-Anything that has to change without a rebuild, like the THC ban countdown (`components/BanCountdownBar`), is worked out in the browser from a fixed date in the code. It uses `useSyncExternalStore` with an empty server snapshot so hydration never mismatches. Follow that pattern for anything time or visitor dependent.
+Anything that has to change without a rebuild, like the THC ban countdown (`components/ThcNoticeBar`), is worked out in the browser from a fixed date in the code. It uses `useSyncExternalStore` with an empty server snapshot so hydration never mismatches. Follow that pattern for anything time or visitor dependent. The bar also asks `pages/api/region.js` for the visitor's US state (Vercel geo headers), on THC pages only, to show the message in `data/thcShippingPartner.js`; `?preview_state=TX` previews it.
 
 ## Reading from Strapi
 

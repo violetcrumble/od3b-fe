@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import BanCountdownBar from './BanCountdownBar/BanCountdownBar';
+import ThcNoticeBar from './ThcNoticeBar/ThcNoticeBar';
 import Header from './Header/Header';
 import Footer from './Footer/Footer';
 import RandomCallout from './Callout/RandomCallout';
@@ -24,7 +24,7 @@ export default function ContentWrapper({ children, thcPage = false, showCallout 
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </Head>
 
-      <BanCountdownBar thcPage={thcPage} />
+      <ThcNoticeBar thcPage={thcPage} />
       <Header />
 
       <main>{children}</main>

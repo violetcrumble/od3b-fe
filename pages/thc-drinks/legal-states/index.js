@@ -100,8 +100,8 @@ export default function LegalStates({ affiliates }) {
               <Link href={FEDERAL_BAN.postUrl}>our federal THC drink ban explainer</Link>.
             </p>
             <p>
-              That date didn&apos;t clear every shelf, though. Kentucky, Tennessee, Minnesota, Texas and North Carolina
-              have each said their own state rules still apply, and we sorted the rest in{' '}
+              That date didn&apos;t clear every shelf, though. Kentucky, Tennessee, Minnesota, Texas, North Carolina and
+              Georgia have each said their own state rules still apply, and we sorted the rest in{' '}
               <Link href="/blog/where-thc-drinks-are-still-legal-after-december-11">
                 where THC drinks are still legal after December 11
               </Link>

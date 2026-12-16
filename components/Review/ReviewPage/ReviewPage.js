@@ -19,7 +19,7 @@ import { isThcReview } from '../../../utils/reviewSections';
 
 // One template for every review. `section` (from utils/reviewSections) sets
 // the canonical URL, the breadcrumb trail and which sidebar to show.
-export default function ReviewPage({ review, section, affiliates = [] }) {
+export default function ReviewPage({ review, section, affiliates = [], boxPartners = [] }) {
   const canonicalUrl = `${SITE_URL}${section.basePath}/${review.reviewUrlSlug}`;
   const authorName = review.review_authors[0]?.AuthorName || 'Cocktail Underground';
   const listingImageUrl = review.listingCardImage?.url;
@@ -86,7 +86,7 @@ export default function ReviewPage({ review, section, affiliates = [] }) {
           <ReviewVerdictBox verdict={review.verdict} />
 
           {section.sidebar === 'thc_partners' && (
-            <DrinkingNowBox partners={affiliates} campaign={review.reviewUrlSlug} />
+            <DrinkingNowBox partners={boxPartners} campaign={review.reviewUrlSlug} />
           )}
 
           <Markdown components={markdownLinkComponents}>{review.reviewBody}</Markdown>

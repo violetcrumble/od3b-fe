@@ -2,11 +2,11 @@ import { GET_ALL_REVIEW_SLUGS, GET_REVIEW, GET_ALL_AFFILIATE_PARTNERS } from '..
 import { strapiQuery, strapiQueryCached } from '../../../utils/strapiQuery';
 import ReviewPage from '../../../components/Review/ReviewPage/ReviewPage';
 import { REVIEW_SECTIONS, reviewsInSection } from '../../../utils/reviewSections';
-import { PARTNER_CATEGORIES, partnersOrDrinks } from '../../../utils/partnerCategory';
+import { PARTNER_CATEGORIES, drinkingNowPartners, partnersOrDrinks } from '../../../utils/partnerCategory';
 
 // THC drink reviews. Non-THC reviews build under /reviews instead.
-export default function Review({ review, affiliates }) {
-  return <ReviewPage review={review} section={REVIEW_SECTIONS.thc} affiliates={affiliates} />;
+export default function Review({ review, affiliates, boxPartners }) {
+  return <ReviewPage review={review} section={REVIEW_SECTIONS.thc} affiliates={affiliates} boxPartners={boxPartners} />;
 }
 
 export async function getStaticPaths() {
@@ -35,6 +35,7 @@ export async function getStaticProps({ params }) {
     props: {
       review: attrs,
       affiliates,
+      boxPartners: drinkingNowPartners(affiliatesData.affiliatePartners),
     },
   };
 }
