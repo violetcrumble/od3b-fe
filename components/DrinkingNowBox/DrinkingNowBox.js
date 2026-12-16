@@ -15,6 +15,25 @@ export default function DrinkingNowBox({ partners = [], campaign }) {
   return (
     <aside className={styles.box} aria-label="What I'm drinking now">
       <p className={styles.headline}>What I&apos;m drinking now</p>
+      {tempters && (
+        <p>
+          If you&apos;re in Texas, Georgia, or North Carolina,{' '}
+          <a
+            className="affiliate-link"
+            href={affiliateLink(tempters.baseUrl, {
+              medium: 'drinking_now_box',
+              campaign,
+              content: 'tempters',
+            })}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            Tempter&apos;s
+          </a>{' '}
+          is the one THC drink I can still point you to. It was shipping within those three states the last time I
+          checked.
+        </p>
+      )}
       <p>
         Most THC brands stopped shipping when the federal ban hit on December 11, so I&apos;ve been trying other stuff
         that takes the edge off without alcohol.{' '}
@@ -43,25 +62,6 @@ export default function DrinkingNowBox({ partners = [], campaign }) {
           </li>
         ))}
       </ul>
-      {tempters && (
-        <p>
-          If you&apos;re in Texas, Georgia, or North Carolina,{' '}
-          <a
-            className="affiliate-link"
-            href={affiliateLink(tempters.baseUrl, {
-              medium: 'drinking_now_box',
-              campaign,
-              content: 'tempters',
-            })}
-            target="_blank"
-            rel="sponsored noopener noreferrer"
-          >
-            Tempter&apos;s
-          </a>{' '}
-          is the one THC drink I can still point you to. It was shipping within those three states the last time I
-          checked.
-        </p>
-      )}
     </aside>
   );
 }
