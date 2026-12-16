@@ -75,8 +75,8 @@ export default function THCMain({ recipes, guides, reviews }) {
 
         <h2 className="text-brand-teal">THC Drink Discount Codes</h2>
         <p>
-          The brands we reviewed have stopped taking orders, so there are no codes right now. If one reopens, its code
-          goes back up on the discount codes page.
+          Most of the brands we reviewed have stopped taking orders. Any brand that&apos;s still shipping is on the
+          discount codes page, along with where it ships.
         </p>
         <Link href="/thc-drinks/discounts">
           <button>THC Discount Codes Page</button>

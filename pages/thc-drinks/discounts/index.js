@@ -48,7 +48,7 @@ export default function THCDiscounts({ partners }) {
         <title>Cocktail Underground - THC Drinks - Discount Codes</title>
         <meta
           name="description"
-          content="THC drink discount codes from brands we've tested. Our partner brands stopped taking online orders when the federal hemp ban took effect December 11, 2026."
+          content="THC drink discount codes from brands we've tested. Most of our partner brands stopped taking online orders when the federal hemp ban took effect December 11, 2026."
         />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/thc-drinks/discounts`} />
@@ -61,9 +61,10 @@ export default function THCDiscounts({ partners }) {
         <h1 className="text-brand-purple">THC Drink Discount Codes</h1>
 
         <p>
-          The THC drink brands we partnered with stopped taking online orders around December 11, 2026, when the federal
-          hemp ban took effect. If one of them reopens, its discount code will be listed here, along with our review so
-          you can read our honest take before you buy.
+          Most of the THC drink brands we partnered with stopped taking online orders around December 11, 2026, when the
+          federal hemp ban took effect. Any brand that&apos;s still shipping is listed here, along with where it ships.
+          If another one reopens, it goes back up here too, with our review so you can read our honest take before you
+          buy.
         </p>
         <p>
           This site contains product affiliate links. We may receive a commission if you make a purchase after clicking

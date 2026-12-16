@@ -10,6 +10,7 @@ const LINKS = [
 
 export default function DrinkingNowBox({ partners = [], campaign }) {
   const kava = partners.find((partner) => /kava haven/i.test(partner.name));
+  const tempters = partners.find((partner) => /tempter/i.test(partner.name));
 
   return (
     <aside className={styles.box} aria-label="What I'm drinking now">
@@ -25,6 +26,25 @@ export default function DrinkingNowBox({ partners = [], campaign }) {
           </li>
         ))}
       </ul>
+      {tempters && (
+        <p>
+          If you&apos;re in Texas, Georgia or North Carolina,{' '}
+          <a
+            className="affiliate-link"
+            href={affiliateLink(tempters.baseUrl, {
+              medium: 'drinking_now_box',
+              campaign,
+              content: 'tempters',
+            })}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            Tempter&apos;s
+          </a>{' '}
+          is the one THC drink I can still point you to. It was shipping within those three states the last time I
+          checked.
+        </p>
+      )}
       {kava && (
         <a
           className={styles['cta-link']}
