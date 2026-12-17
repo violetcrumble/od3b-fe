@@ -4,6 +4,7 @@ import {
   GET_BLOG_POST,
   GET_ALL_AFFILIATE_PARTNERS,
   GET_GLOSSARY_TERMS,
+  GET_ALL_RECIPE_SUMMARIES,
 } from '../../graphql/queries';
 import { strapiQuery, strapiQueryCached } from '../../utils/strapiQuery';
 import ContentWrapper from '../../components/ContentWrapper';
@@ -23,9 +24,11 @@ import markdownLinkComponents from '../../utils/markdownLinkComponents';
 import PickCard from '../../components/Roundup/PickCard';
 import QuickPicks from '../../components/Roundup/QuickPicks';
 import GiftCallout from '../../components/Roundup/GiftCallout';
+import RecipeStrip from '../../components/RecipeStrip/RecipeStrip';
 import { hasProductsMarker, splitProductsBody, stripProductsMarker } from '../../utils/productsMarker';
 import { splitRoundupBody, stripRoundupMarkers } from '../../utils/roundup';
 import { splitGiftBody, stripGiftMarkers } from '../../utils/giftCallout';
+import { recipeStripSlugs, splitRecipesBody, stripRecipesMarkers } from '../../utils/recipeStrip';
 import {
   PARTNER_CATEGORIES,
   blogPartnerCategory,
@@ -68,7 +71,7 @@ function createBlogMarkdownComponents(firstImageSrc) {
   };
 }
 
-export default function BlogPost({ blogPost, affiliates, boxPartners, glossaryTerms }) {
+export default function BlogPost({ blogPost, affiliates, boxPartners, glossaryTerms, stripRecipes }) {
   const blogMarkdownComponents = createBlogMarkdownComponents(blogPost.BlogPostBody?.match(FIRST_MARKDOWN_IMAGE)?.[1]);
   const canonicalUrl = `${SITE_URL}/blog/${blogPost.urlSlug}`;
   const metaDescription = blogPost.seoDescription || blogPost.TextPreviewSnippet;
@@ -100,7 +103,9 @@ export default function BlogPost({ blogPost, affiliates, boxPartners, glossaryTe
       headline: blogPost.Title,
       image: [cloudinaryOptimize(blogPost.ListingCardImage?.url, 1200) || `${SITE_URL}/pic-not-available.gif`],
       articleBody: stripMarkdown(
-        stripProductsMarker(stripGlossaryMarker(stripGiftMarkers(stripRoundupMarkers(blogPost.BlogPostBody)))),
+        stripRecipesMarkers(
+          stripProductsMarker(stripGlossaryMarker(stripGiftMarkers(stripRoundupMarkers(blogPost.BlogPostBody)))),
+        ),
       )
         .replace(/\[\]\([^)]*\)/g, '')
         .replace(/\n{3,}/g, '\n\n'),
@@ -174,9 +179,12 @@ export default function BlogPost({ blogPost, affiliates, boxPartners, glossaryTe
             .flatMap((part) => (part.type === 'markdown' ? splitGlossaryBody(part.text) : part))
             .flatMap((part) => (part.type === 'markdown' ? splitProductsBody(part.text) : part))
             .flatMap((part) => (part.type === 'markdown' ? splitGiftBody(part.text) : part))
+            .flatMap((part) => (part.type === 'markdown' ? splitRecipesBody(part.text) : part))
             .map((part, i) => {
               if (part.type === 'products') return productCards('inline-products');
               if (part.type === 'gift') return <GiftCallout key="gift" text={part.text} />;
+              if (part.type === 'recipes')
+                return <RecipeStrip key={`recipes-${i}`} slugs={part.slugs} recipes={stripRecipes} />;
               if (part.type === 'glossary') return <Glossary key="glossary" terms={glossaryTerms} />;
               if (part.type === 'quickPicks') return <QuickPicks key="quick-picks" picks={blogPost.roundupPicks} />;
               if (part.type === 'pick')
@@ -236,6 +244,12 @@ export async function getStaticProps({ params }) {
   const glossaryTerms = handle ? (await strapiQuery(GET_GLOSSARY_TERMS, { handle })).glossaryTerms : null;
   // Posts show the drink partners; the ones with the THC Drinks topic show the THC partners.
   const affiliates = blogSidebarPartners(affiliatesData.affiliatePartners, attrs);
+  const stripSlugs = recipeStripSlugs(attrs.BlogPostBody);
+  const stripRecipes = stripSlugs.length
+    ? (await strapiQueryCached(GET_ALL_RECIPE_SUMMARIES)).recipes
+        .filter((recipe) => stripSlugs.includes(recipe.recipeUrlSlug))
+        .map(({ title, recipeUrlSlug, PhotoMain }) => ({ title, recipeUrlSlug, PhotoMain }))
+    : null;
 
   return {
     props: {
@@ -243,6 +257,7 @@ export async function getStaticProps({ params }) {
       affiliates,
       boxPartners: drinkingNowPartners(affiliatesData.affiliatePartners),
       glossaryTerms,
+      stripRecipes,
     },
   };
 }

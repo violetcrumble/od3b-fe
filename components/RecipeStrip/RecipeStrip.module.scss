@@ -1,0 +1,61 @@
+@use '../../styles/colors';
+@use '../../styles/grids';
+@use '../../styles/card';
+
+.strip {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 24px 0;
+  padding: 0;
+
+  @media (min-width: grids.$breakpoint-md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  li {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: colors.$white;
+  border-radius: card.$card-radius;
+  box-shadow: card.$card-shadow;
+  overflow: hidden;
+  text-decoration: none;
+  color: colors.$brand-teal;
+
+  &:hover {
+    background-color: colors.$brand-orange-100;
+  }
+
+  &:focus-visible {
+    outline: 2px solid colors.$brand-purple;
+    outline-offset: 2px;
+  }
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-color: colors.$gray-lighter;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.title {
+  margin: 10px 12px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
