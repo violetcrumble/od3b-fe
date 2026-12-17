@@ -9,6 +9,7 @@ import {
 import { strapiQuery } from '../utils/strapiQuery';
 import PRODUCT_CATEGORIES from '../utils/productCategories';
 import THC_STATE_GUIDES from '../data/thcStateGuides';
+import THC_STATE_LEGALITY from '../data/thcStateLegality';
 import { reviewHref } from '../utils/reviewSections';
 import { glossaryPages } from '../utils/glossary';
 import REDIRECTED_BLOG_SLUGS from '../utils/redirectedBlogSlugs';
@@ -38,8 +39,6 @@ const STATIC_PATHS = [
   'thc-drinks/reviews',
   'thc-drinks/guides',
   'thc-drinks/discounts',
-  'thc-drinks/legal-states',
-  ...THC_STATE_GUIDES.map((guide) => `thc-drinks/legal-states/${guide.slug}`),
   'reviews',
   'home-bar-supplies',
   'home-bar-supplies/all',
@@ -49,6 +48,17 @@ const STATIC_PATHS = [
   'privacy',
 ];
 
+const STATE_PAGES = [
+  {
+    path: 'thc-drinks/legal-states',
+    lastModified: THC_STATE_LEGALITY.map((state) => state.lastReviewed)
+      .filter(Boolean)
+      .sort()
+      .pop(),
+  },
+  ...THC_STATE_GUIDES.map((guide) => ({ path: `thc-drinks/legal-states/${guide.slug}`, lastModified: guide.updated })),
+];
+
 function urlEntry(loc, lastmod) {
   return `  <url>\n    <loc>${encodeURI(loc)}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}  </url>`;
 }
@@ -56,7 +66,8 @@ function generateSiteMap(recipes, blogPosts, reviews, glossaries) {
   const entries = [
     urlEntry(URL),
     ...STATIC_PATHS.map((path) => urlEntry(`${URL}/${path}`)),
-    ...recipes.map((recipe) => urlEntry(`${URL}/cocktail-recipes/${recipe.slug}`)),
+    ...STATE_PAGES.map((page) => urlEntry(`${URL}/${page.path}`, page.lastModified)),
+    ...recipes.map((recipe) => urlEntry(`${URL}/cocktail-recipes/${recipe.slug}`, recipe.lastModified)),
     ...blogPosts.map((post) => urlEntry(`${URL}/blog/${post.slug}`, post.lastModified)),
     ...reviews.map((review) => urlEntry(`${URL}${reviewHref(review)}`, review.lastModified)),
     ...glossaries.map((glossary) => urlEntry(`${URL}/glossary/${glossary.handle}`, glossary.lastModified)),
@@ -79,6 +90,7 @@ export async function getServerSideProps({ res }) {
 
   const recipes = recipesData.recipes.map((recipe) => ({
     slug: recipe.recipeUrlSlug,
+    lastModified: (recipe.lastUpdated || recipe.videoUploadDate || recipe.createdAt || '').slice(0, 10),
   }));
   const blogPosts = blogData.blogPosts
     .filter((blogPost) => !REDIRECTED_BLOG_SLUGS.has(blogPost.urlSlug))

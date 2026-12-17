@@ -2,6 +2,9 @@ const GET_ALL_RECIPE_SLUGS = `
   query {
     recipes(pagination: { limit: 1000 }) {
       recipeUrlSlug
+      lastUpdated
+      videoUploadDate
+      createdAt
     }
   }
 `;
