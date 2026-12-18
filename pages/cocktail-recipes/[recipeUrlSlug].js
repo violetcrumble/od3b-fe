@@ -21,6 +21,7 @@ import {
 import { PARTNER_CATEGORIES, partnersInCategory, partnersOrDrinks } from '../../utils/partnerCategory';
 import getArticle from '../../utils/getArticle';
 import { getRecipeSteps, stripMarkdown } from '../../utils/recipeSteps';
+import { getFaqJsonLd, getRecipeFaqs } from '../../utils/recipeFaq';
 import { BONNIE } from '../../utils/authorSchema';
 import cloudinaryOptimize, { cloudinarySocialImage, cloudinarySchemaCrop43 } from '../../utils/cloudinaryOptimize';
 import getRelatedRecipes from '../../utils/getRelatedRecipes';
@@ -43,14 +44,20 @@ function getYouTubeStartSeconds(youTubeLink) {
   return match ? parseInt(match[1], 10) : null;
 }
 
-function recipePageTitle(title) {
+function recipePageTitle(title, searchTitle) {
+  if (searchTitle?.trim()) return searchTitle.trim();
   if (/recipe/i.test(title)) return title;
   if (/\b(cocktail|mocktail|drink)\b/i.test(title)) return `${title} recipe`;
   return `${title} cocktail recipe`;
 }
 
+function formatUpdatedDate(value) {
+  return new Date(value).toLocaleString('en-us', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
 export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe }) {
-  const pageTitle = recipePageTitle(recipe.title);
+  const pageTitle = recipePageTitle(recipe.title, recipe.searchTitle);
+  const faqs = getRecipeFaqs(recipe.RecipeIntro);
   const mainPhotoUrl = recipe.PhotoMain?.[0]?.url || `${SITE_URL}/pic-not-available.gif`;
   // Related Products is Amazon-only: THC partner products are promoted via the
   // affiliate CTA boxes and ingredient links instead, not listed twice.
@@ -93,6 +100,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
         : 'cocktail recipes, easy cocktails to make at home, alcoholic drink recipes',
       recipeCategory: 'Cocktail',
       datePublished: recipe.videoUploadDate || recipe.createdAt,
+      ...(recipe.lastUpdated && { dateModified: recipe.lastUpdated }),
       video: recipe.YouTubeLink
         ? {
             '@type': 'VideoObject',
@@ -135,6 +143,13 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
         <meta property="og:site_name" content="Cocktail Underground" />
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json" dangerouslySetInnerHTML={addRecipeJsonLd()} key="recipe-jsonld" />
+        {faqs.length > 0 && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqJsonLd(faqs)) }}
+            key="faq-jsonld"
+          />
+        )}
       </Head>
 
       <div className={`${styles['recipe-page']} constrained-content`}>
@@ -180,6 +195,12 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
           initialCount={recipe.ratingCount || 0}
           initialTotal={recipe.ratingTotal || 0}
         />
+
+        {recipe.lastUpdated && (
+          <p className={styles['updated-date']}>
+            Updated <time dateTime={recipe.lastUpdated}>{formatUpdatedDate(recipe.lastUpdated)}</time>
+          </p>
+        )}
 
         <div className={`${styles['recipe-page-col-container']}`}>
           {recipe.PhotoMain?.[0]?.url && (

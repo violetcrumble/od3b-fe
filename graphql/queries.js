@@ -103,6 +103,7 @@ const GET_INDIVIDUAL_RECIPE = `
       title
       keywords
       seoDescription
+      searchTitle
       RecipeIntro
       ingredients
       cocktailIngredients
@@ -112,6 +113,7 @@ const GET_INDIVIDUAL_RECIPE = `
       youTubeID
       videoUploadDate
       createdAt
+      lastUpdated
       ratingCount
       ratingTotal
       spirits {
