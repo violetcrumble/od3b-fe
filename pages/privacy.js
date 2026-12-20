@@ -9,7 +9,7 @@ import SITE_URL from '../utils/siteUrl';
 // branch with the YouTube, browser storage and Cloudinary lines from main.
 // Keep it true to what the site really does: if a service is added or dropped
 // (analytics, email, accounts, video, images), update this page.
-const LAST_UPDATED = 'December 16, 2026';
+const LAST_UPDATED = 'December 20, 2026';
 const CONTACT_EMAIL = 'bonnie@cocktailunderground.com';
 
 export default function Privacy() {
@@ -86,6 +86,11 @@ export default function Privacy() {
             It uses cookies and doesn&apos;t tell us who you are.
           </li>
           <li>
+            <strong>How pages get used: </strong>we use Microsoft Clarity to see how people move through a page, like
+            how far they scroll and what they tap. It records scrolling, clicks and taps, and hides anything typed into
+            a form. It uses cookies, doesn&apos;t tell us who you are, and isn&apos;t used on account pages.
+          </li>
+          <li>
             <strong>Recipe ratings: </strong>a star rating is added to that recipe&apos;s total without your name. To
             stop repeat votes we keep a scrambled marker made from your internet address and the date. It changes every
             day and can&apos;t be turned back into your address. If you&apos;re signed out, your browser remembers which
@@ -120,6 +125,7 @@ export default function Privacy() {
         <ul>
           <li>Supabase: stores accounts, favorites, My Bar and recipe ratings</li>
           <li>Google: sign-in with Google, site analytics, and YouTube for the videos</li>
+          <li>Microsoft: Clarity, to see how pages get used</li>
           <li>Resend: sends the sign-in emails</li>
           <li>Beehiiv: sends the newsletter</li>
           <li>Vercel: hosts the site</li>
