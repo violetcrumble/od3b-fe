@@ -177,14 +177,18 @@ const THC_STATE_LEGALITY = [
     status: 'restricted',
     summary: 'The state began treating hemp THC drinks as adulterated on December 11, 2026, with stop-sale orders.',
     details:
-      'Hemp drinks under 0.3% delta-9 THC were sold to adults 21+ under the state hemp program. Lawmakers have tried repeatedly to pass a beverage framework, and the 2026 session ended with every hemp beverage bill dead. That open shelf ended on December 11, 2026. On December 4, 2026 the state Department of Agriculture and Consumer Services told food establishments that, unless something changes at the federal level, any hemp product the new federal definition turns into a controlled substance would be treated as adulterated under Florida law from December 11, with stop-sale orders and possible fines. That’s nearly every THC drink that was sold here.',
+      'Hemp drinks under 0.3% delta-9 THC were sold to adults 21+ under the state hemp program. Lawmakers have tried repeatedly to pass a beverage framework, and the 2026 session ended with every hemp beverage bill dead. That open shelf ended on December 11, 2026. On December 4, 2026 the state Department of Agriculture and Consumer Services told food establishments that, unless something changes at the federal level, any hemp product the new federal definition turns into a controlled substance would be treated as adulterated under Florida law from December 11, with stop-sale orders and possible fines. That’s nearly every THC drink that was sold here. In mid-December a Florida hemp trade group and several businesses sued the department in Broward County circuit court, saying it’s enforcing a federal standard the legislature never adopted, and asked a judge to stop it. There’s no ruling yet.',
     shipping:
       'Not anymore, in practice. Florida was one of the easiest states to order into until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most brands have stopped taking online orders.',
-    lastReviewed: '2026-12-13',
+    lastReviewed: '2026-12-20',
     sources: [
       {
         label: 'Florida Department of Agriculture notice to food establishments, December 4, 2026',
         url: 'https://foodpermit.fdacs.gov/Documents/Notice-December-2026.pdf',
+      },
+      {
+        label: 'Florida Phoenix on the lawsuit against the department, December 17, 2026',
+        url: 'https://floridaphoenix.com/2026/12/17/florida-hemp-companies-file-lawsuit-against-state-for-enforcing-federal-ban/',
       },
       {
         label: 'CSG South hemp beverage overview',
