@@ -50,6 +50,12 @@ const nextConfig = {
       { source: '/discounts', destination: '/home-bar-supplies#partners', permanent: true },
       { source: '/home-bar-supplies/filming-equipment', destination: '/home-bar-supplies', permanent: true },
       {
+        source: '/cocktail-recipes/:spirit(vodka|gin|rum|tequila|whiskey|mezcal)',
+        destination: '/cocktail-recipes/category/:spirit',
+        permanent: true,
+      },
+      { source: '/cocktail-recipes/cachaca', destination: '/cocktail-recipes/category/cacha%C3%A7a', permanent: true },
+      {
         source: '/:path*',
         has: [
           {
