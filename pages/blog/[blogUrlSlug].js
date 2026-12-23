@@ -24,10 +24,12 @@ import markdownLinkComponents from '../../utils/markdownLinkComponents';
 import PickCard from '../../components/Roundup/PickCard';
 import QuickPicks from '../../components/Roundup/QuickPicks';
 import GiftCallout from '../../components/Roundup/GiftCallout';
+import SponsorCallout from '../../components/Roundup/SponsorCallout';
 import RecipeStrip from '../../components/RecipeStrip/RecipeStrip';
 import { hasProductsMarker, splitProductsBody, stripProductsMarker } from '../../utils/productsMarker';
 import { splitRoundupBody, stripRoundupMarkers } from '../../utils/roundup';
 import { splitGiftBody, stripGiftMarkers } from '../../utils/giftCallout';
+import { splitSponsorBody, stripSponsorMarkers } from '../../utils/sponsorCallout';
 import { recipeStripSlugs, splitRecipesBody, stripRecipesMarkers } from '../../utils/recipeStrip';
 import {
   PARTNER_CATEGORIES,
@@ -104,7 +106,9 @@ export default function BlogPost({ blogPost, affiliates, boxPartners, glossaryTe
       image: [cloudinaryOptimize(blogPost.ListingCardImage?.url, 1200) || `${SITE_URL}/pic-not-available.gif`],
       articleBody: stripMarkdown(
         stripRecipesMarkers(
-          stripProductsMarker(stripGlossaryMarker(stripGiftMarkers(stripRoundupMarkers(blogPost.BlogPostBody)))),
+          stripProductsMarker(
+            stripGlossaryMarker(stripGiftMarkers(stripSponsorMarkers(stripRoundupMarkers(blogPost.BlogPostBody)))),
+          ),
         ),
       )
         .replace(/\[\]\([^)]*\)/g, '')
@@ -179,10 +183,12 @@ export default function BlogPost({ blogPost, affiliates, boxPartners, glossaryTe
             .flatMap((part) => (part.type === 'markdown' ? splitGlossaryBody(part.text) : part))
             .flatMap((part) => (part.type === 'markdown' ? splitProductsBody(part.text) : part))
             .flatMap((part) => (part.type === 'markdown' ? splitGiftBody(part.text) : part))
+            .flatMap((part) => (part.type === 'markdown' ? splitSponsorBody(part.text) : part))
             .flatMap((part) => (part.type === 'markdown' ? splitRecipesBody(part.text) : part))
             .map((part, i) => {
               if (part.type === 'products') return productCards('inline-products');
               if (part.type === 'gift') return <GiftCallout key="gift" text={part.text} />;
+              if (part.type === 'sponsored') return <SponsorCallout key="sponsored" text={part.text} />;
               if (part.type === 'recipes')
                 return <RecipeStrip key={`recipes-${i}`} slugs={part.slugs} recipes={stripRecipes} />;
               if (part.type === 'glossary') return <Glossary key="glossary" terms={glossaryTerms} />;

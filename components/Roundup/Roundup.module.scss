@@ -174,3 +174,43 @@
     stroke-width: 1.5;
   }
 }
+
+.sponsor-callout {
+  position: relative;
+  clear: both;
+  margin: 24px 0;
+  padding: 18px 20px;
+  border: 2px solid #4c9a45;
+  border-radius: 16px;
+  background-color: #e6f5e1;
+
+  .sponsor-label {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    color: #255c20;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 0 0 8px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  p:not([class]):not([id]) img[src][alt] {
+    display: block;
+    float: none;
+    width: 132px;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    mix-blend-mode: multiply;
+  }
+}
