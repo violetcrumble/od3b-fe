@@ -3,6 +3,12 @@
 // groups' sort order and then the items'. An item whose group is missing or
 // unpublished is left off.
 // Only key and name go to the browser; the match words are build-time only.
+const splitBrands = (brands) =>
+  String(brands || '')
+    .split(',')
+    .map((brand) => brand.trim())
+    .filter(Boolean);
+
 export default function groupBarItems(barItems) {
   const groups = new Map();
   barItems.forEach((item) => {
@@ -19,6 +25,8 @@ export default function groupBarItems(barItems) {
     .map(({ id, title, items }) => ({
       id,
       title,
-      items: items.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)).map(({ key, name }) => ({ key, name })),
+      items: items
+        .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+        .map(({ key, name, brands }) => ({ key, name, brands: splitBrands(brands) })),
     }));
 }

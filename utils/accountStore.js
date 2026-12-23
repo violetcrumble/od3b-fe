@@ -50,6 +50,7 @@ const SERVER_STATE = Object.freeze({
   favoritesError: false,
   bar: null,
   barError: false,
+  bottles: null,
   ratings: NO_RATINGS,
   ratedRecipes: null,
 });
@@ -113,6 +114,7 @@ function loadClient() {
             favoritesError: false,
             // Signed in, the account's bar loads below. Signed out, it's this browser's.
             bar: user ? null : deviceBar(),
+            bottles: user ? null : deviceBottles(),
             barError: false,
             ratings: NO_RATINGS,
             ratedRecipes: null,
@@ -128,6 +130,7 @@ function loadClient() {
               setTimeout(() => {
                 loadFavorites(client, user.id);
                 loadBar(client, user.id);
+                loadBottles(client, user.id);
                 claimStoredRatings(user.id).finally(resolve);
               }, 0);
             });
@@ -142,6 +145,7 @@ function loadClient() {
           user: null,
           favorites: null,
           bar: deviceBar(),
+          bottles: deviceBottles(),
           barError: false,
           ratings: NO_RATINGS,
           ratedRecipes: null,
@@ -381,6 +385,220 @@ export async function setBarItem(key, owned) {
   trackEvent('bar_item', { item_key: key, action: owned ? 'add' : 'remove', signed_in: true });
 }
 
+const DEVICE_BOTTLES_KEY = 'cu-local-bottles';
+const DEVICE_BOTTLES_MAX = 500;
+const BOTTLE_KEY_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const SAVE_DELAY = 500;
+
+let bottleCounter = 0;
+const savedBottleIds = new Map();
+const pendingBottleSaves = new Map();
+
+const clampFill = (fill) => Math.max(0, Math.min(100, Math.round(Number(fill) || 0)));
+
+function cleanBottle(entry) {
+  if (!entry || typeof entry.key !== 'string' || !BOTTLE_KEY_PATTERN.test(entry.key) || entry.key.length > 80) {
+    return null;
+  }
+  const name = typeof entry.name === 'string' ? entry.name.trim().slice(0, 120) : '';
+  if (!name) return null;
+  const sealed = entry.sealed !== false;
+  return { key: entry.key, name, sealed, fill: sealed ? 100 : clampFill(entry.fill) };
+}
+
+function deviceBottles() {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(DEVICE_BOTTLES_KEY));
+    if (!Array.isArray(stored)) return [];
+    return stored
+      .map(cleanBottle)
+      .filter(Boolean)
+      .slice(0, DEVICE_BOTTLES_MAX)
+      .map((bottle, index) => ({ id: `local-${index}`, ...bottle }));
+  } catch {
+    return [];
+  }
+}
+
+function writeDeviceBottles(bottles) {
+  try {
+    if (bottles.length === 0) window.localStorage.removeItem(DEVICE_BOTTLES_KEY);
+    else {
+      window.localStorage.setItem(
+        DEVICE_BOTTLES_KEY,
+        JSON.stringify(bottles.map(({ key, name, sealed, fill }) => ({ key, name, sealed, fill }))),
+      );
+    }
+  } catch {
+    return;
+  }
+}
+
+const BOTTLE_COLUMNS = 'id, item_key, name, sealed, fill';
+const bottleRow = ({ key, name, sealed, fill }) => ({ item_key: key, name, sealed, fill });
+const bottleFromRow = (row) => ({ id: row.id, key: row.item_key, name: row.name, sealed: row.sealed, fill: row.fill });
+
+async function loadBottles(client, userId) {
+  const { data, error } = await client
+    .from('bar_bottles')
+    .select(BOTTLE_COLUMNS)
+    .order('created_at', { ascending: true });
+  if (state.user?.id !== userId) return;
+  if (error) {
+    setState({ bottles: [], barError: true });
+    return;
+  }
+  let bottles = data.map(bottleFromRow);
+
+  const waiting = deviceBottles();
+  if (waiting.length > 0) {
+    const { data: added, error: addError } = await client
+      .from('bar_bottles')
+      .insert(waiting.map(bottleRow))
+      .select(BOTTLE_COLUMNS);
+    if (state.user?.id !== userId) return;
+    if (!addError) {
+      bottles = [...bottles, ...added.map(bottleFromRow)];
+      writeDeviceBottles([]);
+      trackEvent('bar_bottle_claim', { bottle_count: added.length });
+    }
+  }
+
+  setState({ bottles });
+}
+
+export async function addBottles(entries) {
+  if (!state.bottles || !accountsEnabled) return;
+  const clean = entries.map(cleanBottle).filter(Boolean);
+  if (clean.length === 0) return;
+  const signedIn = state.status === 'signedIn';
+  if (!signedIn && state.status !== 'signedOut') return;
+
+  const added = clean.map((bottle) => {
+    bottleCounter += 1;
+    return { id: `${signedIn ? 'temp' : 'local-new'}-${bottleCounter}`, ...bottle };
+  });
+  const event = { item_key: clean[0].key, bottle_count: clean.length, signed_in: signedIn };
+
+  if (!signedIn) {
+    const bottles = [...state.bottles, ...added].slice(0, DEVICE_BOTTLES_MAX);
+    setState({ bottles, barError: false });
+    writeDeviceBottles(bottles);
+    trackEvent('bar_bottle_add', event);
+    return;
+  }
+
+  const userId = state.user.id;
+  setState({ bottles: [...state.bottles, ...added], barError: false });
+
+  let rows = null;
+  try {
+    const client = await loadClient();
+    const { data, error } = await client.from('bar_bottles').insert(clean.map(bottleRow)).select(BOTTLE_COLUMNS);
+    if (!error) rows = data;
+  } catch {
+    rows = null;
+  }
+
+  if (state.user?.id !== userId) return;
+  if (!rows) {
+    const tempIds = new Set(added.map((bottle) => bottle.id));
+    setState({ bottles: state.bottles.filter((bottle) => !tempIds.has(bottle.id)), barError: true });
+    return;
+  }
+  added.forEach((bottle, index) => savedBottleIds.set(bottle.id, rows[index]?.id));
+  trackEvent('bar_bottle_add', event);
+}
+
+async function saveBottle(id, userId) {
+  const savedId = id.startsWith('temp-') ? savedBottleIds.get(id) : id;
+  const bottle = state.bottles?.find((entry) => entry.id === id);
+  if (!bottle || state.user?.id !== userId) return;
+  if (!savedId) {
+    scheduleBottleSave(id, userId);
+    return;
+  }
+  let failed = false;
+  try {
+    const client = await loadClient();
+    const { error } = await client
+      .from('bar_bottles')
+      .update({ sealed: bottle.sealed, fill: bottle.fill, updated_at: new Date().toISOString() })
+      .eq('id', savedId);
+    failed = Boolean(error);
+  } catch {
+    failed = true;
+  }
+  if (failed && state.user?.id === userId) setState({ barError: true });
+}
+
+function scheduleBottleSave(id, userId) {
+  clearTimeout(pendingBottleSaves.get(id));
+  pendingBottleSaves.set(
+    id,
+    setTimeout(() => {
+      pendingBottleSaves.delete(id);
+      saveBottle(id, userId);
+    }, SAVE_DELAY),
+  );
+}
+
+export function updateBottle(id, patch) {
+  if (!state.bottles?.some((bottle) => bottle.id === id)) return;
+  const bottles = state.bottles.map((bottle) => {
+    if (bottle.id !== id) return bottle;
+    const sealed = patch.sealed ?? bottle.sealed;
+    return { ...bottle, sealed, fill: sealed ? 100 : clampFill(patch.fill ?? bottle.fill) };
+  });
+  setState({ bottles, barError: false });
+
+  if (state.status === 'signedOut') {
+    writeDeviceBottles(bottles);
+    return;
+  }
+  if (state.status === 'signedIn') scheduleBottleSave(id, state.user.id);
+}
+
+export async function removeBottle(id) {
+  const index = state.bottles?.findIndex((bottle) => bottle.id === id) ?? -1;
+  if (index === -1) return;
+  const removed = state.bottles[index];
+  const bottles = state.bottles.filter((bottle) => bottle.id !== id);
+  setState({ bottles, barError: false });
+  const event = { item_key: removed.key, signed_in: state.status === 'signedIn' };
+
+  if (state.status === 'signedOut') {
+    writeDeviceBottles(bottles);
+    trackEvent('bar_bottle_remove', event);
+    return;
+  }
+  if (state.status !== 'signedIn') return;
+
+  const userId = state.user.id;
+  clearTimeout(pendingBottleSaves.get(id));
+  pendingBottleSaves.delete(id);
+  const savedId = id.startsWith('temp-') ? savedBottleIds.get(id) : id;
+  let failed = !savedId;
+  if (savedId) {
+    try {
+      const client = await loadClient();
+      const { error } = await client.from('bar_bottles').delete().eq('id', savedId);
+      failed = Boolean(error);
+    } catch {
+      failed = true;
+    }
+  }
+
+  if (state.user?.id !== userId) return;
+  if (failed) {
+    const restored = [...state.bottles];
+    restored.splice(Math.min(index, restored.length), 0, removed);
+    setState({ bottles: restored, barError: true });
+    return;
+  }
+  trackEvent('bar_bottle_remove', event);
+}
+
 // ---- Ratings ----
 
 // Votes are saved by /api/rate, never straight from the browser, because that
@@ -568,7 +786,7 @@ function init() {
     state = { ...state, status: 'loading', firstName: storedFirstName() };
     loadClient().catch(() => {});
   } else {
-    state = { ...state, status: 'signedOut', bar: deviceBar() };
+    state = { ...state, status: 'signedOut', bar: deviceBar(), bottles: deviceBottles() };
   }
 
   // Signing in on another tab writes the session to localStorage. Pick it up
@@ -713,6 +931,7 @@ export async function signOut() {
       user: null,
       favorites: null,
       bar: deviceBar(),
+      bottles: deviceBottles(),
       barError: false,
       ratings: NO_RATINGS,
       ratedRecipes: null,
@@ -756,6 +975,7 @@ export async function deleteAccount() {
       user: null,
       favorites: null,
       bar: deviceBar(),
+      bottles: deviceBottles(),
       barError: false,
       ratings: NO_RATINGS,
       ratedRecipes: null,

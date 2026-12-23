@@ -1,0 +1,197 @@
+import { useRef, useState } from 'react';
+import { normalizeText } from '../../../utils/barShelf';
+import styles from './Bottles.module.scss';
+
+const MAX_RESULTS = 8;
+const MAX_EACH = 12;
+
+function vocabulary(kinds, bottles, kindByKey) {
+  const seen = new Map();
+  const add = (name, kind) => {
+    const id = `${normalizeText(name)}|${kind.key}`;
+    if (!seen.has(id)) seen.set(id, { name, kind });
+  };
+  bottles.forEach((bottle) => {
+    const kind = kindByKey.get(bottle.key);
+    if (kind) add(bottle.name, kind);
+  });
+  kinds.forEach((kind) => kind.brands.forEach((brand) => add(brand, kind)));
+  return [...seen.values()];
+}
+
+function Stepper({ label, value, onChange }) {
+  return (
+    <div>
+      <span className={styles['field-label']}>{label}</span>
+      <span className={styles.stepper}>
+        <button type="button" aria-label={`One fewer ${label.toLowerCase()}`} onClick={() => onChange(value - 1)}>
+          −
+        </button>
+        <output>{value}</output>
+        <button type="button" aria-label={`One more ${label.toLowerCase()}`} onClick={() => onChange(value + 1)}>
+          +
+        </button>
+      </span>
+    </div>
+  );
+}
+
+export default function AddBottleForm({ kinds, kindByKey, bottles, preset, onAdd, onClose }) {
+  const presetKind = preset?.kindKey ? kindByKey.get(preset.kindKey) : null;
+  const [pick, setPick] = useState(() => (preset?.name && presetKind ? { name: preset.name, kind: presetKind } : null));
+  const [query, setQuery] = useState('');
+  const [sealed, setSealed] = useState(1);
+  const [open, setOpen] = useState(0);
+  const [level, setLevel] = useState(100);
+  const [added, setAdded] = useState('');
+  const searchRef = useRef(null);
+
+  const typed = query.trim();
+  const wanted = normalizeText(typed);
+  const known = vocabulary(kinds, bottles, kindByKey);
+  let results = [];
+  if (wanted) {
+    results = known
+      .filter((entry) => normalizeText(entry.name).includes(wanted))
+      .sort(
+        (a, b) =>
+          normalizeText(b.name).startsWith(wanted) - normalizeText(a.name).startsWith(wanted) ||
+          a.name.localeCompare(b.name),
+      )
+      .slice(0, MAX_RESULTS);
+  } else if (presetKind) {
+    results = presetKind.brands.map((name) => ({ name, kind: presetKind }));
+  }
+  const exact = results.some((entry) => normalizeText(entry.name) === wanted);
+  const clamp = (value) => Math.max(0, Math.min(MAX_EACH, value));
+  const ready = Boolean(pick?.kind) && sealed + open > 0;
+
+  function submit(event) {
+    event.preventDefault();
+    if (!ready) return;
+    const entry = { key: pick.kind.key, name: pick.name };
+    const total = sealed + open;
+    onAdd([
+      ...Array.from({ length: open }, () => ({ ...entry, sealed: false, fill: level })),
+      ...Array.from({ length: sealed }, () => ({ ...entry, sealed: true, fill: 100 })),
+    ]);
+    setAdded(`Added ${total} ${total === 1 ? 'bottle' : 'bottles'} of ${pick.name}. What's next?`);
+    setPick(null);
+    setQuery('');
+    setSealed(1);
+    setOpen(0);
+    setLevel(100);
+    window.setTimeout(() => searchRef.current?.focus(), 0);
+  }
+
+  return (
+    <form className={styles.form} autoComplete="off" onSubmit={submit}>
+      {pick ? (
+        <div>
+          <span className={styles['field-label']}>Adding</span>
+          <div className={styles.chosen}>
+            <strong>{pick.name}</strong>
+            {pick.kind && !pick.custom && <span className={styles.tag}>{pick.kind.name}</span>}
+            <button type="button" className={styles.link} onClick={() => setPick(null)}>
+              Change
+            </button>
+          </div>
+          {pick.custom && (
+            <label className={styles['field-label']}>
+              What kind is it?
+              <select
+                value={pick.kind?.key || ''}
+                onChange={(event) => setPick({ ...pick, kind: kindByKey.get(event.target.value) || null })}
+              >
+                <option value="">Choose one</option>
+                {kinds.map((kind) => (
+                  <option key={kind.key} value={kind.key}>
+                    {kind.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
+      ) : (
+        <div>
+          <label className={styles['field-label']}>
+            {presetKind ? `Which ${presetKind.name.toLowerCase()}?` : 'Find your bottle'}
+            <input
+              ref={searchRef}
+              type="text"
+              value={query}
+              maxLength={120}
+              placeholder="Start typing, like Buffalo Trace or Campari"
+              autoFocus
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setAdded('');
+              }}
+            />
+          </label>
+          {(results.length > 0 || wanted) && (
+            <ul className={styles.results}>
+              {results.map((entry) => (
+                <li key={`${entry.kind.key}|${entry.name}`}>
+                  <button type="button" onClick={() => setPick({ name: entry.name, kind: entry.kind })}>
+                    <span>{entry.name}</span>
+                    <span className={styles.tag}>{entry.kind.name}</span>
+                  </button>
+                </li>
+              ))}
+              {wanted && !exact && (
+                <li>
+                  <button
+                    type="button"
+                    className={styles['new-result']}
+                    onClick={() => setPick({ name: typed, kind: presetKind, custom: true })}
+                  >
+                    Add “{typed}” as a new bottle
+                  </button>
+                </li>
+              )}
+            </ul>
+          )}
+        </div>
+      )}
+
+      <div className={styles.quantities}>
+        <Stepper label="Sealed" value={sealed} onChange={(value) => setSealed(clamp(value))} />
+        <Stepper label="Open" value={open} onChange={(value) => setOpen(clamp(value))} />
+      </div>
+
+      {open > 0 && (
+        <label className={styles['field-label']}>
+          {open > 1 ? 'About how full are the open ones?' : 'About how full is the open one?'}
+          <span className={styles['level-line']}>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              value={level}
+              onChange={(event) => setLevel(Number(event.target.value))}
+            />
+            <span className={styles.percent}>{level}%</span>
+          </span>
+        </label>
+      )}
+
+      {added && (
+        <p className={styles.added} role="status">
+          {added}
+        </p>
+      )}
+
+      <div className={styles['form-actions']}>
+        <button type="submit" disabled={!ready}>
+          Add to my bar
+        </button>
+        <button type="button" className={styles.link} onClick={onClose}>
+          Done adding
+        </button>
+      </div>
+    </form>
+  );
+}

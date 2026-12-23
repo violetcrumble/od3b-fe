@@ -1,0 +1,50 @@
+import { LOW_FILL, OTHER_KIND, PLAIN_TICK_GROUPS } from '../data/barShelf';
+
+export const shortName = (name) => name.replace(/\s*\(.*\)$/, '');
+
+export const normalizeText = (text) =>
+  String(text)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+export const isLow = (bottle) => !bottle.sealed && bottle.fill <= LOW_FILL;
+
+export function splitBarGroups(barGroups) {
+  const bottleGroups = barGroups.filter((group) => !PLAIN_TICK_GROUPS.includes(group.id));
+  const tickGroups = barGroups.filter((group) => PLAIN_TICK_GROUPS.includes(group.id));
+  const kinds = bottleGroups.flatMap((group) =>
+    group.items.map((item) => ({
+      key: item.key,
+      name: shortName(item.name),
+      groupId: group.id,
+      groupTitle: group.title,
+      brands: item.brands || [],
+    })),
+  );
+  kinds.push(OTHER_KIND);
+  return { bottleGroups, tickGroups, kinds, kindByKey: new Map(kinds.map((kind) => [kind.key, kind])) };
+}
+
+export function shelfKeys(bottles, kindByKey) {
+  const keys = new Set();
+  (bottles || []).forEach((bottle) => {
+    if (bottle.key === OTHER_KIND.key || !kindByKey.has(bottle.key)) return;
+    if (bottle.sealed || bottle.fill > 0) keys.add(bottle.key);
+  });
+  return [...keys];
+}
+
+export function groupProducts(bottles, kinds, kindByKey) {
+  const order = new Map(kinds.map((kind, index) => [kind.key, index]));
+  const products = new Map();
+  bottles.forEach((bottle) => {
+    const kind = kindByKey.get(bottle.key) || OTHER_KIND;
+    const id = `${kind.key}|${normalizeText(bottle.name)}`;
+    if (!products.has(id)) products.set(id, { id, name: bottle.name, kind, bottles: [] });
+    products.get(id).bottles.push(bottle);
+  });
+  return [...products.values()].sort(
+    (a, b) => order.get(a.kind.key) - order.get(b.kind.key) || a.name.localeCompare(b.name),
+  );
+}

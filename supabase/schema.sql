@@ -126,3 +126,29 @@ $$;
 
 revoke all on function public.recipe_rating_totals(text, text) from public, anon, authenticated;
 grant execute on function public.recipe_rating_totals(text, text) to service_role;
+
+create table if not exists public.bar_bottles (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  item_key text not null check (item_key ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(item_key) <= 80),
+  name text not null check (char_length(name) between 1 and 120),
+  sealed boolean not null default true,
+  fill smallint not null default 100 check (fill between 0 and 100),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists bar_bottles_user on public.bar_bottles (user_id);
+
+alter table public.bar_bottles enable row level security;
+
+drop policy if exists "People manage their own bottles" on public.bar_bottles;
+create policy "People manage their own bottles"
+  on public.bar_bottles
+  for all
+  to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+revoke all on public.bar_bottles from anon;
+grant select, insert, update, delete on public.bar_bottles to authenticated;

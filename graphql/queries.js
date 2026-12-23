@@ -47,7 +47,7 @@ query {
 
 // The My Bar checklist: every bottle and ingredient someone can tick, with the
 // words recipes use for it (read at build time by utils/recipeBarNeeds.js).
-const GET_ALL_BAR_ITEMS = `
+const barItemsQuery = (extraFields) => `
 query {
   barItems(pagination: { limit: 1000 }, sort: ["sortOrder:asc"]) {
     name
@@ -55,6 +55,7 @@ query {
     sortOrder
     matchWords
     excludeWords
+    ${extraFields}
     barGroup {
       name
       handle
@@ -63,6 +64,9 @@ query {
   }
 }
 `;
+
+const GET_ALL_BAR_ITEMS = barItemsQuery('brands');
+const GET_ALL_BAR_ITEMS_WITHOUT_BRANDS = barItemsQuery('');
 
 const GET_ALL_THC_RECIPES = `
 query {
@@ -520,6 +524,7 @@ export {
   GET_ALL_RECIPE_SUMMARIES,
   GET_ALL_RECIPE_BAR_SUMMARIES,
   GET_ALL_BAR_ITEMS,
+  GET_ALL_BAR_ITEMS_WITHOUT_BRANDS,
   GET_ALL_THC_RECIPES,
   GET_LATEST_RECIPES,
   GET_INDIVIDUAL_RECIPE,

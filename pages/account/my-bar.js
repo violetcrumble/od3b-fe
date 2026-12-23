@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import RecipeListingCard from '../../components/Cards/RecipeListingCard/RecipeListingCard';
@@ -6,30 +6,32 @@ import ContentWrapper from '../../components/ContentWrapper.js';
 import AccountFooter from '../../components/Account/AccountFooter/AccountFooter';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import BarPills from '../../components/Account/BarPills/BarPills';
-import { GET_ALL_BAR_ITEMS, GET_ALL_RECIPE_BAR_SUMMARIES } from '../../graphql/queries.js';
+import AddBottleForm from '../../components/Account/Bottles/AddBottleForm';
+import BottleShelf from '../../components/Account/Bottles/BottleShelf';
+import ProductCard from '../../components/Account/Bottles/BottleRows';
+import { GET_ALL_RECIPE_BAR_SUMMARIES } from '../../graphql/queries.js';
 import { strapiQueryCached } from '../../utils/strapiQuery';
+import loadBarItems from '../../utils/loadBarItems';
 import matchRecipesToBar, { bottleUnlocks } from '../../utils/matchRecipesToBar';
 import { recipesWithBarNeeds } from '../../utils/recipeBarNeeds';
 import groupBarItems from '../../utils/barItems';
-import { SPIRITS_GROUP } from '../../data/barIngredientRules';
-import { accountsEnabled, openSignIn, setBarItem, useAccount } from '../../utils/accountStore';
+import { groupProducts, isLow, normalizeText, shelfKeys, splitBarGroups } from '../../utils/barShelf';
+import { WHISKEY_FILTER_KEYS } from '../../data/barShelf';
+import {
+  accountsEnabled,
+  addBottles,
+  openSignIn,
+  removeBottle,
+  setBarItem,
+  updateBottle,
+  useAccount,
+} from '../../utils/accountStore';
 import styles from '../../styles/pages/MyBar.module.scss';
 
 const FEEDBACK_MAILTO = `mailto:bonnie@cocktailunderground.com?subject=${encodeURIComponent('My Bar feedback')}`;
 
 export async function getStaticProps() {
-  const [{ recipes }, barItems] = await Promise.all([
-    strapiQueryCached(GET_ALL_RECIPE_BAR_SUMMARIES),
-    // If Strapi can't serve Bar Items (the type isn't deployed yet, or the
-    // public role can't read it), build with an empty checklist. Without this
-    // one failed query would fail the whole site's build.
-    strapiQueryCached(GET_ALL_BAR_ITEMS)
-      .then((data) => data.barItems)
-      .catch((error) => {
-        console.warn(`My Bar is building without its checklist: ${error.message}`);
-        return [];
-      }),
-  ]);
+  const [{ recipes }, barItems] = await Promise.all([strapiQueryCached(GET_ALL_RECIPE_BAR_SUMMARIES), loadBarItems()]);
 
   return {
     props: {
@@ -39,7 +41,6 @@ export async function getStaticProps() {
   };
 }
 
-// "+3 recipes": what adding this one bottle would open up.
 function UnlockTag({ count }) {
   if (!count) return null;
   return (
@@ -49,7 +50,7 @@ function UnlockTag({ count }) {
   );
 }
 
-function Checklist({ groups, bar, unlocks }) {
+function Checklist({ groups, bar }) {
   return groups.map((group) => (
     <fieldset key={group.id} className={styles.group}>
       <legend>{group.title}</legend>
@@ -63,7 +64,6 @@ function Checklist({ groups, bar, unlocks }) {
                 onChange={(event) => setBarItem(item.key, event.target.checked)}
               />
               {item.name}
-              {bar[item.key] === undefined && <UnlockTag count={unlocks[item.key]} />}
             </label>
           </li>
         ))}
@@ -72,29 +72,127 @@ function Checklist({ groups, bar, unlocks }) {
   ));
 }
 
-function BarBody({ bar, barError, barGroups, recipes }) {
-  const allItems = barGroups.flatMap((group) => group.items);
-  const ownedKeys = allItems.filter((item) => bar[item.key] !== undefined).map((item) => item.key);
-  const [view, setView] = useState(() => (ownedKeys.length === 0 ? 'setup' : 'summary'));
+const STATE_FILTERS = [
+  ['all', 'All'],
+  ['open', 'Open'],
+  ['sealed', 'Sealed'],
+  ['low', 'Running low'],
+];
+
+const matchesState = (bottle, filter) =>
+  filter === 'all' ||
+  (filter === 'open' && !bottle.sealed) ||
+  (filter === 'sealed' && bottle.sealed) ||
+  (filter === 'low' && isLow(bottle));
+
+function matchesKind(kind, kindFilter) {
+  if (kindFilter === 'all') return true;
+  if (kindFilter === 'whiskeys') return WHISKEY_FILTER_KEYS.includes(kind.key);
+  if (kindFilter.startsWith('group:')) return kind.groupId === kindFilter.slice(6);
+  return kind.key === kindFilter;
+}
+
+function KindFilter({ products, total, value, onChange }) {
+  const counts = new Map();
+  const groups = [];
+  products.forEach(({ kind, bottles }) => {
+    counts.set(kind.key, (counts.get(kind.key) || 0) + bottles.length);
+    let group = groups.find((entry) => entry.id === kind.groupId);
+    if (!group) {
+      group = { id: kind.groupId, title: kind.groupTitle, count: 0, kinds: [] };
+      groups.push(group);
+    }
+    group.count += bottles.length;
+    if (!group.kinds.includes(kind)) group.kinds.push(kind);
+  });
+  const whiskeys = WHISKEY_FILTER_KEYS.filter((key) => counts.has(key));
+  const whiskeyTotal = whiskeys.reduce((sum, key) => sum + counts.get(key), 0);
+
+  return (
+    <label>
+      Show
+      <select value={value} onChange={(event) => onChange(event.target.value)}>
+        <option value="all">All bottles ({total})</option>
+        {groups.map((group) => (
+          <Fragment key={group.id}>
+            {group.kinds.length > 1 && (
+              <option value={`group:${group.id}`}>
+                All {group.title.toLowerCase()} ({group.count})
+              </option>
+            )}
+            {group.kinds.some((kind) => kind.key === whiskeys[0]) && whiskeys.length > 1 && (
+              <option value="whiskeys">All whiskeys ({whiskeyTotal})</option>
+            )}
+            {group.kinds.map((kind) => (
+              <option key={kind.key} value={kind.key}>
+                {kind.name} ({counts.get(kind.key)})
+              </option>
+            ))}
+          </Fragment>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function BarBody({ bar, bottles, barError, barGroups, recipes }) {
+  const { tickGroups, kinds, kindByKey } = splitBarGroups(barGroups);
+  const tickItems = tickGroups.flatMap((group) => group.items);
+  const onHandCount = tickItems.filter((item) => bar[item.key] !== undefined).length;
+
+  const [form, setForm] = useState(() => (bottles.length === 0 ? { id: 0, preset: null } : null));
+  const [view, setView] = useState('shelf');
+  const [stateFilter, setStateFilter] = useState('all');
+  const [kindFilter, setKindFilter] = useState('all');
+  const [sort, setSort] = useState('kind');
+  const [search, setSearch] = useState('');
+  const [selectedId, setSelectedId] = useState(null);
+  const [editingOnHand, setEditingOnHand] = useState(false);
+
+  const ownedKeys = shelfKeys(bottles, kindByKey);
   const matches = matchRecipesToBar(ownedKeys, recipes);
   const unlocks = bottleUnlocks(ownedKeys, recipes);
-  // The three bottles that would each open up the most recipes by themselves.
-  const oneBottleAway = allItems
-    .filter((item) => unlocks[item.key])
+  const oneBottleAway = kinds
+    .filter((kind) => unlocks[kind.key])
     .sort((a, b) => unlocks[b.key] - unlocks[a.key])
     .slice(0, 3);
 
-  function showView(next) {
-    setView(next);
-    // The page gets much shorter or longer, so start again from the top.
+  const products = groupProducts(bottles, kinds, kindByKey);
+  const wanted = normalizeText(search.trim());
+  const shown = products
+    .filter(
+      (product) =>
+        matchesKind(product.kind, kindFilter) &&
+        (!wanted || normalizeText(product.name).includes(wanted) || normalizeText(product.kind.name).includes(wanted)),
+    )
+    .map((product) => ({ ...product, bottles: product.bottles.filter((bottle) => matchesState(bottle, stateFilter)) }))
+    .filter((product) => product.bottles.length > 0);
+  const lowest = (product) =>
+    Math.min(101, ...product.bottles.filter((bottle) => !bottle.sealed).map((bottle) => bottle.fill));
+  if (sort === 'name') shown.sort((a, b) => a.name.localeCompare(b.name));
+  if (sort === 'low') shown.sort((a, b) => lowest(a) - lowest(b) || a.name.localeCompare(b.name));
+
+  const shownCount = shown.reduce((sum, product) => sum + product.bottles.length, 0);
+  const openCount = bottles.filter((bottle) => !bottle.sealed).length;
+  const lowCount = bottles.filter(isLow).length;
+  const selected = selectedId && products.find((product) => product.id === selectedId);
+
+  function openForm(preset) {
+    setForm((current) => ({ id: (current?.id || 0) + 1, preset }));
     window.scrollTo(0, 0);
   }
 
-  const doneButton = (
-    <button type="button" onClick={() => showView('summary')}>
-      Done
-    </button>
-  );
+  function showEverything() {
+    setStateFilter('all');
+    setKindFilter('all');
+    setSearch('');
+  }
+
+  const cardActions = {
+    onUpdate: updateBottle,
+    onRemove: removeBottle,
+    onAddAnother: (product) => openForm({ name: product.name, kindKey: product.kind.key }),
+  };
 
   return (
     <>
@@ -104,80 +202,169 @@ function BarBody({ bar, barError, barGroups, recipes }) {
         </p>
       )}
 
-      {view === 'summary' && (
-        <section className={styles.summary}>
-          <div className={styles['summary-heading']}>
-            <h2 className="text-brand-teal">In your bar ({ownedKeys.length})</h2>
-            <button type="button" onClick={() => showView('edit')}>
-              {ownedKeys.length === 0 ? 'Set up my bar' : 'Edit my bar'}
+      <section className={styles.summary}>
+        <div className={styles['summary-heading']}>
+          <h2 className="text-brand-teal">On my shelf ({bottles.length})</h2>
+          {!form && (
+            <button type="button" onClick={() => openForm(null)}>
+              Add a bottle
             </button>
-          </div>
-          {ownedKeys.length === 0 ? (
-            <p>Nothing in your bar yet.</p>
-          ) : (
-            <BarPills items={allItems} bar={bar} onRemove={(key) => setBarItem(key, false)} />
           )}
+        </div>
 
-          {ownedKeys.length > 0 && oneBottleAway.length > 0 && (
-            <>
-              <h3 className={styles['away-heading']}>One bottle away</h3>
-              <ul className={styles.away}>
-                {oneBottleAway.map((item) => (
-                  <li key={item.key}>
-                    <span>
-                      {item.name.replace(/\s*\(.*\)$/, '')}
-                      <UnlockTag count={unlocks[item.key]} />
-                    </span>
-                    <button
-                      type="button"
-                      aria-label={`Add ${item.name} to your bar`}
-                      onClick={() => setBarItem(item.key, true)}
-                    >
-                      Add
-                    </button>
-                  </li>
+        {bottles.length === 0 && (
+          <p>
+            Add the bottles you have at home: which ones, how many, and how full they are. The recipes you can make show
+            up below.
+          </p>
+        )}
+
+        {form && (
+          <AddBottleForm
+            key={form.id}
+            kinds={kinds}
+            kindByKey={kindByKey}
+            bottles={bottles}
+            preset={form.preset}
+            onAdd={(entries) => {
+              addBottles(entries);
+              showEverything();
+            }}
+            onClose={() => setForm(null)}
+          />
+        )}
+
+        {bottles.length > 0 && (
+          <>
+            <p className={styles.stats}>
+              <strong>{openCount}</strong> open, <strong>{bottles.length - openCount}</strong> sealed, and{' '}
+              <strong>{lowCount}</strong> running low.
+              {shownCount !== bottles.length && (
+                <>
+                  {' '}
+                  Showing <strong>{shownCount}</strong>.
+                </>
+              )}
+            </p>
+
+            <div className={styles.finder}>
+              <input
+                type="search"
+                value={search}
+                placeholder="Search my bottles"
+                aria-label="Search my bottles"
+                onChange={(event) => setSearch(event.target.value)}
+              />
+              <KindFilter products={products} total={bottles.length} value={kindFilter} onChange={setKindFilter} />
+              <label>
+                Sort
+                <select value={sort} onChange={(event) => setSort(event.target.value)}>
+                  <option value="kind">By kind</option>
+                  <option value="name">Name, A to Z</option>
+                  <option value="low">Lowest level first</option>
+                </select>
+              </label>
+            </div>
+
+            <div className={styles.toolbar}>
+              <div className={styles.filters}>
+                {STATE_FILTERS.map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={stateFilter === value}
+                    onClick={() => setStateFilter(value)}
+                  >
+                    {label}
+                  </button>
                 ))}
-              </ul>
-            </>
-          )}
-        </section>
-      )}
+              </div>
+              <span className={styles.views}>
+                <button type="button" aria-pressed={view === 'shelf'} onClick={() => setView('shelf')}>
+                  Shelf
+                </button>
+                <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>
+                  List
+                </button>
+              </span>
+            </div>
 
-      {view === 'setup' && (
-        <section>
-          <p>Start with the spirits you have at home. Changes save as you go.</p>
-          {/* By handle, not position, so reordering groups in Strapi can't change where a new account starts. */}
-          <Checklist groups={barGroups.filter((group) => group.id === SPIRITS_GROUP)} bar={bar} unlocks={unlocks} />
-          <div className={styles.actions}>
-            <button type="button" onClick={() => showView('edit')}>
-              Add liqueurs, bitters and more
-            </button>
-            {doneButton}
-          </div>
-        </section>
-      )}
+            {shown.length === 0 && <p>No bottles match.</p>}
 
-      {view === 'edit' && (
-        <section>
-          <div className={styles.actions}>
-            <p>Tick what you have at home. Changes save as you go.</p>
-            {doneButton}
-          </div>
-          <Checklist groups={barGroups} bar={bar} unlocks={unlocks} />
-          <div className={styles.actions}>{doneButton}</div>
-        </section>
-      )}
+            {shown.length > 0 && view === 'shelf' && (
+              <>
+                <BottleShelf
+                  products={shown}
+                  grouped={sort === 'kind'}
+                  selectedId={selectedId}
+                  onSelect={(id) => setSelectedId((current) => (current === id ? null : id))}
+                />
+                {selected && (
+                  <ProductCard panel product={selected} onClose={() => setSelectedId(null)} {...cardActions} />
+                )}
+              </>
+            )}
+
+            {shown.length > 0 && view === 'list' && (
+              <div className={styles.cards}>
+                {shown.map((product) => (
+                  <ProductCard key={product.id} product={product} {...cardActions} />
+                ))}
+              </div>
+            )}
+          </>
+        )}
+
+        {bottles.length > 0 && oneBottleAway.length > 0 && (
+          <>
+            <h3 className={styles['away-heading']}>One bottle away</h3>
+            <ul className={styles.away}>
+              {oneBottleAway.map((kind) => (
+                <li key={kind.key}>
+                  <span>
+                    {kind.name}
+                    <UnlockTag count={unlocks[kind.key]} />
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={`Add ${kind.name} to your bar`}
+                    onClick={() => openForm({ kindKey: kind.key })}
+                  >
+                    Add
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+
+      <section className={styles['on-hand']}>
+        <div className={styles['summary-heading']}>
+          <h2 className="text-brand-teal">Also on hand{onHandCount > 0 && ` (${onHandCount})`}</h2>
+          <button type="button" className={styles.edit} onClick={() => setEditingOnHand(!editingOnHand)}>
+            {editingOnHand ? 'Done' : 'Edit'}
+          </button>
+        </div>
+        <p>Syrups, juices, and mixers. These are simple checkboxes, with no brand or level.</p>
+        {editingOnHand ? (
+          <Checklist groups={tickGroups} bar={bar} />
+        ) : (
+          <BarPills items={tickItems} bar={bar} onRemove={(key) => setBarItem(key, false)} />
+        )}
+        {!editingOnHand && onHandCount === 0 && <p>Nothing checked off yet.</p>}
+      </section>
 
       <h2 className="text-brand-teal">Recipes for your bar{matches.length > 0 && ` (${matches.length})`}</h2>
       {matches.length === 0 ? (
         <p>
-          Tick the bottles you have and the recipes you can make show up here. Or{' '}
+          Add the bottles you have and the recipes you can make show up here. Or{' '}
           <Link href="/cocktail-recipes">browse all cocktail recipes</Link>.
         </p>
       ) : (
         <>
           <p>
-            You have every spirit, liqueur and bitters these call for. Juices, syrups and mixers aren&apos;t checked
+            You have every spirit, liqueur, and bitters these call for. Juices, syrups, and mixers aren&apos;t checked
             yet, so look over each recipe for the rest.
           </p>
           <div className="listings-3-col">
@@ -198,7 +385,7 @@ function BarBody({ bar, barError, barGroups, recipes }) {
 }
 
 export default function MyBar({ recipes, barGroups }) {
-  const { status, bar, barError } = useAccount();
+  const { status, bar, bottles, barError } = useAccount();
 
   let body;
   if (!accountsEnabled) {
@@ -206,7 +393,7 @@ export default function MyBar({ recipes, barGroups }) {
   } else if (barGroups.length === 0) {
     // The checklist couldn't be read from Strapi when the site was built.
     body = <p>My Bar isn&apos;t available right now. Check back soon.</p>;
-  } else if ((status !== 'signedIn' && status !== 'signedOut') || !bar) {
+  } else if ((status !== 'signedIn' && status !== 'signedOut') || !bar || !bottles) {
     body = <p role="status">Loading your bar...</p>;
   } else {
     body = (
@@ -223,7 +410,7 @@ export default function MyBar({ recipes, barGroups }) {
           </p>
         )}
         {/* Keyed so signing out starts again from the top, on this browser's bar. */}
-        <BarBody key={status} bar={bar} barError={barError} barGroups={barGroups} recipes={recipes} />
+        <BarBody key={status} bar={bar} bottles={bottles} barError={barError} barGroups={barGroups} recipes={recipes} />
       </>
     );
   }
