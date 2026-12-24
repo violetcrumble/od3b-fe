@@ -7,7 +7,7 @@
 // or ?ref= (Grind with Gratitude), and PoolSide, whose link is a plain path
 // on drinkpoolside.com with nothing in it to match on.
 export const AFFILIATE_LINK_PATTERN =
-  /awin1\.com|sjv\.io|pxf\.io|refr\.cc|amzn\.to|amazon\.com\S*[?&]tag=|[?&](sld|ref)=|drinkpoolside\.com/;
+  /awin1\.com|sjv\.io|pxf\.io|refr\.cc|amzn\.to|amazon\.com\S*[?&]tag=|[?&](sld|ref)=|drinkpoolside\.com|weedmaps\.com/;
 
 // Appends tracking params to an affiliate URL without disturbing any
 // params the affiliate program itself requires (e.g. ?sld= for Crescent Canna,
