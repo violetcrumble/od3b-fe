@@ -40,8 +40,8 @@ export default function AddBottleForm({ kinds, kindByKey, bottles, preset, onAdd
   const presetKind = preset?.kindKey ? kindByKey.get(preset.kindKey) : null;
   const [pick, setPick] = useState(() => (preset?.name && presetKind ? { name: preset.name, kind: presetKind } : null));
   const [query, setQuery] = useState('');
-  const [sealed, setSealed] = useState(1);
-  const [open, setOpen] = useState(0);
+  const [sealed, setSealed] = useState(0);
+  const [open, setOpen] = useState(1);
   const [level, setLevel] = useState(100);
   const [added, setAdded] = useState('');
   const searchRef = useRef(null);
@@ -78,8 +78,8 @@ export default function AddBottleForm({ kinds, kindByKey, bottles, preset, onAdd
     setAdded(`Added ${total} ${total === 1 ? 'bottle' : 'bottles'} of ${pick.name}. What's next?`);
     setPick(null);
     setQuery('');
-    setSealed(1);
-    setOpen(0);
+    setSealed(0);
+    setOpen(1);
     setLevel(100);
     window.setTimeout(() => searchRef.current?.focus(), 0);
   }
@@ -157,8 +157,8 @@ export default function AddBottleForm({ kinds, kindByKey, bottles, preset, onAdd
       )}
 
       <div className={styles.quantities}>
-        <Stepper label="Sealed" value={sealed} onChange={(value) => setSealed(clamp(value))} />
         <Stepper label="Open" value={open} onChange={(value) => setOpen(clamp(value))} />
+        <Stepper label="Sealed" value={sealed} onChange={(value) => setSealed(clamp(value))} />
       </div>
 
       {open > 0 && (

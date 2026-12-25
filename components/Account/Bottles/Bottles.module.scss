@@ -151,12 +151,6 @@ $gold: #e6c65a;
   }
 }
 
-.legend {
-  margin: 0 0 4px;
-  font-size: 0.875rem;
-  color: colors.$gray-darker;
-}
-
 .shelf {
   --bottle-width: 69px;
   --bottle-height: 164px;
@@ -166,7 +160,7 @@ $gold: #e6c65a;
   display: flex;
   flex-wrap: wrap;
   padding: 0 4px;
-  border-radius: 8px;
+  border-radius: 10px;
   background-color: $wall;
   background-image: linear-gradient(
     to bottom,
@@ -186,6 +180,12 @@ $gold: #e6c65a;
 
     padding: 0 10px;
   }
+}
+
+.attached {
+  margin-top: -1px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 .shelf-start {
@@ -325,6 +325,7 @@ $gold: #e6c65a;
   input[type='text'],
   select {
     display: block;
+    box-sizing: border-box;
     width: 100%;
     max-width: 420px;
     min-height: 44px;
@@ -333,7 +334,7 @@ $gold: #e6c65a;
     font: inherit;
     font-weight: normal;
     border: 1px solid colors.$gray;
-    border-radius: 8px;
+    border-radius: 10px;
     background-color: colors.$white;
   }
 
@@ -363,7 +364,7 @@ $gold: #e6c65a;
   overflow: hidden;
   list-style: none;
   border: 1px solid colors.$gray;
-  border-radius: 8px;
+  border-radius: 10px;
   background-color: colors.$white;
 
   button {
@@ -416,7 +417,7 @@ $gold: #e6c65a;
   margin-top: 4px;
   overflow: hidden;
   border: 1px solid colors.$brand-teal;
-  border-radius: 999px;
+  border-radius: 10px;
   background-color: colors.$white;
 
   button {

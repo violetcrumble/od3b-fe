@@ -88,7 +88,7 @@ function ShelfBottle({ unit, selected, onSelect }) {
   );
 }
 
-export default function BottleShelf({ products, grouped, selectedId, onSelect }) {
+export default function BottleShelf({ products, grouped, selectedId, onSelect, attached }) {
   const units = shelfUnits(products);
   const renderUnit = (unit) => (
     <ShelfBottle key={unit.bottle.id} unit={unit} selected={unit.product.id === selectedId} onSelect={onSelect} />
@@ -118,13 +118,5 @@ export default function BottleShelf({ products, grouped, selectedId, onSelect })
     cells = units.map(renderUnit);
   }
 
-  return (
-    <>
-      <p className={styles.legend}>
-        Tap a bottle to update it. A gold cap means it&apos;s still sealed, and a gold tag counts the sealed ones behind
-        an open bottle.
-      </p>
-      <div className={styles.shelf}>{cells}</div>
-    </>
-  );
+  return <div className={`${styles.shelf} ${attached ? styles.attached : ''}`}>{cells}</div>;
 }

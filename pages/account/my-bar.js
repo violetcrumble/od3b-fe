@@ -148,6 +148,8 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState(null);
   const [editingOnHand, setEditingOnHand] = useState(false);
+  const [showControls, setShowControls] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
 
   const ownedKeys = shelfKeys(bottles, kindByKey);
   const matches = matchRecipesToBar(ownedKeys, recipes);
@@ -172,6 +174,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
   if (sort === 'name') shown.sort((a, b) => a.name.localeCompare(b.name));
   if (sort === 'low') shown.sort((a, b) => lowest(a) - lowest(b) || a.name.localeCompare(b.name));
 
+  const activeControls = [stateFilter !== 'all', kindFilter !== 'all', sort !== 'kind'].filter(Boolean).length;
   const shownCount = shown.reduce((sum, product) => sum + product.bottles.length, 0);
   const openCount = bottles.filter((bottle) => !bottle.sealed).length;
   const lowCount = bottles.filter(isLow).length;
@@ -203,11 +206,16 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
       )}
 
       <section className={styles.summary}>
-        <div className={styles['summary-heading']}>
-          <h2 className="text-brand-teal">On my shelf ({bottles.length})</h2>
+        <div className={`${styles['summary-heading']} ${styles['shelf-heading']}`}>
+          <h2 className={styles.heading}>On my shelf ({bottles.length})</h2>
           {!form && (
-            <button type="button" onClick={() => openForm(null)}>
-              Add a bottle
+            <button type="button" className={styles.add} aria-label="Add a bottle" onClick={() => openForm(null)}>
+              <span className={styles.plus} aria-hidden="true">
+                +
+              </span>
+              <span>
+                Add<span className={styles['add-more']}> a bottle</span>
+              </span>
             </button>
           )}
         </div>
@@ -247,38 +255,90 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
               )}
             </p>
 
-            <div className={styles.finder}>
-              <input
-                type="search"
-                value={search}
-                placeholder="Search my bottles"
-                aria-label="Search my bottles"
-                onChange={(event) => setSearch(event.target.value)}
-              />
-              <KindFilter products={products} total={bottles.length} value={kindFilter} onChange={setKindFilter} />
-              <label>
-                Sort
-                <select value={sort} onChange={(event) => setSort(event.target.value)}>
-                  <option value="kind">By kind</option>
-                  <option value="name">Name, A to Z</option>
-                  <option value="low">Lowest level first</option>
-                </select>
-              </label>
+            <div className={styles.tools}>
+              <div className={styles.finder}>
+                <input
+                  type="search"
+                  value={search}
+                  placeholder="Search my bottles"
+                  aria-label="Search my bottles"
+                  onChange={(event) => setSearch(event.target.value)}
+                />
+              </div>
+
+              <div className={styles['controls-wrap']}>
+                <button
+                  type="button"
+                  className={styles['controls-toggle']}
+                  aria-expanded={showControls}
+                  aria-controls="bar-controls"
+                  onClick={() => setShowControls(!showControls)}
+                >
+                  Filter and sort{activeControls > 0 && ` (${activeControls})`}
+                </button>
+                {showControls && (
+                  <div id="bar-controls" className={styles.controls}>
+                    <KindFilter
+                      products={products}
+                      total={bottles.length}
+                      value={kindFilter}
+                      onChange={setKindFilter}
+                    />
+                    <label>
+                      Sort
+                      <select value={sort} onChange={(event) => setSort(event.target.value)}>
+                        <option value="kind">By kind</option>
+                        <option value="name">Name, A to Z</option>
+                        <option value="low">Lowest level first</option>
+                      </select>
+                    </label>
+                    <div className={styles.filters} role="group" aria-label="Bottle status">
+                      {STATE_FILTERS.map(([value, label]) => (
+                        <button
+                          key={value}
+                          type="button"
+                          aria-pressed={stateFilter === value}
+                          onClick={() => setStateFilter(value)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    {activeControls > 0 && (
+                      <button
+                        type="button"
+                        className={styles.reset}
+                        onClick={() => {
+                          setStateFilter('all');
+                          setKindFilter('all');
+                          setSort('kind');
+                        }}
+                      >
+                        Reset
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div className={styles.toolbar}>
-              <div className={styles.filters}>
-                {STATE_FILTERS.map(([value, label]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={stateFilter === value}
-                    onClick={() => setStateFilter(value)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
+            <div className={`${styles['stage-bar']} ${view === 'shelf' && shown.length > 0 ? styles.joined : ''}`}>
+              <span className={styles.help}>
+                <button
+                  type="button"
+                  aria-label="How the shelf works"
+                  aria-expanded={showHelp}
+                  onClick={() => setShowHelp(!showHelp)}
+                >
+                  i
+                </button>
+                {showHelp && (
+                  <span className={styles['help-note']} role="note">
+                    Tap a bottle to update it. A gold cap means it&apos;s still sealed, and a gold tag counts the sealed
+                    ones behind an open bottle.
+                  </span>
+                )}
+              </span>
               <span className={styles.views}>
                 <button type="button" aria-pressed={view === 'shelf'} onClick={() => setView('shelf')}>
                   Shelf
@@ -294,6 +354,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
             {shown.length > 0 && view === 'shelf' && (
               <>
                 <BottleShelf
+                  attached
                   products={shown}
                   grouped={sort === 'kind'}
                   selectedId={selectedId}
@@ -317,7 +378,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
 
         {bottles.length > 0 && oneBottleAway.length > 0 && (
           <>
-            <h3 className={styles['away-heading']}>One bottle away</h3>
+            <h3 className={`${styles.heading} ${styles['away-heading']}`}>One bottle away</h3>
             <ul className={styles.away}>
               {oneBottleAway.map((kind) => (
                 <li key={kind.key}>
@@ -341,7 +402,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
 
       <section className={styles['on-hand']}>
         <div className={styles['summary-heading']}>
-          <h2 className="text-brand-teal">Also on hand{onHandCount > 0 && ` (${onHandCount})`}</h2>
+          <h2 className={styles.heading}>Also on hand{onHandCount > 0 && ` (${onHandCount})`}</h2>
           <button type="button" className={styles.edit} onClick={() => setEditingOnHand(!editingOnHand)}>
             {editingOnHand ? 'Done' : 'Edit'}
           </button>
@@ -355,7 +416,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
         {!editingOnHand && onHandCount === 0 && <p>Nothing checked off yet.</p>}
       </section>
 
-      <h2 className="text-brand-teal">Recipes for your bar{matches.length > 0 && ` (${matches.length})`}</h2>
+      <h2 className={styles.heading}>Recipes for your bar{matches.length > 0 && ` (${matches.length})`}</h2>
       {matches.length === 0 ? (
         <p>
           Add the bottles you have and the recipes you can make show up here. Or{' '}
@@ -425,7 +486,7 @@ export default function MyBar({ recipes, barGroups }) {
 
       <div className="constrained-content">
         <Breadcrumb items={[{ name: 'My Account', url: '/account' }, { name: 'My Bar' }]} />
-        <h1 className="text-brand-purple">My Bar</h1>
+        <h1 className="sr-only">My Bar</h1>
         {body}
         <AccountFooter />
       </div>

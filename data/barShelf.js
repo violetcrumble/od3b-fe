@@ -61,7 +61,13 @@ const SHAPE_BY_KEY = {
   other: 'whiskey',
 };
 
-const SHAPE_BY_GROUP = { spirits: 'whiskey', liqueurs: 'liqueur', 'vermouth-wine': 'tall', bitters: 'bitters' };
+const SHAPE_BY_GROUP = {
+  spirits: 'whiskey',
+  liqueurs: 'liqueur',
+  aperitifs: 'liqueur',
+  'vermouth-wine': 'tall',
+  bitters: 'bitters',
+};
 
 const LIQUID_BY_KEY = {
   whiskey: '#b5651d',
@@ -81,6 +87,7 @@ const LIQUID_BY_KEY = {
   'blue-curacao': '#2a7fd6',
   campari: '#d0202e',
   aperol: '#f26a1b',
+  'sarti-rosa': '#f0607a',
   amaro: '#4a2415',
   'amaro-nonino': '#a5521c',
   'luxardo-bitter-bianco': '#efe9c9',
@@ -116,7 +123,13 @@ const LIQUID_BY_KEY = {
   other: '#c98a3a',
 };
 
-const LIQUID_BY_GROUP = { spirits: '#b5651d', liqueurs: '#c98a3a', 'vermouth-wine': '#e9e2b0', bitters: '#6b2416' };
+const LIQUID_BY_GROUP = {
+  spirits: '#b5651d',
+  liqueurs: '#c98a3a',
+  aperitifs: '#d0202e',
+  'vermouth-wine': '#e9e2b0',
+  bitters: '#6b2416',
+};
 
 export function bottleShape(kind) {
   return SHAPES[SHAPE_BY_KEY[kind.key] || SHAPE_BY_GROUP[kind.groupId] || 'liqueur'];
