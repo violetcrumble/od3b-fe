@@ -23,8 +23,10 @@ function vocabulary(kinds, bottles, kindByKey) {
 
 function guessKind(name, kinds) {
   const text = normalizeText(name);
+  const hasWords = (words) =>
+    ` ${text.replace(/[^a-z0-9]+/g, ' ')} `.includes(` ${words.replace(/[^a-z0-9]+/g, ' ').trim()} `);
   const named = kinds
-    .filter((kind) => kind.key !== 'other' && text.includes(normalizeText(kind.name)))
+    .filter((kind) => kind.key !== 'other' && hasWords(normalizeText(kind.name)))
     .sort((a, b) => b.name.length - a.name.length)[0];
   if (named) return named;
   return /liqueur/.test(text) ? kinds.find((kind) => kind.key === OTHER_LIQUEUR_KEY) || null : null;
@@ -133,10 +135,11 @@ export default function AddBottleForm({
     if (!ready) return;
     const entry = { key: pick.kind.key, name: pick.name, size: sized ? size : DEFAULT_SIZE, location };
     const total = sealed + open;
-    onAdd([
+    const accepted = onAdd([
       ...Array.from({ length: open }, () => ({ ...entry, sealed: false, fill: level })),
       ...Array.from({ length: sealed }, () => ({ ...entry, sealed: true, fill: 100 })),
     ]);
+    if (accepted === false) return;
     setAdded({ text: `Added ${total} ${total === 1 ? 'bottle' : 'bottles'} of ${pick.name}.`, before: matchCount });
     setPick(null);
     setModeKind(null);

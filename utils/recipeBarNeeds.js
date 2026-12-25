@@ -4,6 +4,10 @@ import {
   BITTERS_GROUP,
   EXTRA_WORDS,
   FLAVORED_SPIRIT,
+  ANY_TEQUILA_KEYS,
+  GARNISH_ADD_ON,
+  NAMED_TEQUILA,
+  TEQUILA_KEY,
   GARNISH_LINE,
   NAMED_WHISKEY,
   OTHER_ALCOHOL,
@@ -86,6 +90,7 @@ export function createBarReader(barItems) {
     if (!found) return OTHER_ALCOHOL.test(text) ? 'blocked' : null;
     if (found.isSpirit && FLAVORED_SPIRIT.test(text)) return 'blocked';
     if (found.key === WHISKEY_KEY && !NAMED_WHISKEY.test(text)) return { keys: ANY_WHISKEY_KEYS };
+    if (found.key === TEQUILA_KEY && !NAMED_TEQUILA.test(text)) return { keys: ANY_TEQUILA_KEYS };
     return { keys: [found.key, ...(ALSO_COVERED_BY[found.key] || [])] };
   }
 
@@ -118,7 +123,7 @@ export function createBarReader(barItems) {
           .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // markdown links: keep the words
           .replace(/\([^)]*\)/g, ''), // bracketed notes: "(I used Novo Fogo)"
       );
-      if (GARNISH_LINE.test(text)) return;
+      if (GARNISH_LINE.test(text.replace(GARNISH_ADD_ON, ''))) return;
       if (SKIP_LINE.test(text)) return addExtra(text);
 
       const options = text.split(/\bor\b/).map(readOption);

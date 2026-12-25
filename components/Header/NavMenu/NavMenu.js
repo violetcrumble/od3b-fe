@@ -140,6 +140,9 @@ export default function NavMenu() {
                 </Link>
                 <ul className={styles['sub-menu']}>
                   <li>
+                    <Link href="/account">My Account</Link>
+                  </li>
+                  <li>
                     <Link href="/account/favorites">My Favorites</Link>
                   </li>
                   <li>

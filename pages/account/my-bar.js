@@ -27,10 +27,13 @@ import {
   splitBarGroups,
 } from '../../utils/barShelf';
 import { WHISKEY_FILTER_KEYS, kindLabel } from '../../data/barShelf';
+import { BOTTLE_FAMILIES } from '../../data/barIngredientRules';
 import { downloadBarCsv } from '../../utils/exportBar';
 import {
   accountsEnabled,
+  DEVICE_BOTTLES_MAX,
   addBottles,
+  canAddBottles,
   changeLocation,
   editBottles,
   openSignIn,
@@ -188,6 +191,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
   const [chosenPlace, setPlaceFilter] = useState('all');
   const [addLocation, setAddLocation] = useState('');
   const [managingPlaces, setManagingPlaces] = useState(false);
+  const [deviceFull, setDeviceFull] = useState(false);
 
   useEffect(() => {
     if (!removed) return undefined;
@@ -215,9 +219,14 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
       ? matches
       : matches.filter(({ recipe }) => recipe.barNeeds.some((keys) => keys.includes(recipeKind)));
   const unlocks = bottleUnlocks(ownedKeys, recipes);
+  const familyOf = (key) => BOTTLE_FAMILIES.find((family) => family.includes(key));
   const oneBottleAway = kinds
     .filter((kind) => unlocks[kind.key])
     .sort((a, b) => unlocks[b.key] - unlocks[a.key])
+    .filter((kind, index, sorted) => {
+      const family = familyOf(kind.key);
+      return !family || !sorted.slice(0, index).some((earlier) => family.includes(earlier.key));
+    })
     .slice(0, 3);
 
   const products = groupProducts(bottles, kinds, kindByKey);
@@ -344,7 +353,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
       const wasSelected = selectedId === product.id;
       const ids = (product.allBottles || product.bottles).map((bottle) => bottle.id);
       if (wasSelected) setSelectedId(`${kind ? kind.key : 'other'}|${normalizeText(cleaned)}`);
-      editBottles(ids, { name: cleaned, key }).then((saved) => {
+      editBottles(ids, { name: cleaned, key: key === product.kind.key ? undefined : key }).then((saved) => {
         if (!saved && wasSelected) setSelectedId(product.id);
       });
     },
@@ -364,6 +373,12 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
       {barError && (
         <p className={styles.error} role="alert">
           That last change didn&apos;t save. Check your connection and try again.
+        </p>
+      )}
+
+      {deviceFull && (
+        <p className={styles.error} role="alert">
+          This device can keep {DEVICE_BOTTLES_MAX} bottles. Sign in to add more.
         </p>
       )}
 
@@ -403,8 +418,14 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
             matchCount={matches.length}
             onSeeRecipes={() => recipesRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })}
             onAdd={(entries) => {
+              if (!canAddBottles(entries.length)) {
+                setDeviceFull(true);
+                return false;
+              }
+              setDeviceFull(false);
               addBottles(entries);
               showEverything();
+              return true;
             }}
             onClose={() => setForm(null)}
           />
@@ -577,7 +598,9 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
                     setSelectedId(selectedId === id ? null : id);
                   }}
                 />
-                {selected && <ProductCard panel product={selected} onClose={closePanel} {...cardActions} />}
+                {selected && (
+                  <ProductCard key={selected.id} panel product={selected} onClose={closePanel} {...cardActions} />
+                )}
               </>
             )}
 
@@ -664,7 +687,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
         </section>
       </div>
 
-      <h2 ref={recipesRef} className={`${styles.heading} ${styles['recipes-heading']}`}>
+      <h2 id="recipes" ref={recipesRef} className={`${styles.heading} ${styles['recipes-heading']}`}>
         Recipes for your bar{matches.length > 0 && ` (${matches.length})`}
       </h2>
       {matches.length === 0 ? (

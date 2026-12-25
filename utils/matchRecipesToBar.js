@@ -1,3 +1,5 @@
+import { ALSO_COVERED_BY } from '../data/barIngredientRules.js';
+
 // Each recipe carries `barNeeds` (see utils/recipeBarNeeds.js): a list with one
 // entry per alcoholic line, each entry the checklist keys that cover it.
 // `barNeeds` is null for recipes that can never match, such as THC recipes.
@@ -22,9 +24,12 @@ export function bottleUnlocks(ownedKeys, allRecipes) {
     const stillNeeded = missing(recipe, owned);
     // One line short: any bottle that covers that line finishes the recipe.
     if (stillNeeded.length !== 1) return;
-    stillNeeded[0].forEach((key) => {
-      counts[key] = (counts[key] || 0) + 1;
-    });
+    const standIns = ALSO_COVERED_BY[stillNeeded[0][0]] || [];
+    stillNeeded[0]
+      .filter((key) => !standIns.includes(key))
+      .forEach((key) => {
+        counts[key] = (counts[key] || 0) + 1;
+      });
   });
   return counts;
 }

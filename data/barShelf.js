@@ -79,6 +79,8 @@ const SHAPE_BY_KEY = {
   gin: 'tall',
   vodka: 'tall',
   tequila: 'squat',
+  'tequila-reposado': 'squat',
+  'tequila-anejo': 'squat',
   mezcal: 'squat',
   rum: 'squat',
   cachaca: 'squat',
@@ -92,6 +94,7 @@ const SHAPE_BY_GROUP = {
   aperitifs: 'liqueur',
   'vermouth-wine': 'tall',
   bitters: 'bitters',
+  'alcohol-free': 'tall',
 };
 
 const LIQUID_BY_KEY = {
@@ -106,7 +109,9 @@ const LIQUID_BY_KEY = {
   cognac: '#9c4a1a',
   gin: '#cfe8ee',
   vodka: '#dbeef2',
-  tequila: '#e8d9a0',
+  tequila: '#eef0e2',
+  'tequila-reposado': '#e2c26a',
+  'tequila-anejo': '#c98a2b',
   mezcal: '#e6dcb4',
   rum: '#8a4b1f',
   cachaca: '#e4e2b8',
@@ -158,6 +163,7 @@ const LIQUID_BY_GROUP = {
   aperitifs: '#d0202e',
   'vermouth-wine': '#e9e2b0',
   bitters: '#6b2416',
+  'alcohol-free': '#8fbf9a',
 };
 
 export function bottleShape(kind) {

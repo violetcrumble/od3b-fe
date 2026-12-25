@@ -39,6 +39,11 @@ export const ANY_WHISKEY_KEYS = [
 ];
 export const ALSO_COVERED_BY = { bourbon: ['tennessee-whiskey'] };
 
+export const NAMED_TEQUILA = /blanco|silver|plata/;
+export const TEQUILA_KEY = 'tequila';
+export const ANY_TEQUILA_KEYS = ['tequila', 'tequila-reposado', 'tequila-anejo'];
+export const BOTTLE_FAMILIES = [ANY_WHISKEY_KEYS, ANY_TEQUILA_KEYS];
+
 // A flavored or infused bottle isn't covered by the plain spirit (Jack Daniel's
 // Tennessee Honey isn't whiskey for this purpose, citron vodka isn't vodka), and
 // none are on the checklist, so a recipe built on one never matches. Only
@@ -52,6 +57,7 @@ export const FLAVORED_SPIRIT =
 export const OTHER_ALCOHOL =
   /liqueur|amaro|amaretto|\bdram\b|vermouth|\bwine\b|schnapps|moonshine|\bspirit\b|chartreuse|curacao|sherry|\bsake\b|pisco|aperitif|\bscotch\b(?! bonnet)|whisk|\bgin\b|vodka|tequila|mezcal|\brh?um\b|brandy|cognac/;
 
+export const GARNISH_ADD_ON = /,?\s*\bplus\b.*\bgarnish.*$/;
 export const GARNISH_LINE = /garnish|for the rim|for the glass|for serving|cocktail smoker|cherries|\bice\b/;
 
 export const EXTRA_WORDS = {

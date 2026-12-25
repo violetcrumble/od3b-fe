@@ -145,7 +145,9 @@ function BarSection({ bar, bottles, bottlesError, barGroups, recipes }) {
   } else {
     content = (
       <>
-        <p>What you have at home, and what you can make with it.</p>
+        <p>
+          What you have at home, and <Link href="/account/my-bar#recipes">what you can make with it</Link>.
+        </p>
         <Link
           href="/account/my-bar"
           className={styles['shelf-link']}

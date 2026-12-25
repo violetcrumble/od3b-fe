@@ -390,7 +390,7 @@ export async function setBarItem(key, owned) {
 }
 
 const DEVICE_BOTTLES_KEY = 'cu-local-bottles';
-const DEVICE_BOTTLES_MAX = 500;
+export const DEVICE_BOTTLES_MAX = 500;
 const BOTTLE_KEY_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SAVE_DELAY = 500;
 
@@ -550,6 +550,9 @@ export async function reloadBottles() {
   }
 }
 
+export const canAddBottles = (count) =>
+  state.status !== 'signedOut' || (state.bottles?.length || 0) + count <= DEVICE_BOTTLES_MAX;
+
 export async function addBottles(entries) {
   if (!state.bottles || state.bottlesError || !accountsEnabled) return;
   const clean = entries.map(cleanBottle).filter(Boolean);
@@ -561,7 +564,8 @@ export async function addBottles(entries) {
   const event = { item_key: clean[0].key, bottle_count: clean.length, signed_in: signedIn };
 
   if (!signedIn) {
-    const bottles = [...state.bottles, ...added].slice(0, DEVICE_BOTTLES_MAX);
+    if (!canAddBottles(added.length)) return;
+    const bottles = [...state.bottles, ...added];
     setState({ bottles, barError: false });
     writeDeviceBottles(bottles);
     trackEvent('bar_bottle_add', event);
@@ -599,18 +603,26 @@ async function saveBottle(id, userId) {
   const bottle = state.bottles?.find((entry) => entry.id === id);
   if (!bottle || state.user?.id !== userId) return;
   const sent = bottleValues(bottle);
+  const before = savedBottleValues.get(id);
+  const columns = {
+    sealed: sent.sealed,
+    fill: sent.fill,
+    size_ml: sent.size,
+    location: sent.location || null,
+  };
+  if (before) {
+    if (before.sealed === sent.sealed) delete columns.sealed;
+    if (before.fill === sent.fill) delete columns.fill;
+    if (before.size === sent.size) delete columns.size_ml;
+    if (before.location === sent.location) delete columns.location;
+  }
+  if (Object.keys(columns).length === 0) return;
   let failed = false;
   try {
     const client = await loadClient();
     const { error } = await client
       .from('bar_bottles')
-      .update({
-        sealed: sent.sealed,
-        fill: sent.fill,
-        size_ml: sent.size,
-        location: sent.location || null,
-        updated_at: new Date().toISOString(),
-      })
+      .update({ ...columns, updated_at: new Date().toISOString() })
       .eq('id', id);
     failed = Boolean(error);
   } catch {
@@ -687,9 +699,12 @@ export async function editBottles(ids, { name, key }) {
   const before = new Map(
     (state.bottles || []).filter((bottle) => wanted.has(bottle.id)).map((bottle) => [bottle.id, bottle]),
   );
-  if (!nextName || !key || before.size === 0) return false;
-  if ([...before.values()].every((bottle) => bottle.name === nextName && bottle.key === key)) return true;
-  const bottles = state.bottles.map((bottle) => (before.has(bottle.id) ? { ...bottle, name: nextName, key } : bottle));
+  if (!nextName || before.size === 0) return false;
+  const keyFor = (bottle) => key || bottle.key;
+  if ([...before.values()].every((bottle) => bottle.name === nextName && bottle.key === keyFor(bottle))) return true;
+  const bottles = state.bottles.map((bottle) =>
+    before.has(bottle.id) ? { ...bottle, name: nextName, key: keyFor(bottle) } : bottle,
+  );
   setState({ bottles, barError: false });
 
   if (state.status === 'signedOut') {
@@ -705,7 +720,7 @@ export async function editBottles(ids, { name, key }) {
     const client = await loadClient();
     const { error } = await client
       .from('bar_bottles')
-      .update({ name: nextName, item_key: key, updated_at: new Date().toISOString() })
+      .update({ name: nextName, ...(key ? { item_key: key } : {}), updated_at: new Date().toISOString() })
       .in('id', [...before.keys()]);
     failed = Boolean(error);
   } catch {
@@ -717,7 +732,7 @@ export async function editBottles(ids, { name, key }) {
     setState({
       bottles: state.bottles.map((bottle) => {
         const old = before.get(bottle.id);
-        return old && bottle.name === nextName && bottle.key === key
+        return old && bottle.name === nextName && bottle.key === keyFor(old)
           ? { ...bottle, name: old.name, key: old.key }
           : bottle;
       }),
@@ -745,7 +760,9 @@ export async function changeLocation(from, to) {
   const userId = state.user.id;
   let failed = false;
   try {
-    await Promise.allSettled([...ids].map((id) => bottleSaveChains.get(id)).filter(Boolean));
+    await Promise.allSettled(
+      [...ids].flatMap((id) => [bottleInserts.get(id), bottleSaveChains.get(id)]).filter(Boolean),
+    );
     const client = await loadClient();
     const { error } = await client
       .from('bar_bottles')
