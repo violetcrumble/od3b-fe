@@ -357,10 +357,15 @@ $wall: colors.$brand-teal-800;
   }
 }
 
-.saved {
+.saved,
+.not-saved {
   color: colors.$brand-teal;
   font-size: 0.9375rem;
   font-weight: bold;
+}
+
+.not-saved {
+  color: colors.$brand-orange-800;
 }
 
 .remove {
@@ -670,6 +675,7 @@ $wall: colors.$brand-teal-800;
 
   .active-result {
     background-color: colors.$brand-teal-50;
+    box-shadow: inset 5px 0 0 colors.$brand-teal;
   }
 }
 

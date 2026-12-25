@@ -15,8 +15,7 @@ function BottleRow({ bottle, sized, locations, onUpdate, onRemove, onManageLocat
   }, [saved]);
 
   const change = (patch) => {
-    onUpdate(bottle.id, patch);
-    setSaved(true);
+    Promise.resolve(onUpdate(bottle.id, patch)).then((kept) => setSaved(kept === false ? 'failed' : true));
   };
   const details = (
     <span className={styles.details}>
@@ -41,8 +40,8 @@ function BottleRow({ bottle, sized, locations, onUpdate, onRemove, onManageLocat
         onManage={onManageLocations}
       />
       {saved && (
-        <span className={styles.saved} role="status">
-          Saved
+        <span className={saved === 'failed' ? styles['not-saved'] : styles.saved} role="status">
+          {saved === 'failed' ? 'Not saved' : 'Saved'}
         </span>
       )}
     </span>

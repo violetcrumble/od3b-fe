@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { BOTTLE_SIZES, DEFAULT_SIZE, OTHER_LIQUEUR_KEY, hasSizes, kindLabel, sizeLabel } from '../../../data/barShelf';
 import { looseText, normalizeText, kindGroups } from '../../../utils/barShelf';
 import LocationPicker from './LocationPicker';
@@ -77,6 +77,7 @@ export default function AddBottleForm({
   const [size, setSize] = useState(DEFAULT_SIZE);
   const [added, setAdded] = useState(null);
   const [active, setActive] = useState(0);
+  const listId = useId();
   const searchRef = useRef(null);
   const submitRef = useRef(null);
   const kindRef = useRef(null);
@@ -109,8 +110,8 @@ export default function AddBottleForm({
   const topKinds = kindResults.filter((kind) => looseText(kind.name).startsWith(wanted));
   const otherKinds = kindResults.filter((kind) => !topKinds.includes(kind));
   const kindRow = (kind) => (
-    <li key={`kind|${kind.key}`}>
-      <button type="button" className={activeClass(kind)} onClick={() => browseKind(kind)}>
+    <li key={`kind|${kind.key}`} role="presentation">
+      <button type="button" {...optionProps(kind)} onClick={() => browseKind(kind)}>
         <span>{kind.name}</span>
         <span className={`${styles.tag} ${styles.plain}`}>See brands</span>
       </button>
@@ -139,7 +140,13 @@ export default function AddBottleForm({
   const custom = wanted ? { custom: true } : null;
   const options = [...topKinds, ...results, ...otherKinds, ...(custom ? [custom] : [])];
   const activeOption = options[Math.min(active, options.length - 1)];
-  const activeClass = (option) => (option === activeOption ? styles['active-result'] : undefined);
+  const optionId = (option) => `${listId}-${options.indexOf(option)}`;
+  const optionProps = (option, className = '') => ({
+    id: optionId(option),
+    role: 'option',
+    'aria-selected': option === activeOption,
+    className: `${className} ${option === activeOption ? styles['active-result'] : ''}`.trim() || undefined,
+  });
   const choose = (option) => {
     if (!option) return;
     if (option.custom) setPick(customPick(typed));
@@ -224,6 +231,11 @@ export default function AddBottleForm({
               autoFocus
               enterKeyHint="done"
               autoCapitalize="words"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={options.length > 0}
+              aria-controls={options.length > 0 ? listId : undefined}
+              aria-activedescendant={activeOption ? optionId(activeOption) : undefined}
               onKeyDown={(event) => {
                 if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                   event.preventDefault();
@@ -248,13 +260,13 @@ export default function AddBottleForm({
             </button>
           )}
           {(results.length > 0 || kindResults.length > 0 || wanted) && (
-            <ul className={styles.results}>
+            <ul id={listId} className={styles.results} role="listbox" aria-label="Matching bottles">
               {topKinds.map(kindRow)}
               {results.map((entry) => (
-                <li key={`${entry.kind.key}|${entry.name}`}>
+                <li key={`${entry.kind.key}|${entry.name}`} role="presentation">
                   <button
                     type="button"
-                    className={activeClass(entry)}
+                    {...optionProps(entry)}
                     onClick={() => setPick({ name: entry.name, kind: entry.kind })}
                   >
                     <span>{entry.name}</span>
@@ -264,10 +276,10 @@ export default function AddBottleForm({
               ))}
               {otherKinds.map(kindRow)}
               {wanted && (
-                <li>
+                <li role="presentation">
                   <button
                     type="button"
-                    className={`${styles['new-result']} ${activeClass(custom) || ''}`}
+                    {...optionProps(custom, styles['new-result'])}
                     onClick={() => setPick(customPick(typed))}
                   >
                     Add “{typed}” as a new bottle

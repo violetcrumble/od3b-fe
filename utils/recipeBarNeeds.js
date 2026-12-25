@@ -12,6 +12,7 @@ import {
   RUM_KEY,
   TEQUILA_KEY,
   GARNISH_LINE,
+  ICE_LINE,
   NAMED_WHISKEY,
   NAMED_WHISKEY_KEYS,
   OTHER_ALCOHOL,
@@ -68,10 +69,10 @@ export function createBarReader(barItems) {
   // phrase on another item, "rye whiskey" beats "whiskey". When two are the
   // same length ("bourbon whiskey"), the one named first in the line wins, so
   // the answer never depends on the order the items come back from Strapi.
-  function findItem(text, wantBitters) {
+  function findItem(text, wantBitters, wantBrand = false) {
     let best = null;
     matchers.forEach((matcher) => {
-      if (matcher.isBitters !== wantBitters) return;
+      if (matcher.isBitters !== wantBitters || matcher.fromBrand !== wantBrand) return;
       const at = text.search(matcher.pattern);
       if (at === -1 || matcher.excludes.some((exclude) => exclude.test(text))) return;
       const longer = best && matcher.phrase.length > best.phrase.length;
@@ -90,23 +91,28 @@ export function createBarReader(barItems) {
     if (THC_PRODUCT.test(text)) return 'blocked';
     // Bitters only look at bitters items, so "Jack Daniel's bitters" isn't whiskey.
     if (/bitters/.test(text)) {
-      const bitters = findItem(text, true);
+      const bitters = findItem(text, true) || findItem(text, true, true);
       return bitters ? { keys: [bitters.key] } : 'free';
     }
 
-    const found = findItem(text, false);
-    if (!found) return OTHER_ALCOHOL.test(text) ? 'blocked' : null;
-    if (found.isSpirit && FLAVORED_SPIRIT.test(text)) return 'blocked';
+    const word = findItem(text, false);
+    const brand = findItem(text, false, true);
+    if (!word && !brand) return OTHER_ALCOHOL.test(text) ? 'blocked' : null;
+    if ((word?.isSpirit || brand?.isSpirit) && FLAVORED_SPIRIT.test(text)) return 'blocked';
     const withCovers = (key) => ({ keys: [key, ...(ALSO_COVERED_BY[key] || [])] });
-    if (found.fromBrand) return withCovers(found.key);
-    if (found.key === WHISKEY_KEY) {
+    if (!word) return withCovers(brand.key);
+
+    // A brand settles a line that only names the family ("Appleton Estate rum"
+    // is aged rum). A line that names a style keeps it ("Buffalo Trace rye").
+    const anyOf = (keys) => (brand && keys.includes(brand.key) ? withCovers(brand.key) : { keys });
+    if (word.key === WHISKEY_KEY) {
       const named = NAMED_WHISKEY_KEYS.find(([pattern, key]) => pattern.test(text) && itemKeys.has(key));
       if (named) return withCovers(named[1]);
-      if (!NAMED_WHISKEY.test(text)) return { keys: ANY_WHISKEY_KEYS };
+      if (!NAMED_WHISKEY.test(text)) return anyOf(ANY_WHISKEY_KEYS);
     }
-    if (found.key === TEQUILA_KEY && !NAMED_TEQUILA.test(text)) return { keys: ANY_TEQUILA_KEYS };
-    if (found.key === RUM_KEY && !NAMED_RUM.test(text)) return { keys: ANY_RUM_KEYS };
-    return withCovers(found.key);
+    if (word.key === TEQUILA_KEY && !NAMED_TEQUILA.test(text)) return anyOf(ANY_TEQUILA_KEYS);
+    if (word.key === RUM_KEY && !NAMED_RUM.test(text)) return anyOf(ANY_RUM_KEYS);
+    return withCovers(word.key);
   }
 
   const extraKeys = barItems.filter((item) => EXTRA_WORDS[item.key]).map((item) => item.key);
@@ -137,13 +143,13 @@ export function createBarReader(barItems) {
         String(line)
           .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // markdown links: keep the words
           .replace(/\([^)]*\)/g, ''), // bracketed notes: "(I used Novo Fogo)"
-      );
-      if (GARNISH_LINE.test(text.replace(GARNISH_ADD_ON, ''))) return;
+      ).replace(GARNISH_ADD_ON, '');
+      if (GARNISH_LINE.test(text)) return;
       if (SKIP_LINE.test(text)) return addExtra(text);
 
       const options = text.split(/\bor\b/).map(readOption);
       if (options.includes('free')) return addExtra(text);
-      if (options.every((option) => option === null)) return addExtra(text);
+      if (options.every((option) => option === null)) return ICE_LINE.test(text) ? undefined : addExtra(text);
       const keys = [...new Set(options.flatMap((option) => option?.keys || []))];
       // Two rums in a Mai Tai are one bottle to tick, so a repeated need is listed once.
       if (keys.length > 0) {

@@ -78,7 +78,7 @@ export const BOTTLE_FAMILIES = [ANY_WHISKEY_KEYS, ANY_TEQUILA_KEYS, ANY_RUM_KEYS
 // a recipe built on one never matches. The flavored kinds only file a bottle
 // on the shelf. Only applied to bottles in the spirits group.
 export const FLAVORED_SPIRIT =
-  /honey|apple(?! brandy|jack)|blackberry|pineapple|peach|limon|citron|orange vodka|habanero|jalapeno|coconut|malibu|cinnamon|fireball|peanut butter|skrewball|cherry|caramel|vanilla|maple|tennessee fire|infused|root beer|bam bam|empress|rock and rye|flavou?red|spiced/;
+  /honey|\bapples?\b(?! brandy)|blackberry|pineapple|peach|limon|citron|orange vodka|habanero|jalapeno|coconut|malibu|cinnamon|fireball|peanut butter|skrewball|cherry|caramel|vanilla|maple|tennessee fire|infused|root beer|bam bam|empress|rock and rye|flavou?red|spiced/;
 
 // Wording that means alcohol even when no Bar Item claims it. A recipe with a
 // line like this stays out of "Recipes for your bar" until a Bar Item's match
@@ -89,16 +89,18 @@ export const OTHER_ALCOHOL =
 // Garnish, rim, and serving lines are dropped completely: they're never a
 // bottle and never an "Also needs". GARNISH_ADD_ON trims a garnish note off the
 // end of a real ingredient first ("10 mint leaves, plus a sprig for garnish"),
-// so that line still counts as mint.
+// so that line still counts as mint. An ICE_LINE is dropped the same way, but
+// only when nothing on it is alcohol ("2 oz bourbon over ice" is still bourbon).
 export const GARNISH_ADD_ON = /,?\s*\bplus\b.*\bgarnish.*$/;
-export const GARNISH_LINE = /garnish|for the rim|for the glass|for serving|cocktail smoker|cherries|\bice\b/;
+export const GARNISH_LINE = /garnish|for the rim|for the glass|for serving|cocktail smoker|cherries/;
+export const ICE_LINE = /\bice\b/;
 
 // Wording for the plain ticks under "Also on hand". A non-alcohol line that
 // matches one shows on recipe cards as that item until it's ticked. Anything
 // that matches none keeps its own words.
 export const EXTRA_WORDS = {
-  limes: /\blimes?\b/,
-  lemons: /\blemons?\b(?!-lime)/,
+  limes: /(?<!lemon[- ])\blimes?\b/,
+  lemons: /\blemons?\b(?![- ]lime)/,
   oranges: /\boranges?\b(?! flower| blossom)/,
   'simple-syrup': /simple syrup/,
   'demerara-syrup': /demerara/,

@@ -31,6 +31,7 @@ import { BOTTLE_FAMILIES } from '../../data/barIngredientRules';
 import { downloadBarCsv } from '../../utils/exportBar';
 import {
   accountsEnabled,
+  ACCOUNT_BOTTLES_MAX,
   DEVICE_BOTTLES_MAX,
   addBottles,
   canAddBottles,
@@ -113,7 +114,7 @@ function validKindFilter(products, kindFilter) {
   return owned.has(kindFilter);
 }
 
-function BarBody({ bar, bottles, barError, barGroups, recipes }) {
+function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
   const { tickGroups, kinds, kindByKey } = splitBarGroups(barGroups);
   const tickItems = tickGroups.flatMap((group) => group.items);
   const onHandCount = tickItems.filter((item) => bar[item.key] !== undefined).length;
@@ -258,8 +259,10 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
     },
     onRemove: (id) => {
       const bottle = bottles.find((entry) => entry.id === id);
-      removeBottle(id);
       if (bottle) setRemoved({ ...bottle });
+      removeBottle(id).then((gone) => {
+        if (!gone) setRemoved((current) => (current?.id === id ? null : current));
+      });
     },
     onAddAnother: (product) => {
       setSelectedId(null);
@@ -277,7 +280,9 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
 
       {deviceFull && (
         <p className={styles.error} role="alert">
-          This device can keep {DEVICE_BOTTLES_MAX} bottles. Sign in to add more.
+          {signedOut
+            ? `This device can keep ${DEVICE_BOTTLES_MAX} bottles. Sign in to add more.`
+            : `My Bar can keep ${ACCOUNT_BOTTLES_MAX.toLocaleString('en-US')} bottles, and yours is full.`}
         </p>
       )}
 
@@ -569,7 +574,15 @@ export default function MyBar({ recipes, barGroups }) {
           </p>
         )}
         {/* Keyed so signing out starts again from the top, on this browser's bar. */}
-        <BarBody key={status} bar={bar} bottles={bottles} barError={barError} barGroups={barGroups} recipes={recipes} />
+        <BarBody
+          key={status}
+          bar={bar}
+          bottles={bottles}
+          barError={barError}
+          barGroups={barGroups}
+          recipes={recipes}
+          signedOut={status === 'signedOut'}
+        />
       </>
     );
   }

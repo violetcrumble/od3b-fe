@@ -391,6 +391,7 @@ export async function setBarItem(key, owned) {
 
 const DEVICE_BOTTLES_KEY = 'cu-local-bottles';
 export const DEVICE_BOTTLES_MAX = 500;
+export const ACCOUNT_BOTTLES_MAX = 1000;
 const BOTTLE_KEY_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SAVE_DELAY = 500;
 
@@ -514,18 +515,26 @@ async function fetchBottles(client) {
 
 async function loadBottles(client, userId) {
   let bottles;
+  let mergeFailed = false;
   try {
     bottles = await fetchBottles(client);
     const waiting = deviceBottles();
     if (waiting.length > 0 && state.user?.id === userId) {
-      const { error } = await client
-        .from('bar_bottles')
-        .upsert(waiting.map(bottleRow), { onConflict: 'id', ignoreDuplicates: true });
-      if (!error) {
-        bottles = await fetchBottles(client);
+      const known = new Set(bottles.map((bottle) => bottle.id));
+      const fresh = waiting.filter((bottle) => !known.has(bottle.id));
+      const claimed = fresh.slice(0, Math.max(0, ACCOUNT_BOTTLES_MAX - bottles.length));
+      const { error } =
+        claimed.length > 0
+          ? await client
+              .from('bar_bottles')
+              .upsert(claimed.map(bottleRow), { onConflict: 'id', ignoreDuplicates: true })
+          : { error: null };
+      if (error) mergeFailed = true;
+      else {
+        if (claimed.length > 0) bottles = await fetchBottles(client);
         if (state.user?.id === userId) {
-          writeDeviceBottles([]);
-          trackEvent('bar_bottle_claim', { bottle_count: waiting.length });
+          writeDeviceBottles(fresh.slice(claimed.length));
+          if (claimed.length > 0) trackEvent('bar_bottle_claim', { bottle_count: claimed.length });
         }
       }
     }
@@ -536,7 +545,7 @@ async function loadBottles(client, userId) {
   if (state.user?.id !== userId) return;
   savedBottleValues.clear();
   bottles.forEach(rememberSaved);
-  setState({ bottles, bottlesError: false });
+  setState({ bottles, bottlesError: false, ...(mergeFailed ? { barError: true } : {}) });
 }
 
 export async function reloadBottles() {
@@ -550,8 +559,8 @@ export async function reloadBottles() {
   }
 }
 
-export const canAddBottles = (count) =>
-  state.status !== 'signedOut' || (state.bottles?.length || 0) + count <= DEVICE_BOTTLES_MAX;
+export const bottlesMax = () => (state.status === 'signedOut' ? DEVICE_BOTTLES_MAX : ACCOUNT_BOTTLES_MAX);
+export const canAddBottles = (count) => (state.bottles?.length || 0) + count <= bottlesMax();
 
 export async function addBottles(entries) {
   if (!state.bottles || state.bottlesError || !accountsEnabled) return;
@@ -559,12 +568,12 @@ export async function addBottles(entries) {
   if (clean.length === 0) return;
   const signedIn = state.status === 'signedIn';
   if (!signedIn && state.status !== 'signedOut') return;
+  if (!canAddBottles(clean.length)) return;
 
   const added = clean.map((bottle) => ({ id: newBottleId(), ...bottle }));
   const event = { item_key: clean[0].key, bottle_count: clean.length, signed_in: signedIn };
 
   if (!signedIn) {
-    if (!canAddBottles(added.length)) return;
     const bottles = [...state.bottles, ...added];
     setState({ bottles, barError: false });
     writeDeviceBottles(bottles);
@@ -599,9 +608,9 @@ export async function addBottles(entries) {
 }
 
 async function saveBottle(id, userId) {
-  if (bottleInserts.has(id) && !(await bottleInserts.get(id))) return;
+  if (bottleInserts.has(id) && !(await bottleInserts.get(id))) return false;
   const bottle = state.bottles?.find((entry) => entry.id === id);
-  if (!bottle || state.user?.id !== userId) return;
+  if (!bottle || state.user?.id !== userId) return false;
   const sent = bottleValues(bottle);
   const before = savedBottleValues.get(id);
   const columns = {
@@ -616,7 +625,7 @@ async function saveBottle(id, userId) {
     if (before.size === sent.size) delete columns.size_ml;
     if (before.location === sent.location) delete columns.location;
   }
-  if (Object.keys(columns).length === 0) return;
+  if (Object.keys(columns).length === 0) return true;
   let failed = false;
   try {
     const client = await loadClient();
@@ -628,10 +637,10 @@ async function saveBottle(id, userId) {
   } catch {
     failed = true;
   }
-  if (state.user?.id !== userId) return;
+  if (state.user?.id !== userId) return false;
   if (!failed) {
     savedBottleValues.set(id, sent);
-    return;
+    return true;
   }
   const last = savedBottleValues.get(id);
   const bottles = state.bottles.map((entry) => {
@@ -639,22 +648,24 @@ async function saveBottle(id, userId) {
     return untouched && last && !pendingBottleSaves.has(id) ? { ...entry, ...last } : entry;
   });
   setState({ bottles, barError: true });
+  return false;
 }
 
-function runBottleSave(id, userId) {
-  const next = (bottleSaveChains.get(id) || Promise.resolve()).then(() => saveBottle(id, userId));
+function runBottleSave(id, userId, waiters = []) {
+  const next = (bottleSaveChains.get(id) || Promise.resolve()).then(() => saveBottle(id, userId)).catch(() => false);
   bottleSaveChains.set(id, next);
-  next.finally(() => {
+  next.then((saved) => {
     if (bottleSaveChains.get(id) === next) bottleSaveChains.delete(id);
+    waiters.forEach((resolve) => resolve(saved));
   });
 }
 
 function flushBottleSaves() {
   if (document.visibilityState !== 'hidden') return;
-  [...pendingBottleSaves.entries()].forEach(([id, { timer, userId }]) => {
+  [...pendingBottleSaves.entries()].forEach(([id, { timer, userId, waiters }]) => {
     clearTimeout(timer);
     pendingBottleSaves.delete(id);
-    runBottleSave(id, userId);
+    runBottleSave(id, userId, waiters);
   });
 }
 
@@ -663,16 +674,21 @@ function scheduleBottleSave(id, userId) {
     flushListening = true;
     document.addEventListener('visibilitychange', flushBottleSaves);
   }
-  clearTimeout(pendingBottleSaves.get(id)?.timer);
+  const waiting = pendingBottleSaves.get(id);
+  clearTimeout(waiting?.timer);
+  const waiters = waiting?.waiters || [];
   const timer = setTimeout(() => {
     pendingBottleSaves.delete(id);
-    runBottleSave(id, userId);
+    runBottleSave(id, userId, waiters);
   }, SAVE_DELAY);
-  pendingBottleSaves.set(id, { timer, userId });
+  pendingBottleSaves.set(id, { timer, userId, waiters });
+  return new Promise((resolve) => {
+    waiters.push(resolve);
+  });
 }
 
 export function updateBottle(id, patch) {
-  if (!state.bottles?.some((bottle) => bottle.id === id)) return;
+  if (!state.bottles?.some((bottle) => bottle.id === id)) return Promise.resolve(false);
   const bottles = state.bottles.map((bottle) => {
     if (bottle.id !== id) return bottle;
     const sealed = patch.sealed ?? bottle.sealed;
@@ -688,9 +704,9 @@ export function updateBottle(id, patch) {
 
   if (state.status === 'signedOut') {
     writeDeviceBottles(bottles);
-    return;
+    return Promise.resolve(true);
   }
-  if (state.status === 'signedIn') scheduleBottleSave(id, state.user.id);
+  return state.status === 'signedIn' ? scheduleBottleSave(id, state.user.id) : Promise.resolve(false);
 }
 
 export async function editBottles(ids, { name, key }) {
@@ -792,7 +808,7 @@ export async function changeLocation(from, to) {
 
 export async function removeBottle(id) {
   const index = state.bottles?.findIndex((bottle) => bottle.id === id) ?? -1;
-  if (index === -1) return;
+  if (index === -1) return false;
   const removed = state.bottles[index];
   const bottles = state.bottles.filter((bottle) => bottle.id !== id);
   setState({ bottles, barError: false });
@@ -801,14 +817,16 @@ export async function removeBottle(id) {
   if (state.status === 'signedOut') {
     writeDeviceBottles(bottles);
     trackEvent('bar_bottle_remove', event);
-    return;
+    return true;
   }
-  if (state.status !== 'signedIn') return;
+  if (state.status !== 'signedIn') return false;
 
   const userId = state.user.id;
-  clearTimeout(pendingBottleSaves.get(id)?.timer);
+  const waiting = pendingBottleSaves.get(id);
+  clearTimeout(waiting?.timer);
   pendingBottleSaves.delete(id);
-  if (bottleInserts.has(id) && !(await bottleInserts.get(id))) return;
+  waiting?.waiters.forEach((resolve) => resolve(false));
+  if (bottleInserts.has(id) && !(await bottleInserts.get(id))) return true;
   let failed = false;
   try {
     const client = await loadClient();
@@ -818,15 +836,16 @@ export async function removeBottle(id) {
     failed = true;
   }
 
-  if (state.user?.id !== userId) return;
+  if (state.user?.id !== userId) return true;
   if (failed) {
     const restored = [...state.bottles];
     restored.splice(Math.min(index, restored.length), 0, removed);
     setState({ bottles: restored, barError: true });
-    return;
+    return false;
   }
   savedBottleValues.delete(id);
   trackEvent('bar_bottle_remove', event);
+  return true;
 }
 
 // ---- Ratings ----
