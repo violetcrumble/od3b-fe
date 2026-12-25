@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { DEFAULT_RECIPE_PHOTO, hasPhoto } from '../../../utils/recipePhoto';
 import FavoriteButton from '../../FavoriteButton/FavoriteButton';
 import styles from './RecipeListingCard.module.scss';
 
@@ -13,8 +14,8 @@ export default function RecipeListingCard(props) {
     <div className={`listing-card ${styles.wrapper}`}>
       <Link className={styles.link} href={`/cocktail-recipes/${props.recipe.recipeUrlSlug}`}>
         <div className={styles['recipe-listing-card']}>
-          {props.recipe.PhotoMain?.[0]?.url ? (
-            <div className="imageWrapper">
+          <div className="imageWrapper">
+            {hasPhoto(props.recipe) ? (
               <Image
                 src={props.recipe.PhotoMain[0].url}
                 alt={`${props.recipe.title} Cocktail Recipe`}
@@ -23,12 +24,10 @@ export default function RecipeListingCard(props) {
                 priority={props.priority}
                 fetchPriority={props.priority ? 'high' : undefined}
               />
-            </div>
-          ) : (
-            <div className="no-pic">
-              <Image src="/pic-not-available.gif" alt="Image not Available" fill sizes={sizes} unoptimized />
-            </div>
-          )}
+            ) : (
+              <Image src={DEFAULT_RECIPE_PHOTO} alt="" fill sizes={sizes} unoptimized />
+            )}
+          </div>
 
           <div className={styles.recipeInfo}>
             <h3>{props.recipe.title}</h3>

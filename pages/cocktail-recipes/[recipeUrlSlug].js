@@ -25,6 +25,7 @@ import { getFaqJsonLd, getRecipeFaqs } from '../../utils/recipeFaq';
 import { BONNIE } from '../../utils/authorSchema';
 import cloudinaryOptimize, { cloudinarySocialImage, cloudinarySchemaCrop43 } from '../../utils/cloudinaryOptimize';
 import getRelatedRecipes from '../../utils/getRelatedRecipes';
+import { DEFAULT_RECIPE_PHOTO, hasPhoto, listedRecipes } from '../../utils/recipePhoto';
 import NewsletterSignup from '../../components/NewsletterSignup/NewsletterSignup';
 import ThcAffiliateCTAs from '../../components/ThcAffiliateCTAs/ThcAffiliateCTAs';
 import RecipeRating from '../../components/RecipeRating/RecipeRating';
@@ -58,7 +59,8 @@ function formatUpdatedDate(value) {
 export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe }) {
   const pageTitle = recipePageTitle(recipe.title, recipe.searchTitle);
   const faqs = getRecipeFaqs(recipe.RecipeIntro);
-  const mainPhotoUrl = recipe.PhotoMain?.[0]?.url || `${SITE_URL}/pic-not-available.gif`;
+  const photographed = hasPhoto(recipe);
+  const mainPhotoUrl = photographed ? recipe.PhotoMain[0].url : `${SITE_URL}/icon-512.png`;
   // Related Products is Amazon-only: THC partner products are promoted via the
   // affiliate CTA boxes and ingredient links instead, not listed twice.
   const amazonProducts = recipe.relatedProducts.filter((product) =>
@@ -142,8 +144,11 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
         <meta property="og:image:height" content="630" />
         <meta property="og:site_name" content="Cocktail Underground" />
         <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={addRecipeJsonLd()} key="recipe-jsonld" />
-        {faqs.length > 0 && (
+        {!photographed && <meta name="robots" content="noindex" />}
+        {photographed && (
+          <script type="application/ld+json" dangerouslySetInnerHTML={addRecipeJsonLd()} key="recipe-jsonld" />
+        )}
+        {photographed && faqs.length > 0 && (
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqJsonLd(faqs)) }}
@@ -215,6 +220,21 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
                 fetchPriority="high"
                 sizes="(min-width: 1600px) 500px, (min-width: 768px) 35vw, 90vw"
               />
+            </div>
+          )}
+          {!photographed && (
+            <div className={styles['recipe-main-photo']}>
+              <Image
+                src={DEFAULT_RECIPE_PHOTO}
+                alt=""
+                width="487"
+                height="487"
+                style={{ objectFit: 'contain', width: '100%', height: 'auto' }}
+                unoptimized
+              />
+              <p className={styles['photo-note']}>
+                This is the classic recipe. I haven&apos;t photographed this one yet.
+              </p>
             </div>
           )}
           <div className={`${styles['recipe-page-col-1']}`}>
@@ -385,7 +405,7 @@ export async function getStaticProps({ params }) {
 
   const allRecipesData = await strapiQueryCached(GET_ALL_RECIPE_SUMMARIES);
 
-  const relatedRecipes = getRelatedRecipes(attrs, allRecipesData.recipes);
+  const relatedRecipes = getRelatedRecipes(attrs, listedRecipes(allRecipesData.recipes));
 
   // THC recipes get affiliate CTA boxes in the sidebar. Each shows only the
   // partner whose product it actually uses; if no partner matches (e.g. a

@@ -5,6 +5,9 @@ const GET_ALL_RECIPE_SLUGS = `
       lastUpdated
       videoUploadDate
       createdAt
+      PhotoMain {
+        url
+      }
     }
   }
 `;
@@ -86,7 +89,7 @@ query {
 
 const GET_LATEST_RECIPES = `
 query {
-  recipes(pagination: { limit: 20 }, sort: "createdAt:desc") {
+  recipes(pagination: { limit: 100 }, sort: "createdAt:desc") {
     title
     recipeUrlSlug
     createdAt

@@ -5,6 +5,7 @@ import { heroShareImage } from '../components/HeroImage/HeroImage';
 import { GET_ALL_RECIPE_SUMMARIES, GET_LATEST_RECIPES } from '../graphql/queries';
 import { strapiQuery, strapiQueryCached } from '../utils/strapiQuery';
 import SITE_URL from '../utils/siteUrl';
+import { hasPhoto } from '../utils/recipePhoto';
 
 const ALTERNATIVE_RECIPE_SLUGS = ['cranberry-yuzu-kava-cocktail', 'corona-sunrise-mocktail'];
 
@@ -16,9 +17,10 @@ export async function getStaticProps(context) {
 
   const alternativeRecipes = ALTERNATIVE_RECIPE_SLUGS.map((slug) =>
     data.recipes.find((recipe) => recipe.recipeUrlSlug === slug),
-  ).filter(Boolean);
+  ).filter(hasPhoto);
   const latestRecipe = latestData.recipes.find(
     (recipe) =>
+      hasPhoto(recipe) &&
       !ALTERNATIVE_RECIPE_SLUGS.includes(recipe.recipeUrlSlug) &&
       !recipe.spirits?.some((entry) => entry.spirit === 'thc'),
   );

@@ -8,10 +8,11 @@ import NewsletterSignup from '../../../components/NewsletterSignup/NewsletterSig
 import SITE_URL from '../../../utils/siteUrl';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 import stableHash from '../../../utils/stableHash';
+import { listedRecipes } from '../../../utils/recipePhoto';
 
 export async function getStaticProps() {
   const data = await strapiQueryCached(GET_ALL_THC_RECIPES);
-  const recipes = [...data.recipes].sort((a, b) => stableHash(a.recipeUrlSlug) - stableHash(b.recipeUrlSlug));
+  const recipes = listedRecipes(data.recipes).sort((a, b) => stableHash(a.recipeUrlSlug) - stableHash(b.recipeUrlSlug));
 
   return {
     props: {

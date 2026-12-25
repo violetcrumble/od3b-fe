@@ -9,6 +9,7 @@ import { strapiQueryCached } from '../../utils/strapiQuery';
 import THC_GUIDE_SLUGS from '../../utils/thcGuideSlugs';
 import SITE_URL from '../../utils/siteUrl';
 import { REVIEW_SECTIONS, reviewHref, reviewsInSection } from '../../utils/reviewSections';
+import { listedRecipes } from '../../utils/recipePhoto';
 import styles from '../../styles/pages/THC.module.scss';
 
 export async function getStaticProps() {
@@ -22,7 +23,7 @@ export async function getStaticProps() {
 
   return {
     props: {
-      recipes: data.recipes.slice(0, 3),
+      recipes: listedRecipes(data.recipes).slice(0, 3),
       guides,
       reviews: reviewsInSection(reviewsData.reviews, REVIEW_SECTIONS.thc),
     },

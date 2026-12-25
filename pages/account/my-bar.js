@@ -27,6 +27,7 @@ import {
   splitBarGroups,
 } from '../../utils/barShelf';
 import { WHISKEY_FILTER_KEYS, kindLabel } from '../../data/barShelf';
+import { downloadBarCsv } from '../../utils/exportBar';
 import {
   accountsEnabled,
   addBottles,
@@ -607,6 +608,13 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
               </div>
             )}
           </>
+        )}
+        {(bottles.length > 0 || onHandCount > 0) && (
+          <p className={styles.export}>
+            <button type="button" onClick={() => downloadBarCsv({ products, tickGroups, bar })}>
+              Download my bar as a spreadsheet
+            </button>
+          </p>
         )}
       </section>
 

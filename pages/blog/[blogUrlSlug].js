@@ -45,6 +45,7 @@ import NegroniFamilyTree, {
 } from '../../components/NegroniFamilyTree/NegroniFamilyTree';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import authorSchema from '../../utils/authorSchema';
+import { hasPhoto } from '../../utils/recipePhoto';
 
 // The family tree PNG in the post body becomes the clickable SVG; every other image renders as-is.
 // Tables get a scroll wrapper so wide comparisons don't break the phone layout.
@@ -253,7 +254,7 @@ export async function getStaticProps({ params }) {
   const stripSlugs = recipeStripSlugs(attrs.BlogPostBody);
   const stripRecipes = stripSlugs.length
     ? (await strapiQueryCached(GET_ALL_RECIPE_SUMMARIES)).recipes
-        .filter((recipe) => stripSlugs.includes(recipe.recipeUrlSlug))
+        .filter((recipe) => hasPhoto(recipe) && stripSlugs.includes(recipe.recipeUrlSlug))
         .map(({ title, recipeUrlSlug, PhotoMain }) => ({ title, recipeUrlSlug, PhotoMain }))
     : null;
 

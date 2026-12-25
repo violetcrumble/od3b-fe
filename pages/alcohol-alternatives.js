@@ -9,6 +9,7 @@ import { GET_ALL_RECIPE_SUMMARIES } from '../graphql/queries';
 import { strapiQueryCached } from '../utils/strapiQuery';
 import SITE_URL from '../utils/siteUrl';
 import thcStyles from '../styles/pages/THC.module.scss';
+import { listedRecipes } from '../utils/recipePhoto';
 
 const PAGE_TITLE = 'Alcohol Alternatives: Kava, Functional Drinks and NA Picks | Cocktail Underground';
 const PAGE_DESCRIPTION =
@@ -47,7 +48,7 @@ export async function getStaticProps() {
 
   return {
     props: {
-      recipes: filterRecipesByCategory('alcohol-free', data.recipes),
+      recipes: filterRecipesByCategory('alcohol-free', listedRecipes(data.recipes)),
     },
   };
 }

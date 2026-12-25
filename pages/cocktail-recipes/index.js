@@ -7,13 +7,14 @@ import { strapiQueryCached } from '../../utils/strapiQuery';
 import ContentWrapper from '../../components/ContentWrapper.js';
 import SITE_URL from '../../utils/siteUrl';
 import styles from '../../styles/pages/CocktailRecipes.module.scss';
+import { listedRecipes } from '../../utils/recipePhoto';
 
 export async function getStaticProps() {
   const data = await strapiQueryCached(GET_ALL_RECIPE_SUMMARIES);
 
   return {
     props: {
-      recipes: data.recipes,
+      recipes: listedRecipes(data.recipes),
     },
   };
 }

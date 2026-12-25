@@ -13,6 +13,7 @@ import THC_STATE_LEGALITY from '../data/thcStateLegality';
 import { reviewHref } from '../utils/reviewSections';
 import { glossaryPages } from '../utils/glossary';
 import REDIRECTED_BLOG_SLUGS from '../utils/redirectedBlogSlugs';
+import { listedRecipes } from '../utils/recipePhoto';
 
 const URL = 'https://www.cocktailunderground.com';
 
@@ -88,7 +89,7 @@ export async function getServerSideProps({ res }) {
     strapiQuery(GET_GLOSSARY_HANDLES),
   ]);
 
-  const recipes = recipesData.recipes.map((recipe) => ({
+  const recipes = listedRecipes(recipesData.recipes).map((recipe) => ({
     slug: recipe.recipeUrlSlug,
     lastModified: (recipe.lastUpdated || recipe.videoUploadDate || recipe.createdAt || '').slice(0, 10),
   }));

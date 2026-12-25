@@ -10,6 +10,7 @@ import { strapiQueryCached } from '../../../utils/strapiQuery';
 import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/CocktailRecipes.module.scss';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
+import { listedRecipes } from '../../../utils/recipePhoto';
 
 const CATEGORY_CONTENT = {
   tequila: {
@@ -140,7 +141,7 @@ export async function getStaticProps({ params }) {
 
   const recipes = filterRecipesByCategory(
     CATEGORY_CONTENT[params.categorySlug].spirit || params.categorySlug,
-    data.recipes,
+    listedRecipes(data.recipes),
   );
 
   return {
