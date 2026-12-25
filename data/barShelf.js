@@ -6,6 +6,7 @@ export const WHISKEY_FILTER_KEYS = [
   'bourbon',
   'tennessee-whiskey',
   'rye-whiskey',
+  'flavored-whiskey',
   'scotch',
   'irish-whiskey',
   'canadian-whisky',
@@ -19,6 +20,10 @@ export const BOTTLE_SIZES = [50, 200, 375, 750, 1000, 1750];
 export const DEFAULT_SIZE = 750;
 export const sizeLabel = (ml) => (ml >= 1000 ? `${ml / 1000} L` : `${ml} ml`);
 export const LOCATION_MAX = 40;
+const KIND_LABELS = { whiskey: 'Other whiskey' };
+export const kindLabel = (kind) => KIND_LABELS[kind.key] || kind.name;
+
+export const hasSizes = (kind) => kind?.groupId !== 'bitters';
 
 export const LOW_FILL = 25;
 

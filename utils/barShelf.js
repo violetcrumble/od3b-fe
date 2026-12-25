@@ -1,4 +1,4 @@
-import { LOW_FILL, OTHER_KIND, PLAIN_TICK_GROUPS } from '../data/barShelf';
+import { LOW_FILL, OTHER_KIND, PLAIN_TICK_GROUPS, WHISKEY_FILTER_KEYS, kindLabel } from '../data/barShelf';
 
 export const shortName = (name) => name.replace(/\s*\(.*\)$/, '');
 
@@ -35,6 +35,33 @@ export function shelfKeys(bottles, kindByKey) {
     if (bottle.sealed || bottle.fill > 0) keys.add(bottle.key);
   });
   return [...keys];
+}
+
+const isWhiskey = (kind) => WHISKEY_FILTER_KEYS.includes(kind.key);
+
+export function sortWhiskeys(kinds) {
+  return [...kinds].sort(
+    (a, b) => (a.key === 'whiskey') - (b.key === 'whiskey') || kindLabel(a).localeCompare(kindLabel(b)),
+  );
+}
+
+export function kindGroups(kinds) {
+  const whiskeys = sortWhiskeys(kinds.filter(isWhiskey));
+  const groups = [];
+  kinds.forEach((kind) => {
+    if (isWhiskey(kind)) {
+      if (!groups.some((entry) => entry.title === 'Whiskey')) groups.push({ title: 'Whiskey', kinds: whiskeys });
+      return;
+    }
+    const title = whiskeys.length > 0 && kind.groupId === 'spirits' ? 'Other spirits' : kind.groupTitle;
+    let group = groups.find((entry) => entry.title === title);
+    if (!group) {
+      group = { title, kinds: [] };
+      groups.push(group);
+    }
+    group.kinds.push(kind);
+  });
+  return groups;
 }
 
 export function groupProducts(bottles, kinds, kindByKey) {

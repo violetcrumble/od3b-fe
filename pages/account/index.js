@@ -153,11 +153,6 @@ function BarSection({ bar, bottles, bottlesError, barGroups, recipes }) {
         >
           <BottleShelf capped shelfRef={shelfRef} products={products} grouped />
         </Link>
-        {clipped && (
-          <p className={styles['whole-bar']}>
-            <Link href="/account/my-bar">See my whole bar</Link>
-          </p>
-        )}
         {matches.length > 0 && (
           <>
             <h3>Recipes for your bar</h3>
@@ -180,7 +175,14 @@ function BarSection({ bar, bottles, bottlesError, barGroups, recipes }) {
   return (
     <div className="constrained-content">
       <section className={styles.section}>
-        <h2 className="text-brand-purple">My Bar</h2>
+        <div className={styles['bar-head']}>
+          <h2 className="text-brand-purple">My Bar</h2>
+          {shelfShown && (
+            <Link href="/account/my-bar" className={styles['bar-open']}>
+              {clipped ? `See all ${bottleCount} bottles` : 'Open my bar'}
+            </Link>
+          )}
+        </div>
         {content}
       </section>
     </div>

@@ -39,6 +39,13 @@
       min-height: 2.6em;
     }
 
+    .note {
+      margin: -8px 0 14px;
+      color: colors.$gray-darker;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
     // Same star colors as the rating widget on a recipe page.
     .my-rating {
       margin: -8px 0 12px;

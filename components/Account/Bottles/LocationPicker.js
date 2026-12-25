@@ -3,8 +3,9 @@ import { LOCATION_MAX } from '../../../data/barShelf';
 import styles from './Bottles.module.scss';
 
 const NEW = '__new';
+const MANAGE = '__manage';
 
-export default function LocationPicker({ label, value, locations, live, onChange }) {
+export default function LocationPicker({ label, value, locations, live, onChange, onManage }) {
   const [typing, setTyping] = useState(false);
   const [draft, setDraft] = useState('');
   const listId = useId();
@@ -64,6 +65,7 @@ export default function LocationPicker({ label, value, locations, live, onChange
       value={value}
       aria-label={label ? `Where this ${label} is` : undefined}
       onChange={(event) => {
+        if (event.target.value === MANAGE) return onManage();
         if (event.target.value !== NEW) return onChange(event.target.value);
         setDraft('');
         setTyping(true);
@@ -77,6 +79,7 @@ export default function LocationPicker({ label, value, locations, live, onChange
         </option>
       ))}
       <option value={NEW}>New location…</option>
+      {onManage && locations.length > 0 && <option value={MANAGE}>Edit locations…</option>}
     </select>
   );
 }

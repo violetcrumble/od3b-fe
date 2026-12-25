@@ -681,6 +681,98 @@ export function updateBottle(id, patch) {
   if (state.status === 'signedIn') scheduleBottleSave(id, state.user.id);
 }
 
+export async function editBottles(ids, { name, key }) {
+  const nextName = typeof name === 'string' ? name.trim().slice(0, 120) : '';
+  const wanted = new Set(ids);
+  const before = new Map(
+    (state.bottles || []).filter((bottle) => wanted.has(bottle.id)).map((bottle) => [bottle.id, bottle]),
+  );
+  if (!nextName || !key || before.size === 0) return false;
+  if ([...before.values()].every((bottle) => bottle.name === nextName && bottle.key === key)) return true;
+  const bottles = state.bottles.map((bottle) => (before.has(bottle.id) ? { ...bottle, name: nextName, key } : bottle));
+  setState({ bottles, barError: false });
+
+  if (state.status === 'signedOut') {
+    writeDeviceBottles(bottles);
+    return true;
+  }
+  if (state.status !== 'signedIn') return true;
+
+  const userId = state.user.id;
+  let failed = false;
+  try {
+    await Promise.allSettled([...before.keys()].map((id) => bottleInserts.get(id)).filter(Boolean));
+    const client = await loadClient();
+    const { error } = await client
+      .from('bar_bottles')
+      .update({ name: nextName, item_key: key, updated_at: new Date().toISOString() })
+      .in('id', [...before.keys()]);
+    failed = Boolean(error);
+  } catch {
+    failed = true;
+  }
+
+  if (state.user?.id !== userId) return false;
+  if (failed) {
+    setState({
+      bottles: state.bottles.map((bottle) => {
+        const old = before.get(bottle.id);
+        return old && bottle.name === nextName && bottle.key === key
+          ? { ...bottle, name: old.name, key: old.key }
+          : bottle;
+      }),
+      barError: true,
+    });
+    return false;
+  }
+  return true;
+}
+
+export async function changeLocation(from, to) {
+  const next = cleanLocation(to);
+  const affected = (state.bottles || []).filter((bottle) => bottle.location === from);
+  if (!from || next === from || affected.length === 0) return true;
+  const ids = new Set(affected.map((bottle) => bottle.id));
+  const bottles = state.bottles.map((bottle) => (ids.has(bottle.id) ? { ...bottle, location: next } : bottle));
+  setState({ bottles, barError: false });
+
+  if (state.status === 'signedOut') {
+    writeDeviceBottles(bottles);
+    return true;
+  }
+  if (state.status !== 'signedIn') return true;
+
+  const userId = state.user.id;
+  let failed = false;
+  try {
+    await Promise.allSettled([...ids].map((id) => bottleSaveChains.get(id)).filter(Boolean));
+    const client = await loadClient();
+    const { error } = await client
+      .from('bar_bottles')
+      .update({ location: next || null, updated_at: new Date().toISOString() })
+      .eq('location', from);
+    failed = Boolean(error);
+  } catch {
+    failed = true;
+  }
+
+  if (state.user?.id !== userId) return false;
+  if (failed) {
+    setState({
+      bottles: state.bottles.map((bottle) =>
+        ids.has(bottle.id) && bottle.location === next ? { ...bottle, location: from } : bottle,
+      ),
+      barError: true,
+    });
+    return false;
+  }
+  ids.forEach((id) => {
+    const last = savedBottleValues.get(id);
+    if (last) savedBottleValues.set(id, { ...last, location: next });
+  });
+  return true;
+}
+
 export async function removeBottle(id) {
   const index = state.bottles?.findIndex((bottle) => bottle.id === id) ?? -1;
   if (index === -1) return;

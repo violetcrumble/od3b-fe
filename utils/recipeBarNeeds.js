@@ -2,7 +2,9 @@ import {
   ALSO_COVERED_BY,
   ANY_WHISKEY_KEYS,
   BITTERS_GROUP,
+  EXTRA_WORDS,
   FLAVORED_SPIRIT,
+  GARNISH_LINE,
   NAMED_WHISKEY,
   OTHER_ALCOHOL,
   SKIP_LINE,
@@ -14,6 +16,9 @@ import {
 // Lowercase, accents off ("Bénédictine" and "benedictine" are the same word),
 // curly apostrophes straightened.
 const normalize = (text) => String(text).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’]/g, "'");
+
+const LEADING_WORD =
+  /^([\d.,/½¼¾⅓⅔–-]+|oz|ml|dash|dashes|dropper|droppers|drop|drops|barspoon|barspoons|tsp|tbsp|teaspoon|teaspoons|tablespoon|tablespoons|cup|cups|part|parts|pinch|splash|slice|slices|sprig|sprigs|leaves|scoop|scoops|can|cans|of|off|to|a|an|few|about|top|with|fresh|freshly|squeezed|large|small|whole|the)$/;
 
 const splitWords = (words) =>
   normalize(words || '')
@@ -84,9 +89,27 @@ export function createBarReader(barItems) {
     return { keys: [found.key, ...(ALSO_COVERED_BY[found.key] || [])] };
   }
 
+  const extraKeys = barItems.filter((item) => EXTRA_WORDS[item.key]).map((item) => item.key);
+
+  function readExtra(text) {
+    const key = extraKeys.find((candidate) => EXTRA_WORDS[candidate].test(text));
+    if (key) return { key };
+    const words = text.split(',')[0].split(/\s+/).filter(Boolean);
+    while (words.length > 1 && LEADING_WORD.test(words[0])) words.shift();
+    const name = words.join(' ');
+    return name ? { name } : null;
+  }
+
   return function readRecipe(recipe) {
     const needs = [];
     const blockers = [];
+    const extras = [];
+    const addExtra = (text) => {
+      const extra = readExtra(text);
+      if (!extra) return;
+      const id = extra.key || extra.name;
+      if (!extras.some((seen) => (seen.key || seen.name) === id)) extras.push(extra);
+    };
     if (recipe.spirits?.some((entry) => entry.spirit === 'thc')) blockers.push('THC recipe');
 
     (recipe.cocktailIngredients?.ingredients || []).forEach((line) => {
@@ -95,10 +118,12 @@ export function createBarReader(barItems) {
           .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // markdown links: keep the words
           .replace(/\([^)]*\)/g, ''), // bracketed notes: "(I used Novo Fogo)"
       );
-      if (SKIP_LINE.test(text)) return;
+      if (GARNISH_LINE.test(text)) return;
+      if (SKIP_LINE.test(text)) return addExtra(text);
 
       const options = text.split(/\bor\b/).map(readOption);
-      if (options.includes('free')) return;
+      if (options.includes('free')) return addExtra(text);
+      if (options.every((option) => option === null)) return addExtra(text);
       const keys = [...new Set(options.flatMap((option) => option?.keys || []))];
       // Two rums in a Mai Tai are one bottle to tick, so a repeated need is listed once.
       if (keys.length > 0) {
@@ -106,7 +131,7 @@ export function createBarReader(barItems) {
       } else if (options.includes('blocked')) blockers.push(line);
     });
 
-    return { needs, blockers };
+    return { needs, blockers, extras };
   };
 }
 
@@ -117,12 +142,13 @@ export function createBarReader(barItems) {
 export function recipesWithBarNeeds(recipes, barItems) {
   const readRecipe = createBarReader(barItems);
   return recipes.map((recipe) => {
-    const { needs, blockers } = readRecipe(recipe);
+    const { needs, blockers, extras } = readRecipe(recipe);
     return {
       title: recipe.title,
       recipeUrlSlug: recipe.recipeUrlSlug,
       PhotoMain: recipe.PhotoMain,
       barNeeds: blockers.length === 0 && needs.length > 0 ? needs : null,
+      extras,
     };
   });
 }

@@ -32,6 +32,7 @@ export default function RecipeListingCard(props) {
 
           <div className={styles.recipeInfo}>
             <h3>{props.recipe.title}</h3>
+            {props.note && <p className={styles.note}>{props.note}</p>}
             {/* The person's own stars, on the account home's "Your top rated" row. */}
             {props.myRating > 0 && (
               <p

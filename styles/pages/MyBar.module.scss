@@ -97,6 +97,31 @@
   }
 }
 
+.recipes-heading {
+  scroll-margin-top: 12px;
+}
+
+.recipe-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 16px;
+  font-weight: bold;
+
+  select {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: normal;
+    border: 1px solid colors.$brand-teal;
+    border-radius: 10px;
+    background-color: colors.$white;
+  }
+}
+
 .more-recipes {
   margin: 20px 0 0;
   text-align: center;
@@ -110,28 +135,71 @@
 .undo {
   position: fixed;
   right: 12px;
-  bottom: 12px;
+  bottom: 16px;
   left: 12px;
   z-index: 6;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  max-width: 420px;
+  gap: 16px;
+  max-width: 520px;
   margin: 0 auto;
-  padding: 8px 8px 8px 16px;
+  padding: 12px 12px 16px 20px;
+  overflow: hidden;
+  font-size: 1.0625rem;
+  font-weight: bold;
   color: colors.$white;
-  border-radius: 10px;
-  background-color: colors.$brand-teal-800;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+  border: 2px solid colors.$brand-purple-200;
+  border-radius: 12px;
+  background-color: colors.$brand-purple-800;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+  animation: undo-in 0.25s ease-out;
+
+  &::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    content: '';
+    background-color: colors.$brand-purple-200;
+    transform-origin: left;
+    animation: undo-time 12s linear forwards;
+  }
 
   button {
     flex: none;
     min-height: 44px;
-    padding: 8px 18px;
+    padding: 8px 24px;
+    font-size: 1.0625rem;
     font-weight: bold;
-    color: colors.$brand-teal-800;
-    background-color: colors.$brand-teal-100;
+    color: colors.$brand-purple-800;
+    background-color: colors.$white;
+
+    &:hover {
+      background-color: colors.$brand-purple-100;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes undo-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes undo-time {
+  to {
+    transform: scaleX(0);
   }
 }
 
@@ -155,7 +223,43 @@
 }
 
 .away-heading {
-  margin: 28px 0 8px;
+  margin: 0 0 8px;
+}
+
+.pair {
+  margin: 28px 0 36px;
+
+  > section + section {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid colors.$brand-teal-200;
+  }
+
+  @media (min-width: grids.$breakpoint-md) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    .away-heading {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    > section + section {
+      margin-top: 0;
+      padding-top: 0;
+      padding-left: 48px;
+      border-top: none;
+      border-left: 1px solid colors.$brand-teal-200;
+    }
+
+    > section:first-child:not(:last-child) {
+      padding-right: 48px;
+    }
+
+    > section:only-child {
+      grid-column: 1 / -1;
+    }
+  }
 }
 
 .away {
@@ -475,16 +579,50 @@
 .cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  align-items: start;
+  gap: 6px;
+  margin-top: -1px;
+  padding: 4px 8px 10px;
+  border-radius: 0 0 10px 10px;
+  background-color: colors.$brand-teal-800;
+}
 
-  @media (min-width: grids.$breakpoint-md) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.kind-box {
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: colors.$white;
+}
+
+.kind-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 6px 0;
+  color: colors.$brand-teal-100;
+  font-size: 0.8125rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  &:first-child {
+    margin-top: 2px;
+  }
+
+  &::after {
+    flex: 1 1 auto;
+    height: 1px;
+    content: '';
+    background-color: rgba(255, 255, 255, 0.25);
+  }
+
+  span {
+    font-weight: normal;
+    letter-spacing: 0;
+    opacity: 0.8;
   }
 }
 
 .on-hand {
-  margin: 36px 0 32px;
-
   > p {
     margin: 0 0 10px;
     color: colors.$gray-darker;

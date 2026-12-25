@@ -44,10 +44,39 @@ export const ALSO_COVERED_BY = { bourbon: ['tennessee-whiskey'] };
 // none are on the checklist, so a recipe built on one never matches. Only
 // applied to bottles in the spirits group.
 export const FLAVORED_SPIRIT =
-  /honey|apple|blackberry|pineapple|peach|limon|citron|orange vodka|habanero|jalapeno|infused|root beer|bam bam|empress|rock and rye|flavou?red|spiced/;
+  /honey|apple(?! brandy|jack)|blackberry|pineapple|peach|limon|citron|orange vodka|habanero|jalapeno|infused|root beer|bam bam|empress|rock and rye|flavou?red|spiced/;
 
 // Wording that means alcohol even when no Bar Item claims it. A recipe with a
 // line like this stays out of "Recipes for your bar" until a Bar Item's match
 // words cover it, instead of showing to people who can't make it.
 export const OTHER_ALCOHOL =
   /liqueur|amaro|amaretto|\bdram\b|vermouth|\bwine\b|schnapps|moonshine|\bspirit\b|chartreuse|curacao|sherry|\bsake\b|pisco|aperitif|\bscotch\b(?! bonnet)|whisk|\bgin\b|vodka|tequila|mezcal|\brh?um\b|brandy|cognac/;
+
+export const GARNISH_LINE = /garnish|for the rim|for the glass|for serving|cocktail smoker|cherries|\bice\b/;
+
+export const EXTRA_WORDS = {
+  limes: /\blimes?\b/,
+  lemons: /\blemons?\b(?!-lime)/,
+  oranges: /\boranges?\b(?! flower| blossom)/,
+  'simple-syrup': /simple syrup/,
+  'demerara-syrup': /demerara/,
+  'agave-nectar': /agave (nectar|syrup)/,
+  'honey-syrup': /\bhoney\b/,
+  'maple-syrup': /maple syrup/,
+  orgeat: /orgeat/,
+  grenadine: /grenadine/,
+  'vanilla-syrup': /vanilla syrup/,
+  'ginger-syrup': /ginger syrup/,
+  'cream-of-coconut': /cream of coconut|coco lopez/,
+  'sparkling-water': /sparkling (mineral )?water|club soda|soda water|seltzer|topo chico/,
+  'ginger-beer': /ginger beer/,
+  'lemon-lime-soda': /lemon-lime soda|sprite|7 ?up/,
+  lemonade: /lemonade/,
+  'pineapple-juice': /pineapple juice/,
+  'cranberry-juice': /cranberry juice/,
+  'yuzu-juice': /yuzu/,
+  mint: /\bmint\b/,
+  eggs: /\beggs?\b/,
+  'heavy-cream': /heavy (whipping )?cream/,
+  espresso: /espresso|\bcoffee\b/,
+};

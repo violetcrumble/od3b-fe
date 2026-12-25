@@ -1,4 +1,4 @@
-import { bottleLiquid, bottleShape } from '../../../data/barShelf';
+import { bottleLiquid, bottleShape, kindLabel } from '../../../data/barShelf';
 import { isLow } from '../../../utils/barShelf';
 import styles from './Bottles.module.scss';
 
@@ -20,7 +20,7 @@ function shelfUnits(products) {
   });
 }
 
-function ShelfBottle({ unit, selected, onSelect }) {
+function ShelfBottle({ unit, run, selected, onSelect }) {
   const { bottle, product, behind, stack } = unit;
   const shape = bottleShape(product.kind);
   const percent = bottle.sealed ? 100 : bottle.fill;
@@ -46,13 +46,36 @@ function ShelfBottle({ unit, selected, onSelect }) {
 
   return (
     <Bottle className={`${styles['shelf-bottle']} ${selected ? styles.on : ''}`} {...controls}>
-      {behind > 0 && <span className={styles.stack}>+{behind} sealed</span>}
+      {run && (
+        <span
+          className={`${styles.kind} ${run.start ? styles['kind-start'] : ''} ${run.end ? styles['kind-end'] : ''}`}
+          aria-hidden="true"
+        >
+          {run.start && kindLabel(product.kind)}
+        </span>
+      )}
+      {behind > 0 && (
+        <span
+          className={styles.stack}
+          style={{ top: `calc(var(--head) + var(--bottle-height) * ${(neckTop - 12) / 160} - 1.7em)` }}
+        >
+          +{behind} sealed
+        </span>
+      )}
       <svg viewBox="0 0 60 160" aria-hidden="true" focusable="false">
         <defs>
           <clipPath id={clipId}>
             <path d={shape.d} />
           </clipPath>
         </defs>
+        {behind > 0 && (
+          <g transform="translate(7 -5)">
+            <path d={shape.d} fill={bottleLiquid(product.kind)} opacity="0.45" />
+            <path d={shape.d} fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
+            <rect x={neckX - 1.5} y={neckTop - 7} width={neckWidth + 3} height="8" rx="2" fill="#e6c65a" />
+          </g>
+        )}
+        {behind > 0 && <path d={shape.d} fill="#0b3337" />}
         <path d={shape.d} fill="rgba(255,255,255,0.14)" />
         <rect
           x="0"
@@ -95,8 +118,15 @@ function ShelfBottle({ unit, selected, onSelect }) {
 
 export default function BottleShelf({ products, grouped, selectedId, onSelect, attached, capped, shelfRef }) {
   const units = shelfUnits(products);
-  const renderUnit = (unit) => (
-    <ShelfBottle key={unit.bottle.id} unit={unit} selected={unit.product.id === selectedId} onSelect={onSelect} />
+  const kindOf = (unit) => unit?.product.kind.key;
+  const renderUnit = (unit, run) => (
+    <ShelfBottle
+      key={unit.bottle.id}
+      unit={unit}
+      run={run}
+      selected={unit.product.id === selectedId}
+      onSelect={onSelect}
+    />
   );
 
   let cells;
@@ -108,23 +138,31 @@ export default function BottleShelf({ products, grouped, selectedId, onSelect, a
       else groups.push({ id: unit.product.kind.groupId, title: unit.product.kind.groupTitle, units: [unit] });
     });
     cells = groups.flatMap((group) => {
-      const [first, ...rest] = group.units;
+      const [first, ...rest] = group.units.map((unit, index) =>
+        renderUnit(unit, {
+          start: kindOf(group.units[index - 1]) !== kindOf(unit),
+          end: kindOf(group.units[index + 1]) !== kindOf(unit),
+        }),
+      );
       return [
         <span key={`start-${group.id}`} className={styles['shelf-start']}>
           <span className={styles['shelf-divider']}>
             <span>{group.title}</span>
           </span>
-          {renderUnit(first)}
+          {first}
         </span>,
-        ...rest.map(renderUnit),
+        ...rest,
       ];
     });
   } else {
-    cells = units.map(renderUnit);
+    cells = units.map((unit) => renderUnit(unit));
   }
 
   return (
-    <div ref={shelfRef} className={`${styles.shelf} ${attached ? styles.attached : ''} ${capped ? styles.capped : ''}`}>
+    <div
+      ref={shelfRef}
+      className={`${styles.shelf} ${attached ? styles.attached : ''} ${capped ? styles.capped : ''} ${grouped ? styles.labeled : ''}`}
+    >
       {cells}
     </div>
   );
