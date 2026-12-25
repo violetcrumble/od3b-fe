@@ -21,12 +21,23 @@ export const THC_PRODUCT = /\bthc\b|cannabis|willie's remedy|artet|grind with gr
 export const BITTERS_GROUP = 'bitters';
 export const SPIRITS_GROUP = 'spirits';
 
-// A whiskey named by kind or brand needs the Whiskey item. A line that only
-// says "whiskey" is happy with bourbon or rye too. These three are Bar Item
-// keys, which never change.
-export const NAMED_WHISKEY = /jack daniel|tennessee|irish|american|bonded|teeling|blackened|scotch|canadian|japanese/;
+// A whiskey named by kind or brand needs the Whiskey item, unless a more
+// specific item (Tennessee, Irish, Canadian, Japanese) claims the line first.
+// A line that only says "whiskey" is happy with any of ANY_WHISKEY_KEYS, and a
+// line for the item on the left of ALSO_COVERED_BY is also covered by the
+// items on the right. These are Bar Item keys, which never change.
+export const NAMED_WHISKEY = /jack daniel|tennessee|irish|teeling|scotch|canadian|japanese/;
 export const WHISKEY_KEY = 'whiskey';
-export const ANY_WHISKEY_KEYS = ['whiskey', 'bourbon', 'rye-whiskey'];
+export const ANY_WHISKEY_KEYS = [
+  'whiskey',
+  'bourbon',
+  'rye-whiskey',
+  'tennessee-whiskey',
+  'irish-whiskey',
+  'canadian-whisky',
+  'japanese-whisky',
+];
+export const ALSO_COVERED_BY = { bourbon: ['tennessee-whiskey'] };
 
 // A flavored or infused bottle isn't covered by the plain spirit (Jack Daniel's
 // Tennessee Honey isn't whiskey for this purpose, citron vodka isn't vodka), and

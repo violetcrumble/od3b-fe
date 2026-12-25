@@ -2,7 +2,23 @@ export const PLAIN_TICK_GROUPS = ['syrups', 'fresh', 'mixers'];
 
 export const OTHER_KIND = { key: 'other', name: 'Other', groupId: 'other', groupTitle: 'Other', brands: [] };
 
-export const WHISKEY_FILTER_KEYS = ['whiskey', 'bourbon', 'rye-whiskey', 'scotch'];
+export const WHISKEY_FILTER_KEYS = [
+  'bourbon',
+  'tennessee-whiskey',
+  'rye-whiskey',
+  'scotch',
+  'irish-whiskey',
+  'canadian-whisky',
+  'japanese-whisky',
+  'whiskey',
+];
+
+export const OTHER_LIQUEUR_KEY = 'other-liqueur';
+
+export const BOTTLE_SIZES = [50, 200, 375, 750, 1000, 1750];
+export const DEFAULT_SIZE = 750;
+export const sizeLabel = (ml) => (ml >= 1000 ? `${ml / 1000} L` : `${ml} ml`);
+export const LOCATION_MAX = 40;
 
 export const LOW_FILL = 25;
 
@@ -50,6 +66,10 @@ const SHAPE_BY_KEY = {
   bourbon: 'whiskey',
   'rye-whiskey': 'whiskey',
   scotch: 'whiskey',
+  'tennessee-whiskey': 'whiskey',
+  'irish-whiskey': 'whiskey',
+  'canadian-whisky': 'whiskey',
+  'japanese-whisky': 'whiskey',
   cognac: 'whiskey',
   gin: 'tall',
   vodka: 'tall',
@@ -74,6 +94,10 @@ const LIQUID_BY_KEY = {
   bourbon: '#b86a1e',
   'rye-whiskey': '#a85a1a',
   scotch: '#c98a2b',
+  'tennessee-whiskey': '#b0601c',
+  'irish-whiskey': '#d09a3a',
+  'canadian-whisky': '#c07a24',
+  'japanese-whisky': '#d4a246',
   cognac: '#9c4a1a',
   gin: '#cfe8ee',
   vodka: '#dbeef2',

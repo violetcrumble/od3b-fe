@@ -1,9 +1,57 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { BOTTLE_SIZES, DEFAULT_SIZE, sizeLabel } from '../../../data/barShelf';
 import { isLow } from '../../../utils/barShelf';
+import LocationPicker from './LocationPicker';
 import styles from './Bottles.module.scss';
 
-function BottleRow({ bottle, onUpdate, onRemove }) {
+function BottleRow({ bottle, locations, onUpdate, onRemove }) {
   const { name } = bottle;
+  const [editing, setEditing] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    if (!saved) return undefined;
+    const timer = window.setTimeout(() => setSaved(false), 2500);
+    return () => window.clearTimeout(timer);
+  }, [saved]);
+
+  const change = (patch) => {
+    onUpdate(bottle.id, patch);
+    setSaved(true);
+  };
+  const details = (
+    <span className={styles.details}>
+      <button type="button" className={styles.link} aria-expanded={editing} onClick={() => setEditing(!editing)}>
+        {sizeLabel(bottle.size)}, {bottle.location || 'no location'}
+      </button>
+      {saved && (
+        <span className={styles.saved} role="status">
+          Saved
+        </span>
+      )}
+      {editing && (
+        <span className={styles['details-edit']}>
+          <select
+            value={bottle.size}
+            aria-label={`Size of this ${name}`}
+            onChange={(event) => change({ size: Number(event.target.value) })}
+          >
+            {BOTTLE_SIZES.map((ml) => (
+              <option key={ml} value={ml}>
+                {sizeLabel(ml)}
+              </option>
+            ))}
+          </select>
+          <LocationPicker
+            label={name}
+            value={bottle.location}
+            locations={locations}
+            onChange={(location) => change({ location })}
+          />
+        </span>
+      )}
+    </span>
+  );
   const remove = (
     <button
       type="button"
@@ -30,6 +78,7 @@ function BottleRow({ bottle, onUpdate, onRemove }) {
           Open it
         </button>
         {remove}
+        {details}
       </div>
     );
   }
@@ -50,16 +99,20 @@ function BottleRow({ bottle, onUpdate, onRemove }) {
         <span className={styles.percent}>{bottle.fill}%</span>
       </span>
       {remove}
+      {details}
     </div>
   );
 }
 
-export default function ProductCard({ product, panel, onUpdate, onRemove, onAddAnother, onClose }) {
+export default function ProductCard({ product, panel, locations, onUpdate, onRemove, onAddAnother, onClose }) {
   const every = product.allBottles || product.bottles;
   const count = every.length;
   const sealed = every.filter((bottle) => bottle.sealed).length;
   const open = every.filter((bottle) => !bottle.sealed);
   const low = open.length > 0 && open.every(isLow);
+  const sizes = [...new Set(every.map((bottle) => bottle.size))]
+    .filter((size) => size !== DEFAULT_SIZE)
+    .sort((a, b) => a - b);
   const headingRef = useRef(null);
 
   useEffect(() => {
@@ -77,6 +130,11 @@ export default function ProductCard({ product, panel, onUpdate, onRemove, onAddA
           {product.name}
         </h3>
         <span className={styles.tag}>{product.kind.name}</span>
+        {sizes.map((size) => (
+          <span key={size} className={`${styles.tag} ${styles.plain}`}>
+            {sizeLabel(size)}
+          </span>
+        ))}
         {count > 1 && <span className={`${styles.tag} ${styles.plain}`}>{count} bottles</span>}
         {low && sealed === 0 && <span className={`${styles.tag} ${styles.low}`}>Running low</span>}
         {low && sealed > 0 && <span className={`${styles.tag} ${styles.plain}`}>Low, {sealed} sealed behind it</span>}
@@ -87,7 +145,7 @@ export default function ProductCard({ product, panel, onUpdate, onRemove, onAddA
         )}
       </div>
       {product.bottles.map((bottle) => (
-        <BottleRow key={bottle.id} bottle={bottle} onUpdate={onUpdate} onRemove={onRemove} />
+        <BottleRow key={bottle.id} bottle={bottle} locations={locations} onUpdate={onUpdate} onRemove={onRemove} />
       ))}
       <div className={styles['card-foot']}>
         <button type="button" className={styles.link} onClick={() => onAddAnother(product)}>

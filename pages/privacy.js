@@ -44,10 +44,10 @@ export default function Privacy() {
         <ul>
           <li>
             <strong>What&apos;s stored: </strong>your email address, the recipes you save, the recipes you rate, and
-            what you put in My Bar: the bottles you add (the names you pick or type, how many, and how full they are)
-            and the items you tick. If you sign in with Google, Google also passes along the name and profile picture on
-            your Google account. We use your first name to say hi in the menu, and only you see it. We don&apos;t show
-            or use the picture.
+            what you put in My Bar: the bottles you add (the names you pick or type, their size, how many, how full they
+            are, and any location you give them) and the items you tick. If you sign in with Google, Google also passes
+            along the name and profile picture on your Google account. We use your first name to say hi in the menu, and
+            only you see it. We don&apos;t show or use the picture.
           </li>
           <li>
             <strong>What it&apos;s used for: </strong>signing you in and showing your saved things back to you.

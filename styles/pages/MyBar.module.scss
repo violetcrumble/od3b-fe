@@ -259,7 +259,36 @@
     }
 
     .controls-wrap {
+      position: relative;
       flex: 0 1 340px;
+      overflow: visible;
+
+      &:has(.controls) {
+        border-bottom-right-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+    }
+
+    .controls-toggle {
+      border-radius: 9px;
+
+      &[aria-expanded='true'] {
+        border-bottom-right-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+    }
+
+    .controls {
+      position: absolute;
+      top: 100%;
+      right: -1px;
+      left: -1px;
+      z-index: 5;
+      border: 1px solid colors.$brand-teal;
+      border-top-color: colors.$brand-teal-200;
+      border-radius: 0 0 10px 10px;
+      background-color: colors.$white;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
     }
   }
 }
@@ -334,7 +363,7 @@
 
   label {
     display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-columns: 54px minmax(0, 1fr);
     align-items: center;
     gap: 8px;
     font-weight: bold;

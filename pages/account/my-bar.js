@@ -74,6 +74,7 @@ function Checklist({ groups, bar }) {
 }
 
 const RECIPE_PREVIEW = 6;
+const NO_PLACE = '__none';
 
 const STATE_FILTERS = [
   ['all', 'All'],
@@ -166,6 +167,8 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
   const [showHelp, setShowHelp] = useState(false);
   const [showAllRecipes, setShowAllRecipes] = useState(false);
   const [removed, setRemoved] = useState(null);
+  const [chosenPlace, setPlaceFilter] = useState('all');
+  const [addLocation, setAddLocation] = useState('');
 
   useEffect(() => {
     if (!removed) return undefined;
@@ -182,6 +185,14 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
     .slice(0, 3);
 
   const products = groupProducts(bottles, kinds, kindByKey);
+  const locations = [...new Set(bottles.map((bottle) => bottle.location).filter(Boolean))].sort((a, b) =>
+    a.localeCompare(b, undefined, { numeric: true }),
+  );
+  const someUnplaced = locations.length > 0 && bottles.some((bottle) => !bottle.location);
+  const placeFilter =
+    locations.includes(chosenPlace) || (chosenPlace === NO_PLACE && someUnplaced) ? chosenPlace : 'all';
+  const matchesPlace = (bottle) =>
+    placeFilter === 'all' || (placeFilter === NO_PLACE ? !bottle.location : bottle.location === placeFilter);
   const kindFilter = validKindFilter(products, chosenKind) ? chosenKind : 'all';
   const wanted = normalizeText(search.trim());
   const shown = products
@@ -193,7 +204,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
     .map((product) => ({
       ...product,
       allBottles: product.bottles,
-      bottles: product.bottles.filter((bottle) => matchesState(bottle, stateFilter)),
+      bottles: product.bottles.filter((bottle) => matchesState(bottle, stateFilter) && matchesPlace(bottle)),
     }))
     .filter((product) => product.bottles.length > 0);
   const lowest = (product) =>
@@ -214,7 +225,9 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
       <strong>{count}</strong> {label}
     </button>
   );
-  const activeControls = [stateFilter !== 'all', kindFilter !== 'all', sort !== 'kind'].filter(Boolean).length;
+  const activeControls = [stateFilter !== 'all', kindFilter !== 'all', placeFilter !== 'all', sort !== 'kind'].filter(
+    Boolean,
+  ).length;
   const shownCount = shown.reduce((sum, product) => sum + product.bottles.length, 0);
   const openCount = bottles.filter((bottle) => !bottle.sealed).length;
   const lowCount = bottles.filter(isLow).length;
@@ -222,6 +235,24 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
 
   const headingRef = useRef(null);
   const helpRef = useRef(null);
+  const controlsRef = useRef(null);
+
+  useEffect(() => {
+    if (!showControls) return undefined;
+    const floating = () => window.matchMedia('(min-width: 600px)').matches;
+    const onKey = (event) => {
+      if (event.key === 'Escape' && floating()) setShowControls(false);
+    };
+    const onPointer = (event) => {
+      if (floating() && !controlsRef.current?.contains(event.target)) setShowControls(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+    };
+  }, [showControls]);
 
   useEffect(() => {
     if (!showHelp) return undefined;
@@ -259,11 +290,12 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
   }
 
   const cardActions = {
+    locations,
     onUpdate: updateBottle,
     onRemove: (id) => {
       const bottle = bottles.find((entry) => entry.id === id);
       removeBottle(id);
-      if (bottle) setRemoved({ key: bottle.key, name: bottle.name, sealed: bottle.sealed, fill: bottle.fill });
+      if (bottle) setRemoved({ ...bottle });
     },
     onAddAnother: (product) => {
       setSelectedId(null);
@@ -307,6 +339,9 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
             kinds={kinds}
             kindByKey={kindByKey}
             bottles={bottles}
+            locations={locations}
+            location={addLocation}
+            onLocation={setAddLocation}
             preset={form.preset}
             onAdd={(entries) => {
               addBottles(entries);
@@ -343,7 +378,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
                 />
               </div>
 
-              <div className={styles['controls-wrap']}>
+              <div ref={controlsRef} className={styles['controls-wrap']}>
                 <button
                   type="button"
                   className={styles['controls-toggle']}
@@ -363,6 +398,30 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
                         setKindFilter(value);
                       }}
                     />
+                    {locations.length > 0 && (
+                      <label>
+                        Where
+                        <select
+                          value={placeFilter}
+                          onChange={(event) => {
+                            setSelectedId(null);
+                            setPlaceFilter(event.target.value);
+                          }}
+                        >
+                          <option value="all">Anywhere</option>
+                          {locations.map((location) => (
+                            <option key={location} value={location}>
+                              {location} ({bottles.filter((bottle) => bottle.location === location).length})
+                            </option>
+                          ))}
+                          {someUnplaced && (
+                            <option value={NO_PLACE}>
+                              No location ({bottles.filter((bottle) => !bottle.location).length})
+                            </option>
+                          )}
+                        </select>
+                      </label>
+                    )}
                     <label>
                       Sort
                       <select value={sort} onChange={(event) => setSort(event.target.value)}>
@@ -393,6 +452,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
                         onClick={() => {
                           setStateFilter('all');
                           setKindFilter('all');
+                          setPlaceFilter('all');
                           setSort('kind');
                         }}
                       >

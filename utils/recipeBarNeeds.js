@@ -1,4 +1,5 @@
 import {
+  ALSO_COVERED_BY,
   ANY_WHISKEY_KEYS,
   BITTERS_GROUP,
   FLAVORED_SPIRIT,
@@ -80,7 +81,7 @@ export function createBarReader(barItems) {
     if (!found) return OTHER_ALCOHOL.test(text) ? 'blocked' : null;
     if (found.isSpirit && FLAVORED_SPIRIT.test(text)) return 'blocked';
     if (found.key === WHISKEY_KEY && !NAMED_WHISKEY.test(text)) return { keys: ANY_WHISKEY_KEYS };
-    return { keys: [found.key] };
+    return { keys: [found.key, ...(ALSO_COVERED_BY[found.key] || [])] };
   }
 
   return function readRecipe(recipe) {

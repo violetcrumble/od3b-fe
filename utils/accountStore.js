@@ -1,3 +1,4 @@
+import { BOTTLE_SIZES, DEFAULT_SIZE, LOCATION_MAX } from '../data/barShelf';
 import { useSyncExternalStore } from 'react';
 import trackEvent from './analytics';
 
@@ -411,6 +412,9 @@ function newBottleId() {
 
 const clampFill = (fill) => Math.max(0, Math.min(100, Math.round(Number(fill) || 0)));
 
+const cleanSize = (size) => (BOTTLE_SIZES.includes(Number(size)) ? Number(size) : DEFAULT_SIZE);
+const cleanLocation = (location) => (typeof location === 'string' ? location.trim().slice(0, LOCATION_MAX) : '');
+
 function cleanBottle(entry) {
   if (!entry || typeof entry.key !== 'string' || !BOTTLE_KEY_PATTERN.test(entry.key) || entry.key.length > 80) {
     return null;
@@ -418,7 +422,14 @@ function cleanBottle(entry) {
   const name = typeof entry.name === 'string' ? entry.name.trim().slice(0, 120) : '';
   if (!name) return null;
   const sealed = entry.sealed !== false;
-  return { key: entry.key, name, sealed, fill: sealed ? 100 : clampFill(entry.fill) };
+  return {
+    key: entry.key,
+    name,
+    sealed,
+    fill: sealed ? 100 : clampFill(entry.fill),
+    size: cleanSize(entry.size),
+    location: cleanLocation(entry.location),
+  };
 }
 
 function deviceBottles() {
@@ -449,7 +460,17 @@ function writeDeviceBottles(bottles) {
     else {
       window.localStorage.setItem(
         DEVICE_BOTTLES_KEY,
-        JSON.stringify(bottles.map(({ id, key, name, sealed, fill }) => ({ id, key, name, sealed, fill }))),
+        JSON.stringify(
+          bottles.map(({ id, key, name, sealed, fill, size, location }) => ({
+            id,
+            key,
+            name,
+            sealed,
+            fill,
+            size,
+            location,
+          })),
+        ),
       );
     }
   } catch {
@@ -457,10 +478,29 @@ function writeDeviceBottles(bottles) {
   }
 }
 
-const BOTTLE_COLUMNS = 'id, item_key, name, sealed, fill';
-const bottleRow = ({ id, key, name, sealed, fill }) => ({ id, item_key: key, name, sealed, fill });
-const bottleFromRow = (row) => ({ id: row.id, key: row.item_key, name: row.name, sealed: row.sealed, fill: row.fill });
-const rememberSaved = (bottle) => savedBottleValues.set(bottle.id, { sealed: bottle.sealed, fill: bottle.fill });
+const BOTTLE_COLUMNS = 'id, item_key, name, sealed, fill, size_ml, location';
+const bottleRow = ({ id, key, name, sealed, fill, size, location }) => ({
+  id,
+  item_key: key,
+  name,
+  sealed,
+  fill,
+  size_ml: size,
+  location: location || null,
+});
+const bottleFromRow = (row) => ({
+  id: row.id,
+  key: row.item_key,
+  name: row.name,
+  sealed: row.sealed,
+  fill: row.fill,
+  size: cleanSize(row.size_ml),
+  location: cleanLocation(row.location),
+});
+const bottleValues = ({ sealed, fill, size, location }) => ({ sealed, fill, size, location });
+const sameValues = (a, b) =>
+  a.sealed === b.sealed && a.fill === b.fill && a.size === b.size && a.location === b.location;
+const rememberSaved = (bottle) => savedBottleValues.set(bottle.id, bottleValues(bottle));
 
 async function fetchBottles(client) {
   const { data, error } = await client
@@ -558,13 +598,19 @@ async function saveBottle(id, userId) {
   if (bottleInserts.has(id) && !(await bottleInserts.get(id))) return;
   const bottle = state.bottles?.find((entry) => entry.id === id);
   if (!bottle || state.user?.id !== userId) return;
-  const sent = { sealed: bottle.sealed, fill: bottle.fill };
+  const sent = bottleValues(bottle);
   let failed = false;
   try {
     const client = await loadClient();
     const { error } = await client
       .from('bar_bottles')
-      .update({ ...sent, updated_at: new Date().toISOString() })
+      .update({
+        sealed: sent.sealed,
+        fill: sent.fill,
+        size_ml: sent.size,
+        location: sent.location || null,
+        updated_at: new Date().toISOString(),
+      })
       .eq('id', id);
     failed = Boolean(error);
   } catch {
@@ -577,7 +623,7 @@ async function saveBottle(id, userId) {
   }
   const last = savedBottleValues.get(id);
   const bottles = state.bottles.map((entry) => {
-    const untouched = entry.id === id && entry.sealed === sent.sealed && entry.fill === sent.fill;
+    const untouched = entry.id === id && sameValues(entry, sent);
     return untouched && last && !pendingBottleSaves.has(id) ? { ...entry, ...last } : entry;
   });
   setState({ bottles, barError: true });
@@ -618,7 +664,13 @@ export function updateBottle(id, patch) {
   const bottles = state.bottles.map((bottle) => {
     if (bottle.id !== id) return bottle;
     const sealed = patch.sealed ?? bottle.sealed;
-    return { ...bottle, sealed, fill: sealed ? 100 : clampFill(patch.fill ?? bottle.fill) };
+    return {
+      ...bottle,
+      sealed,
+      fill: sealed ? 100 : clampFill(patch.fill ?? bottle.fill),
+      size: cleanSize(patch.size ?? bottle.size),
+      location: cleanLocation(patch.location ?? bottle.location),
+    };
   });
   setState({ bottles, barError: false });
 

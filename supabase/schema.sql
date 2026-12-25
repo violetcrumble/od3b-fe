@@ -170,3 +170,14 @@ drop trigger if exists bar_bottles_limit on public.bar_bottles;
 create trigger bar_bottles_limit
   before insert on public.bar_bottles
   for each row execute function public.bar_bottles_limit();
+
+alter table public.bar_bottles add column if not exists size_ml integer not null default 750;
+alter table public.bar_bottles add column if not exists location text;
+
+alter table public.bar_bottles drop constraint if exists bar_bottles_size_ml_check;
+alter table public.bar_bottles
+  add constraint bar_bottles_size_ml_check check (size_ml in (50, 200, 375, 750, 1000, 1750));
+
+alter table public.bar_bottles drop constraint if exists bar_bottles_location_check;
+alter table public.bar_bottles
+  add constraint bar_bottles_location_check check (location is null or char_length(location) between 1 and 40);

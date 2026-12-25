@@ -141,6 +141,65 @@ $gold: #e6c65a;
   gap: 10px;
 }
 
+.details {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  order: 4;
+  align-items: center;
+  gap: 6px 10px;
+
+  .link {
+    padding-left: 0;
+    color: colors.$gray-darker;
+  }
+
+  select,
+  input[type='text'] {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 1rem;
+    border: 1px solid colors.$brand-teal;
+    border-radius: 10px;
+    background-color: colors.$white;
+  }
+}
+
+.details-edit {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  > :last-child {
+    flex: 1 1 160px;
+  }
+}
+
+.location-new {
+  display: flex;
+  gap: 8px;
+
+  input[type='text'] {
+    flex: 1 1 auto;
+  }
+
+  button {
+    flex: none;
+    min-height: 44px;
+    padding: 6px 18px;
+  }
+}
+
+.saved {
+  color: colors.$brand-teal;
+  font-size: 0.9375rem;
+  font-weight: bold;
+}
+
 .remove {
   display: flex;
   align-items: center;
@@ -455,6 +514,13 @@ $gold: #e6c65a;
     text-align: center;
     font-weight: bold;
   }
+}
+
+.extras {
+  display: grid;
+  grid-template-columns: minmax(0, 120px) minmax(0, 1fr);
+  gap: 12px;
+  max-width: 420px;
 }
 
 .level-line {
