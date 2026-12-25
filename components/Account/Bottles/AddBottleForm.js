@@ -23,8 +23,11 @@ function vocabulary(kinds, bottles, kindByKey) {
 
 function guessKind(name, kinds) {
   const text = normalizeText(name);
-  const hasWords = (words) =>
-    ` ${text.replace(/[^a-z0-9]+/g, ' ')} `.includes(` ${words.replace(/[^a-z0-9]+/g, ' ').trim()} `);
+  const typed = new Set(text.split(/[^a-z0-9]+/).filter(Boolean));
+  const hasWords = (words) => {
+    const wanted = words.split(/[^a-z0-9]+/).filter(Boolean);
+    return wanted.length > 0 && wanted.every((word) => typed.has(word));
+  };
   const named = kinds
     .filter((kind) => kind.key !== 'other' && hasWords(normalizeText(kind.name)))
     .sort((a, b) => b.name.length - a.name.length)[0];

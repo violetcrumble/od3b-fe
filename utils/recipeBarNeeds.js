@@ -4,12 +4,16 @@ import {
   BITTERS_GROUP,
   EXTRA_WORDS,
   FLAVORED_SPIRIT,
+  ANY_RUM_KEYS,
   ANY_TEQUILA_KEYS,
   GARNISH_ADD_ON,
+  NAMED_RUM,
   NAMED_TEQUILA,
+  RUM_KEY,
   TEQUILA_KEY,
   GARNISH_LINE,
   NAMED_WHISKEY,
+  NAMED_WHISKEY_KEYS,
   OTHER_ALCOHOL,
   SKIP_LINE,
   SPIRITS_GROUP,
@@ -44,10 +48,14 @@ const wholePhrase = (phrase) => new RegExp(`(?<![a-z0-9])${phrase.replace(/[.*+?
 // blockers  the lines that keep this recipe from ever matching, kept for the
 //           audit. Empty means it can match.
 export function createBarReader(barItems) {
+  const itemKeys = new Set(barItems.map((item) => item.key));
   const matchers = barItems.flatMap((item) => {
     const excludes = splitWords(item.excludeWords).map(wholePhrase);
-    return splitWords(item.matchWords).map((phrase) => ({
+    const words = splitWords(item.matchWords);
+    const brands = words.length > 0 ? splitWords(item.brands).filter((brand) => brand.length >= 4) : [];
+    return [...words, ...brands].map((phrase, index) => ({
       key: item.key,
+      fromBrand: index >= words.length,
       isBitters: item.barGroup?.handle === BITTERS_GROUP,
       isSpirit: item.barGroup?.handle === SPIRITS_GROUP,
       phrase,
@@ -89,9 +97,16 @@ export function createBarReader(barItems) {
     const found = findItem(text, false);
     if (!found) return OTHER_ALCOHOL.test(text) ? 'blocked' : null;
     if (found.isSpirit && FLAVORED_SPIRIT.test(text)) return 'blocked';
-    if (found.key === WHISKEY_KEY && !NAMED_WHISKEY.test(text)) return { keys: ANY_WHISKEY_KEYS };
+    const withCovers = (key) => ({ keys: [key, ...(ALSO_COVERED_BY[key] || [])] });
+    if (found.fromBrand) return withCovers(found.key);
+    if (found.key === WHISKEY_KEY) {
+      const named = NAMED_WHISKEY_KEYS.find(([pattern, key]) => pattern.test(text) && itemKeys.has(key));
+      if (named) return withCovers(named[1]);
+      if (!NAMED_WHISKEY.test(text)) return { keys: ANY_WHISKEY_KEYS };
+    }
     if (found.key === TEQUILA_KEY && !NAMED_TEQUILA.test(text)) return { keys: ANY_TEQUILA_KEYS };
-    return { keys: [found.key, ...(ALSO_COVERED_BY[found.key] || [])] };
+    if (found.key === RUM_KEY && !NAMED_RUM.test(text)) return { keys: ANY_RUM_KEYS };
+    return withCovers(found.key);
   }
 
   const extraKeys = barItems.filter((item) => EXTRA_WORDS[item.key]).map((item) => item.key);

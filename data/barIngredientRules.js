@@ -28,6 +28,13 @@ export const SPIRITS_GROUP = 'spirits';
 // items on the right. These are Bar Item keys, which never change.
 export const NAMED_WHISKEY = /jack daniel|tennessee|irish|teeling|scotch|canadian|japanese/;
 export const WHISKEY_KEY = 'whiskey';
+export const NAMED_WHISKEY_KEYS = [
+  [/jack daniel|tennessee/, 'tennessee-whiskey'],
+  [/irish|teeling/, 'irish-whiskey'],
+  [/canadian/, 'canadian-whisky'],
+  [/japanese/, 'japanese-whisky'],
+  [/scotch/, 'scotch'],
+];
 export const ANY_WHISKEY_KEYS = [
   'whiskey',
   'bourbon',
@@ -37,25 +44,32 @@ export const ANY_WHISKEY_KEYS = [
   'canadian-whisky',
   'japanese-whisky',
 ];
-export const ALSO_COVERED_BY = { bourbon: ['tennessee-whiskey'] };
+export const ALSO_COVERED_BY = {
+  bourbon: ['tennessee-whiskey'],
+  'rum-aged': ['rum-dark'],
+  'rum-dark': ['rum-aged'],
+};
 
 export const NAMED_TEQUILA = /blanco|silver|plata/;
 export const TEQUILA_KEY = 'tequila';
 export const ANY_TEQUILA_KEYS = ['tequila', 'tequila-reposado', 'tequila-anejo'];
-export const BOTTLE_FAMILIES = [ANY_WHISKEY_KEYS, ANY_TEQUILA_KEYS];
+export const NAMED_RUM = /white|light|silver|blanco|unaged|platinum/;
+export const RUM_KEY = 'rum';
+export const ANY_RUM_KEYS = ['rum', 'rum-aged', 'rum-dark', 'rum-overproof', 'rhum-agricole'];
+export const BOTTLE_FAMILIES = [ANY_WHISKEY_KEYS, ANY_TEQUILA_KEYS, ANY_RUM_KEYS];
 
 // A flavored or infused bottle isn't covered by the plain spirit (Jack Daniel's
 // Tennessee Honey isn't whiskey for this purpose, citron vodka isn't vodka), and
 // none are on the checklist, so a recipe built on one never matches. Only
 // applied to bottles in the spirits group.
 export const FLAVORED_SPIRIT =
-  /honey|apple(?! brandy|jack)|blackberry|pineapple|peach|limon|citron|orange vodka|habanero|jalapeno|infused|root beer|bam bam|empress|rock and rye|flavou?red|spiced/;
+  /honey|apple(?! brandy|jack)|blackberry|pineapple|peach|limon|citron|orange vodka|habanero|jalapeno|coconut|malibu|cinnamon|fireball|peanut butter|skrewball|cherry|caramel|vanilla|maple|tennessee fire|infused|root beer|bam bam|empress|rock and rye|flavou?red|spiced/;
 
 // Wording that means alcohol even when no Bar Item claims it. A recipe with a
 // line like this stays out of "Recipes for your bar" until a Bar Item's match
 // words cover it, instead of showing to people who can't make it.
 export const OTHER_ALCOHOL =
-  /liqueur|amaro|amaretto|\bdram\b|vermouth|\bwine\b|schnapps|moonshine|\bspirit\b|chartreuse|curacao|sherry|\bsake\b|pisco|aperitif|\bscotch\b(?! bonnet)|whisk|\bgin\b|vodka|tequila|mezcal|\brh?um\b|brandy|cognac/;
+  /liqueur|amaro|amaretto|\bdram\b|vermouth|\bwine\b|schnapps|moonshine|\bspirit\b|chartreuse|curacao|sherry|\bsake\b|pisco|sotol|raicilla|bacanora|clairin|arrack|creme de|pastis|malibu|aperitif|\bscotch\b(?! bonnet)|whisk|\bgin\b|vodka|tequila|mezcal|\brh?um\b|brandy|cognac/;
 
 export const GARNISH_ADD_ON = /,?\s*\bplus\b.*\bgarnish.*$/;
 export const GARNISH_LINE = /garnish|for the rim|for the glass|for serving|cocktail smoker|cherries|\bice\b/;
