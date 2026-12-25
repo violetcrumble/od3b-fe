@@ -6,6 +6,7 @@ export const normalizeText = (text) =>
   String(text)
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’‘`.]/g, '')
     .toLowerCase();
 
 export const isLow = (bottle) => !bottle.sealed && bottle.fill <= LOW_FILL;
@@ -17,6 +18,7 @@ export function splitBarGroups(barGroups) {
     group.items.map((item) => ({
       key: item.key,
       name: shortName(item.name),
+      fullName: item.name,
       groupId: group.id,
       groupTitle: group.title,
       brands: item.brands || [],

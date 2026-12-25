@@ -7,6 +7,7 @@ $plank-front: #7a4e24;
 $gold: #e6c65a;
 
 .ghost {
+  min-height: 44px;
   padding: 8px 16px;
   font-size: 0.9375rem;
   color: colors.$brand-teal;
@@ -19,6 +20,7 @@ $gold: #e6c65a;
 }
 
 .link {
+  min-height: 44px;
   padding: 8px 4px;
   font-size: 0.9375rem;
   color: colors.$brand-teal;
@@ -71,7 +73,7 @@ $gold: #e6c65a;
   position: sticky;
   bottom: 10px;
   z-index: 2;
-  max-height: 60vh;
+  max-height: 50vh;
   margin-top: 10px;
   overflow-y: auto;
   border: 2px solid colors.$brand-teal;
@@ -88,6 +90,10 @@ $gold: #e6c65a;
   h3 {
     margin: 0;
     font-size: 1.25rem;
+
+    &:focus {
+      outline: none;
+    }
   }
 }
 
@@ -139,8 +145,10 @@ $gold: #e6c65a;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: 8px;
   padding: 0;
   border-radius: 50%;
   background: none;
@@ -180,6 +188,11 @@ $gold: #e6c65a;
 
     padding: 0 10px;
   }
+}
+
+.capped {
+  max-height: calc(var(--row) * 2);
+  overflow: hidden;
 }
 
 .attached {
@@ -230,6 +243,7 @@ $gold: #e6c65a;
 
 .shelf-bottle {
   position: relative;
+  scroll-margin-top: 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -268,7 +282,7 @@ $gold: #e6c65a;
 }
 
 .caption-low {
-  color: colors.$brand-orange-200;
+  color: colors.$brand-orange-100;
 }
 
 .stack {
@@ -332,8 +346,9 @@ $gold: #e6c65a;
     margin-top: 4px;
     padding: 10px 12px;
     font: inherit;
+    font-size: 1rem;
     font-weight: normal;
-    border: 1px solid colors.$gray;
+    border: 1px solid colors.$brand-teal;
     border-radius: 10px;
     background-color: colors.$white;
   }
@@ -422,7 +437,7 @@ $gold: #e6c65a;
 
   button {
     width: 44px;
-    height: 40px;
+    height: 44px;
     padding: 0;
     border-radius: 0;
     background-color: colors.$white;

@@ -6,7 +6,7 @@ export const WHISKEY_FILTER_KEYS = ['whiskey', 'bourbon', 'rye-whiskey', 'scotch
 
 export const LOW_FILL = 25;
 
-export const SHAPES = {
+const SHAPES = {
   whiskey: {
     d: 'M24 14 H36 V46 Q36 56 46 62 Q52 66 52 76 V150 Q52 156 46 156 H14 Q8 156 8 150 V76 Q8 66 14 62 Q24 56 24 46 Z',
     full: 40,

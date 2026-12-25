@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import RecipeListingCard from '../../components/Cards/RecipeListingCard/RecipeListingCard';
 import ContentWrapper from '../../components/ContentWrapper.js';
 import AccountFooter from '../../components/Account/AccountFooter/AccountFooter';
-import BarPills from '../../components/Account/BarPills/BarPills';
+import BottleShelf from '../../components/Account/Bottles/BottleShelf';
 import Band from '../../components/Shop/Band';
 import { GET_ALL_RECIPE_BAR_SUMMARIES } from '../../graphql/queries.js';
 import { strapiQueryCached } from '../../utils/strapiQuery';
@@ -12,8 +12,15 @@ import matchRecipesToBar from '../../utils/matchRecipesToBar';
 import { recipesWithBarNeeds } from '../../utils/recipeBarNeeds';
 import groupBarItems from '../../utils/barItems';
 import loadBarItems from '../../utils/loadBarItems';
-import { shelfKeys, splitBarGroups } from '../../utils/barShelf';
-import { accountsEnabled, loadRatedRecipes, openSignIn, reloadFavorites, useAccount } from '../../utils/accountStore';
+import { groupProducts, shelfKeys, splitBarGroups } from '../../utils/barShelf';
+import {
+  accountsEnabled,
+  loadRatedRecipes,
+  openSignIn,
+  reloadBottles,
+  reloadFavorites,
+  useAccount,
+} from '../../utils/accountStore';
 import styles from '../../styles/pages/AccountHome.module.scss';
 
 // How many recipe cards each section previews before linking to its full page.
@@ -92,16 +99,41 @@ function FavoritesBand({ favorites, favoritesError, recipes }) {
   );
 }
 
-function BarSection({ bar, bottles, barGroups, recipes }) {
+function BarSection({ bar, bottles, bottlesError, barGroups, recipes }) {
   const { kinds, kindByKey } = splitBarGroups(barGroups);
   const ownedKeys = shelfKeys(bottles, kindByKey);
-  const shelfBar = Object.fromEntries(ownedKeys.map((key) => [key, '']));
+  const products = groupProducts(bottles || [], kinds, kindByKey);
+  const shelfRef = useRef(null);
+  const [clipped, setClipped] = useState(false);
+  const bottleCount = bottles ? bottles.length : 0;
+  const shelfShown = Boolean(bar && bottles && !bottlesError && bottleCount > 0);
+  useEffect(() => {
+    const shelf = shelfRef.current;
+    if (!shelf) return undefined;
+    const measure = () => setClipped(shelf.scrollHeight > shelf.clientHeight + 1);
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [bottleCount, shelfShown]);
   const matches = matchRecipesToBar(ownedKeys, recipes);
 
   let content;
   if (!bar || !bottles) {
     content = <p role="status">Loading your bar...</p>;
-  } else if (ownedKeys.length === 0) {
+  } else if (bottlesError) {
+    content = (
+      <>
+        <p role="alert">
+          We couldn&apos;t load your bottles. They&apos;re still saved. Check your connection and try again.
+        </p>
+        <p>
+          <button type="button" onClick={reloadBottles}>
+            Try again
+          </button>
+        </p>
+      </>
+    );
+  } else if (bottles.length === 0) {
     content = (
       <>
         <p>Tell us which bottles you have at home and we&apos;ll show you what you can make with them.</p>
@@ -114,7 +146,18 @@ function BarSection({ bar, bottles, barGroups, recipes }) {
     content = (
       <>
         <p>What you have at home, and what you can make with it.</p>
-        <BarPills items={kinds} bar={shelfBar} />
+        <Link
+          href="/account/my-bar"
+          className={styles['shelf-link']}
+          aria-label={`Your bar: ${bottleCount} ${bottleCount === 1 ? 'bottle' : 'bottles'}. Open My Bar`}
+        >
+          <BottleShelf capped shelfRef={shelfRef} products={products} grouped />
+        </Link>
+        {clipped && (
+          <p className={styles['whole-bar']}>
+            <Link href="/account/my-bar">See my whole bar</Link>
+          </p>
+        )}
         {matches.length > 0 && (
           <>
             <h3>Recipes for your bar</h3>
@@ -145,10 +188,9 @@ function BarSection({ bar, bottles, barGroups, recipes }) {
 }
 
 // Recipes they gave 4 or 5 stars, best first. Ones in their favorites are left
-// out so this band doesn't repeat the first one. Shows nothing at all until
-// there's a recipe to show. It's last on the page because it's the one that
-// can be missing: in the middle, its absence would leave two bands touching.
-function TopRatedBand({ ratedRecipes, favorites, recipes }) {
+// out so this section doesn't repeat that band. Shows nothing at all until
+// there's a recipe to show.
+function TopRatedSection({ ratedRecipes, favorites, recipes }) {
   const bySlug = new Map(recipes.map((recipe) => [recipe.recipeUrlSlug, recipe]));
   const top = ratedRecipes
     .filter(({ slug, rating }) => rating >= 4 && !favorites.includes(slug) && bySlug.has(slug))
@@ -156,20 +198,22 @@ function TopRatedBand({ ratedRecipes, favorites, recipes }) {
   if (top.length === 0) return null;
 
   return (
-    <Band variant="night">
-      <h2>Your top rated</h2>
-      <p>The ones you gave 4 or 5 stars.</p>
-      <div className={`listings-3-col ${styles['band-last-cards']}`}>
-        {top.map(({ slug, rating }) => (
-          <RecipeListingCard key={slug} recipe={bySlug.get(slug)} myRating={rating} />
-        ))}
-      </div>
-    </Band>
+    <div className="constrained-content">
+      <section className={`${styles.section} ${styles['after-band']}`}>
+        <h2 className="text-brand-purple">Your top rated</h2>
+        <p>The ones you gave 4 or 5 stars.</p>
+        <div className="listings-3-col">
+          {top.map(({ slug, rating }) => (
+            <RecipeListingCard key={slug} recipe={bySlug.get(slug)} myRating={rating} />
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }
 
 export default function AccountHome({ recipes, barGroups }) {
-  const { status, firstName, favorites, favoritesError, bar, bottles, ratedRecipes } = useAccount();
+  const { status, firstName, favorites, favoritesError, bar, bottles, bottlesError, ratedRecipes } = useAccount();
   const signedIn = status === 'signedIn';
   useEffect(() => {
     if (signedIn) loadRatedRecipes();
@@ -205,11 +249,19 @@ export default function AccountHome({ recipes, barGroups }) {
       {/* The bands sit outside the page column so they run edge to edge. */}
       {signedIn && (
         <>
-          <FavoritesBand favorites={favorites} favoritesError={favoritesError} recipes={recipes} />
           {/* No checklist means Strapi couldn't be read at build time: leave My Bar out. */}
-          {barGroups.length > 0 && <BarSection bar={bar} bottles={bottles} barGroups={barGroups} recipes={recipes} />}
+          {barGroups.length > 0 && (
+            <BarSection
+              bar={bar}
+              bottles={bottles}
+              bottlesError={bottlesError}
+              barGroups={barGroups}
+              recipes={recipes}
+            />
+          )}
+          <FavoritesBand favorites={favorites} favoritesError={favoritesError} recipes={recipes} />
           {favorites && !favoritesError && ratedRecipes && (
-            <TopRatedBand ratedRecipes={ratedRecipes} favorites={favorites} recipes={recipes} />
+            <TopRatedSection ratedRecipes={ratedRecipes} favorites={favorites} recipes={recipes} />
           )}
         </>
       )}

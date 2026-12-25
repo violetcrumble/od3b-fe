@@ -1,12 +1,14 @@
+import { useEffect, useRef } from 'react';
 import { isLow } from '../../../utils/barShelf';
 import styles from './Bottles.module.scss';
 
 function BottleRow({ bottle, onUpdate, onRemove }) {
+  const { name } = bottle;
   const remove = (
     <button
       type="button"
       className={styles.remove}
-      aria-label={bottle.sealed ? 'Remove this bottle' : 'Finished, remove this bottle'}
+      aria-label={bottle.sealed ? `Remove this sealed ${name}` : `Finished, remove this ${name}`}
       onClick={() => onRemove(bottle.id)}
     >
       <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
@@ -22,6 +24,7 @@ function BottleRow({ bottle, onUpdate, onRemove }) {
         <button
           type="button"
           className={styles.ghost}
+          aria-label={`Open this ${name}`}
           onClick={() => onUpdate(bottle.id, { sealed: false, fill: 100 })}
         >
           Open it
@@ -41,7 +44,7 @@ function BottleRow({ bottle, onUpdate, onRemove }) {
           max="100"
           step="5"
           value={bottle.fill}
-          aria-label="How full"
+          aria-label={`How full is this ${name}`}
           onChange={(event) => onUpdate(bottle.id, { fill: Number(event.target.value) })}
         />
         <span className={styles.percent}>{bottle.fill}%</span>
@@ -52,15 +55,27 @@ function BottleRow({ bottle, onUpdate, onRemove }) {
 }
 
 export default function ProductCard({ product, panel, onUpdate, onRemove, onAddAnother, onClose }) {
-  const count = product.bottles.length;
-  const sealed = product.bottles.filter((bottle) => bottle.sealed).length;
-  const open = product.bottles.filter((bottle) => !bottle.sealed);
+  const every = product.allBottles || product.bottles;
+  const count = every.length;
+  const sealed = every.filter((bottle) => bottle.sealed).length;
+  const open = every.filter((bottle) => !bottle.sealed);
   const low = open.length > 0 && open.every(isLow);
+  const headingRef = useRef(null);
+
+  useEffect(() => {
+    if (panel) headingRef.current?.focus({ preventScroll: true });
+  }, [panel, product.id]);
 
   return (
-    <div className={panel ? styles.panel : styles.card}>
+    <div
+      className={panel ? styles.panel : styles.card}
+      role={panel ? 'region' : undefined}
+      aria-label={panel ? `${product.name}, ${product.kind.name}` : undefined}
+    >
       <div className={styles['card-head']}>
-        <h3>{product.name}</h3>
+        <h3 ref={headingRef} tabIndex={panel ? -1 : undefined}>
+          {product.name}
+        </h3>
         <span className={styles.tag}>{product.kind.name}</span>
         {count > 1 && <span className={`${styles.tag} ${styles.plain}`}>{count} bottles</span>}
         {low && sealed === 0 && <span className={`${styles.tag} ${styles.low}`}>Running low</span>}

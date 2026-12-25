@@ -5,7 +5,7 @@ import styles from './Bottles.module.scss';
 const SHAPE_BOTTOM = 156;
 
 function labelSize(name, width) {
-  const longest = Math.max(...name.split(/\s+/).map((word) => word.length));
+  const longest = Math.max(...name.split(/[\s-]+/).map((word) => word.length));
   return Math.max(3.8, Math.min(6.5, (width - 3) / (longest * 0.68)));
 }
 
@@ -33,14 +33,19 @@ function ShelfBottle({ unit, selected, onSelect }) {
     ? sealedText.toLowerCase()
     : `open, ${bottle.fill}% full${behind ? `, plus ${behind} sealed` : ''}`;
 
+  const Bottle = onSelect ? 'button' : 'span';
+  const controls = onSelect
+    ? {
+        type: 'button',
+        'aria-label': `${bottle.name}, ${product.kind.name}, ${spoken}`,
+        'aria-pressed': selected,
+        'data-product': product.id,
+        onClick: (event) => onSelect(product.id, event.currentTarget),
+      }
+    : {};
+
   return (
-    <button
-      type="button"
-      className={`${styles['shelf-bottle']} ${selected ? styles.on : ''}`}
-      aria-label={`${bottle.name}, ${product.kind.name}, ${spoken}`}
-      aria-pressed={selected}
-      onClick={() => onSelect(product.id)}
-    >
+    <Bottle className={`${styles['shelf-bottle']} ${selected ? styles.on : ''}`} {...controls}>
       {behind > 0 && <span className={styles.stack}>+{behind} sealed</span>}
       <svg viewBox="0 0 60 160" aria-hidden="true" focusable="false">
         <defs>
@@ -84,11 +89,11 @@ function ShelfBottle({ unit, selected, onSelect }) {
       <span className={`${styles.caption} ${isLow(bottle) ? styles['caption-low'] : ''}`}>
         {bottle.sealed ? sealedText : `${bottle.fill}%`}
       </span>
-    </button>
+    </Bottle>
   );
 }
 
-export default function BottleShelf({ products, grouped, selectedId, onSelect, attached }) {
+export default function BottleShelf({ products, grouped, selectedId, onSelect, attached, capped, shelfRef }) {
   const units = shelfUnits(products);
   const renderUnit = (unit) => (
     <ShelfBottle key={unit.bottle.id} unit={unit} selected={unit.product.id === selectedId} onSelect={onSelect} />
@@ -118,5 +123,9 @@ export default function BottleShelf({ products, grouped, selectedId, onSelect, a
     cells = units.map(renderUnit);
   }
 
-  return <div className={`${styles.shelf} ${attached ? styles.attached : ''}`}>{cells}</div>;
+  return (
+    <div ref={shelfRef} className={`${styles.shelf} ${attached ? styles.attached : ''} ${capped ? styles.capped : ''}`}>
+      {cells}
+    </div>
+  );
 }

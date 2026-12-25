@@ -4,12 +4,7 @@ import ContentWrapper from '../components/ContentWrapper.js';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
 import SITE_URL from '../utils/siteUrl';
 
-// DRAFT WORDING (2026-12-06), written by Claude for Bonnie to edit and approve
-// before this branch goes live. It combines the accounts version from this
-// branch with the YouTube, browser storage and Cloudinary lines from main.
-// Keep it true to what the site really does: if a service is added or dropped
-// (analytics, email, accounts, video, images), update this page.
-const LAST_UPDATED = 'December 20, 2026';
+const LAST_UPDATED = 'December 25, 2026';
 const CONTACT_EMAIL = 'bonnie@cocktailunderground.com';
 
 export default function Privacy() {
@@ -43,15 +38,16 @@ export default function Privacy() {
         <h2 className="text-brand-teal">If you create an account</h2>
         <p>An account is optional. It lets you save favorite recipes and keep a list of what&apos;s in your bar.</p>
         <p>
-          You can try My Bar without one. What you tick is kept in your browser on that device until you sign in, when
-          it&apos;s added to your account.
+          You can try My Bar without one. The bottles you add and the items you tick are kept in your browser on that
+          device until you sign in, when they&apos;re added to your account.
         </p>
         <ul>
           <li>
-            <strong>What&apos;s stored: </strong>your email address, the recipes you save, the recipes you rate, and the
-            items you tick in My Bar. If you sign in with Google, Google also passes along the name and profile picture
-            on your Google account. We use your first name to say hi in the menu, and only you see it. We don&apos;t
-            show or use the picture.
+            <strong>What&apos;s stored: </strong>your email address, the recipes you save, the recipes you rate, and
+            what you put in My Bar: the bottles you add (the names you pick or type, how many, and how full they are)
+            and the items you tick. If you sign in with Google, Google also passes along the name and profile picture on
+            your Google account. We use your first name to say hi in the menu, and only you see it. We don&apos;t show
+            or use the picture.
           </li>
           <li>
             <strong>What it&apos;s used for: </strong>signing you in and showing your saved things back to you.

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { normalizeText } from '../../../utils/barShelf';
 import styles from './Bottles.module.scss';
 
@@ -17,6 +17,28 @@ function vocabulary(kinds, bottles, kindByKey) {
   });
   kinds.forEach((kind) => kind.brands.forEach((brand) => add(brand, kind)));
   return [...seen.values()];
+}
+
+function guessKind(name, kinds) {
+  const text = normalizeText(name);
+  return (
+    kinds
+      .filter((kind) => kind.key !== 'other' && text.includes(normalizeText(kind.name)))
+      .sort((a, b) => b.name.length - a.name.length)[0] || null
+  );
+}
+
+function kindGroups(kinds) {
+  const groups = [];
+  kinds.forEach((kind) => {
+    let group = groups.find((entry) => entry.title === kind.groupTitle);
+    if (!group) {
+      group = { title: kind.groupTitle, kinds: [] };
+      groups.push(group);
+    }
+    group.kinds.push(kind);
+  });
+  return groups;
 }
 
 function Stepper({ label, value, onChange }) {
@@ -45,6 +67,16 @@ export default function AddBottleForm({ kinds, kindByKey, bottles, preset, onAdd
   const [level, setLevel] = useState(100);
   const [added, setAdded] = useState('');
   const searchRef = useRef(null);
+  const submitRef = useRef(null);
+  const kindRef = useRef(null);
+  const pickedName = pick?.name;
+  const pickedCustom = Boolean(pick?.custom);
+
+  useEffect(() => {
+    if (!pickedName) return;
+    if (pickedCustom) kindRef.current?.focus();
+    else submitRef.current?.focus({ preventScroll: true });
+  }, [pickedName, pickedCustom]);
 
   const typed = query.trim();
   const wanted = normalizeText(typed);
@@ -60,9 +92,8 @@ export default function AddBottleForm({ kinds, kindByKey, bottles, preset, onAdd
       )
       .slice(0, MAX_RESULTS);
   } else if (presetKind) {
-    results = presetKind.brands.map((name) => ({ name, kind: presetKind }));
+    results = [...new Set(presetKind.brands)].map((name) => ({ name, kind: presetKind }));
   }
-  const exact = results.some((entry) => normalizeText(entry.name) === wanted);
   const clamp = (value) => Math.max(0, Math.min(MAX_EACH, value));
   const ready = Boolean(pick?.kind) && sealed + open > 0;
 
@@ -100,14 +131,19 @@ export default function AddBottleForm({ kinds, kindByKey, bottles, preset, onAdd
             <label className={styles['field-label']}>
               What kind is it?
               <select
+                ref={kindRef}
                 value={pick.kind?.key || ''}
                 onChange={(event) => setPick({ ...pick, kind: kindByKey.get(event.target.value) || null })}
               >
                 <option value="">Choose one</option>
-                {kinds.map((kind) => (
-                  <option key={kind.key} value={kind.key}>
-                    {kind.name}
-                  </option>
+                {kindGroups(kinds).map((group) => (
+                  <optgroup key={group.title} label={group.title}>
+                    {group.kinds.map((kind) => (
+                      <option key={kind.key} value={kind.key}>
+                        {kind.name}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
             </label>
@@ -124,6 +160,14 @@ export default function AddBottleForm({ kinds, kindByKey, bottles, preset, onAdd
               maxLength={120}
               placeholder="Start typing, like Buffalo Trace or Campari"
               autoFocus
+              enterKeyHint="done"
+              autoCapitalize="words"
+              onKeyDown={(event) => {
+                if (event.key !== 'Enter') return;
+                event.preventDefault();
+                if (results.length > 0) setPick({ name: results[0].name, kind: results[0].kind });
+                else if (wanted) setPick({ name: typed, kind: presetKind || guessKind(typed, kinds), custom: true });
+              }}
               onChange={(event) => {
                 setQuery(event.target.value);
                 setAdded('');
@@ -140,12 +184,12 @@ export default function AddBottleForm({ kinds, kindByKey, bottles, preset, onAdd
                   </button>
                 </li>
               ))}
-              {wanted && !exact && (
+              {wanted && (
                 <li>
                   <button
                     type="button"
                     className={styles['new-result']}
-                    onClick={() => setPick({ name: typed, kind: presetKind, custom: true })}
+                    onClick={() => setPick({ name: typed, kind: presetKind || guessKind(typed, kinds), custom: true })}
                   >
                     Add “{typed}” as a new bottle
                   </button>
@@ -185,7 +229,7 @@ export default function AddBottleForm({ kinds, kindByKey, bottles, preset, onAdd
       )}
 
       <div className={styles['form-actions']}>
-        <button type="submit" disabled={!ready}>
+        <button ref={submitRef} type="submit" disabled={!ready}>
           Add to my bar
         </button>
         <button type="button" className={styles.link} onClick={onClose}>

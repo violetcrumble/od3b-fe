@@ -152,3 +152,21 @@ create policy "People manage their own bottles"
 
 revoke all on public.bar_bottles from anon;
 grant select, insert, update, delete on public.bar_bottles to authenticated;
+
+create or replace function public.bar_bottles_limit()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if (select count(*) from public.bar_bottles where user_id = new.user_id) >= 1000 then
+    raise exception 'Too many bottles' using errcode = 'check_violation';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists bar_bottles_limit on public.bar_bottles;
+create trigger bar_bottles_limit
+  before insert on public.bar_bottles
+  for each row execute function public.bar_bottles_limit();
