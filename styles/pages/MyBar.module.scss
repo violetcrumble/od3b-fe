@@ -162,6 +162,29 @@
   }
 }
 
+.stat {
+  padding: 0;
+  font: inherit;
+  color: colors.$brand-teal;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: 0;
+  background: none;
+
+  strong {
+    color: inherit;
+  }
+
+  &:hover {
+    color: colors.$brand-purple;
+  }
+
+  &[aria-pressed='true'] {
+    font-weight: bold;
+    color: colors.$brand-purple;
+  }
+}
+
 .add {
   display: inline-flex;
   align-items: center;

@@ -174,6 +174,16 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
   if (sort === 'name') shown.sort((a, b) => a.name.localeCompare(b.name));
   if (sort === 'low') shown.sort((a, b) => lowest(a) - lowest(b) || a.name.localeCompare(b.name));
 
+  const statLink = (value, count, label) => (
+    <button
+      type="button"
+      className={styles.stat}
+      aria-pressed={stateFilter === value}
+      onClick={() => setStateFilter(stateFilter === value ? 'all' : value)}
+    >
+      <strong>{count}</strong> {label}
+    </button>
+  );
   const activeControls = [stateFilter !== 'all', kindFilter !== 'all', sort !== 'kind'].filter(Boolean).length;
   const shownCount = shown.reduce((sum, product) => sum + product.bottles.length, 0);
   const openCount = bottles.filter((bottle) => !bottle.sealed).length;
@@ -245,8 +255,8 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
         {bottles.length > 0 && (
           <>
             <p className={styles.stats}>
-              <strong>{openCount}</strong> open, <strong>{bottles.length - openCount}</strong> sealed, and{' '}
-              <strong>{lowCount}</strong> running low.
+              {statLink('open', openCount, 'open')}, {statLink('sealed', bottles.length - openCount, 'sealed')}, and{' '}
+              {statLink('low', lowCount, 'running low')}.
               {shownCount !== bottles.length && (
                 <>
                   {' '}
