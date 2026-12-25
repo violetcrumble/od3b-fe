@@ -1,5 +1,5 @@
-import { bottleLiquid, bottleShape, kindLabel } from '../../../data/barShelf';
-import { isLow } from '../../../utils/barShelf';
+import { bottleLiquid, bottleShape } from '../../../data/barShelf';
+import { isLow, kindHeading, kindTag } from '../../../utils/barShelf';
 import styles from './Bottles.module.scss';
 
 const SHAPE_BOTTOM = 156;
@@ -29,6 +29,7 @@ function ShelfBottle({ unit, run, selected, onSelect }) {
   const [labelY, labelWidth, labelHeight] = shape.label;
   const clipId = `bottle-clip-${bottle.id}`;
   const sealedText = stack > 1 ? `${stack} sealed` : 'Sealed';
+  const heading = kindHeading(product.kind);
   const spoken = bottle.sealed
     ? sealedText.toLowerCase()
     : `open, ${bottle.fill}% full${behind ? `, plus ${behind} sealed` : ''}`;
@@ -37,7 +38,7 @@ function ShelfBottle({ unit, run, selected, onSelect }) {
   const controls = onSelect
     ? {
         type: 'button',
-        'aria-label': `${bottle.name}, ${product.kind.name}, ${spoken}`,
+        'aria-label': `${bottle.name}, ${kindTag(product.kind, bottle.name)}, ${spoken}`,
         'aria-pressed': selected,
         'data-product': product.id,
         onClick: (event) => onSelect(product.id, event.currentTarget),
@@ -51,7 +52,7 @@ function ShelfBottle({ unit, run, selected, onSelect }) {
           className={`${styles.kind} ${run.start ? styles['kind-start'] : ''} ${run.end ? styles['kind-end'] : ''}`}
           aria-hidden="true"
         >
-          {run.start && kindLabel(product.kind)}
+          {run.start && heading.title !== product.kind.groupTitle && heading.title}
         </span>
       )}
       {behind > 0 && (
@@ -125,7 +126,7 @@ function ShelfBottle({ unit, run, selected, onSelect }) {
 
 export default function BottleShelf({ products, grouped, selectedId, onSelect, attached, capped, shelfRef }) {
   const units = shelfUnits(products);
-  const kindOf = (unit) => unit?.product.kind.key;
+  const kindOf = (unit) => unit && kindHeading(unit.product.kind).id;
   const renderUnit = (unit, run) => (
     <ShelfBottle
       key={unit.bottle.id}

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { BOTTLE_SIZES, DEFAULT_SIZE, OTHER_LIQUEUR_KEY, hasSizes, kindLabel, sizeLabel } from '../../../data/barShelf';
-import { looseText, normalizeText, kindGroups } from '../../../utils/barShelf';
+import { looseText, normalizeText, kindGroups, kindTag } from '../../../utils/barShelf';
 import LocationPicker from './LocationPicker';
 import styles from './Bottles.module.scss';
 
@@ -185,7 +185,7 @@ export default function AddBottleForm({
           <span className={styles['field-label']}>Adding</span>
           <div className={styles.chosen}>
             <strong>{pick.name}</strong>
-            {pick.kind && !pick.custom && <span className={styles.tag}>{pick.kind.name}</span>}
+            {pick.kind && !pick.custom && <span className={styles.tag}>{kindTag(pick.kind, pick.name)}</span>}
             <button type="button" className={styles.link} onClick={() => setPick(null)}>
               Change
             </button>
@@ -270,7 +270,7 @@ export default function AddBottleForm({
                     onClick={() => setPick({ name: entry.name, kind: entry.kind })}
                   >
                     <span>{entry.name}</span>
-                    <span className={styles.tag}>{entry.kind.name}</span>
+                    <span className={styles.tag}>{kindTag(entry.kind, entry.name)}</span>
                   </button>
                 </li>
               ))}

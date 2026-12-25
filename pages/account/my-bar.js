@@ -20,13 +20,14 @@ import groupBarItems from '../../utils/barItems';
 import {
   groupProducts,
   isLow,
+  kindHeading,
   looseText,
   normalizeText,
   shelfKeys,
   shortName,
   splitBarGroups,
 } from '../../utils/barShelf';
-import { WHISKEY_FILTER_KEYS, kindLabel } from '../../data/barShelf';
+import { WHISKEY_FILTER_KEYS } from '../../data/barShelf';
 import { BOTTLE_FAMILIES } from '../../data/barIngredientRules';
 import { downloadBarCsv } from '../../utils/exportBar';
 import {
@@ -100,16 +101,16 @@ function matchesKind(kind, kindFilter) {
   if (kindFilter === 'all') return true;
   if (kindFilter === 'whiskeys') return WHISKEY_FILTER_KEYS.includes(kind.key);
   if (kindFilter.startsWith('group:')) return kind.groupId === kindFilter.slice(6);
-  return kind.key === kindFilter;
+  return kindHeading(kind).id === kindFilter;
 }
 
 function validKindFilter(products, kindFilter) {
   if (kindFilter === 'all') return true;
-  const owned = new Set(products.map((product) => product.kind.key));
+  const owned = new Set(products.map((product) => kindHeading(product.kind).id));
   if (kindFilter === 'whiskeys') return WHISKEY_FILTER_KEYS.filter((key) => owned.has(key)).length > 1;
   if (kindFilter.startsWith('group:')) {
     const inGroup = products.filter((product) => product.kind.groupId === kindFilter.slice(6));
-    return new Set(inGroup.map((product) => product.kind.key)).size > 1;
+    return new Set(inGroup.map((product) => kindHeading(product.kind).id)).size > 1;
   }
   return owned.has(kindFilter);
 }
@@ -119,7 +120,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
   const tickItems = tickGroups.flatMap((group) => group.items);
   const onHandCount = tickItems.filter((item) => bar[item.key] !== undefined).length;
 
-  const [form, setForm] = useState(() => (bottles.length === 0 ? { id: 0, preset: null } : null));
+  const [form, setForm] = useState(() => (bottles.length === 0 ? { id: 0, preset: null, floating: false } : null));
   const [view, setView] = useState('shelf');
   const [stateFilter, setStateFilter] = useState('all');
   const [chosenKind, setKindFilter] = useState('all');
@@ -215,16 +216,43 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
   const selected = selectedId && products.find((product) => product.id === selectedId);
   const listGroups = [];
   shown.forEach((product) => {
-    const kind = sort === 'kind' ? product.kind : null;
+    const heading = sort === 'kind' ? kindHeading(product.kind) : null;
     const last = listGroups[listGroups.length - 1];
-    if (last && last.kind?.key === kind?.key) last.products.push(product);
-    else listGroups.push({ kind, products: [product] });
+    if (last && last.heading?.id === heading?.id) last.products.push(product);
+    else listGroups.push({ heading, products: [product] });
   });
 
   const headingRef = useRef(null);
+  const addWrapRef = useRef(null);
+  const addButtonRef = useRef(null);
+  const formFloating = Boolean(form?.floating);
+
+  useEffect(() => {
+    if (!formFloating) return undefined;
+    const overlaid = () => window.matchMedia('(min-width: 600px)').matches && !document.querySelector('dialog[open]');
+    const onKey = (event) => {
+      if (event.key !== 'Escape' || !overlaid()) return;
+      setForm(null);
+      addButtonRef.current?.focus();
+    };
+    const onPointer = (event) => {
+      if (overlaid() && !addWrapRef.current?.contains(event.target)) setForm(null);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+    };
+  }, [formFloating]);
+
   function openForm(preset) {
-    setForm((current) => ({ id: (current?.id || 0) + 1, preset }));
-    headingRef.current?.scrollIntoView({ block: 'start' });
+    const floating = form ? form.floating : bottles.length > 0;
+    setForm((current) => ({ id: (current?.id || 0) + 1, preset, floating }));
+    const top = headingRef.current?.getBoundingClientRect().top;
+    const roomy =
+      floating && window.matchMedia('(min-width: 600px)').matches && top >= 0 && top < window.innerHeight - 560;
+    if (!roomy) headingRef.current?.scrollIntoView({ block: 'start' });
   }
 
   function closePanel() {
@@ -287,54 +315,65 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
       )}
 
       <section className={styles.summary}>
-        <div ref={headingRef} className={`${styles['summary-heading']} ${styles['shelf-heading']}`}>
-          <h2 className={styles.heading}>On my shelf ({bottles.length})</h2>
-          {!form && (
-            <button type="button" className={styles.add} aria-label="Add a bottle" onClick={() => openForm(null)}>
-              <span className={styles.plus} aria-hidden="true">
-                +
-              </span>
-              <span>
-                Add<span className={styles['add-more']}> a bottle</span>
-              </span>
-            </button>
+        <div ref={addWrapRef} className={styles['add-wrap']}>
+          <div ref={headingRef} className={`${styles['summary-heading']} ${styles['shelf-heading']}`}>
+            <h2 className={styles.heading}>On my shelf ({bottles.length})</h2>
+            {(!form || form.floating) && (
+              <button
+                ref={addButtonRef}
+                type="button"
+                className={`${styles.add} ${form ? styles['add-open'] : ''}`}
+                aria-label="Add a bottle"
+                aria-expanded={form ? true : undefined}
+                onClick={() => (form ? setForm(null) : openForm(null))}
+              >
+                <span className={styles.plus} aria-hidden="true">
+                  +
+                </span>
+                <span>
+                  Add<span className={styles['add-more']}> a bottle</span>
+                </span>
+              </button>
+            )}
+          </div>
+
+          {bottles.length === 0 && (
+            <p>
+              Add the bottles you have at home: which ones, how many, and how full they are. The recipes you can make
+              show up below.
+            </p>
+          )}
+
+          {form && (
+            <div className={form.floating ? styles['add-floating'] : undefined}>
+              <AddBottleForm
+                key={form.id}
+                kinds={kinds}
+                kindByKey={kindByKey}
+                bottles={bottles}
+                locations={locations}
+                location={addLocation}
+                onLocation={setAddLocation}
+                onManageLocations={() => setManagingPlaces(true)}
+                preset={form.preset}
+                matchCount={matches.length}
+                onSeeRecipes={seeRecipes}
+                recipeKeys={recipeKeys}
+                onAdd={(entries) => {
+                  if (!canAddBottles(entries.length)) {
+                    setDeviceFull(true);
+                    return false;
+                  }
+                  setDeviceFull(false);
+                  addBottles(entries);
+                  showEverything();
+                  return true;
+                }}
+                onClose={() => setForm(null)}
+              />
+            </div>
           )}
         </div>
-
-        {bottles.length === 0 && (
-          <p>
-            Add the bottles you have at home: which ones, how many, and how full they are. The recipes you can make show
-            up below.
-          </p>
-        )}
-
-        {form && (
-          <AddBottleForm
-            key={form.id}
-            kinds={kinds}
-            kindByKey={kindByKey}
-            bottles={bottles}
-            locations={locations}
-            location={addLocation}
-            onLocation={setAddLocation}
-            onManageLocations={() => setManagingPlaces(true)}
-            preset={form.preset}
-            matchCount={matches.length}
-            onSeeRecipes={seeRecipes}
-            recipeKeys={recipeKeys}
-            onAdd={(entries) => {
-              if (!canAddBottles(entries.length)) {
-                setDeviceFull(true);
-                return false;
-              }
-              setDeviceFull(false);
-              addBottles(entries);
-              showEverything();
-              return true;
-            }}
-            onClose={() => setForm(null)}
-          />
-        )}
 
         {bottles.length > 0 && (
           <>
@@ -414,10 +453,10 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
             {shown.length > 0 && view === 'list' && (
               <div className={styles.cards}>
                 {listGroups.map((group) => (
-                  <Fragment key={group.kind ? group.kind.key : 'all'}>
-                    {group.kind && (
+                  <Fragment key={group.heading ? group.heading.id : 'all'}>
+                    {group.heading && (
                       <h3 className={styles['kind-heading']}>
-                        {kindLabel(group.kind)}
+                        {group.heading.title}
                         <span>{group.products.length}</span>
                       </h3>
                     )}
@@ -426,7 +465,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
                         <ProductRow
                           key={product.id}
                           product={product}
-                          hideKind={Boolean(group.kind)}
+                          hideKind={Boolean(group.heading)}
                           expanded={selectedId === product.id}
                           onToggle={(id) => setSelectedId(selectedId === id ? null : id)}
                           {...cardActions}

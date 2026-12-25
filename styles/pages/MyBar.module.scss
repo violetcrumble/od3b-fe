@@ -331,6 +331,36 @@
   }
 }
 
+.add-open {
+  display: none;
+
+  @media (min-width: grids.$breakpoint-sm) {
+    display: inline-flex;
+  }
+}
+
+.add-wrap {
+  @media (min-width: grids.$breakpoint-sm) {
+    position: relative;
+  }
+}
+
+.add-floating {
+  @media (min-width: grids.$breakpoint-sm) {
+    position: absolute;
+    top: calc(100% - 4px);
+    left: 0;
+    z-index: 5;
+    width: min(480px, 100%);
+    border-radius: 10px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+
+    > * {
+      margin-bottom: 0;
+    }
+  }
+}
+
 .cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

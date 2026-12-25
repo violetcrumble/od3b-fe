@@ -1,12 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
 import { BOTTLE_SIZES, DEFAULT_SIZE, hasSizes, kindLabel, sizeLabel } from '../../../data/barShelf';
-import { isLow, kindGroups } from '../../../utils/barShelf';
+import { isLow, kindGroups, kindTag } from '../../../utils/barShelf';
 import LocationPicker from './LocationPicker';
 import styles from './Bottles.module.scss';
+
+const CONFETTI = [
+  [26, -44, 160],
+  [52, -36, -220],
+  [78, -46, 300],
+  [104, -30, -140],
+  [126, -40, 240],
+  [40, -14, -300],
+  [70, -20, 200],
+  [98, -8, -180],
+  [132, -16, 320],
+  [20, -26, -260],
+  [60, 6, 180],
+  [112, 4, -240],
+  [-14, -34, 220],
+  [-22, -10, -200],
+];
 
 function BottleRow({ bottle, sized, locations, onUpdate, onRemove, onManageLocations }) {
   const { name } = bottle;
   const [saved, setSaved] = useState(false);
+  const [popped, setPopped] = useState(false);
+
+  useEffect(() => {
+    if (!popped) return undefined;
+    const timer = window.setTimeout(() => setPopped(false), 1400);
+    return () => window.clearTimeout(timer);
+  }, [popped]);
 
   useEffect(() => {
     if (!saved) return undefined;
@@ -75,7 +99,10 @@ function BottleRow({ bottle, sized, locations, onUpdate, onRemove, onManageLocat
           type="button"
           className={styles.ghost}
           aria-label={`Open this ${name}`}
-          onClick={() => onUpdate(bottle.id, { sealed: false, fill: 100 })}
+          onClick={() => {
+            setPopped(true);
+            onUpdate(bottle.id, { sealed: false, fill: 100 });
+          }}
         >
           Open it
         </button>
@@ -87,7 +114,14 @@ function BottleRow({ bottle, sized, locations, onUpdate, onRemove, onManageLocat
 
   return (
     <div className={styles.row}>
-      <span className={styles.state}>Open</span>
+      <span className={`${styles.state} ${popped ? styles['just-opened'] : ''}`}>Open</span>
+      {popped && (
+        <span className={styles.party} aria-hidden="true">
+          {CONFETTI.map(([x, y, turn]) => (
+            <i key={`${x},${y}`} style={{ '--x': `${x}px`, '--y': `${y}px`, '--turn': `${turn}deg` }} />
+          ))}
+        </span>
+      )}
       <span className={styles.level}>
         <input
           type="range"
@@ -116,27 +150,22 @@ function BottleRow({ bottle, sized, locations, onUpdate, onRemove, onManageLocat
   );
 }
 
-function EditProduct({ product, kinds, onSave, onCancel }) {
+function EditProduct({ product, kinds, onSave }) {
   const [name, setName] = useState(product.name);
   const [kindKey, setKindKey] = useState(product.kind.key);
-  const nameRef = useRef(null);
-
-  useEffect(() => {
-    nameRef.current?.focus();
-  }, []);
+  const changed = name.trim() !== product.name || kindKey !== product.kind.key;
 
   return (
     <form
       className={styles.edit}
       onSubmit={(event) => {
         event.preventDefault();
-        if (name.trim()) onSave(name, kindKey);
+        if (changed && name.trim()) onSave(name, kindKey);
       }}
     >
       <label>
         Name
         <input
-          ref={nameRef}
           type="text"
           value={name}
           maxLength={120}
@@ -159,14 +188,23 @@ function EditProduct({ product, kinds, onSave, onCancel }) {
           ))}
         </select>
       </label>
-      <div className={styles['edit-actions']}>
-        <button type="submit" disabled={!name.trim()}>
-          Save
-        </button>
-        <button type="button" className={styles.link} onClick={onCancel}>
-          Cancel
-        </button>
-      </div>
+      {changed && (
+        <div className={styles['edit-actions']}>
+          <button type="submit" className={styles.save} disabled={!name.trim()}>
+            Save
+          </button>
+          <button
+            type="button"
+            className={styles.cancel}
+            onClick={() => {
+              setName(product.name);
+              setKindKey(product.kind.key);
+            }}
+          >
+            Cancel
+          </button>
+        </div>
+      )}
     </form>
   );
 }
@@ -202,7 +240,7 @@ export function ProductRow({ product, expanded, onToggle, hideKind, ...actions }
       >
         <span className={styles['summary-name']}>
           <strong>{product.name}</strong>
-          {!hideKind && <span className={styles.tag}>{product.kind.name}</span>}
+          {!hideKind && <span className={styles.tag}>{kindTag(product.kind, product.name)}</span>}
         </span>
         <span className={`${styles['summary-status']} ${low ? styles['summary-low'] : ''}`}>
           {single && !single.sealed && (
@@ -239,8 +277,6 @@ export default function ProductCard({
   kinds,
   onClose,
 }) {
-  const [editing, setEditing] = useState(false);
-  const editRef = useRef(null);
   const every = product.allBottles || product.bottles;
   const count = every.length;
   const sealed = every.filter((bottle) => bottle.sealed).length;
@@ -264,13 +300,13 @@ export default function ProductCard({
     <div
       className={cardClass}
       role={panel ? 'region' : undefined}
-      aria-label={panel ? `${product.name}, ${product.kind.name}` : undefined}
+      aria-label={panel ? `${product.name}, ${kindTag(product.kind, product.name)}` : undefined}
     >
       <div className={styles['card-head']} hidden={embedded}>
         <h3 ref={headingRef} tabIndex={panel ? -1 : undefined}>
           {product.name}
         </h3>
-        <span className={styles.tag}>{product.kind.name}</span>
+        <span className={styles.tag}>{kindTag(product.kind, product.name)}</span>
         {sizes.map((size) => (
           <span key={size} className={`${styles.tag} ${styles.plain}`}>
             {sizeLabel(size)}
@@ -296,32 +332,18 @@ export default function ProductCard({
           onManageLocations={onManageLocations}
         />
       ))}
+      {onEdit && (
+        <EditProduct
+          key={`${product.name}|${product.kind.key}`}
+          product={product}
+          kinds={kinds}
+          onSave={(name, kindKey) => onEdit(product, { name, key: kindKey })}
+        />
+      )}
       <div className={styles['card-foot']}>
-        {editing ? (
-          <EditProduct
-            product={product}
-            kinds={kinds}
-            onCancel={() => {
-              setEditing(false);
-              window.setTimeout(() => editRef.current?.focus(), 0);
-            }}
-            onSave={(name, kindKey) => {
-              setEditing(false);
-              onEdit(product, { name, key: kindKey });
-            }}
-          />
-        ) : (
-          <>
-            <button type="button" className={styles.link} onClick={() => onAddAnother(product)}>
-              + Add another bottle of {product.name}
-            </button>
-            {onEdit && (
-              <button ref={editRef} type="button" className={styles.link} onClick={() => setEditing(true)}>
-                Edit name or kind
-              </button>
-            )}
-          </>
-        )}
+        <button type="button" className={styles.link} onClick={() => onAddAnother(product)}>
+          + Add another bottle of {product.name}
+        </button>
       </div>
     </div>
   );

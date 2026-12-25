@@ -1,4 +1,11 @@
-import { LOW_FILL, OTHER_KIND, PLAIN_TICK_GROUPS, WHISKEY_FILTER_KEYS, kindLabel } from '../data/barShelf';
+import {
+  LOW_FILL,
+  OTHER_KIND,
+  OTHER_LIQUEUR_KEY,
+  PLAIN_TICK_GROUPS,
+  WHISKEY_FILTER_KEYS,
+  kindLabel,
+} from '../data/barShelf';
 
 export const shortName = (name) => name.replace(/\s*\(.*\)$/, '');
 
@@ -16,6 +23,14 @@ export const normalizeText = (text) =>
 
 export const isLow = (bottle) => !bottle.sealed && bottle.fill <= LOW_FILL;
 
+const namedForItsBottle = (kind) => kind.brands.length === 1 && looseText(kind.brands[0]) === looseText(kind.name);
+const sharesHeading = (kind) => namedForItsBottle(kind) || kind.key === OTHER_LIQUEUR_KEY;
+
+export const kindHeading = (kind) => kind.heading || { id: kind.key, title: kindLabel(kind) };
+
+export const kindTag = (kind, name) =>
+  kind.single && looseText(name) === looseText(kind.name) ? kind.groupTitle : kind.name;
+
 export function splitBarGroups(barGroups) {
   const bottleGroups = barGroups.filter((group) => !PLAIN_TICK_GROUPS.includes(group.id));
   const tickGroups = barGroups.filter((group) => PLAIN_TICK_GROUPS.includes(group.id));
@@ -29,6 +44,15 @@ export function splitBarGroups(barGroups) {
       brands: item.brands || [],
     })),
   );
+  kinds.forEach((kind) => {
+    if (!sharesHeading(kind)) return;
+    const mixed = kinds.some((other) => other.groupId === kind.groupId && !sharesHeading(other));
+    kind.single = namedForItsBottle(kind);
+    kind.heading = {
+      id: `more:${kind.groupId}`,
+      title: mixed ? `Other ${kind.groupTitle.toLowerCase()}` : kind.groupTitle,
+    };
+  });
   kinds.push(OTHER_KIND);
   return { bottleGroups, tickGroups, kinds, kindByKey: new Map(kinds.map((kind) => [kind.key, kind])) };
 }
@@ -71,6 +95,11 @@ export function kindGroups(kinds) {
 
 export function groupProducts(bottles, kinds, kindByKey) {
   const order = new Map(kinds.map((kind, index) => [kind.key, index]));
+  const groupOrder = new Map();
+  kinds.forEach((kind, index) => {
+    if (!groupOrder.has(kind.groupId)) groupOrder.set(kind.groupId, index);
+  });
+  const rank = (kind) => [groupOrder.get(kind.groupId), kind.heading ? 1 : 0, kind.heading ? 0 : order.get(kind.key)];
   const products = new Map();
   bottles.forEach((bottle) => {
     const kind = kindByKey.get(bottle.key) || OTHER_KIND;
@@ -78,7 +107,9 @@ export function groupProducts(bottles, kinds, kindByKey) {
     if (!products.has(id)) products.set(id, { id, name: bottle.name, kind, bottles: [] });
     products.get(id).bottles.push(bottle);
   });
-  return [...products.values()].sort(
-    (a, b) => order.get(a.kind.key) - order.get(b.kind.key) || a.name.localeCompare(b.name),
-  );
+  return [...products.values()].sort((a, b) => {
+    const [groupA, sharedA, kindA] = rank(a.kind);
+    const [groupB, sharedB, kindB] = rank(b.kind);
+    return groupA - groupB || sharedA - sharedB || kindA - kindB || a.name.localeCompare(b.name);
+  });
 }

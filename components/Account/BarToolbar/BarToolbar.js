@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { sortWhiskeys } from '../../../utils/barShelf';
-import { WHISKEY_FILTER_KEYS, kindLabel } from '../../../data/barShelf';
+import { kindHeading, sortWhiskeys } from '../../../utils/barShelf';
+import { WHISKEY_FILTER_KEYS } from '../../../data/barShelf';
 import styles from './BarToolbar.module.scss';
 
 export const NO_PLACE = '__none';
@@ -16,14 +16,16 @@ function KindFilter({ products, total, value, onChange }) {
   const counts = new Map();
   const groups = [];
   products.forEach(({ kind, bottles }) => {
-    counts.set(kind.key, (counts.get(kind.key) || 0) + bottles.length);
+    const heading = kindHeading(kind);
+    counts.set(heading.id, (counts.get(heading.id) || 0) + bottles.length);
     let group = groups.find((entry) => entry.id === kind.groupId);
     if (!group) {
-      group = { id: kind.groupId, title: kind.groupTitle, count: 0, kinds: [] };
+      group = { id: kind.groupId, title: kind.groupTitle, count: 0, kinds: [], headings: [] };
       groups.push(group);
     }
     group.count += bottles.length;
     if (!group.kinds.includes(kind)) group.kinds.push(kind);
+    if (!group.headings.some((entry) => entry.id === heading.id)) group.headings.push(heading);
   });
   const whiskeys = WHISKEY_FILTER_KEYS.filter((key) => counts.has(key));
   const whiskeyTotal = whiskeys.reduce((sum, key) => sum + counts.get(key), 0);
@@ -35,7 +37,7 @@ function KindFilter({ products, total, value, onChange }) {
         <option value="all">All bottles ({total})</option>
         {groups.map((group) => (
           <Fragment key={group.id}>
-            {group.kinds.length > 1 && (
+            {group.headings.length > 1 && (
               <option value={`group:${group.id}`}>
                 All {group.title.toLowerCase()} ({group.count})
               </option>
@@ -44,11 +46,11 @@ function KindFilter({ products, total, value, onChange }) {
               <option value="whiskeys">All whiskeys ({whiskeyTotal})</option>
             )}
             {[
-              ...sortWhiskeys(group.kinds.filter((kind) => whiskeys.includes(kind.key))),
-              ...group.kinds.filter((kind) => !whiskeys.includes(kind.key)),
-            ].map((kind) => (
-              <option key={kind.key} value={kind.key}>
-                {kindLabel(kind)} ({counts.get(kind.key)})
+              ...sortWhiskeys(group.kinds.filter((kind) => whiskeys.includes(kind.key))).map(kindHeading),
+              ...group.headings.filter((heading) => !whiskeys.includes(heading.id)),
+            ].map((heading) => (
+              <option key={heading.id} value={heading.id}>
+                {heading.title} ({counts.get(heading.id)})
               </option>
             ))}
           </Fragment>
