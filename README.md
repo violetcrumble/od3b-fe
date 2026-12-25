@@ -1,34 +1,96 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 💀🍸 Cocktail Underground
 
-## Getting Started
+The code behind [cocktailunderground.com](https://www.cocktailunderground.com), the companion site to the [Cocktail Underground](https://www.youtube.com/@CocktailUnderground) YouTube channel.
 
-First, run the development server:
+Recipes from the videos, buying guides, gear reviews, a state-by-state guide to THC drink laws, and **My Bar**, a free tool that tracks the bottles on your shelf and tells you what you can make with them.
+
+Built and run by one person, [Bonnie Mellott](https://www.cocktailunderground.com/about), mostly between shoots.
+
+## What's on the menu
+
+|                                                                        |                                                                                       |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 🥃 **[Recipes](https://www.cocktailunderground.com/cocktail-recipes)** | Every drink from the channel, with the video, a printable card, and star ratings      |
+| 🍾 **[My Bar](https://www.cocktailunderground.com/account/my-bar)**    | Add your bottles, see what you can make tonight and what one more bottle would unlock |
+| 📝 **[Articles](https://www.cocktailunderground.com/blog)**            | Buying guides, roundups, and deep dives                                               |
+| 🔧 **[Reviews](https://www.cocktailunderground.com/reviews)**          | Bar gear and drinks, tested on camera                                                 |
+| 🌿 **[THC drinks](https://www.cocktailunderground.com/thc-drinks)**    | Recipes, reviews, and where they're legal                                             |
+| 🛒 **[Shop](https://www.cocktailunderground.com/home-bar-supplies)**   | The home bar gear used in the videos                                                  |
+
+## My Bar, the fun part
+
+My Bar is the feature this repo has been growing around lately. It's free, with no paid tier and nothing locked.
+
+- **A drawn shelf.** Every bottle is an SVG with its own shape and liquid color, filled to the level you set. Sealed backups stack behind the open one.
+- **Exact bottles.** Brand, size, how full, sealed or open, and where in the house it lives.
+- **Recipes that know your bar.** Each recipe's ingredient lines are read at build time into the kinds of bottles it needs. "2 oz rye" needs rye. "2 oz whiskey" takes any of them. An aged rum and a dark rum cover for each other.
+- **"Also needs."** Limes, simple syrup, and the rest show up on each recipe card, fewest extras first.
+- **Works signed out.** Your bar lives in the browser until you sign in, then it moves to your account without duplicating anything.
+- **Yours to take.** One button downloads the whole bar as a spreadsheet.
+
+The matching rules are in [`data/barIngredientRules.js`](data/barIngredientRules.js), which is the one heavily commented file in the repo, on purpose. Start there if you're curious how "Buffalo Trace rye" ends up as rye and not bourbon.
+
+## The stack
+
+| Layer      | What                                                                                |
+| ---------- | ----------------------------------------------------------------------------------- |
+| Framework  | [Next.js 16](https://nextjs.org/), Pages Router, plain JavaScript                   |
+| Styles     | Sass modules, one beside each component                                             |
+| Content    | [Strapi 5](https://strapi.io/) over GraphQL, markdown bodies through react-markdown |
+| Accounts   | [Supabase](https://supabase.com/): email link or Google sign-in, row level security |
+| Images     | Cloudinary, through a custom `next/image` loader                                    |
+| Newsletter | Beehiiv                                                                             |
+| Hosting    | Vercel                                                                              |
+
+Every page is static. A content change reaches the site at the next build, and there's no test suite, just a careful owner and a preview deploy.
+
+## Run it
+
+You'll need Node 24 and a Strapi instance to read from.
+
+```bash
+npm install
+```
+
+```bash
+cp .env.example .env
+```
+
+Fill in `.env` (the Supabase variables are optional; without them the site builds and the account features stay hidden), then:
 
 ```bash
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script               | What it does                                          |
+| -------------------- | ----------------------------------------------------- |
+| `npm run dev`        | Dev server on port 3000                               |
+| `npm run dev:drafts` | Same, but shows Strapi drafts with placeholder photos |
+| `npm run dev:local`  | Reads a local Strapi at `localhost:1337`              |
+| `npm run build`      | Production build                                      |
+| `npm run lint`       | ESLint                                                |
+| `npm run format`     | Prettier, also run on commit by Husky                 |
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+The account tables are in [`supabase/schema.sql`](supabase/schema.sql). Run it by hand in the Supabase SQL editor.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Find your way around
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+```
+pages/        routes, each with its own getStaticProps
+components/   one folder per component, styles alongside
+graphql/      every Strapi query, in one file
+utils/        the account store, recipe matching, affiliate links, SEO helpers
+data/         content that lives in code: THC state laws, My Bar rules, bottle shapes
+styles/       colors, globals, and page-level Sass
+supabase/     the database schema
+```
 
-## Learn More
+[`CLAUDE.md`](CLAUDE.md) is the long version: how pages get built, the lists in code that content depends on, and the conventions.
 
-To learn more about Next.js, take a look at the following resources:
+## Say hi
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+[YouTube](https://www.youtube.com/@CocktailUnderground) · [Instagram](https://www.instagram.com/cocktail_underground/) · [TikTok](https://www.tiktok.com/@cocktailunderground) · [Newsletter](https://www.cocktailunderground.com/newsletter)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Some links on the site are affiliate links. The full story is on the [disclosure page](https://www.cocktailunderground.com/disclosure).
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Cheers. 🥂
