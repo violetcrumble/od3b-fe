@@ -2,9 +2,6 @@
 @use '../../../styles/grids';
 
 $wall: colors.$brand-teal-800;
-$plank-top: #b98045;
-$plank-front: #7a4e24;
-$gold: #e6c65a;
 
 .ghost {
   min-height: 44px;
@@ -64,7 +61,7 @@ $gold: #e6c65a;
 .card,
 .panel {
   padding: 14px 16px 8px;
-  border: 1px solid #d9d9d9;
+  border: 1px solid colors.$gray;
   border-radius: 10px;
   background-color: colors.$white;
 }
@@ -165,7 +162,7 @@ $gold: #e6c65a;
   background-color: colors.$white;
 
   & + & {
-    border-top: 1px solid #e2e2e2;
+    border-top: 1px solid colors.$gray-lighter;
   }
 }
 
@@ -402,10 +399,10 @@ $gold: #e6c65a;
     to bottom,
     transparent 0,
     transparent calc(var(--row) - var(--plank)),
-    $plank-top calc(var(--row) - var(--plank)),
-    $plank-top calc(var(--row) - var(--plank) + 3px),
-    $plank-front calc(var(--row) - var(--plank) + 3px),
-    $plank-front var(--row)
+    colors.$shelf-wood calc(var(--row) - var(--plank)),
+    colors.$shelf-wood calc(var(--row) - var(--plank) + 3px),
+    colors.$shelf-wood-dark calc(var(--row) - var(--plank) + 3px),
+    colors.$shelf-wood-dark var(--row)
   );
   background-size: 100% var(--row);
 
@@ -558,8 +555,8 @@ $gold: #e6c65a;
   right: 0;
   padding: 0 5px;
   border-radius: 999px;
-  background-color: $gold;
-  color: #3b2a00;
+  background-color: colors.$shelf-gold;
+  color: colors.$black;
   font-size: 9px;
   font-weight: bold;
   white-space: nowrap;
@@ -578,8 +575,8 @@ $gold: #e6c65a;
   height: 100%;
   padding: 1px;
   overflow: hidden;
-  background-color: #fbf6e9;
-  color: #222;
+  background-color: colors.$shelf-label;
+  color: colors.$black;
   font-weight: bold;
   line-height: 1.15;
   text-align: center;
@@ -858,4 +855,20 @@ $gold: #e6c65a;
   &:hover {
     background-color: colors.$brand-orange-900;
   }
+}
+
+.cap {
+  fill: colors.$shelf-cork;
+}
+
+.cap-sealed {
+  fill: colors.$shelf-gold;
+}
+
+.foil {
+  fill: colors.$shelf-gold-dark;
+}
+
+.backing {
+  fill: colors.$brand-teal-800;
 }

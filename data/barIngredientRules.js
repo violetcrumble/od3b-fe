@@ -1,16 +1,20 @@
 // The general rules for reading a recipe's ingredient lines into the bottles it
 // needs (utils/recipeBarNeeds.js applies them at build time). Which wording
 // means which bottle is not here: that's each Bar Item's "match words" in
-// Strapi. Everything is matched against the lowercased line with accents and
-// bracketed notes removed, so write "jalapeno" and "curacao" here.
+// Strapi, plus its brand suggestions. Everything is matched against the
+// lowercased line with accents and bracketed notes removed, so write
+// "jalapeno" and "curacao" here. The quoted keys are Bar Item keys, which never
+// change.
 
-// Lines that are never a bottle to own: garnishes, rims, serving notes, syrups
-// (some are named after a liquor, like "faux rum syrup") and the alcohol-free
-// stand-ins used in zero-proof recipes.
+// Lines that are never a bottle to own: syrups (some are named after a liquor,
+// like "faux rum syrup") and the alcohol-free stand-ins used in zero-proof
+// recipes. They can still show on a recipe card under "Also needs". Garnish
+// lines are caught earlier by GARNISH_LINE, below.
 export const SKIP_LINE =
   /garnish|for the rim|for the glass|for serving|cocktail smoker|syrup|cherries|non-alcoholic|zero proof|alternative/;
 
-// THC products. They aren't on the checklist, so a recipe built on one never matches.
+// THC products. A recipe built on one never matches. The THC drink kind only
+// files a bottle on the shelf.
 export const THC_PRODUCT = /\bthc\b|cannabis|willie's remedy|artet|grind with gratitude|calmezzi|elevate/;
 
 // Two Bar Group handles mean something to the matching, so they must stay as
@@ -21,11 +25,11 @@ export const THC_PRODUCT = /\bthc\b|cannabis|willie's remedy|artet|grind with gr
 export const BITTERS_GROUP = 'bitters';
 export const SPIRITS_GROUP = 'spirits';
 
-// A whiskey named by kind or brand needs the Whiskey item, unless a more
-// specific item (Tennessee, Irish, Canadian, Japanese) claims the line first.
-// A line that only says "whiskey" is happy with any of ANY_WHISKEY_KEYS, and a
-// line for the item on the left of ALSO_COVERED_BY is also covered by the
-// items on the right. These are Bar Item keys, which never change.
+// Whiskey. A line that only says "whiskey" is happy with any of
+// ANY_WHISKEY_KEYS. A line that names a country or style goes to that kind
+// through NAMED_WHISKEY_KEYS ("Irish whiskey" needs the Irish kind). A line
+// NAMED_WHISKEY recognizes that has no kind of its own in Strapi stays on the
+// plain Whiskey item and doesn't open up to the whole family.
 export const NAMED_WHISKEY = /jack daniel|tennessee|irish|teeling|scotch|canadian|japanese/;
 export const WHISKEY_KEY = 'whiskey';
 export const NAMED_WHISKEY_KEYS = [
@@ -44,24 +48,35 @@ export const ANY_WHISKEY_KEYS = [
   'canadian-whisky',
   'japanese-whisky',
 ];
+// Stand-ins. A line for the kind on the left is also covered by the kinds on
+// the right: a Tennessee whiskey makes a bourbon recipe, and aged and dark rum
+// cover each other. It runs one way unless both directions are listed.
 export const ALSO_COVERED_BY = {
   bourbon: ['tennessee-whiskey'],
   'rum-aged': ['rum-dark'],
   'rum-dark': ['rum-aged'],
 };
 
+// Tequila and rum follow the whiskey pattern. A line that only says "tequila"
+// or "rum" takes any kind in its family. The plain keys ('tequila', 'rum') are
+// the blanco and white kinds, so a line with one of the NAMED words below
+// needs that kind and nothing else. Reposado, anejo, aged, dark, overproof, and
+// agricole lines reach their own kinds through match words in Strapi.
 export const NAMED_TEQUILA = /blanco|silver|plata/;
 export const TEQUILA_KEY = 'tequila';
 export const ANY_TEQUILA_KEYS = ['tequila', 'tequila-reposado', 'tequila-anejo'];
 export const NAMED_RUM = /white|light|silver|blanco|unaged|platinum/;
 export const RUM_KEY = 'rum';
 export const ANY_RUM_KEYS = ['rum', 'rum-aged', 'rum-dark', 'rum-overproof', 'rhum-agricole'];
+
+// The families above, for "One bottle away": it suggests one kind per family
+// so seven whiskeys don't fill the list.
 export const BOTTLE_FAMILIES = [ANY_WHISKEY_KEYS, ANY_TEQUILA_KEYS, ANY_RUM_KEYS];
 
 // A flavored or infused bottle isn't covered by the plain spirit (Jack Daniel's
-// Tennessee Honey isn't whiskey for this purpose, citron vodka isn't vodka), and
-// none are on the checklist, so a recipe built on one never matches. Only
-// applied to bottles in the spirits group.
+// Tennessee Honey isn't whiskey for this purpose, citron vodka isn't vodka), so
+// a recipe built on one never matches. The flavored kinds only file a bottle
+// on the shelf. Only applied to bottles in the spirits group.
 export const FLAVORED_SPIRIT =
   /honey|apple(?! brandy|jack)|blackberry|pineapple|peach|limon|citron|orange vodka|habanero|jalapeno|coconut|malibu|cinnamon|fireball|peanut butter|skrewball|cherry|caramel|vanilla|maple|tennessee fire|infused|root beer|bam bam|empress|rock and rye|flavou?red|spiced/;
 
@@ -71,9 +86,16 @@ export const FLAVORED_SPIRIT =
 export const OTHER_ALCOHOL =
   /liqueur|amaro|amaretto|\bdram\b|vermouth|\bwine\b|schnapps|moonshine|\bspirit\b|chartreuse|curacao|sherry|\bsake\b|pisco|sotol|raicilla|bacanora|clairin|arrack|creme de|pastis|malibu|aperitif|\bscotch\b(?! bonnet)|whisk|\bgin\b|vodka|tequila|mezcal|\brh?um\b|brandy|cognac/;
 
+// Garnish, rim, and serving lines are dropped completely: they're never a
+// bottle and never an "Also needs". GARNISH_ADD_ON trims a garnish note off the
+// end of a real ingredient first ("10 mint leaves, plus a sprig for garnish"),
+// so that line still counts as mint.
 export const GARNISH_ADD_ON = /,?\s*\bplus\b.*\bgarnish.*$/;
 export const GARNISH_LINE = /garnish|for the rim|for the glass|for serving|cocktail smoker|cherries|\bice\b/;
 
+// Wording for the plain ticks under "Also on hand". A non-alcohol line that
+// matches one shows on recipe cards as that item until it's ticked. Anything
+// that matches none keeps its own words.
 export const EXTRA_WORDS = {
   limes: /\blimes?\b/,
   lemons: /\blemons?\b(?!-lime)/,

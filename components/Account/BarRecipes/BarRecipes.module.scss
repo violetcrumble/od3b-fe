@@ -1,0 +1,38 @@
+@use '../../../styles/colors';
+
+.heading {
+  font-size: 1.375rem;
+  color: colors.$brand-teal;
+  scroll-margin-top: 12px;
+}
+
+.recipe-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 16px;
+  font-weight: bold;
+
+  select {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: normal;
+    border: 1px solid colors.$brand-teal;
+    border-radius: 10px;
+    background-color: colors.$white;
+  }
+}
+
+.more-recipes {
+  margin: 20px 0 0;
+  text-align: center;
+
+  button {
+    min-height: 44px;
+    padding: 10px 24px;
+  }
+}

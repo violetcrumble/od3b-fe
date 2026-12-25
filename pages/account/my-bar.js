@@ -1,10 +1,9 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
-import RecipeListingCard from '../../components/Cards/RecipeListingCard/RecipeListingCard';
 import ContentWrapper from '../../components/ContentWrapper.js';
 import AccountFooter from '../../components/Account/AccountFooter/AccountFooter';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
+import BarRecipes from '../../components/Account/BarRecipes/BarRecipes';
 import BarPills from '../../components/Account/BarPills/BarPills';
 import AddBottleForm from '../../components/Account/Bottles/AddBottleForm';
 import BottleShelf from '../../components/Account/Bottles/BottleShelf';
@@ -19,7 +18,6 @@ import groupBarItems from '../../utils/barItems';
 import {
   groupProducts,
   isLow,
-  kindGroups,
   looseText,
   normalizeText,
   shelfKeys,
@@ -90,7 +88,6 @@ function Checklist({ groups, bar }) {
   ));
 }
 
-const RECIPE_PREVIEW = 6;
 const NO_PLACE = '__none';
 
 const STATE_FILTERS = [
@@ -185,8 +182,6 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
   const [editingOnHand, setEditingOnHand] = useState(false);
   const [showControls, setShowControls] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
-  const [showAllRecipes, setShowAllRecipes] = useState(false);
-  const [recipeKindFilter, setRecipeKindFilter] = useState('all');
   const recipesRef = useRef(null);
   const [removed, setRemoved] = useState(null);
   const [chosenPlace, setPlaceFilter] = useState('all');
@@ -209,16 +204,6 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
   const matches = matchRecipesToBar(ownedKeys, recipes)
     .map((recipe) => ({ recipe, needed: stillNeeded(recipe) }))
     .sort((a, b) => a.needed.length - b.needed.length);
-  const recipeKinds = kinds.filter(
-    (kind) =>
-      ownedKeys.includes(kind.key) &&
-      matches.some(({ recipe }) => recipe.barNeeds.some((keys) => keys.includes(kind.key))),
-  );
-  const recipeKind = recipeKinds.some((kind) => kind.key === recipeKindFilter) ? recipeKindFilter : 'all';
-  const shownMatches =
-    recipeKind === 'all'
-      ? matches
-      : matches.filter(({ recipe }) => recipe.barNeeds.some((keys) => keys.includes(recipeKind)));
   const unlocks = bottleUnlocks(ownedKeys, recipes);
   const familyOf = (key) => BOTTLE_FAMILIES.find((family) => family.includes(key));
   const oneBottleAway = kinds
@@ -705,58 +690,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
         </section>
       </div>
 
-      <h2 id="recipes" ref={recipesRef} className={`${styles.heading} ${styles['recipes-heading']}`}>
-        Recipes for your bar{matches.length > 0 && ` (${matches.length})`}
-      </h2>
-      {matches.length === 0 ? (
-        <p>
-          Add the bottles you have and the recipes you can make show up here. Or{' '}
-          <Link href="/cocktail-recipes">browse all cocktail recipes</Link>.
-        </p>
-      ) : (
-        <>
-          <p>
-            You have the spirits and liqueurs these call for. The ones that need the least else come first. Check off
-            what you keep under Also on hand and it drops off these lists. Garnishes aren&apos;t counted, and a bitters
-            My Bar doesn&apos;t track shows under Also needs.
-          </p>
-          {recipeKinds.length > 1 && (
-            <label className={styles['recipe-filter']}>
-              Made with
-              <select value={recipeKind} onChange={(event) => setRecipeKindFilter(event.target.value)}>
-                <option value="all">Anything on my shelf ({matches.length})</option>
-                {kindGroups(recipeKinds).map((group) => (
-                  <optgroup key={group.title} label={group.title}>
-                    {group.kinds.map((kind) => (
-                      <option key={kind.key} value={kind.key}>
-                        {kindLabel(kind)} (
-                        {matches.filter(({ recipe }) => recipe.barNeeds.some((keys) => keys.includes(kind.key))).length}
-                        )
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-            </label>
-          )}
-          <div className="listings-3-col">
-            {(showAllRecipes ? shownMatches : shownMatches.slice(0, RECIPE_PREVIEW)).map(({ recipe, needed }) => (
-              <RecipeListingCard
-                key={recipe.recipeUrlSlug}
-                recipe={recipe}
-                note={needed.length === 0 ? 'You have everything' : `Also needs: ${needed.join(', ')}`}
-              />
-            ))}
-          </div>
-          {!showAllRecipes && shownMatches.length > RECIPE_PREVIEW && (
-            <p className={styles['more-recipes']}>
-              <button type="button" onClick={() => setShowAllRecipes(true)}>
-                Show all {shownMatches.length} recipes
-              </button>
-            </p>
-          )}
-        </>
-      )}
+      <BarRecipes headingRef={recipesRef} matches={matches} kinds={kinds} ownedKeys={ownedKeys} />
 
       {managingPlaces && (
         <LocationManager

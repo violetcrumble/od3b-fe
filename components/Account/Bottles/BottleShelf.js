@@ -72,10 +72,17 @@ function ShelfBottle({ unit, run, selected, onSelect }) {
           <g transform="translate(7 -5)">
             <path d={shape.d} fill={bottleLiquid(product.kind)} opacity="0.45" />
             <path d={shape.d} fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
-            <rect x={neckX - 1.5} y={neckTop - 7} width={neckWidth + 3} height="8" rx="2" fill="#e6c65a" />
+            <rect
+              x={neckX - 1.5}
+              y={neckTop - 7}
+              width={neckWidth + 3}
+              height="8"
+              rx="2"
+              className={styles['cap-sealed']}
+            />
           </g>
         )}
-        {behind > 0 && <path d={shape.d} fill="#0b3337" />}
+        {behind > 0 && <path d={shape.d} className={styles.backing} />}
         <path d={shape.d} fill="rgba(255,255,255,0.14)" />
         <rect
           x="0"
@@ -92,7 +99,7 @@ function ShelfBottle({ unit, run, selected, onSelect }) {
             y={neckTop}
             width={neckWidth + 1}
             height={Math.min(14, shape.full - neckTop)}
-            fill="#d4af37"
+            className={styles.foil}
           />
         )}
         <rect
@@ -101,7 +108,7 @@ function ShelfBottle({ unit, run, selected, onSelect }) {
           width={neckWidth + 3}
           height="8"
           rx="2"
-          fill={bottle.sealed ? '#e6c65a' : '#2b1a10'}
+          className={bottle.sealed ? styles['cap-sealed'] : styles.cap}
         />
         <foreignObject x={(60 - labelWidth) / 2} y={labelY} width={labelWidth} height={labelHeight}>
           <div className={styles.label} style={{ fontSize: `${labelSize(bottle.name, labelWidth)}px` }}>

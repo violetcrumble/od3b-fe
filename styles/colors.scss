@@ -54,6 +54,13 @@ $brand-orange-300: #fb978e;
 $brand-orange-200: #fdbab3;
 $brand-orange-100: #fedcd9;
 
+// My Bar shelf illustration
+$shelf-wood: #b98045;
+$shelf-wood-dark: #7a4e24;
+$shelf-gold: #e6c65a;
+$shelf-gold-dark: #d4af37;
+$shelf-cork: #2b1a10;
+$shelf-label: #fbf6e9;
 // The .bg-<name> and .text-<name> utility classes for these colors live in
 // colorUtilities.scss. Keep this file to variables only: every stylesheet that
 // uses it would otherwise get its own copy of any rules written here.
