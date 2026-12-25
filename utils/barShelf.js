@@ -2,6 +2,11 @@ import { LOW_FILL, OTHER_KIND, PLAIN_TICK_GROUPS, WHISKEY_FILTER_KEYS, kindLabel
 
 export const shortName = (name) => name.replace(/\s*\(.*\)$/, '');
 
+export const looseText = (text) =>
+  normalizeText(text)
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
 export const normalizeText = (text) =>
   String(text)
     .normalize('NFD')

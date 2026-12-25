@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BOTTLE_SIZES, DEFAULT_SIZE, OTHER_LIQUEUR_KEY, hasSizes, kindLabel, sizeLabel } from '../../../data/barShelf';
-import { normalizeText, kindGroups } from '../../../utils/barShelf';
+import { looseText, normalizeText, kindGroups } from '../../../utils/barShelf';
 import LocationPicker from './LocationPicker';
 import styles from './Bottles.module.scss';
 
@@ -62,6 +62,7 @@ export default function AddBottleForm({
   onManageLocations,
   preset,
   matchCount,
+  recipeKeys,
   onSeeRecipes,
   onAdd,
   onClose,
@@ -75,6 +76,7 @@ export default function AddBottleForm({
   const [level, setLevel] = useState(100);
   const [size, setSize] = useState(DEFAULT_SIZE);
   const [added, setAdded] = useState(null);
+  const [active, setActive] = useState(0);
   const searchRef = useRef(null);
   const submitRef = useRef(null);
   const kindRef = useRef(null);
@@ -88,21 +90,27 @@ export default function AddBottleForm({
   }, [pickedName, pickedCustom]);
 
   const typed = query.trim();
-  const wanted = normalizeText(typed);
+  const wanted = looseText(typed);
   const known = vocabulary(kinds, bottles, kindByKey);
   let results = [];
   let kindResults = [];
   if (wanted && !modeKind) {
     kindResults = kinds
-      .filter((kind) => kind.key !== 'other' && kind.brands.length > 0 && normalizeText(kind.name).includes(wanted))
-      .sort((a, b) => normalizeText(b.name).startsWith(wanted) - normalizeText(a.name).startsWith(wanted))
+      .filter(
+        (kind) =>
+          kind.key !== 'other' &&
+          kind.brands.length > 0 &&
+          looseText(kind.name).includes(wanted) &&
+          !(kind.brands.length === 1 && looseText(kind.brands[0]).includes(wanted)),
+      )
+      .sort((a, b) => looseText(b.name).startsWith(wanted) - looseText(a.name).startsWith(wanted))
       .slice(0, 4);
   }
-  const topKinds = kindResults.filter((kind) => normalizeText(kind.name).startsWith(wanted));
+  const topKinds = kindResults.filter((kind) => looseText(kind.name).startsWith(wanted));
   const otherKinds = kindResults.filter((kind) => !topKinds.includes(kind));
   const kindRow = (kind) => (
     <li key={`kind|${kind.key}`}>
-      <button type="button" onClick={() => browseKind(kind)}>
+      <button type="button" className={activeClass(kind)} onClick={() => browseKind(kind)}>
         <span>{kind.name}</span>
         <span className={`${styles.tag} ${styles.plain}`}>See brands</span>
       </button>
@@ -119,16 +127,25 @@ export default function AddBottleForm({
   };
   if (wanted) {
     results = known
-      .filter((entry) => normalizeText(entry.name).includes(wanted))
+      .filter((entry) => looseText(entry.name).includes(wanted))
       .sort(
         (a, b) =>
-          normalizeText(b.name).startsWith(wanted) - normalizeText(a.name).startsWith(wanted) ||
-          a.name.localeCompare(b.name),
+          looseText(b.name).startsWith(wanted) - looseText(a.name).startsWith(wanted) || a.name.localeCompare(b.name),
       )
       .slice(0, MAX_RESULTS);
   } else if (modeKind) {
     results = [...new Set(modeKind.brands)].map((name) => ({ name, kind: modeKind }));
   }
+  const custom = wanted ? { custom: true } : null;
+  const options = [...topKinds, ...results, ...otherKinds, ...(custom ? [custom] : [])];
+  const activeOption = options[Math.min(active, options.length - 1)];
+  const activeClass = (option) => (option === activeOption ? styles['active-result'] : undefined);
+  const choose = (option) => {
+    if (!option) return;
+    if (option.custom) setPick(customPick(typed));
+    else if (option.kind) setPick({ name: option.name, kind: option.kind });
+    else browseKind(option);
+  };
   const clamp = (value) => Math.max(0, Math.min(MAX_EACH, value));
   const ready = Boolean(pick?.kind) && sealed + open > 0;
   const sized = hasSizes(pick?.kind || modeKind);
@@ -187,6 +204,12 @@ export default function AddBottleForm({
               </select>
             </label>
           )}
+          {pick.kind && recipeKeys && !recipeKeys.has(pick.kind.key) && (
+            <p className={styles['no-match']}>
+              No recipes here call for this kind of bottle yet, so it won&apos;t add to your recipe list. It still goes
+              on your shelf.
+            </p>
+          )}
         </div>
       ) : (
         <div>
@@ -202,15 +225,19 @@ export default function AddBottleForm({
               enterKeyHint="done"
               autoCapitalize="words"
               onKeyDown={(event) => {
+                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                  event.preventDefault();
+                  const step = event.key === 'ArrowDown' ? 1 : -1;
+                  setActive(Math.max(0, Math.min(options.length - 1, Math.min(active, options.length - 1) + step)));
+                  return;
+                }
                 if (event.key !== 'Enter') return;
                 event.preventDefault();
-                if (topKinds.length > 0) browseKind(topKinds[0]);
-                else if (results.length > 0) setPick({ name: results[0].name, kind: results[0].kind });
-                else if (otherKinds.length > 0) browseKind(otherKinds[0]);
-                else if (wanted) setPick(customPick(typed));
+                choose(activeOption);
               }}
               onChange={(event) => {
                 setQuery(event.target.value);
+                setActive(0);
                 setAdded(null);
               }}
             />
@@ -225,7 +252,11 @@ export default function AddBottleForm({
               {topKinds.map(kindRow)}
               {results.map((entry) => (
                 <li key={`${entry.kind.key}|${entry.name}`}>
-                  <button type="button" onClick={() => setPick({ name: entry.name, kind: entry.kind })}>
+                  <button
+                    type="button"
+                    className={activeClass(entry)}
+                    onClick={() => setPick({ name: entry.name, kind: entry.kind })}
+                  >
                     <span>{entry.name}</span>
                     <span className={styles.tag}>{entry.kind.name}</span>
                   </button>
@@ -234,7 +265,11 @@ export default function AddBottleForm({
               {otherKinds.map(kindRow)}
               {wanted && (
                 <li>
-                  <button type="button" className={styles['new-result']} onClick={() => setPick(customPick(typed))}>
+                  <button
+                    type="button"
+                    className={`${styles['new-result']} ${activeClass(custom) || ''}`}
+                    onClick={() => setPick(customPick(typed))}
+                  >
                     Add “{typed}” as a new bottle
                   </button>
                 </li>

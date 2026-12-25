@@ -20,6 +20,7 @@ import {
   groupProducts,
   isLow,
   kindGroups,
+  looseText,
   normalizeText,
   shelfKeys,
   shortName,
@@ -239,12 +240,15 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
   const matchesPlace = (bottle) =>
     placeFilter === 'all' || (placeFilter === NO_PLACE ? !bottle.location : bottle.location === placeFilter);
   const kindFilter = validKindFilter(products, chosenKind) ? chosenKind : 'all';
-  const wanted = normalizeText(search.trim());
+  const wanted = looseText(search);
   const shown = products
     .filter(
       (product) =>
         matchesKind(product.kind, kindFilter) &&
-        (!wanted || normalizeText(product.name).includes(wanted) || normalizeText(product.kind.name).includes(wanted)),
+        (!wanted ||
+          looseText(product.name).includes(wanted) ||
+          looseText(product.kind.name).includes(wanted) ||
+          product.bottles.some((bottle) => looseText(bottle.location || '').includes(wanted))),
     )
     .map((product) => ({
       ...product,
@@ -256,6 +260,9 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
     Math.min(101, ...product.bottles.filter((bottle) => !bottle.sealed).map((bottle) => bottle.fill));
   if (sort === 'name') shown.sort((a, b) => a.name.localeCompare(b.name));
   if (sort === 'low') shown.sort((a, b) => lowest(a) - lowest(b) || a.name.localeCompare(b.name));
+
+  const seeRecipes = () => recipesRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  const recipeKeys = new Set(recipes.flatMap((recipe) => (recipe.barNeeds || []).flat()));
 
   const statLink = (value, count, label) => (
     <button
@@ -416,7 +423,8 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
             onManageLocations={() => setManagingPlaces(true)}
             preset={form.preset}
             matchCount={matches.length}
-            onSeeRecipes={() => recipesRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })}
+            onSeeRecipes={seeRecipes}
+            recipeKeys={recipeKeys}
             onAdd={(entries) => {
               if (!canAddBottles(entries.length)) {
                 setDeviceFull(true);
@@ -436,10 +444,20 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
             <p className={styles.stats}>
               {statLink('open', openCount, 'open')}, {statLink('sealed', bottles.length - openCount, 'sealed')}, and{' '}
               {statLink('low', lowCount, 'running low')}.
+              {matches.length > 0 && (
+                <>
+                  {' '}
+                  You can make{' '}
+                  <button type="button" className={styles.stat} onClick={seeRecipes}>
+                    <strong>{matches.length}</strong> {matches.length === 1 ? 'recipe' : 'recipes'}
+                  </button>
+                  .
+                </>
+              )}
               {shownCount !== bottles.length && (
                 <>
                   {' '}
-                  Showing <strong>{shownCount}</strong>.
+                  Showing <strong>{shownCount}</strong> {shownCount === 1 ? 'bottle' : 'bottles'}.
                 </>
               )}
             </p>
@@ -698,8 +716,9 @@ function BarBody({ bar, bottles, barError, barGroups, recipes }) {
       ) : (
         <>
           <p>
-            You have every spirit, liqueur, and bitters these call for. The ones that need the least else come first.
-            Check off what you keep under Also on hand and it drops off these lists. Garnishes aren&apos;t counted.
+            You have the spirits and liqueurs these call for. The ones that need the least else come first. Check off
+            what you keep under Also on hand and it drops off these lists. Garnishes aren&apos;t counted, and a bitters
+            My Bar doesn&apos;t track shows under Also needs.
           </p>
           {recipeKinds.length > 1 && (
             <label className={styles['recipe-filter']}>
@@ -831,7 +850,12 @@ export default function MyBar({ recipes, barGroups }) {
       </Head>
 
       <div className="constrained-content">
-        <Breadcrumb items={[{ name: 'My Account', url: '/account' }, { name: 'My Bar' }]} />
+        <Breadcrumb
+          items={[
+            status === 'signedOut' ? { name: 'Home', url: '/' } : { name: 'My Account', url: '/account' },
+            { name: 'My Bar' },
+          ]}
+        />
         <h1 className="sr-only">My Bar</h1>
         {body}
         <AccountFooter />

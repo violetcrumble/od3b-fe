@@ -101,6 +101,16 @@ function BottleRow({ bottle, sized, locations, onUpdate, onRemove, onManageLocat
         />
         <span className={styles.percent}>{bottle.fill}%</span>
       </span>
+      {bottle.fill === 100 && (
+        <button
+          type="button"
+          className={styles.ghost}
+          aria-label={`Mark this ${name} as sealed`}
+          onClick={() => onUpdate(bottle.id, { sealed: true, fill: 100 })}
+        >
+          Seal it
+        </button>
+      )}
       {remove}
       {details}
     </div>
