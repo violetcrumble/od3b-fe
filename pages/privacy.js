@@ -4,7 +4,7 @@ import ContentWrapper from '../components/ContentWrapper.js';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
 import SITE_URL from '../utils/siteUrl';
 
-const LAST_UPDATED = 'December 25, 2026';
+const LAST_UPDATED = 'December 26, 2026';
 const CONTACT_EMAIL = 'bonnie@cocktailunderground.com';
 
 export default function Privacy() {
@@ -52,6 +52,13 @@ export default function Privacy() {
           <li>
             <strong>What it&apos;s used for: </strong>signing you in and showing your saved things back to you.
             That&apos;s all. Creating an account doesn&apos;t add you to the newsletter unless you tick that box.
+          </li>
+          <li>
+            <strong>Sharing your bar: </strong>your bar is private unless you turn on sharing in My Bar. That makes a
+            page anyone with the link can see, showing your bottles, the items you&apos;ve ticked, the recipes they
+            make, and a title if you give it one. It shows how many bottles you have and how full they are only if you
+            choose that. It never shows your email or where you keep your bottles. Stop sharing and the link stops
+            working straight away.
           </li>
           <li>
             <strong>No passwords: </strong>you sign in with a link sent to your email or with Google, so we never see or

@@ -848,6 +848,45 @@ export async function removeBottle(id) {
   return true;
 }
 
+export async function loadShare() {
+  if (state.status !== 'signedIn') return null;
+  const client = await loadClient();
+  const { data, error } = await client.from('bar_shares').select('handle, display_name, show_levels').maybeSingle();
+  if (error) throw error;
+  return data ? { handle: data.handle, name: data.display_name || '', levels: data.show_levels } : null;
+}
+
+export async function saveShare({ handle, name, levels }, wasOn) {
+  if (state.status !== 'signedIn') return { error: 'failed' };
+  try {
+    const client = await loadClient();
+    const { error } = await client
+      .from('bar_shares')
+      .upsert(
+        { user_id: state.user.id, handle, display_name: name || null, show_levels: levels },
+        { onConflict: 'user_id' },
+      );
+    if (error) return { error: error.code === '23505' ? 'taken' : 'failed' };
+    if (!wasOn) trackEvent('bar_share', { share_action: 'on' });
+    return { share: { handle, name, levels } };
+  } catch {
+    return { error: 'failed' };
+  }
+}
+
+export async function stopShare() {
+  if (state.status !== 'signedIn') return false;
+  try {
+    const client = await loadClient();
+    const { error } = await client.from('bar_shares').delete().eq('user_id', state.user.id);
+    if (error) return false;
+    trackEvent('bar_share', { share_action: 'off' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // ---- Ratings ----
 
 // Votes are saved by /api/rate, never straight from the browser, because that

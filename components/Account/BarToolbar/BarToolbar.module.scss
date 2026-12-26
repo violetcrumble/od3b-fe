@@ -2,82 +2,82 @@
 @use '../../../styles/grids';
 
 .tools {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
   @media (min-width: grids.$breakpoint-sm) {
-    display: flex;
-    align-items: flex-start;
     gap: 12px;
-
-    .finder {
-      flex: 1 1 260px;
-      max-width: 360px;
-    }
-
-    .finder input[type='search'] {
-      box-sizing: border-box;
-      min-height: 46px;
-    }
-
-    .controls-wrap {
-      position: relative;
-      flex: 0 1 340px;
-      overflow: visible;
-
-      &:has(.controls) {
-        border-bottom-right-radius: 0;
-        border-bottom-left-radius: 0;
-      }
-    }
-
-    .controls-toggle {
-      border-radius: 9px;
-
-      &[aria-expanded='true'] {
-        border-bottom-right-radius: 0;
-        border-bottom-left-radius: 0;
-      }
-    }
-
-    .controls {
-      position: absolute;
-      top: 100%;
-      right: -1px;
-      left: -1px;
-      z-index: 5;
-      border: 1px solid colors.$brand-teal;
-      border-top-color: colors.$brand-teal-200;
-      border-radius: 0 0 10px 10px;
-      background-color: colors.$white;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
-    }
   }
 }
 
 .finder {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
-  margin-bottom: 16px;
+  flex: 1 1 140px;
+  min-width: 0;
+  max-width: 360px;
 
   input[type='search'] {
-    flex: 1 1 220px;
-    max-width: 360px;
-    min-height: 44px;
-    padding: 6px 16px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 6px 12px;
     font: inherit;
     font-size: 1rem;
     border: 1px solid colors.$brand-teal;
     border-radius: 10px;
+
+    @media (min-width: grids.$breakpoint-sm) {
+      padding: 6px 16px;
+    }
+  }
+}
+
+.jump {
+  flex: none;
+
+  select {
+    box-sizing: border-box;
+    width: 112px;
+    min-height: 46px;
+    padding: 6px 4px 6px 8px;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    color: colors.$brand-teal;
+    border: 1px solid colors.$brand-teal;
+    border-radius: 10px;
+    background-color: colors.$white;
+
+    @media (min-width: grids.$breakpoint-sm) {
+      width: 150px;
+      padding: 6px 12px;
+    }
+  }
+}
+
+.long {
+  display: none;
+
+  @media (min-width: grids.$breakpoint-sm) {
+    display: inline;
   }
 }
 
 .controls-wrap {
-  max-width: 460px;
-  margin-bottom: 16px;
+  position: relative;
+  flex: none;
   border: 1px solid colors.$brand-teal;
   border-radius: 10px;
   background-color: colors.$white;
-  overflow: hidden;
+
+  @media (min-width: grids.$breakpoint-sm) {
+    flex: 0 1 340px;
+
+    &:has(.controls) {
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
 }
 
 .controls-toggle {
@@ -85,14 +85,25 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  gap: 10px;
   min-height: 44px;
-  padding: 8px 16px;
+  padding: 8px 12px;
   font-size: 0.9375rem;
   font-weight: bold;
   text-align: left;
+  white-space: nowrap;
   color: colors.$brand-teal;
-  border-radius: 0;
+  border-radius: 9px;
   background-color: colors.$white;
+
+  @media (min-width: grids.$breakpoint-sm) {
+    padding: 8px 16px;
+
+    &[aria-expanded='true'] {
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
 
   &::after {
     width: 8px;
@@ -115,10 +126,27 @@
 }
 
 .controls {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: -1px;
+  z-index: 5;
   display: grid;
   gap: 12px;
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 32px));
   padding: 14px 16px;
-  border-top: 1px solid colors.$brand-teal-200;
+  border: 1px solid colors.$brand-teal;
+  border-radius: 10px;
+  background-color: colors.$white;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+
+  @media (min-width: grids.$breakpoint-sm) {
+    top: 100%;
+    left: -1px;
+    width: auto;
+    border-top-color: colors.$brand-teal-200;
+    border-radius: 0 0 10px 10px;
+  }
 
   label {
     display: grid;
@@ -147,6 +175,7 @@
 
 .reset {
   justify-self: start;
+  min-height: 44px;
   padding: 0;
   font-size: 0.9375rem;
   color: colors.$brand-teal;

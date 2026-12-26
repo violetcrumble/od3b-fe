@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { LOCATION_MAX } from '../../../data/barShelf';
 import styles from './Bottles.module.scss';
 
@@ -9,6 +9,7 @@ export default function LocationPicker({ label, value, locations, live, onChange
   const [typing, setTyping] = useState(false);
   const [draft, setDraft] = useState('');
   const listId = useId();
+  const backToPicker = useRef(false);
   const tidy = (text) => text.trim().replace(/\s+/g, ' ').toLowerCase();
   const options = value && !locations.includes(value) ? [...locations, value] : locations;
 
@@ -39,6 +40,7 @@ export default function LocationPicker({ label, value, locations, live, onChange
           onKeyDown={(event) => {
             if (event.key !== 'Enter') return;
             event.preventDefault();
+            backToPicker.current = !live;
             event.currentTarget.blur();
           }}
         />
@@ -62,6 +64,11 @@ export default function LocationPicker({ label, value, locations, live, onChange
 
   return (
     <select
+      ref={(element) => {
+        if (!element || !backToPicker.current) return;
+        backToPicker.current = false;
+        element.focus();
+      }}
       value={value}
       aria-label={label ? `Where this ${label} is` : undefined}
       onChange={(event) => {

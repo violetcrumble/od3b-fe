@@ -59,12 +59,12 @@
 // visitors. The Sign in button reads as a link inside the sentence.
 .notice {
   margin: 12px 0 24px;
-  padding: 12px 16px;
+  padding: 0 16px;
   border-left: 4px solid colors.$brand-teal;
   background-color: colors.$brand-teal-100;
 
   button {
-    padding: 0;
+    padding: 13px 0;
     font-size: inherit;
     font-weight: bold;
     color: colors.$brand-teal;
@@ -79,11 +79,31 @@
   }
 }
 
+.page {
+  :is(a, button, select, input, summary):focus-visible {
+    outline: 3px solid colors.$brand-purple;
+    outline-offset: 2px;
+  }
+
+  :is(h2, h3)[tabindex='-1']:focus {
+    outline: none;
+  }
+}
+
 .summary {
   margin-bottom: 32px;
 }
 
 // Heading on the left, Edit button on the right; they stack on a narrow phone.
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin: 0 -8px 8px;
+  padding: 8px;
+  background-color: colors.$gray-lighter;
+}
+
 .summary-heading {
   display: flex;
   flex-wrap: wrap;
@@ -120,7 +140,7 @@
 .undo {
   position: fixed;
   right: 12px;
-  bottom: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   left: 12px;
   z-index: 6;
   display: flex;
@@ -269,7 +289,7 @@
 }
 
 .stats {
-  margin: 0 0 12px;
+  margin: -10px 0 2px;
   color: colors.$gray-darker;
 
   strong {
@@ -277,8 +297,26 @@
   }
 }
 
+.empty {
+  button {
+    margin-right: 12px;
+    padding: 10px 0;
+    font: inherit;
+    font-weight: bold;
+    color: colors.$brand-teal;
+    text-decoration: underline;
+    border-radius: 0;
+    background: none;
+
+    &:hover {
+      color: colors.$brand-purple;
+      background: none;
+    }
+  }
+}
+
 .stat {
-  padding: 0;
+  padding: 10px 0;
   font: inherit;
   color: colors.$brand-teal;
   text-decoration: underline;
@@ -308,6 +346,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   padding: 10px 22px;
   font-weight: bold;
   color: colors.$white;
@@ -376,13 +415,25 @@
   overflow: hidden;
   border-radius: 8px;
   background-color: colors.$white;
+
+  @media (min-width: grids.$breakpoint-md) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
 }
 
 .kind-heading {
+  position: sticky;
+  top: 62px;
+  z-index: 1;
+  scroll-margin-top: 62px;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 10px 6px 0;
+  margin: 4px 0 0;
+  padding: 6px 6px 4px;
+  background-color: colors.$brand-teal-800;
   color: colors.$brand-teal-100;
   font-size: 0.8125rem;
   font-weight: bold;
@@ -428,16 +479,46 @@
 }
 
 .shelf-heading {
+  gap: 8px;
   margin-top: 20px;
   scroll-margin-top: 12px;
+
+  h2 {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .add {
+    padding-inline: 14px;
+  }
 
   @media (min-width: grids.$breakpoint-sm) {
     justify-content: flex-start;
     gap: 8px 24px;
+
+    h2 {
+      flex: none;
+    }
+
+    .add {
+      padding-inline: 22px;
+    }
   }
 }
 
 .heading {
   font-size: 1.375rem;
-  color: colors.$brand-teal;
+  color: colors.$brand-purple;
+
+  @media (min-width: grids.$breakpoint-sm) {
+    font-size: 1.5rem;
+  }
+}
+
+.shelf-heading .heading {
+  font-size: 1.375rem;
+
+  @media (min-width: grids.$breakpoint-sm) {
+    font-size: 1.875rem;
+  }
 }

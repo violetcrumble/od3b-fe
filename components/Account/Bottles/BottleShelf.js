@@ -20,7 +20,7 @@ function shelfUnits(products) {
   });
 }
 
-function ShelfBottle({ unit, run, selected, onSelect }) {
+function ShelfBottle({ unit, run, selected, onSelect, plain }) {
   const { bottle, product, behind, stack } = unit;
   const shape = bottleShape(product.kind);
   const percent = bottle.sealed ? 100 : bottle.fill;
@@ -46,7 +46,11 @@ function ShelfBottle({ unit, run, selected, onSelect }) {
     : {};
 
   return (
-    <Bottle className={`${styles['shelf-bottle']} ${selected ? styles.on : ''}`} {...controls}>
+    <Bottle
+      className={`${styles['shelf-bottle']} ${selected ? styles.on : ''}`}
+      data-jump={run?.start ? heading.id : undefined}
+      {...controls}
+    >
       {run && (
         <span
           className={`${styles.kind} ${run.start ? styles['kind-start'] : ''} ${run.end ? styles['kind-end'] : ''}`}
@@ -118,13 +122,13 @@ function ShelfBottle({ unit, run, selected, onSelect }) {
         </foreignObject>
       </svg>
       <span className={`${styles.caption} ${isLow(bottle) ? styles['caption-low'] : ''}`}>
-        {bottle.sealed ? sealedText : `${bottle.fill}%`}
+        {!plain && (bottle.sealed ? sealedText : `${bottle.fill}%`)}
       </span>
     </Bottle>
   );
 }
 
-export default function BottleShelf({ products, grouped, selectedId, onSelect, attached, capped, shelfRef }) {
+export default function BottleShelf({ products, grouped, selectedId, onSelect, attached, capped, shelfRef, plain }) {
   const units = shelfUnits(products);
   const kindOf = (unit) => unit && kindHeading(unit.product.kind).id;
   const renderUnit = (unit, run) => (
@@ -134,6 +138,7 @@ export default function BottleShelf({ products, grouped, selectedId, onSelect, a
       run={run}
       selected={unit.product.id === selectedId}
       onSelect={onSelect}
+      plain={plain}
     />
   );
 

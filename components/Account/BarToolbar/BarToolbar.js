@@ -70,18 +70,19 @@ export default function BarToolbar({
   bottles,
   locations,
   onEditLocations,
+  jumps,
+  onJump,
 }) {
   const [showControls, setShowControls] = useState(false);
   const controlsRef = useRef(null);
 
   useEffect(() => {
     if (!showControls) return undefined;
-    const floating = () => window.matchMedia('(min-width: 600px)').matches;
     const onKey = (event) => {
-      if (event.key === 'Escape' && floating()) setShowControls(false);
+      if (event.key === 'Escape') setShowControls(false);
     };
     const onPointer = (event) => {
-      if (floating() && !controlsRef.current?.contains(event.target)) setShowControls(false);
+      if (!controlsRef.current?.contains(event.target)) setShowControls(false);
     };
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onPointer);
@@ -105,11 +106,35 @@ export default function BarToolbar({
         <input
           type="search"
           value={search}
-          placeholder="Search my bottles"
+          placeholder="Search"
           aria-label="Search my bottles"
           onChange={(event) => onSearch(event.target.value)}
         />
       </div>
+
+      {jumps.length > 0 && (
+        <div className={styles.jump}>
+          <select
+            value=""
+            aria-label="Jump to a kind of bottle"
+            onChange={(event) => {
+              if (event.target.value) onJump(event.target.value);
+            }}
+          >
+            <option value="">Jump to</option>
+            {jumps.map((group) => (
+              <optgroup key={group.title} label={group.title}>
+                {group.headings.map((heading) => (
+                  <option key={heading.id} value={heading.id}>
+                    {heading.title} ({heading.count})
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+            <option value="recipes">Recipes for my bar</option>
+          </select>
+        </div>
+      )}
 
       <div ref={controlsRef} className={styles['controls-wrap']}>
         <button
@@ -118,7 +143,10 @@ export default function BarToolbar({
           aria-expanded={showControls}
           onClick={() => setShowControls(!showControls)}
         >
-          Filter and sort{activeControls > 0 && ` (${activeControls})`}
+          <span>
+            Filter<span className={styles.long}> and sort</span>
+            {activeControls > 0 && ` (${activeControls})`}
+          </span>
         </button>
         {showControls && (
           <div className={styles.controls}>

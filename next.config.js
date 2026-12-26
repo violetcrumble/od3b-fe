@@ -43,6 +43,9 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [{ source: '/bar/:handle', destination: '/bar/shared' }];
+  },
   async redirects() {
     return [
       // There's no separate contact page; the email lives on About.

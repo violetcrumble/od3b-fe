@@ -46,6 +46,25 @@
       line-height: 1.35;
     }
 
+    .note-ready {
+      color: colors.$save-green;
+      font-weight: bold;
+
+      &::before {
+        content: '\2713\00a0';
+      }
+    }
+
+    .note-needs {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background-color: colors.$brand-purple-100;
+      color: colors.$brand-purple-800;
+      font-size: 0.8125rem;
+      font-weight: bold;
+    }
+
     // Same star colors as the rating widget on a recipe page.
     .my-rating {
       margin: -8px 0 12px;

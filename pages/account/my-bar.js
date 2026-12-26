@@ -9,12 +9,13 @@ import BarRecipes from '../../components/Account/BarRecipes/BarRecipes';
 import BarPills from '../../components/Account/BarPills/BarPills';
 import AddBottleForm from '../../components/Account/Bottles/AddBottleForm';
 import BottleShelf from '../../components/Account/Bottles/BottleShelf';
-import ProductCard, { ProductRow } from '../../components/Account/Bottles/BottleRows';
+import ProductCard, { ProductRow, UndoButton } from '../../components/Account/Bottles/BottleRows';
 import LocationManager from '../../components/Account/Bottles/LocationManager';
+import ShareBar from '../../components/Account/ShareBar/ShareBar';
 import { GET_ALL_RECIPE_BAR_SUMMARIES } from '../../graphql/queries.js';
 import { strapiQueryCached } from '../../utils/strapiQuery';
 import loadBarItems from '../../utils/loadBarItems';
-import matchRecipesToBar, { bottleUnlocks } from '../../utils/matchRecipesToBar';
+import { bottleUnlocks, rankBarMatches } from '../../utils/matchRecipesToBar';
 import { recipesWithBarNeeds } from '../../utils/recipeBarNeeds';
 import groupBarItems from '../../utils/barItems';
 import {
@@ -91,6 +92,39 @@ function Checklist({ groups, bar }) {
   ));
 }
 
+const VIEW_KEY = 'cu-bar-view';
+const VIEWS = ['shelf', 'list'];
+const SORTS = ['kind', 'name', 'low'];
+
+const STATES = ['all', 'open', 'sealed', 'low'];
+const BIG_BAR = 40;
+
+function savedView() {
+  const phone = typeof window !== 'undefined' && window.matchMedia('(max-width: 599px)').matches;
+  const fresh = { view: null, sort: 'kind', state: 'all', kind: 'all', place: 'all', phone };
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(VIEW_KEY)) || {};
+    return {
+      view: VIEWS.includes(saved.view) ? saved.view : null,
+      sort: SORTS.includes(saved.sort) ? saved.sort : 'kind',
+      state: STATES.includes(saved.state) ? saved.state : 'all',
+      kind: typeof saved.kind === 'string' ? saved.kind : 'all',
+      place: typeof saved.place === 'string' ? saved.place : 'all',
+      phone,
+    };
+  } catch {
+    return fresh;
+  }
+}
+
+function saveView({ view, sort, state, kind, place }) {
+  try {
+    window.localStorage.setItem(VIEW_KEY, JSON.stringify({ view, sort, state, kind, place }));
+  } catch {
+    return;
+  }
+}
+
 const matchesState = (bottle, filter) =>
   filter === 'all' ||
   (filter === 'open' && !bottle.sealed) ||
@@ -115,23 +149,32 @@ function validKindFilter(products, kindFilter) {
   return owned.has(kindFilter);
 }
 
-function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
+function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstName }) {
   const { tickGroups, kinds, kindByKey } = splitBarGroups(barGroups);
   const tickItems = tickGroups.flatMap((group) => group.items);
   const onHandCount = tickItems.filter((item) => bar[item.key] !== undefined).length;
 
   const [form, setForm] = useState(() => (bottles.length === 0 ? { id: 0, preset: null, floating: false } : null));
-  const [view, setView] = useState('shelf');
-  const [stateFilter, setStateFilter] = useState('all');
-  const [chosenKind, setKindFilter] = useState('all');
-  const [sort, setSort] = useState('kind');
+  const [choice, setChoice] = useState(savedView);
+  const { sort, state: stateFilter, kind: chosenKind, place: chosenPlace } = choice;
+  const view = choice.view || (choice.phone && bottles.length > BIG_BAR ? 'list' : 'shelf');
+  const choose = (patch) =>
+    setChoice((current) => {
+      const next = { ...current, ...patch };
+      saveView(next);
+      return next;
+    });
+  const setView = (next) => choose({ view: next });
+  const setSort = (next) => choose({ sort: next });
+  const setStateFilter = (next) => choose({ state: next });
+  const setKindFilter = (next) => choose({ kind: next });
+  const setPlaceFilter = (next) => choose({ place: next });
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState(null);
   const [editingOnHand, setEditingOnHand] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const recipesRef = useRef(null);
   const [removed, setRemoved] = useState(null);
-  const [chosenPlace, setPlaceFilter] = useState('all');
   const [addLocation, setAddLocation] = useState('');
   const [managingPlaces, setManagingPlaces] = useState(false);
   const [deviceFull, setDeviceFull] = useState(false);
@@ -144,13 +187,8 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
 
   const ownedKeys = shelfKeys(bottles, kindByKey);
   const tickNames = new Map(tickItems.map((item) => [item.key, shortName(item.name).toLowerCase()]));
-  const stillNeeded = (recipe) =>
-    (recipe.extras || [])
-      .filter((extra) => !extra.key || bar[extra.key] === undefined)
-      .map((extra) => (extra.key ? tickNames.get(extra.key) || extra.key : extra.name));
-  const matches = matchRecipesToBar(ownedKeys, recipes)
-    .map((recipe) => ({ recipe, needed: stillNeeded(recipe) }))
-    .sort((a, b) => a.needed.length - b.needed.length);
+  const matches = rankBarMatches(ownedKeys, recipes, bar, tickNames);
+  const readyCount = matches.filter(({ needed }) => needed.length === 0).length;
   const unlocks = bottleUnlocks(ownedKeys, recipes);
   const familyOf = (key) => BOTTLE_FAMILIES.find((family) => family.includes(key));
   const oneBottleAway = kinds
@@ -173,15 +211,16 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
     placeFilter === 'all' || (placeFilter === NO_PLACE ? !bottle.location : bottle.location === placeFilter);
   const kindFilter = validKindFilter(products, chosenKind) ? chosenKind : 'all';
   const wanted = looseText(search);
+  const matchesSearch = (product) =>
+    !wanted ||
+    looseText(product.name).includes(wanted) ||
+    looseText(product.kind.name).includes(wanted) ||
+    product.bottles.some((bottle) => looseText(bottle.location || '').includes(wanted));
+  const filtered = stateFilter !== 'all' || kindFilter !== 'all' || placeFilter !== 'all';
+  const found = wanted ? products.filter(matchesSearch) : [];
+  const foundCount = found.reduce((sum, product) => sum + product.bottles.length, 0);
   const shown = products
-    .filter(
-      (product) =>
-        matchesKind(product.kind, kindFilter) &&
-        (!wanted ||
-          looseText(product.name).includes(wanted) ||
-          looseText(product.kind.name).includes(wanted) ||
-          product.bottles.some((bottle) => looseText(bottle.location || '').includes(wanted))),
-    )
+    .filter((product) => matchesKind(product.kind, kindFilter) && matchesSearch(product))
     .map((product) => ({
       ...product,
       allBottles: product.bottles,
@@ -194,7 +233,10 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
   if (sort === 'low') shown.sort((a, b) => lowest(a) - lowest(b) || a.name.localeCompare(b.name));
 
   const filterSetters = { kind: setKindFilter, place: setPlaceFilter, sort: setSort, state: setStateFilter };
-  const seeRecipes = () => recipesRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  const seeRecipes = () => {
+    recipesRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    recipesRef.current?.focus({ preventScroll: true });
+  };
   const recipeKeys = new Set(recipes.flatMap((recipe) => (recipe.barNeeds || []).flat()));
 
   const statLink = (value, count, label) => (
@@ -221,6 +263,40 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
     if (last && last.heading?.id === heading?.id) last.products.push(product);
     else listGroups.push({ heading, products: [product] });
   });
+
+  const jumps = [];
+  if (sort === 'kind' && listGroups.length > 3) {
+    listGroups.forEach(({ heading, products: members }) => {
+      const title = members[0].kind.groupTitle;
+      const last = jumps[jumps.length - 1];
+      const entry = { ...heading, count: members.reduce((sum, product) => sum + product.bottles.length, 0) };
+      if (last && last.title === title) last.headings.push(entry);
+      else jumps.push({ title, headings: [entry] });
+    });
+  }
+  const shelfSectionRef = useRef(null);
+  const jumpTo = (id) => {
+    if (id === 'recipes') {
+      seeRecipes();
+      return;
+    }
+    const target = [...(shelfSectionRef.current?.querySelectorAll('[data-jump]') || [])].find(
+      (element) => element.dataset.jump === id,
+    );
+    target?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
+
+  const panelOpen = Boolean(selected) && view === 'shelf' && shown.length > 0;
+  const undoRemove = () => {
+    const stayInPanel = panelOpen;
+    addBottles([removed]);
+    setRemoved(null);
+    window.setTimeout(() => {
+      const panelHeading = shelfSectionRef.current?.querySelector('[role="region"] h3');
+      if (stayInPanel && panelHeading) panelHeading.focus({ preventScroll: true });
+      else addButtonRef.current?.focus({ preventScroll: true });
+    }, 0);
+  };
 
   const headingRef = useRef(null);
   const addWrapRef = useRef(null);
@@ -263,10 +339,31 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
     }, 0);
   }
 
+  useEffect(() => {
+    if (!selectedId || view !== 'shelf') return undefined;
+    const onKey = (event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (document.querySelector('dialog[open]')) return;
+      const id = selectedId;
+      setSelectedId(null);
+      window.setTimeout(() => {
+        [...document.querySelectorAll('[data-product]')].find((element) => element.dataset.product === id)?.focus();
+      }, 0);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [selectedId, view]);
+
   function showEverything() {
     setStateFilter('all');
     setKindFilter('all');
     setSearch('');
+  }
+
+  function clearFilters() {
+    setStateFilter('all');
+    setKindFilter('all');
+    setPlaceFilter('all');
   }
 
   const cardActions = {
@@ -280,7 +377,15 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
       const kind = kindByKey.get(key);
       const wasSelected = selectedId === product.id;
       const ids = (product.allBottles || product.bottles).map((bottle) => bottle.id);
-      if (wasSelected) setSelectedId(`${kind ? kind.key : 'other'}|${normalizeText(cleaned)}`);
+      const nextId = `${kind ? kind.key : 'other'}|${normalizeText(cleaned)}`;
+      if (wasSelected) setSelectedId(nextId);
+      if (view === 'list') {
+        window.setTimeout(() => {
+          shelfSectionRef.current
+            ?.querySelector(`[aria-controls="bottle-row-${nextId.replace(/[^a-z0-9]+/gi, '-')}"]`)
+            ?.focus({ preventScroll: true });
+        }, 60);
+      }
       editBottles(ids, { name: cleaned, key: key === product.kind.key ? undefined : key }).then((saved) => {
         if (!saved && wasSelected) setSelectedId(product.id);
       });
@@ -288,6 +393,8 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
     onRemove: (id) => {
       const bottle = bottles.find((entry) => entry.id === id);
       if (bottle) setRemoved({ ...bottle });
+      const owner = products.find((product) => product.bottles.some((entry) => entry.id === id));
+      if (owner && owner.bottles.length === 1 && selectedId === owner.id) setSelectedId(null);
       removeBottle(id).then((gone) => {
         if (!gone) setRemoved((current) => (current?.id === id ? null : current));
       });
@@ -314,7 +421,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
         </p>
       )}
 
-      <section className={styles.summary}>
+      <section ref={shelfSectionRef} className={styles.summary}>
         <div ref={addWrapRef} className={styles['add-wrap']}>
           <div ref={headingRef} className={`${styles['summary-heading']} ${styles['shelf-heading']}`}>
             <h2 className={styles.heading}>On my shelf ({bottles.length})</h2>
@@ -335,6 +442,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
                 </span>
               </button>
             )}
+            {bottles.length > 0 && <ShareBar suggestedHandle={firstName} signedOut={signedOut} />}
           </div>
 
           {bottles.length === 0 && (
@@ -383,11 +491,17 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
               {matches.length > 0 && (
                 <>
                   {' '}
-                  You can make{' '}
+                  {readyCount > 0 ? 'You can make ' : ''}
                   <button type="button" className={styles.stat} onClick={seeRecipes}>
-                    <strong>{matches.length}</strong> {matches.length === 1 ? 'recipe' : 'recipes'}
+                    <strong>{readyCount || matches.length}</strong>{' '}
+                    {(readyCount || matches.length) === 1 ? 'recipe' : 'recipes'}
                   </button>
-                  .
+                  {readyCount === 0 &&
+                    ` ${matches.length === 1 ? 'matches' : 'match'} your bottles, with a few extras to pick up.`}
+                  {readyCount > 0 && readyCount === matches.length && ' right now.'}
+                  {readyCount > 0 &&
+                    readyCount < matches.length &&
+                    ` right now, and ${matches.length - readyCount} more with a few extras.`}
                 </>
               )}
               {shownCount !== bottles.length && (
@@ -398,38 +512,61 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
               )}
             </p>
 
-            <BarToolbar
-              search={search}
-              onSearch={(value) => {
-                setSelectedId(null);
-                setSearch(value);
-              }}
-              filters={{ kind: kindFilter, place: placeFilter, sort, state: stateFilter }}
-              onFilter={(name, value) => {
-                if (name !== 'sort') setSelectedId(null);
-                filterSetters[name](value);
-              }}
-              onReset={() => {
-                setStateFilter('all');
-                setKindFilter('all');
-                setPlaceFilter('all');
-                setSort('kind');
-              }}
-              products={products}
-              bottles={bottles}
-              locations={locations}
-              onEditLocations={() => setManagingPlaces(true)}
-            />
+            <div className={styles.sticky}>
+              <BarToolbar
+                jumps={jumps}
+                onJump={jumpTo}
+                search={search}
+                onSearch={(value) => {
+                  setSelectedId(null);
+                  setSearch(value);
+                }}
+                filters={{ kind: kindFilter, place: placeFilter, sort, state: stateFilter }}
+                onFilter={(name, value) => {
+                  if (name !== 'sort') setSelectedId(null);
+                  filterSetters[name](value);
+                }}
+                onReset={() => {
+                  setStateFilter('all');
+                  setKindFilter('all');
+                  setPlaceFilter('all');
+                  setSort('kind');
+                }}
+                products={products}
+                bottles={bottles}
+                locations={locations}
+                onEditLocations={() => setManagingPlaces(true)}
+              />
+            </div>
 
             <ShelfViewBar
               view={view}
-              onView={setView}
+              onView={(next) => {
+                if (next !== view) setSelectedId(null);
+                setView(next);
+              }}
               joined={shown.length > 0}
               showHelp={showHelp}
               onHelp={setShowHelp}
             />
 
-            {shown.length === 0 && <p>No bottles match.</p>}
+            {shown.length === 0 && (
+              <p className={styles.empty} role="status">
+                {wanted && filtered && foundCount > 0
+                  ? `Nothing in these filters matches "${search.trim()}", but ${foundCount} ${foundCount === 1 ? 'bottle' : 'bottles'} in the rest of your bar ${foundCount === 1 ? 'does' : 'do'}.`
+                  : 'No bottles match.'}{' '}
+                {filtered && (
+                  <button type="button" onClick={clearFilters}>
+                    Clear filters
+                  </button>
+                )}{' '}
+                {wanted && (
+                  <button type="button" onClick={() => setSearch('')}>
+                    Clear search
+                  </button>
+                )}
+              </p>
+            )}
 
             {shown.length > 0 && view === 'shelf' && (
               <>
@@ -445,7 +582,14 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
                   }}
                 />
                 {selected && (
-                  <ProductCard key={selected.id} panel product={selected} onClose={closePanel} {...cardActions} />
+                  <ProductCard
+                    key={selected.id}
+                    panel
+                    product={selected}
+                    onClose={closePanel}
+                    undo={removed && { id: removed.id, name: removed.name, onUndo: undoRemove }}
+                    {...cardActions}
+                  />
                 )}
               </>
             )}
@@ -455,7 +599,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
                 {listGroups.map((group) => (
                   <Fragment key={group.heading ? group.heading.id : 'all'}>
                     {group.heading && (
-                      <h3 className={styles['kind-heading']}>
+                      <h3 className={styles['kind-heading']} data-jump={group.heading.id}>
                         {group.heading.title}
                         <span>{group.products.length}</span>
                       </h3>
@@ -550,18 +694,10 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
         />
       )}
 
-      {removed && (
+      {removed && !panelOpen && (
         <p key={removed.id} className={styles.undo} role="status">
           Removed {removed.name}.
-          <button
-            type="button"
-            onClick={() => {
-              addBottles([removed]);
-              setRemoved(null);
-            }}
-          >
-            Undo
-          </button>
+          <UndoButton onUndo={undoRemove} />
         </p>
       )}
 
@@ -575,7 +711,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut }) {
 }
 
 export default function MyBar({ recipes, barGroups }) {
-  const { status, bar, bottles, barError, bottlesError } = useAccount();
+  const { status, bar, bottles, barError, bottlesError, firstName } = useAccount();
 
   let body;
   if (!accountsEnabled) {
@@ -621,6 +757,7 @@ export default function MyBar({ recipes, barGroups }) {
           barGroups={barGroups}
           recipes={recipes}
           signedOut={status === 'signedOut'}
+          firstName={firstName}
         />
       </>
     );
@@ -634,7 +771,7 @@ export default function MyBar({ recipes, barGroups }) {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className="constrained-content">
+      <div className={`constrained-content ${styles.page}`}>
         <Breadcrumb
           items={[
             status === 'signedOut' ? { name: 'Home', url: '/' } : { name: 'My Account', url: '/account' },

@@ -1,0 +1,31 @@
+@use '../colors';
+
+.stats {
+  margin: 0 0 16px;
+
+  a {
+    color: colors.$brand-teal;
+  }
+}
+
+.section {
+  margin: 28px 0 0;
+}
+
+.heading {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  color: colors.$brand-teal;
+}
+
+.yours {
+  margin: 32px 0 0;
+  padding: 12px 16px;
+  border-left: 4px solid colors.$brand-teal;
+  background-color: colors.$brand-teal-100;
+
+  a {
+    font-weight: bold;
+    color: colors.$brand-teal;
+  }
+}

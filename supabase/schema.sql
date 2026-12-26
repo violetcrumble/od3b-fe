@@ -181,3 +181,70 @@ alter table public.bar_bottles
 alter table public.bar_bottles drop constraint if exists bar_bottles_location_check;
 alter table public.bar_bottles
   add constraint bar_bottles_location_check check (location is null or char_length(location) between 1 and 40);
+
+create table if not exists public.bar_shares (
+  user_id uuid primary key default auth.uid() references auth.users (id) on delete cascade,
+  handle text not null unique check (
+    handle ~ '^[a-z0-9]+(-[a-z0-9]+)*$'
+    and char_length(handle) between 3 and 30
+    and handle not in ('shared', 'admin', 'account', 'api', 'new', 'edit', 'settings', 'help', 'about')
+  ),
+  display_name text check (display_name is null or char_length(display_name) between 1 and 40),
+  show_levels boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+alter table public.bar_shares enable row level security;
+
+drop policy if exists "People manage their own share" on public.bar_shares;
+create policy "People manage their own share"
+  on public.bar_shares
+  for all
+  to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+revoke all on public.bar_shares from anon;
+grant select, insert, update, delete on public.bar_shares to authenticated;
+
+create or replace function public.shared_bar(p_handle text)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select jsonb_build_object(
+    'name', s.display_name,
+    'levels', s.show_levels,
+    'bottles', case
+      when s.show_levels then coalesce((
+        select jsonb_agg(
+          jsonb_build_object('key', b.item_key, 'name', b.name, 'sealed', b.sealed, 'fill', b.fill, 'size', b.size_ml)
+          order by b.created_at, b.id
+        )
+        from public.bar_bottles b
+        where b.user_id = s.user_id
+      ), '[]'::jsonb)
+      else coalesce((
+        select jsonb_agg(jsonb_build_object('key', d.item_key, 'name', d.name) order by d.name)
+        from (
+          select distinct on (b.item_key, lower(b.name)) b.item_key, b.name
+          from public.bar_bottles b
+          where b.user_id = s.user_id and (b.sealed or b.fill > 0)
+          order by b.item_key, lower(b.name), b.created_at
+        ) d
+      ), '[]'::jsonb)
+    end,
+    'ticks', coalesce((
+      select jsonb_agg(i.item_key order by i.item_key)
+      from public.bar_items i
+      where i.user_id = s.user_id
+    ), '[]'::jsonb)
+  )
+  from public.bar_shares s
+  where s.handle = lower(p_handle);
+$$;
+
+revoke all on function public.shared_bar(text) from public;
+grant execute on function public.shared_bar(text) to anon, authenticated;

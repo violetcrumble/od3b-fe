@@ -231,6 +231,8 @@ export default function AddBottleForm({
               autoFocus
               enterKeyHint="done"
               autoCapitalize="words"
+              autoCorrect="off"
+              spellCheck={false}
               role="combobox"
               aria-autocomplete="list"
               aria-expanded={options.length > 0}
@@ -342,7 +344,7 @@ export default function AddBottleForm({
         <p className={styles.added} role="status">
           {added.text}{' '}
           {matchCount > added.before &&
-            `That's ${matchCount - added.before} more ${matchCount - added.before === 1 ? 'recipe' : 'recipes'} you can make. `}
+            `That's ${matchCount - added.before} more ${matchCount - added.before === 1 ? 'recipe that matches' : 'recipes that match'} your bottles. `}
           {matchCount > 0 && (
             <button type="button" className={styles.link} onClick={onSeeRecipes}>
               See all {matchCount}

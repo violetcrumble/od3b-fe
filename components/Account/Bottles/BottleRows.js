@@ -170,6 +170,8 @@ function EditProduct({ product, kinds, onSave }) {
           value={name}
           maxLength={120}
           autoCapitalize="words"
+          autoCorrect="off"
+          spellCheck={false}
           enterKeyHint="done"
           onChange={(event) => setName(event.target.value)}
         />
@@ -209,6 +211,20 @@ function EditProduct({ product, kinds, onSave }) {
   );
 }
 
+export function UndoButton({ onUndo }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+  }, []);
+
+  return (
+    <button ref={ref} type="button" onClick={onUndo}>
+      Undo
+    </button>
+  );
+}
+
 export function ProductRow({ product, expanded, onToggle, hideKind, ...actions }) {
   const every = product.bottles;
   const open = every.filter((bottle) => !bottle.sealed);
@@ -241,6 +257,7 @@ export function ProductRow({ product, expanded, onToggle, hideKind, ...actions }
         <span className={styles['summary-name']}>
           <strong>{product.name}</strong>
           {!hideKind && <span className={styles.tag}>{kindTag(product.kind, product.name)}</span>}
+          {facts && <span className={styles['summary-facts']}>{facts}</span>}
         </span>
         <span className={`${styles['summary-status']} ${low ? styles['summary-low'] : ''}`}>
           {single && !single.sealed && (
@@ -250,7 +267,6 @@ export function ProductRow({ product, expanded, onToggle, hideKind, ...actions }
           )}
           {status}
         </span>
-        {facts && <span className={styles['summary-facts']}>{facts}</span>}
         <svg className={styles.chevron} width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
           <path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
@@ -276,7 +292,9 @@ export default function ProductCard({
   onEdit,
   kinds,
   onClose,
+  undo,
 }) {
+  const [editing, setEditing] = useState(false);
   const every = product.allBottles || product.bottles;
   const count = every.length;
   const sealed = every.filter((bottle) => bottle.sealed).length;
@@ -321,6 +339,12 @@ export default function ProductCard({
           </button>
         )}
       </div>
+      {undo && (
+        <p className={styles['undo-line']} role="status">
+          Removed {undo.name}.
+          <UndoButton key={undo.id} onUndo={undo.onUndo} />
+        </p>
+      )}
       {product.bottles.map((bottle) => (
         <BottleRow
           key={bottle.id}
@@ -332,7 +356,7 @@ export default function ProductCard({
           onManageLocations={onManageLocations}
         />
       ))}
-      {onEdit && (
+      {onEdit && editing && (
         <EditProduct
           key={`${product.name}|${product.kind.key}`}
           product={product}
@@ -344,6 +368,11 @@ export default function ProductCard({
         <button type="button" className={styles.link} onClick={() => onAddAnother(product)}>
           + Add another bottle of {product.name}
         </button>
+        {onEdit && (
+          <button type="button" className={styles.link} aria-expanded={editing} onClick={() => setEditing(!editing)}>
+            Edit name or kind
+          </button>
+        )}
       </div>
     </div>
   );

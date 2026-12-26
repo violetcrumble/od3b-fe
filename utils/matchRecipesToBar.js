@@ -1,4 +1,5 @@
 import { ALSO_COVERED_BY } from '../data/barIngredientRules.js';
+import { hasPhoto } from './recipePhoto.js';
 
 // Each recipe carries `barNeeds` (see utils/recipeBarNeeds.js): a list with one
 // entry per alcoholic line, each entry the checklist keys that cover it.
@@ -12,6 +13,19 @@ export default function matchRecipesToBar(ownedKeys, allRecipes) {
   if (ownedKeys.length === 0) return [];
   const owned = new Set(ownedKeys);
   return allRecipes.filter((recipe) => recipe.barNeeds && missing(recipe, owned).length === 0);
+}
+
+export const photosFirst = (a, b) => hasPhoto(b) - hasPhoto(a);
+
+export function rankBarMatches(ownedKeys, allRecipes, bar, tickNames) {
+  return matchRecipesToBar(ownedKeys, allRecipes)
+    .map((recipe) => ({
+      recipe,
+      needed: (recipe.extras || [])
+        .filter((extra) => !extra.key || bar[extra.key] === undefined)
+        .map((extra) => (extra.key ? tickNames.get(extra.key) || extra.key : extra.name)),
+    }))
+    .sort((a, b) => a.needed.length - b.needed.length || photosFirst(a.recipe, b.recipe));
 }
 
 // For each bottle not in the bar, how many more recipes adding just that one

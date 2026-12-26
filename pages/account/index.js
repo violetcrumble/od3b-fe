@@ -8,7 +8,7 @@ import BottleShelf from '../../components/Account/Bottles/BottleShelf';
 import Band from '../../components/Shop/Band';
 import { GET_ALL_RECIPE_BAR_SUMMARIES } from '../../graphql/queries.js';
 import { strapiQueryCached } from '../../utils/strapiQuery';
-import matchRecipesToBar from '../../utils/matchRecipesToBar';
+import matchRecipesToBar, { photosFirst } from '../../utils/matchRecipesToBar';
 import { recipesWithBarNeeds } from '../../utils/recipeBarNeeds';
 import groupBarItems from '../../utils/barItems';
 import loadBarItems from '../../utils/loadBarItems';
@@ -115,7 +115,7 @@ function BarSection({ bar, bottles, bottlesError, barGroups, recipes }) {
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
   }, [bottleCount, shelfShown]);
-  const matches = matchRecipesToBar(ownedKeys, recipes);
+  const matches = matchRecipesToBar(ownedKeys, recipes).sort(photosFirst);
 
   let content;
   if (!bar || !bottles) {
