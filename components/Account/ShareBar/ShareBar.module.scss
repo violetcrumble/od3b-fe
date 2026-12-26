@@ -44,20 +44,7 @@
 }
 
 .panel {
-  flex: 1 1 100%;
-  margin: 0;
-  padding: 18px 16px 16px;
-  border: 1px solid colors.$brand-teal-200;
-  border-top: 4px solid colors.$brand-teal;
-  border-radius: 10px;
-  background-color: colors.$white;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   text-align: left;
-
-  @media (min-width: grids.$breakpoint-sm) {
-    max-width: 560px;
-    padding: 22px 24px 20px;
-  }
 
   p {
     margin: 0 0 12px;

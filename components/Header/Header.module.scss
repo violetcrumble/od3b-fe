@@ -60,10 +60,16 @@
       height: 85px;
     }
 
-    // Wordmark + four nav items only just fit the 90% grid at 1000px.
     .logo-text {
+      display: none;
       font-size: 18px;
       letter-spacing: 0.5px;
+    }
+  }
+
+  @media (min-width: grids.$breakpoint-nav-wordmark) {
+    .logo-text {
+      display: inline-block;
     }
   }
 

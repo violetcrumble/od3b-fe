@@ -6,9 +6,10 @@ $breakpoint-xl: 1536px;
 
 // Width at which the header switches from hamburger to full nav — lower than
 // $breakpoint-lg so common laptop widths get the real navigation. Between
-// $breakpoint-nav and $breakpoint-nav-full the skull alone carries the brand;
-// the wordmark + roomier nav spacing need $breakpoint-nav-full on the 90% grid.
+// $breakpoint-nav and $breakpoint-nav-wordmark the skull alone carries the
+// brand; the roomier nav spacing needs $breakpoint-nav-full on the 90% grid.
 $breakpoint-nav: 1000px;
+$breakpoint-nav-wordmark: 1100px;
 $breakpoint-nav-full: 1280px;
 
 .constrained-content {

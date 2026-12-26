@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { BOTTLE_SIZES, DEFAULT_SIZE, hasSizes, kindLabel, sizeLabel } from '../../../data/barShelf';
 import { isLow, kindGroups, kindTag } from '../../../utils/barShelf';
+import { knownBrands, matchKnownName, tidyName } from '../../../utils/bottleNames';
+import Modal from '../../Modal/Modal';
 import LocationPicker from './LocationPicker';
 import styles from './Bottles.module.scss';
 
@@ -150,23 +152,28 @@ function BottleRow({ bottle, sized, locations, onUpdate, onRemove, onManageLocat
   );
 }
 
-function EditProduct({ product, kinds, onSave }) {
+function EditProduct({ product, kinds, onSave, onCancel }) {
   const [name, setName] = useState(product.name);
   const [kindKey, setKindKey] = useState(product.kind.key);
-  const changed = name.trim() !== product.name || kindKey !== product.kind.key;
+  const [kept, setKept] = useState(null);
+  const typed = tidyName(name);
+  const changed = typed !== product.name || kindKey !== product.kind.key;
+  const match = typed ? matchKnownName(typed, knownBrands(kinds)) : null;
+  const suggestion = match && match.name !== typed && kept !== typed ? match : null;
 
   return (
     <form
       className={styles.edit}
       onSubmit={(event) => {
         event.preventDefault();
-        if (changed && name.trim()) onSave(name, kindKey);
+        if (changed && typed) onSave(match?.exact ? match.name : typed, kindKey);
       }}
     >
       <label>
         Name
         <input
           type="text"
+          data-autofocus
           value={name}
           maxLength={120}
           autoCapitalize="words"
@@ -176,6 +183,26 @@ function EditProduct({ product, kinds, onSave }) {
           onChange={(event) => setName(event.target.value)}
         />
       </label>
+      {suggestion && (
+        <p className={styles.nudge} role="status">
+          <span>
+            Did you mean <strong>{suggestion.name}</strong>?
+          </span>
+          <button
+            type="button"
+            className={styles.link}
+            onClick={() => {
+              setName(suggestion.name);
+              setKindKey(suggestion.kind.key);
+            }}
+          >
+            Use that
+          </button>
+          <button type="button" className={styles.link} onClick={() => setKept(typed)}>
+            Keep mine
+          </button>
+        </p>
+      )}
       <label>
         Kind
         <select value={kindKey} onChange={(event) => setKindKey(event.target.value)}>
@@ -190,23 +217,14 @@ function EditProduct({ product, kinds, onSave }) {
           ))}
         </select>
       </label>
-      {changed && (
-        <div className={styles['edit-actions']}>
-          <button type="submit" className={styles.save} disabled={!name.trim()}>
-            Save
-          </button>
-          <button
-            type="button"
-            className={styles.cancel}
-            onClick={() => {
-              setName(product.name);
-              setKindKey(product.kind.key);
-            }}
-          >
-            Cancel
-          </button>
-        </div>
-      )}
+      <div className={styles['edit-actions']}>
+        <button type="submit" className={styles.save} disabled={!changed || !typed}>
+          Save
+        </button>
+        <button type="button" className={styles.cancel} onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
     </form>
   );
 }
@@ -357,19 +375,27 @@ export default function ProductCard({
         />
       ))}
       {onEdit && editing && (
-        <EditProduct
-          key={`${product.name}|${product.kind.key}`}
-          product={product}
-          kinds={kinds}
-          onSave={(name, kindKey) => onEdit(product, { name, key: kindKey })}
-        />
+        <Modal title="Edit name or kind" onClose={() => setEditing(false)}>
+          <p className={styles['edit-note']}>
+            {every.length > 1 ? `This changes all ${every.length} bottles of ${product.name}.` : product.name}
+          </p>
+          <EditProduct
+            product={product}
+            kinds={kinds}
+            onCancel={() => setEditing(false)}
+            onSave={(name, kindKey) => {
+              setEditing(false);
+              onEdit(product, { name, key: kindKey });
+            }}
+          />
+        </Modal>
       )}
       <div className={styles['card-foot']}>
         <button type="button" className={styles.link} onClick={() => onAddAnother(product)}>
           + Add another bottle of {product.name}
         </button>
         {onEdit && (
-          <button type="button" className={styles.link} aria-expanded={editing} onClick={() => setEditing(!editing)}>
+          <button type="button" className={styles.link} aria-haspopup="dialog" onClick={() => setEditing(true)}>
             Edit name or kind
           </button>
         )}

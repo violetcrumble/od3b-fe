@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { LOCATION_MAX } from '../../../data/barShelf';
+import Modal from '../../Modal/Modal';
 import styles from './Bottles.module.scss';
 
 const tidy = (text) => text.trim().replace(/\s+/g, ' ');
@@ -63,57 +64,28 @@ function LocationRow({ location, count, others, onChange }) {
 }
 
 export default function LocationManager({ locations, bottles, onChange, onClose }) {
-  const dialogRef = useRef(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog.open) dialog.showModal();
-  }, []);
-
   return (
-    <dialog
-      ref={dialogRef}
-      className={styles.places}
-      aria-label="Edit locations"
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
-      }}
-      onClick={(event) => {
-        if (event.target !== dialogRef.current) return;
-        const box = dialogRef.current.getBoundingClientRect();
-        const inside =
-          event.clientX >= box.left &&
-          event.clientX <= box.right &&
-          event.clientY >= box.top &&
-          event.clientY <= box.bottom;
-        if (!inside) onClose();
-      }}
-    >
-      <div className={styles['places-head']}>
-        <h3>Edit locations</h3>
-        <button type="button" className={styles.ghost} onClick={onClose}>
-          Done
-        </button>
+    <Modal title="Edit locations" doneLabel="Done" onClose={onClose}>
+      <div className={styles.places}>
+        {locations.length === 0 ? (
+          <p>No locations yet. Add one from any bottle.</p>
+        ) : (
+          <>
+            <p>A change here applies to every bottle in that location.</p>
+            <ul>
+              {locations.map((location) => (
+                <LocationRow
+                  key={location}
+                  location={location}
+                  count={bottles.filter((bottle) => bottle.location === location).length}
+                  others={locations.filter((other) => other !== location)}
+                  onChange={onChange}
+                />
+              ))}
+            </ul>
+          </>
+        )}
       </div>
-      {locations.length === 0 ? (
-        <p>No locations yet. Add one from any bottle.</p>
-      ) : (
-        <>
-          <p>A change here applies to every bottle in that location.</p>
-          <ul>
-            {locations.map((location) => (
-              <LocationRow
-                key={location}
-                location={location}
-                count={bottles.filter((bottle) => bottle.location === location).length}
-                others={locations.filter((other) => other !== location)}
-                onChange={onChange}
-              />
-            ))}
-          </ul>
-        </>
-      )}
-    </dialog>
+    </Modal>
   );
 }

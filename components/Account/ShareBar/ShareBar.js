@@ -1,7 +1,8 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { loadShare, openSignIn, saveShare, stopShare } from '../../../utils/accountStore';
 import trackEvent from '../../../utils/analytics';
 import { SHARE_HANDLE_MAX, SHARE_NAME_MAX, cleanHandle, handleProblem, sharePath } from '../../../utils/sharedBar';
+import Modal from '../../Modal/Modal';
 import styles from './ShareBar.module.scss';
 
 export default function ShareBar({ suggestedHandle, signedOut }) {
@@ -13,7 +14,6 @@ export default function ShareBar({ suggestedHandle, signedOut }) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState(null);
   const [notice, setNotice] = useState(null);
-  const panelId = useId();
 
   useEffect(() => {
     if (signedOut) return undefined;
@@ -31,15 +31,6 @@ export default function ShareBar({ suggestedHandle, signedOut }) {
       current = false;
     };
   }, [suggestedHandle, signedOut]);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (event) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open]);
 
   if (share === undefined && !signedOut) return null;
 
@@ -101,9 +92,8 @@ export default function ShareBar({ suggestedHandle, signedOut }) {
       type="button"
       className={`${styles.toggle} ${share ? styles.on : ''}`}
       aria-label={share ? 'Sharing is on. Sharing options' : 'Share my bar'}
-      aria-expanded={open}
-      aria-controls={panelId}
-      onClick={() => setOpen(!open)}
+      aria-haspopup="dialog"
+      onClick={() => setOpen(true)}
     >
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path
@@ -124,17 +114,19 @@ export default function ShareBar({ suggestedHandle, signedOut }) {
       <div className={styles.share}>
         {toggle}
         {open && (
-          <div id={panelId} className={styles.panel}>
-            <p>
-              Sign in to share your bar. You get a link that shows your bottles and what you can make with them, and
-              nobody else can change anything.
-            </p>
-            <div className={styles.actions}>
-              <button type="button" onClick={() => openSignIn({ trigger: 'share_bar' })}>
-                Sign in
-              </button>
+          <Modal title="Share my bar" onClose={() => setOpen(false)}>
+            <div className={styles.panel}>
+              <p>
+                Sign in to share your bar. You get a link that shows your bottles and what you can make with them, and
+                nobody else can change anything.
+              </p>
+              <div className={styles.actions}>
+                <button type="button" onClick={() => openSignIn({ trigger: 'share_bar' })}>
+                  Sign in
+                </button>
+              </div>
             </div>
-          </div>
+          </Modal>
         )}
       </div>
     );
@@ -145,90 +137,92 @@ export default function ShareBar({ suggestedHandle, signedOut }) {
       {toggle}
 
       {open && (
-        <form id={panelId} className={styles.panel} onSubmit={save}>
-          <p>
-            {share
-              ? 'Anyone with your link can see your bottles and what you can make with them.'
-              : 'Turn on a link that shows your bottles and what you can make with them. Anyone with the link can see it.'}{' '}
-            It never shows where you keep bottles or your email, and nobody can change anything.
-          </p>
-
-          {share && (
-            <div className={styles.link}>
-              <input
-                type="text"
-                readOnly
-                value={link}
-                aria-label="Your link"
-                onFocus={(event) => event.target.select()}
-              />
-              <button type="button" onClick={copy}>
-                Copy
-              </button>
-              <a href={sharePath(share.handle)} target="_blank" rel="noopener">
-                View
-              </a>
-            </div>
-          )}
-
-          <label className={styles.field}>
-            <span>Link</span>
-            <span className={styles.address}>
-              <span>{window.location.host}/bar/</span>
-              <input
-                type="text"
-                value={handle}
-                maxLength={SHARE_HANDLE_MAX}
-                autoCapitalize="none"
-                autoCorrect="off"
-                spellCheck={false}
-                required
-                onChange={(event) => {
-                  setProblem(null);
-                  setHandle(event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'));
-                }}
-              />
-            </span>
-          </label>
-          {share && handle !== share.handle && (
-            <p className={styles.hint}>Changing this breaks the link you&apos;ve already shared.</p>
-          )}
-
-          <label className={styles.field}>
-            <span>Page title (optional)</span>
-            <input
-              type="text"
-              value={name}
-              maxLength={SHARE_NAME_MAX}
-              placeholder="Bonnie's home bar"
-              onChange={(event) => setName(event.target.value)}
-            />
-          </label>
-
-          <label className={styles.check}>
-            <input type="checkbox" checked={levels} onChange={(event) => setLevels(event.target.checked)} />
-            Show how many of each bottle I have and how full they are
-          </label>
-
-          {problem && (
-            <p className={styles.problem} role="alert">
-              {problem}
+        <Modal title={share ? 'Sharing my bar' : 'Share my bar'} onClose={() => setOpen(false)}>
+          <form className={styles.panel} onSubmit={save}>
+            <p>
+              {share
+                ? 'Anyone with your link can see your bottles and what you can make with them.'
+                : 'Turn on a link that shows your bottles and what you can make with them. Anyone with the link can see it.'}{' '}
+              It never shows where you keep bottles or your email, and nobody can change anything.
             </p>
-          )}
 
-          <div className={styles.actions}>
-            {(!share || changed) && (
-              <button type="submit" disabled={busy}>
-                {share ? 'Save changes' : 'Turn on sharing'}
-              </button>
-            )}
             {share && (
-              <button type="button" className={styles.stop} disabled={busy} onClick={stop}>
-                Stop sharing
-              </button>
+              <div className={styles.link}>
+                <input
+                  type="text"
+                  readOnly
+                  value={link}
+                  aria-label="Your link"
+                  onFocus={(event) => event.target.select()}
+                />
+                <button type="button" onClick={copy}>
+                  Copy
+                </button>
+                <a href={sharePath(share.handle)} target="_blank" rel="noopener">
+                  View
+                </a>
+              </div>
             )}
-          </div>
-        </form>
+
+            <label className={styles.field}>
+              <span>Link</span>
+              <span className={styles.address}>
+                <span>{window.location.host}/bar/</span>
+                <input
+                  type="text"
+                  value={handle}
+                  maxLength={SHARE_HANDLE_MAX}
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  required
+                  onChange={(event) => {
+                    setProblem(null);
+                    setHandle(event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'));
+                  }}
+                />
+              </span>
+            </label>
+            {share && handle !== share.handle && (
+              <p className={styles.hint}>Changing this breaks the link you&apos;ve already shared.</p>
+            )}
+
+            <label className={styles.field}>
+              <span>Page title (optional)</span>
+              <input
+                type="text"
+                value={name}
+                maxLength={SHARE_NAME_MAX}
+                placeholder="Bonnie's home bar"
+                onChange={(event) => setName(event.target.value)}
+              />
+            </label>
+
+            <label className={styles.check}>
+              <input type="checkbox" checked={levels} onChange={(event) => setLevels(event.target.checked)} />
+              Show how many of each bottle I have and how full they are
+            </label>
+
+            {problem && (
+              <p className={styles.problem} role="alert">
+                {problem}
+              </p>
+            )}
+
+            <div className={styles.actions}>
+              {(!share || changed) && (
+                <button type="submit" disabled={busy}>
+                  {share ? 'Save changes' : 'Turn on sharing'}
+                </button>
+              )}
+              {share && (
+                <button type="button" className={styles.stop} disabled={busy} onClick={stop}>
+                  Stop sharing
+                </button>
+              )}
+            </div>
+          </form>
+        </Modal>
       )}
 
       {notice && (

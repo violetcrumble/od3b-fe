@@ -141,9 +141,7 @@ $wall: colors.$brand-teal-800;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 10px 14px;
-  padding: 12px 0;
-  border-top: 1px solid colors.$gray-lighter;
+  gap: 14px;
 
   label {
     display: flex;
@@ -173,6 +171,11 @@ $wall: colors.$brand-teal-800;
       border-color: colors.$brand-teal;
     }
   }
+}
+
+.edit-note {
+  margin: 0 0 14px;
+  color: colors.$gray-darker;
 }
 
 .edit-actions {
@@ -716,11 +719,6 @@ $wall: colors.$brand-teal-800;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  margin-bottom: 20px;
-  padding: 16px;
-  border: 1px solid colors.$brand-teal;
-  border-radius: 10px;
-  background-color: colors.$white;
 
   input[type='text'],
   select {
@@ -804,6 +802,22 @@ $wall: colors.$brand-teal-800;
   color: colors.$gray-darker;
 }
 
+.nudge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin: 6px 0 0;
+  padding: 2px 12px;
+  font-size: 0.9375rem;
+  border-left: 4px solid colors.$brand-purple;
+  background-color: colors.$brand-purple-100;
+
+  span {
+    padding: 8px 0;
+  }
+}
+
 .results .new-result {
   color: colors.$brand-teal;
   font-weight: bold;
@@ -882,20 +896,6 @@ $wall: colors.$brand-teal-800;
 }
 
 .places {
-  box-sizing: border-box;
-  width: min(560px, calc(100vw - 24px));
-  max-height: calc(100vh - 48px);
-  padding: 20px;
-  overflow-y: auto;
-  border: 2px solid colors.$brand-teal;
-  border-radius: 12px;
-  background-color: colors.$white;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-
-  &::backdrop {
-    background-color: rgba(0, 0, 0, 0.5);
-  }
-
   > p {
     margin: 0 0 12px;
     color: colors.$gray-darker;
@@ -905,20 +905,6 @@ $wall: colors.$brand-teal-800;
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-}
-
-.places-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-
-  h3 {
-    margin: 0;
-    font-size: 1.375rem;
-    color: colors.$brand-teal;
   }
 }
 

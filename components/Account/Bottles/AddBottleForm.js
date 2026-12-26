@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { BOTTLE_SIZES, DEFAULT_SIZE, OTHER_LIQUEUR_KEY, hasSizes, kindLabel, sizeLabel } from '../../../data/barShelf';
 import { looseText, normalizeText, kindGroups, kindTag } from '../../../utils/barShelf';
+import { matchKnownName, tidyName } from '../../../utils/bottleNames';
 import LocationPicker from './LocationPicker';
 import styles from './Bottles.module.scss';
 
@@ -69,7 +70,6 @@ export default function AddBottleForm({
 }) {
   const [modeKind, setModeKind] = useState(() => (preset?.kindKey ? kindByKey.get(preset.kindKey) || null : null));
   const [pick, setPick] = useState(() => (preset?.name && modeKind ? { name: preset.name, kind: modeKind } : null));
-  const customPick = (name) => ({ name, kind: guessKind(name, kinds) || modeKind, custom: true });
   const [query, setQuery] = useState('');
   const [sealed, setSealed] = useState(0);
   const [open, setOpen] = useState(1);
@@ -93,6 +93,12 @@ export default function AddBottleForm({
   const typed = query.trim();
   const wanted = looseText(typed);
   const known = vocabulary(kinds, bottles, kindByKey);
+  const customPick = (text) => {
+    const name = tidyName(text);
+    const match = matchKnownName(name, known);
+    if (match?.exact) return { name: match.name, kind: match.kind };
+    return { name, kind: guessKind(name, kinds) || modeKind, custom: true, suggestion: match };
+  };
   let results = [];
   let kindResults = [];
   if (wanted && !modeKind) {
@@ -190,6 +196,23 @@ export default function AddBottleForm({
               Change
             </button>
           </div>
+          {pick.suggestion && (
+            <p className={styles.nudge} role="status">
+              <span>
+                Did you mean <strong>{pick.suggestion.name}</strong>?
+              </span>
+              <button
+                type="button"
+                className={styles.link}
+                onClick={() => setPick({ name: pick.suggestion.name, kind: pick.suggestion.kind })}
+              >
+                Use that
+              </button>
+              <button type="button" className={styles.link} onClick={() => setPick({ ...pick, suggestion: null })}>
+                Keep mine
+              </button>
+            </p>
+          )}
           {pick.custom && (
             <label className={styles['field-label']}>
               What kind is it?
@@ -225,6 +248,7 @@ export default function AddBottleForm({
             <input
               ref={searchRef}
               type="text"
+              data-autofocus
               value={query}
               maxLength={120}
               placeholder="Start typing, like Buffalo Trace or Campari"

@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import Link from 'next/link';
-import RecipeListingCard from '../../Cards/RecipeListingCard/RecipeListingCard';
+import BarRecipeCard from './BarRecipeCard';
 import { kindGroups } from '../../../utils/barShelf';
 import { kindLabel } from '../../../data/barShelf';
 import styles from './BarRecipes.module.scss';
 
-const RECIPE_PREVIEW = 6;
+const RECIPE_PREVIEW = 8;
 
 const madeWith =
   (kindKey) =>
@@ -85,11 +85,12 @@ export default function BarRecipes({ matches, kinds, ownedKeys, headingRef, shar
               </button>
             </div>
           )}
-          <div className="listings-3-col">
+          <ul className={styles.cards}>
             {(showAll ? shown : shown.slice(0, RECIPE_PREVIEW)).map(({ recipe, needed }) => (
-              <RecipeListingCard
+              <BarRecipeCard
                 key={recipe.recipeUrlSlug}
                 recipe={recipe}
+                ready={needed.length === 0}
                 note={
                   needed.length === 0
                     ? shared
@@ -97,10 +98,9 @@ export default function BarRecipes({ matches, kinds, ownedKeys, headingRef, shar
                       : 'You have everything'
                     : `Also needs: ${needed.join(', ')}`
                 }
-                noteTone={needed.length === 0 ? 'ready' : 'needs'}
               />
             ))}
-          </div>
+          </ul>
           {!showAll && shown.length > RECIPE_PREVIEW && (
             <p className={styles['more-recipes']}>
               <button type="button" onClick={() => setShowAll(true)}>

@@ -12,6 +12,7 @@ import BottleShelf from '../../components/Account/Bottles/BottleShelf';
 import ProductCard, { ProductRow, UndoButton } from '../../components/Account/Bottles/BottleRows';
 import LocationManager from '../../components/Account/Bottles/LocationManager';
 import ShareBar from '../../components/Account/ShareBar/ShareBar';
+import Modal from '../../components/Modal/Modal';
 import { GET_ALL_RECIPE_BAR_SUMMARIES } from '../../graphql/queries.js';
 import { strapiQueryCached } from '../../utils/strapiQuery';
 import loadBarItems from '../../utils/loadBarItems';
@@ -97,7 +98,6 @@ const VIEWS = ['shelf', 'list'];
 const SORTS = ['kind', 'name', 'low'];
 
 const STATES = ['all', 'open', 'sealed', 'low'];
-const BIG_BAR = 40;
 
 function savedView() {
   const phone = typeof window !== 'undefined' && window.matchMedia('(max-width: 599px)').matches;
@@ -154,10 +154,10 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
   const tickItems = tickGroups.flatMap((group) => group.items);
   const onHandCount = tickItems.filter((item) => bar[item.key] !== undefined).length;
 
-  const [form, setForm] = useState(() => (bottles.length === 0 ? { id: 0, preset: null, floating: false } : null));
+  const [form, setForm] = useState(null);
   const [choice, setChoice] = useState(savedView);
   const { sort, state: stateFilter, kind: chosenKind, place: chosenPlace } = choice;
-  const view = choice.view || (choice.phone && bottles.length > BIG_BAR ? 'list' : 'shelf');
+  const view = choice.view || (choice.phone ? 'list' : 'shelf');
   const choose = (patch) =>
     setChoice((current) => {
       const next = { ...current, ...patch };
@@ -299,36 +299,9 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
   };
 
   const headingRef = useRef(null);
-  const addWrapRef = useRef(null);
   const addButtonRef = useRef(null);
-  const formFloating = Boolean(form?.floating);
-
-  useEffect(() => {
-    if (!formFloating) return undefined;
-    const overlaid = () => window.matchMedia('(min-width: 600px)').matches && !document.querySelector('dialog[open]');
-    const onKey = (event) => {
-      if (event.key !== 'Escape' || !overlaid()) return;
-      setForm(null);
-      addButtonRef.current?.focus();
-    };
-    const onPointer = (event) => {
-      if (overlaid() && !addWrapRef.current?.contains(event.target)) setForm(null);
-    };
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('pointerdown', onPointer);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.removeEventListener('pointerdown', onPointer);
-    };
-  }, [formFloating]);
-
   function openForm(preset) {
-    const floating = form ? form.floating : bottles.length > 0;
-    setForm((current) => ({ id: (current?.id || 0) + 1, preset, floating }));
-    const top = headingRef.current?.getBoundingClientRect().top;
-    const roomy =
-      floating && window.matchMedia('(min-width: 600px)').matches && top >= 0 && top < window.innerHeight - 560;
-    if (!roomy) headingRef.current?.scrollIntoView({ block: 'start' });
+    setForm((current) => ({ id: (current?.id || 0) + 1, preset }));
   }
 
   function closePanel() {
@@ -422,26 +395,24 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
       )}
 
       <section ref={shelfSectionRef} className={styles.summary}>
-        <div ref={addWrapRef} className={styles['add-wrap']}>
+        <div>
           <div ref={headingRef} className={`${styles['summary-heading']} ${styles['shelf-heading']}`}>
             <h2 className={styles.heading}>On my shelf ({bottles.length})</h2>
-            {(!form || form.floating) && (
-              <button
-                ref={addButtonRef}
-                type="button"
-                className={`${styles.add} ${form ? styles['add-open'] : ''}`}
-                aria-label="Add a bottle"
-                aria-expanded={form ? true : undefined}
-                onClick={() => (form ? setForm(null) : openForm(null))}
-              >
-                <span className={styles.plus} aria-hidden="true">
-                  +
-                </span>
-                <span>
-                  Add<span className={styles['add-more']}> a bottle</span>
-                </span>
-              </button>
-            )}
+            <button
+              ref={addButtonRef}
+              type="button"
+              className={styles.add}
+              aria-label="Add a bottle"
+              aria-haspopup="dialog"
+              onClick={() => openForm(null)}
+            >
+              <span className={styles.plus} aria-hidden="true">
+                +
+              </span>
+              <span>
+                Add<span className={styles['add-more']}> a bottle</span>
+              </span>
+            </button>
             {bottles.length > 0 && <ShareBar suggestedHandle={firstName} signedOut={signedOut} />}
           </div>
 
@@ -453,7 +424,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
           )}
 
           {form && (
-            <div className={form.floating ? styles['add-floating'] : undefined}>
+            <Modal title="Add a bottle" onClose={() => setForm(null)}>
               <AddBottleForm
                 key={form.id}
                 kinds={kinds}
@@ -465,7 +436,10 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
                 onManageLocations={() => setManagingPlaces(true)}
                 preset={form.preset}
                 matchCount={matches.length}
-                onSeeRecipes={seeRecipes}
+                onSeeRecipes={() => {
+                  setForm(null);
+                  window.setTimeout(seeRecipes, 0);
+                }}
                 recipeKeys={recipeKeys}
                 onAdd={(entries) => {
                   if (!canAddBottles(entries.length)) {
@@ -479,7 +453,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
                 }}
                 onClose={() => setForm(null)}
               />
-            </div>
+            </Modal>
           )}
         </div>
 
@@ -658,22 +632,19 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
         <section className={styles['on-hand']}>
           <div className={styles['summary-heading']}>
             <h2 className={styles.heading}>Also on hand{onHandCount > 0 && ` (${onHandCount})`}</h2>
-            <button
-              type="button"
-              className={styles.edit}
-              aria-expanded={editingOnHand}
-              onClick={() => setEditingOnHand(!editingOnHand)}
-            >
-              {editingOnHand ? 'Done' : 'Edit'}
+            <button type="button" className={styles.edit} aria-haspopup="dialog" onClick={() => setEditingOnHand(true)}>
+              Edit
             </button>
           </div>
           <p>Syrups, juices, and mixers. Just check off what you keep around.</p>
-          {editingOnHand ? (
-            <Checklist groups={tickGroups} bar={bar} />
-          ) : (
-            <BarPills items={tickItems} bar={bar} onRemove={(key) => setBarItem(key, false)} />
+          <BarPills items={tickItems} bar={bar} onRemove={(key) => setBarItem(key, false)} />
+          {onHandCount === 0 && <p>Nothing checked off yet.</p>}
+          {editingOnHand && (
+            <Modal wide title="Also on hand" doneLabel="Done" onClose={() => setEditingOnHand(false)}>
+              <p className={styles['modal-intro']}>Check off the syrups, juices, and mixers you keep around.</p>
+              <Checklist groups={tickGroups} bar={bar} />
+            </Modal>
           )}
-          {!editingOnHand && onHandCount === 0 && <p>Nothing checked off yet.</p>}
         </section>
       </div>
 

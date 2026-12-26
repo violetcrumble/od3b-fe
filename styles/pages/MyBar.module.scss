@@ -378,26 +378,9 @@
   }
 }
 
-.add-wrap {
-  @media (min-width: grids.$breakpoint-sm) {
-    position: relative;
-  }
-}
-
-.add-floating {
-  @media (min-width: grids.$breakpoint-sm) {
-    position: absolute;
-    top: calc(100% - 4px);
-    left: 0;
-    z-index: 5;
-    width: min(480px, 100%);
-    border-radius: 10px;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
-
-    > * {
-      margin-bottom: 0;
-    }
-  }
+.modal-intro {
+  margin: 0 0 14px;
+  color: colors.$gray-darker;
 }
 
 .cards {
