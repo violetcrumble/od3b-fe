@@ -994,13 +994,17 @@ const THC_STATE_LEGALITY = [
     name: 'South Carolina',
     status: 'unclear',
     summary:
-      'State law hasn’t changed, but some stores have pulled drinks and state police haven’t said what they’ll do.',
+      'State law hasn’t changed, but some stores have pulled drinks and the state police chief says he won’t ignore the federal law.',
     details:
-      'Hemp drinks are sold here with almost no state regulation. H.3924 would have imposed the 0.4mg total THC cap, but the House rejected the conference report on June 25, 2026 and the bill died with the session. South Carolina stays one of the least regulated markets in the country, which cuts both ways. The federal cap that took effect December 11, 2026 didn’t change state law, and local police told the Post and Courier there’s no state rule that matches it. But nobody at the state level has told stores they’re fine. The State Law Enforcement Division’s only answer was that it “will continue to enforce the laws of this state,” the attorney general’s office pointed to its letter backing the federal ban, and some stores sold off their stock before the deadline or stopped carrying the drinks. Three lawmakers wrote to SLED’s chief on December 11 asking him to stick to state law.',
+      'Hemp drinks are sold here with almost no state regulation. H.3924 would have imposed the 0.4mg total THC cap, but the House rejected the conference report on June 25, 2026 and the bill died with the session. South Carolina stays one of the least regulated markets in the country, which cuts both ways. The federal cap that took effect December 11, 2026 didn’t change state law, and local police told the Post and Courier there’s no state rule that matches it. But nobody at the state level has told stores they’re fine. The State Law Enforcement Division’s only answer was that it “will continue to enforce the laws of this state,” the attorney general’s office pointed to its letter backing the federal ban, and some stores sold off their stock before the deadline or stopped carrying the drinks. Three lawmakers wrote to SLED’s chief on December 11 asking him to stick to state law. Chief Mark Keel answered on December 15 that SLED’s partnerships with federal agencies “will continue” and that he won’t “selectively enforce this or any other law.” We haven’t seen a report of any action against a store since.',
     shipping:
       'Not anymore, in practice. Brands shipped to South Carolina freely until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most brands have stopped taking online orders.',
-    lastReviewed: '2026-12-15',
+    lastReviewed: '2026-12-26',
     sources: [
+      {
+        label: 'ABC News 4 on the SLED chief’s reply to lawmakers, December 16, 2026',
+        url: 'https://abcnews4.com/news/state/sled-chief-defends-federal-thc-enforcement-as-south-carolina-lawmakers-push-back',
+      },
       {
         label: 'Post and Courier on South Carolina police and the federal change, December 12, 2026',
         url: 'https://www.postandcourier.com/news/hemp-thc-legal-law-police-south-carolina/article_1c1a0360-ad1f-4504-84b3-0b60d7a992bb.html',
@@ -1193,13 +1197,22 @@ const THC_STATE_LEGALITY = [
     code: 'WV',
     name: 'West Virginia',
     status: 'unclear',
-    summary: 'State rules still stand, but the agriculture commissioner expects most products to go away.',
+    summary:
+      'The state is still issuing hemp permits, and the attorney general says it can. A permit is no protection under federal law.',
     details:
-      'West Virginia regulates hemp drinks with product registration, testing, labeling, and an 11% excise tax, with enforcement help from the alcohol authority. Compliant drinks were sold openly through December 10, 2026. Nothing official has been published since the federal cap took effect on December 11, 2026. Agriculture Commissioner Kent Leonhardt told WCHS on December 14 that most products “are probably going to go away under federal law,” and that the state will keep issuing hemp licenses under state law until the federal government clarifies things. At least one shop has closed.',
+      'West Virginia regulates hemp drinks with product registration, testing, labeling, and an 11% excise tax, with enforcement help from the alcohol authority. Compliant drinks were sold openly through December 10, 2026. The federal cap took effect December 11, 2026, and state law didn’t change with it. In an opinion dated December 21, Attorney General JB McCuskey told the agriculture commissioner that the department can keep issuing permits for hemp products that are now illegal under federal law, and that it can’t turn down a permit for that reason alone. The opinion also says “a state permit offers no protection under federal law,” and that only the legislature can bring state law in line with the federal one. Agriculture Commissioner Kent Leonhardt is still issuing permits, and said the opinion “doesn’t remove, unfortunately, the fear of what the federal government may do.” He told WCHS on December 14 that most products “are probably going to go away under federal law.” At least one shop has closed.',
     shipping:
       'Not anymore, in practice. Registered, compliant products shipped to West Virginia until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most brands have stopped taking online orders.',
-    lastReviewed: '2026-12-15',
+    lastReviewed: '2026-12-26',
     sources: [
+      {
+        label: 'WCHS on the attorney general’s opinion, December 24, 2026',
+        url: 'https://wchstv.com/news/local/west-virginia-attorney-general-issues-opinion-after-federal-hemp-restrictions-take-effect',
+      },
+      {
+        label: 'Attorney general’s opinion letter on hemp permits, December 21, 2026',
+        url: 'https://wchstv.com/resources/pdf/73ff5431-dfc1-4fc8-ab87-2783281f7abb-2026.12.21HempOpinionLetter.pdf',
+      },
       {
         label: 'WCHS interview with the agriculture commissioner, December 14, 2026',
         url: 'https://wchstv.com/news/local/new-hemp-regulations-create-confusion-in-the-industry',
