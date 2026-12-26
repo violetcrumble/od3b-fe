@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { BREAKPOINT_MD, CONTENT_FULL_WIDTH } from '../../../utils/breakpoints';
 import { DEFAULT_RECIPE_PHOTO, hasPhoto } from '../../../utils/recipePhoto';
 import FavoriteButton from '../../FavoriteButton/FavoriteButton';
 import styles from './BarRecipes.module.scss';
 
-const SIZES = '(max-width: 899px) 88px, (max-width: 1599px) 20vw, 300px';
+const SIZES = `(min-width: ${CONTENT_FULL_WIDTH}px) 300px, (min-width: ${BREAKPOINT_MD}px) 20vw, 88px`;
 
 export default function BarRecipeCard({ recipe, note, ready }) {
   return (
