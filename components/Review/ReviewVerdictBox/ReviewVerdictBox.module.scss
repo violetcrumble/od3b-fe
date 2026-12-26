@@ -16,4 +16,32 @@
   p {
     margin: 0;
   }
+
+  .verdict-buy:link,
+  .verdict-buy:visited {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 24px;
+    border-radius: 24px;
+    background-color: colors.$brand-purple;
+    color: colors.$white;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .verdict-buy:hover,
+  .verdict-buy:active {
+    background-color: colors.$brand-purple-300;
+  }
+
+  .hidden-name {
+    display: inline-block;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    vertical-align: top;
+  }
 }

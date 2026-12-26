@@ -11,7 +11,7 @@
 // recipes. They can still show on a recipe card under "Also needs". Garnish
 // lines are caught earlier by GARNISH_LINE, below.
 export const SKIP_LINE =
-  /garnish|for the rim|for the glass|for serving|cocktail smoker|syrup|cherries|non-alcoholic|zero proof|alternative/;
+  /garnish|for the rim|for the glass|for serving|cocktail smoker|syrup|cherries|non-alcoholic|zero proof|alternative|extract|vinegar/;
 
 // THC products. A recipe built on one never matches. The THC drink kind only
 // files a bottle on the shelf.
@@ -30,14 +30,15 @@ export const SPIRITS_GROUP = 'spirits';
 // through NAMED_WHISKEY_KEYS ("Irish whiskey" needs the Irish kind). A line
 // NAMED_WHISKEY recognizes that has no kind of its own in Strapi stays on the
 // plain Whiskey item and doesn't open up to the whole family.
-export const NAMED_WHISKEY = /jack daniel|tennessee|irish|teeling|scotch|canadian|japanese/;
+const SCOTCH_STYLE = /scotch|(?<!american )single malt|peated|islay|speyside|highland/;
+export const NAMED_WHISKEY = new RegExp(`jack daniel|tennessee|irish|teeling|canadian|japanese|${SCOTCH_STYLE.source}`);
 export const WHISKEY_KEY = 'whiskey';
 export const NAMED_WHISKEY_KEYS = [
   [/jack daniel|tennessee/, 'tennessee-whiskey'],
   [/irish|teeling/, 'irish-whiskey'],
   [/canadian/, 'canadian-whisky'],
   [/japanese/, 'japanese-whisky'],
-  [/scotch/, 'scotch'],
+  [SCOTCH_STYLE, 'scotch'],
 ];
 export const ANY_WHISKEY_KEYS = [
   'whiskey',
@@ -93,7 +94,10 @@ export const OTHER_ALCOHOL =
 // only when nothing on it is alcohol ("2 oz bourbon over ice" is still bourbon).
 export const GARNISH_ADD_ON = /,?\s*\bplus\b.*\bgarnish.*$/;
 export const GARNISH_LINE = /garnish|for the rim|for the glass|for serving|cocktail smoker|cherries/;
-export const ICE_LINE = /\bice\b/;
+export const ICE_LINE = /\bice\b(?! cream)/;
+export const GLASS_RINSE = /\b(rinse|wash)\b/;
+export const FOR_THE_GLASS = /,?\s*for the glass/;
+export const EQUAL_PARTS = /equal parts/;
 
 // Wording for the plain ticks under "Also on hand". A non-alcohol line that
 // matches one shows on recipe cards as that item until it's ticked. Anything

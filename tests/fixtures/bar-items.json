@@ -1,0 +1,947 @@
+[
+  {
+    "key": "limes",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "fresh"
+    }
+  },
+  {
+    "key": "simple-syrup",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "syrups"
+    }
+  },
+  {
+    "key": "sparkling-water",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "mixers"
+    }
+  },
+  {
+    "key": "orange-liqueur",
+    "matchWords": "cointreau, triple sec, orange liqueur, grand marnier, orange shrub",
+    "excludeWords": null,
+    "brands": "Cointreau, Grand Marnier, Combier, Bols Triple Sec, DeKuyper Triple Sec",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "campari",
+    "matchWords": "campari",
+    "excludeWords": null,
+    "brands": "Campari",
+    "barGroup": {
+      "handle": "aperitifs"
+    }
+  },
+  {
+    "key": "sweet-vermouth",
+    "matchWords": "sweet vermouth",
+    "excludeWords": null,
+    "brands": "Carpano Antica Formula, Cocchi Vermouth di Torino, Dolin Rouge, Martini & Rossi Rosso",
+    "barGroup": {
+      "handle": "vermouth-wine"
+    }
+  },
+  {
+    "key": "angostura-bitters",
+    "matchWords": "angostura, aromatic bitters",
+    "excludeWords": "scruffy",
+    "brands": "Angostura",
+    "barGroup": {
+      "handle": "bitters"
+    }
+  },
+  {
+    "key": "kava",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": "Kava Haven",
+    "barGroup": {
+      "handle": "alcohol-free"
+    }
+  },
+  {
+    "key": "demerara-syrup",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "syrups"
+    }
+  },
+  {
+    "key": "ginger-beer",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "mixers"
+    }
+  },
+  {
+    "key": "lemons",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "fresh"
+    }
+  },
+  {
+    "key": "aperol",
+    "matchWords": "aperol",
+    "excludeWords": null,
+    "brands": "Aperol",
+    "barGroup": {
+      "handle": "aperitifs"
+    }
+  },
+  {
+    "key": "dry-vermouth",
+    "matchWords": "dry vermouth",
+    "excludeWords": null,
+    "brands": "Dolin Dry, Noilly Prat Extra Dry, Martini & Rossi Extra Dry",
+    "barGroup": {
+      "handle": "vermouth-wine"
+    }
+  },
+  {
+    "key": "orange-bitters",
+    "matchWords": "orange bitters",
+    "excludeWords": "blood orange",
+    "brands": "Regans' Orange Bitters No. 6, Angostura Orange, Fee Brothers West Indian Orange",
+    "barGroup": {
+      "handle": "bitters"
+    }
+  },
+  {
+    "key": "thc-drink",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": "Tempter's",
+    "barGroup": {
+      "handle": "alcohol-free"
+    }
+  },
+  {
+    "key": "bourbon",
+    "matchWords": "bourbon, jim beam",
+    "excludeWords": null,
+    "brands": "Buffalo Trace, Woodford Reserve, Maker's Mark, Four Roses, Wild Turkey 101, Elijah Craig Small Batch, Bulleit, Jim Beam, Bardstown Origin Series Bourbon, Bardstown Origin Series Wheated Bottled-in-Bond, Bardstown Origin Series High Wheat, Bardstown Silver Oak, Bardstown Maison Ferrand, Evan Williams, Old Forester, Knob Creek, Old Grand-Dad, Eagle Rare, Larceny, Michter's US*1 Bourbon",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "dry-curacao",
+    "matchWords": "dry curacao, orange curacao, curacao",
+    "excludeWords": null,
+    "brands": "Pierre Ferrand Dry Curaçao",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "tennessee-whiskey",
+    "matchWords": "tennessee whiskey, tennessee whisky, jack daniel's, jack daniels, george dickel, uncle nearest",
+    "excludeWords": null,
+    "brands": "Jack Daniel's Old No. 7, Jack Daniel's Bonded, Jack Daniel's Single Barrel Select, Gentleman Jack, George Dickel No. 8, Uncle Nearest 1856",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "agave-nectar",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "syrups"
+    }
+  },
+  {
+    "key": "lemon-lime-soda",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "mixers"
+    }
+  },
+  {
+    "key": "oranges",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "fresh"
+    }
+  },
+  {
+    "key": "blue-curacao",
+    "matchWords": "blue curacao",
+    "excludeWords": null,
+    "brands": "Bols Blue Curaçao, DeKuyper Blue Curaçao, Giffard Curaçao Bleu",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "lillet-blanc",
+    "matchWords": "lillet blanc",
+    "excludeWords": null,
+    "brands": "Lillet Blanc",
+    "barGroup": {
+      "handle": "vermouth-wine"
+    }
+  },
+  {
+    "key": "peychauds-bitters",
+    "matchWords": "peychaud's bitters, peychauds bitters, peychaud",
+    "excludeWords": null,
+    "brands": "Peychaud's",
+    "barGroup": {
+      "handle": "bitters"
+    }
+  },
+  {
+    "key": "sarti-rosa",
+    "matchWords": "sarti rosa, sarti",
+    "excludeWords": null,
+    "brands": "Sarti Rosa",
+    "barGroup": {
+      "handle": "aperitifs"
+    }
+  },
+  {
+    "key": "na-spirit",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": "Ritual Zero Proof, Lyre's, Seedlip",
+    "barGroup": {
+      "handle": "alcohol-free"
+    }
+  },
+  {
+    "key": "rye-whiskey",
+    "matchWords": "rye, rye whiskey, rye whisky",
+    "excludeWords": null,
+    "brands": "Rittenhouse, Sazerac Rye, High West Double Rye, Old Forester Rye, New Riff Bottled in Bond Rye, Jim Beam Rye, Bulleit Rye, Old Overholt, Bardstown Origin Series Rye, Wild Turkey 101 Rye, Knob Creek Rye, WhistlePig 10, Pikesville, Jack Daniel's Rye",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "flavored-whiskey",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": "Jack Daniel's Tennessee Honey, Jack Daniel's Tennessee Apple, Jack Daniel's Tennessee Blackberry, Jack Daniel's Tennessee Fire, Crown Royal Blackberry, Crown Royal Regal Apple, Crown Royal Peach, Jim Beam Pineapple, Ole Smoky Peach Whiskey, Ole Smoky Mango Habanero Whiskey, Rebel Root Beer Whiskey, Traverse City Cherry Whiskey, Fireball, Skrewball",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "scotch",
+    "matchWords": "scotch, scotch whisky, scotch whiskey",
+    "excludeWords": "scotch bonnet",
+    "brands": "Monkey Shoulder, Johnnie Walker Black Label, Dewar's White Label, The Famous Grouse, The Glenlivet 12, Glenfiddich 12, Laphroaig 10, Lagavulin 16, Ardbeg 10, Talisker 10, Compass Box, Glenmorangie Original, The Macallan 12",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "irish-whiskey",
+    "matchWords": "irish whiskey, irish whisky, jameson, teeling, tullamore, bushmills",
+    "excludeWords": null,
+    "brands": "Jameson, Tullamore D.E.W., Teeling Small Batch, Bushmills, Redbreast 12, Powers Gold Label, Proper No. Twelve, Slane, Green Spot",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "canadian-whisky",
+    "matchWords": "canadian whisky, canadian whiskey, canadian rye, crown royal",
+    "excludeWords": null,
+    "brands": "Crown Royal, Canadian Club, Lot No. 40, Pendleton, Alberta Premium, Canadian Mist",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "japanese-whisky",
+    "matchWords": "japanese whisky, japanese whiskey, suntory toki, nikka",
+    "excludeWords": null,
+    "brands": "Suntory Toki, Nikka Coffey Grain, Nikka From the Barrel, Hibiki Japanese Harmony, Iwai, Yamazaki 12, Hakushu 12",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "whiskey",
+    "matchWords": "whiskey, whisky",
+    "excludeWords": null,
+    "brands": "Abasolo, Mellow Corn, Bernheim Original Wheat, Westland, Stranahan's, Balcones, Seagram's 7 Crown, Kavalan, Amrut",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "honey-syrup",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "syrups"
+    }
+  },
+  {
+    "key": "lemonade",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "mixers"
+    }
+  },
+  {
+    "key": "pineapple-juice",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "fresh"
+    }
+  },
+  {
+    "key": "gin",
+    "matchWords": "gin",
+    "excludeWords": null,
+    "brands": "Beefeater, Tanqueray, Bombay Sapphire, Hendrick's, Aviation, Empress 1908, St. George Terroir, Roku",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "luxardo-bitter-bianco",
+    "matchWords": "bitter bianco",
+    "excludeWords": null,
+    "brands": "Luxardo Bitter Bianco",
+    "barGroup": {
+      "handle": "aperitifs"
+    }
+  },
+  {
+    "key": "sparkling-wine",
+    "matchWords": "sparkling wine, champagne, prosecco",
+    "excludeWords": null,
+    "brands": "La Marca Prosecco, Mionetto Prosecco, Freixenet Cava, Korbel Brut",
+    "barGroup": {
+      "handle": "vermouth-wine"
+    }
+  },
+  {
+    "key": "tiki-bitters",
+    "matchWords": "tiki bitters",
+    "excludeWords": null,
+    "brands": "Bittermens 'Elemakule Tiki",
+    "barGroup": {
+      "handle": "bitters"
+    }
+  },
+  {
+    "key": "cranberry-juice",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "fresh"
+    }
+  },
+  {
+    "key": "maple-syrup",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "syrups"
+    }
+  },
+  {
+    "key": "vodka",
+    "matchWords": "vodka",
+    "excludeWords": null,
+    "brands": "Tito's, Ketel One, Smirnoff, Grey Goose, Absolut, Dripping Springs, Broken Shed, Old Forge",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "flavored-vodka",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": "Absolut Citron, Grey Goose L'Orange, Grey Goose Berry Rouge, St. George Green Chile Vodka, Old Dominick Honeybell, Junction 35 Bam Bam, Volada Hibiscus, Volada Watermelon, Volada Mango Chamoy",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "amaro",
+    "matchWords": "amaro",
+    "excludeWords": null,
+    "brands": "Amaro Montenegro, Averna, Cynar, Fernet-Branca, Ramazzotti, Meletti, Braulio",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "orgeat",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "syrups"
+    }
+  },
+  {
+    "key": "yuzu-juice",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "fresh"
+    }
+  },
+  {
+    "key": "tequila",
+    "matchWords": "tequila, blanco tequila, tequila blanco, silver tequila",
+    "excludeWords": null,
+    "brands": "Espolòn Blanco, LALO Blanco, Dulce Vida Blanco, Patrón Silver, Casamigos Blanco, Olmeca Altos Plata, Fortaleza Blanco, Tequila Ocho Plata, Siete Leguas Blanco, El Tesoro Blanco, Cimarrón Blanco, Don Julio Blanco",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "tequila-reposado",
+    "matchWords": "reposado tequila, tequila reposado, reposado",
+    "excludeWords": "mezcal, rum, rhum, ron",
+    "brands": "Espolòn Reposado, Casamigos Reposado, Cazadores Reposado, El Tesoro Reposado",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "tequila-anejo",
+    "matchWords": "anejo tequila, tequila anejo, anejo",
+    "excludeWords": "mezcal, rum, rhum, ron",
+    "brands": "Espolòn Añejo, Don Julio Añejo, El Tesoro Añejo, Don Julio 1942, Fortaleza Añejo",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "flavored-tequila",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": "Tanteo Jalapeño, Tanteo Habanero, Tanteo Chipotle, 21 Seeds Cucumber Jalapeño, 1800 Coconut",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "mint",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "fresh"
+    }
+  },
+  {
+    "key": "grenadine",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "syrups"
+    }
+  },
+  {
+    "key": "mezcal",
+    "matchWords": "mezcal",
+    "excludeWords": null,
+    "brands": "Del Maguey Vida, Montelobos, Unito, Ilegal Joven, Banhez, Dos Hombres, Del Maguey Chichicapa, Bozal, Mezcal Unión",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "eggs",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "fresh"
+    }
+  },
+  {
+    "key": "vanilla-syrup",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "syrups"
+    }
+  },
+  {
+    "key": "rum",
+    "matchWords": "rum, white rum, light rum, silver rum, lightly aged rum",
+    "excludeWords": null,
+    "brands": "Planteray 3 Stars, Flor de Caña 4 Extra Seco, Ten To One White, Bacardí Superior, Probitas, Don Q Cristal, El Dorado 3",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "rum-aged",
+    "matchWords": "aged rum, gold rum, amber rum, anejo rum, jamaican rum, demerara rum, barbados rum, rum anejo, ron anejo, havana club",
+    "excludeWords": null,
+    "brands": "Appleton Estate Signature, Appleton Estate 12, Mount Gay Eclipse, El Dorado 12, Flor de Caña 7, Denizen Merchant's Reserve, Planteray Xaymaca, Hamilton 86, Bacardí Reserva Ocho",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "rum-dark",
+    "matchWords": "dark rum, black rum, blackstrap rum, dark jamaican rum, black blended rum, navy rum",
+    "excludeWords": null,
+    "brands": "Myers's Original Dark, Cruzan Black Strap, Goslings Black Seal, Coruba, Planteray Original Dark, Pusser's",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "rum-overproof",
+    "matchWords": "overproof rum, overproof jamaican rum, navy strength rum, 151 rum, 151 demerara rum, overproof demerara rum, 151-proof rum, 151 proof rum, overproof white rum",
+    "excludeWords": null,
+    "brands": "Smith & Cross, Planteray O.F.T.D., Wray & Nephew Overproof, Lemon Hart 151, Hamilton 151",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "rhum-agricole",
+    "matchWords": "rhum agricole, agricole, martinique rum, rhum, clairin",
+    "excludeWords": null,
+    "brands": "Clément, Rhum J.M, Neisson, La Favorite, Saint James, Barbancourt",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "amaretto",
+    "matchWords": "amaretto, disaronno",
+    "excludeWords": null,
+    "brands": "Disaronno, Lazzaroni, Luxardo Amaretto, Gozio",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "flavored-rum",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": "Malibu, Captain Morgan Original Spiced, Sailor Jerry, The Kraken, Planteray Stiggins' Fancy Pineapple",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "ginger-syrup",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "syrups"
+    }
+  },
+  {
+    "key": "heavy-cream",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "fresh"
+    }
+  },
+  {
+    "key": "cachaca",
+    "matchWords": "cachaca",
+    "excludeWords": null,
+    "brands": "Novo Fogo Silver, Avuá Amburana, Leblon, Pitú",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "coffee-liqueur",
+    "matchWords": "coffee liqueur, kahlua",
+    "excludeWords": null,
+    "brands": "Mr Black, Kahlúa, Tia Maria, St. George NOLA Coffee Liqueur",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "cream-of-coconut",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "syrups"
+    }
+  },
+  {
+    "key": "espresso",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "fresh"
+    }
+  },
+  {
+    "key": "cognac",
+    "matchWords": "cognac, brandy",
+    "excludeWords": null,
+    "brands": "Martell, Hennessy VS, Pierre Ferrand 1840, Courvoisier VS, Rémy Martin VSOP, E&J VSOP",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "elderflower-liqueur",
+    "matchWords": "elderflower liqueur, st-germain, st germain",
+    "excludeWords": null,
+    "brands": "St-Germain, St. Elder, Giffard Fleur de Sureau Sauvage",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "apple-brandy",
+    "matchWords": "apple brandy, applejack, calvados",
+    "excludeWords": null,
+    "brands": "Laird's Applejack, Laird's Bottled in Bond Apple Brandy, Laird's Jersey Lightning",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "pisco",
+    "matchWords": "pisco",
+    "excludeWords": null,
+    "brands": "BarSol, Caravedo, Macchu Pisco, Capurro, Kappa",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "moonshine",
+    "matchWords": "white lightning, white lightning moonshine, unflavored moonshine, plain moonshine",
+    "excludeWords": null,
+    "brands": "Ole Smoky White Lightning, Ole Smoky Blue Raspberry, Ole Smoky Moonshine Cherries, Old Forge Coffee Moonshine, Old Forge Coconut Moonshine, Old Forge Lemon Moonshine, Junction 35 Bomb Pop Moonshine, Sugarlands Silver Cloud",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "passion-fruit-liqueur",
+    "matchWords": "passion fruit liqueur, passionfruit liqueur",
+    "excludeWords": null,
+    "brands": "Chinola Passion Fruit, Giffard Fruit de la Passion, Passoã",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "licor-43",
+    "matchWords": "licor 43",
+    "excludeWords": null,
+    "brands": "Licor 43",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "green-chartreuse",
+    "matchWords": "green chartreuse",
+    "excludeWords": null,
+    "brands": "Green Chartreuse",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "yellow-chartreuse",
+    "matchWords": "yellow chartreuse",
+    "excludeWords": null,
+    "brands": "Yellow Chartreuse",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "cherry-heering",
+    "matchWords": "cherry heering",
+    "excludeWords": null,
+    "brands": "Cherry Heering",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "midori",
+    "matchWords": "midori",
+    "excludeWords": null,
+    "brands": "Midori",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "absinthe",
+    "matchWords": "absinthe, herbsaint, pastis",
+    "excludeWords": null,
+    "brands": "Pernod, St. George Absinthe Verte, Lucid, Kübler, Herbsaint",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "maraschino-liqueur",
+    "matchWords": "maraschino liqueur",
+    "excludeWords": null,
+    "brands": "Luxardo Maraschino, Lazzaroni Maraschino, Maraska",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "benedictine",
+    "matchWords": "benedictine",
+    "excludeWords": null,
+    "brands": "Bénédictine",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "drambuie",
+    "matchWords": "drambuie",
+    "excludeWords": null,
+    "brands": "Drambuie",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "rumchata",
+    "matchWords": "rumchata",
+    "excludeWords": null,
+    "brands": "RumChata, RumChata Pumpkin Spice",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "irish-cream",
+    "matchWords": "irish cream, baileys",
+    "excludeWords": null,
+    "brands": "Baileys, Carolans, Five Farms",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "amaro-nonino",
+    "matchWords": "amaro nonino",
+    "excludeWords": null,
+    "brands": "Amaro Nonino",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "falernum",
+    "matchWords": "falernum",
+    "excludeWords": null,
+    "brands": "John D. Taylor's Velvet Falernum, The Bitter Truth Golden Falernum",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "allspice-dram",
+    "matchWords": "allspice dram, pimento dram, allspice liqueur, pimento liqueur",
+    "excludeWords": null,
+    "brands": "St. Elizabeth Allspice Dram, Hamilton Pimento Dram, The Bitter Truth Pimento Dram",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "banana-liqueur",
+    "matchWords": "banana liqueur, creme de banane, creme de banana",
+    "excludeWords": null,
+    "brands": "Giffard Banane du Brésil, Tempus Fugit Crème de Banane",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "apricot-liqueur",
+    "matchWords": "apricot liqueur, apricot brandy, abricot du roussillon",
+    "excludeWords": null,
+    "brands": "Rothman & Winter Orchard Apricot, Giffard Abricot du Roussillon, Marie Brizard Apry",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "ancho-reyes",
+    "matchWords": "ancho reyes",
+    "excludeWords": null,
+    "brands": "Ancho Reyes Original, Ancho Reyes Verde",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "peach-liqueur",
+    "matchWords": "peach liqueur",
+    "excludeWords": null,
+    "brands": "Giffard Crème de Pêche, Mathilde Pêche, DeKuyper Peachtree",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "raspberry-liqueur",
+    "matchWords": "raspberry liqueur, chambord",
+    "excludeWords": null,
+    "brands": "Chambord, Giffard Framboise",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "mango-liqueur",
+    "matchWords": "mango liqueur",
+    "excludeWords": null,
+    "brands": "Chinola Mango",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "pineapple-liqueur",
+    "matchWords": "pineapple liqueur",
+    "excludeWords": null,
+    "brands": "Chinola Pineapple, Giffard Caribbean Pineapple",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "aloe-liqueur",
+    "matchWords": "aloe liqueur",
+    "excludeWords": null,
+    "brands": "Chareau",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "apple-liqueur",
+    "matchWords": "apple liqueur",
+    "excludeWords": null,
+    "brands": "DeKuyper Sour Apple Pucker, Berentzen Apple",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "spiced-pear-liqueur",
+    "matchWords": "spiced pear liqueur",
+    "excludeWords": null,
+    "brands": "St. George Spiced Pear",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "yuzu-curacao",
+    "matchWords": "yuzu curacao",
+    "excludeWords": null,
+    "brands": "Pierre Ferrand Yuzu Curaçao",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "creme-de-violette",
+    "matchWords": "creme de violette, creme yvette",
+    "excludeWords": null,
+    "brands": "Rothman & Winter Crème de Violette, Giffard Crème de Violette, Crème Yvette",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "creme-de-cacao",
+    "matchWords": "creme de cacao",
+    "excludeWords": null,
+    "brands": "Tempus Fugit Crème de Cacao, Giffard Crème de Cacao Blanc, Bols Crème de Cacao White",
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "other-liqueur",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "liqueurs"
+    }
+  },
+  {
+    "key": "other-alcohol-free",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "alcohol-free"
+    }
+  },
+  {
+    "key": "other-spirit",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "spirits"
+    }
+  }
+]

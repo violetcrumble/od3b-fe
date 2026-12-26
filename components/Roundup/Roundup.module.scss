@@ -27,6 +27,35 @@
   .quick-picks-note {
     color: colors.$gray-darker;
   }
+
+  .quick-picks-buy:link,
+  .quick-picks-buy:visited {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 4px 14px;
+    border-radius: 16px;
+    background-color: colors.$brand-purple;
+    color: colors.$white;
+    font-size: 0.9rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .quick-picks-buy:hover,
+  .quick-picks-buy:active {
+    background-color: colors.$brand-purple-300;
+  }
+
+  .hidden-name {
+    display: inline-block;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    vertical-align: top;
+  }
 }
 
 .pick-card {

@@ -7,14 +7,14 @@ import { strapiQueryCached } from '../../utils/strapiQuery';
 import ContentWrapper from '../../components/ContentWrapper.js';
 import SITE_URL from '../../utils/siteUrl';
 import styles from '../../styles/pages/CocktailRecipes.module.scss';
-import { listedRecipes } from '../../utils/recipePhoto';
+import { listedRecipes, newestRecipesFirst } from '../../utils/recipePhoto';
 
 export async function getStaticProps() {
   const data = await strapiQueryCached(GET_ALL_RECIPE_SUMMARIES);
 
   return {
     props: {
-      recipes: listedRecipes(data.recipes),
+      recipes: newestRecipesFirst(listedRecipes(data.recipes)),
     },
   };
 }
@@ -58,6 +58,12 @@ export default function Recipes({ recipes }) {
         </div>
 
         <h2 className="sr-only">Recipes</h2>
+
+        {visibleRecipes.length === 0 && searchTerm && (
+          <p role="status">
+            No recipe names match &ldquo;{searchTerm}&rdquo;. Search looks at drink names, so try a shorter word.
+          </p>
+        )}
 
         <div className="listings-3-col">
           {visibleRecipes.map((recipe, index) => (

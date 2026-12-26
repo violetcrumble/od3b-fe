@@ -18,7 +18,8 @@ function urlHasSignInTokens(pathname) {
 }
 
 function MyApp({ Component, pageProps }) {
-  const { pathname } = useRouter();
+  const { pathname, asPath } = useRouter();
+  const pageKey = asPath.split(/[?#]/)[0];
   useAffiliateClickTracking();
   useScrollDepthTracking();
 
@@ -30,7 +31,7 @@ function MyApp({ Component, pageProps }) {
   return (
     <>
       <div className={montserrat.className}>
-        <Component {...pageProps} />
+        <Component key={pageKey} {...pageProps} />
         {accountsEnabled && <SignInDialog />}
         {!holdAnalytics && <GoogleAnalytics gaId="G-DG1D4YR0Y6" />}
         {!holdAnalytics && gtmEnabled && <GoogleTagManager gtmId={gtmId} />}

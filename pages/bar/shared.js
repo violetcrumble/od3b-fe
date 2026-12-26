@@ -16,9 +16,11 @@ import groupBarItems from '../../utils/barItems';
 import { groupProducts, shelfKeys, shortName, splitBarGroups } from '../../utils/barShelf';
 import { accountsEnabled } from '../../utils/accountStore';
 import { fetchSharedBar } from '../../utils/sharedBar';
+import { heroShareImage } from '../../components/HeroImage/HeroImage';
 import styles from '../../styles/pages/SharedBar.module.scss';
 
 const DEFAULT_TITLE = 'A home bar on Cocktail Underground';
+const SHARE_DESCRIPTION = "See what's on this home bar's shelf and which cocktails it can make.";
 
 export async function getStaticProps() {
   const [{ recipes }, barItems] = await Promise.all([strapiQueryCached(GET_ALL_RECIPE_BAR_SUMMARIES), loadBarItems()]);
@@ -113,6 +115,15 @@ export default function SharedBar({ recipes, barGroups }) {
       <Head>
         <title>{`${title} - Cocktail Underground`}</title>
         <meta name="robots" content="noindex" />
+        <meta name="description" content={SHARE_DESCRIPTION} />
+        <meta property="og:title" content={DEFAULT_TITLE} />
+        <meta property="og:description" content={SHARE_DESCRIPTION} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={heroShareImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:site_name" content="Cocktail Underground" />
+        <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
 

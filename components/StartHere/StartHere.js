@@ -25,8 +25,8 @@ export default function StartHere({ products, listUrl, variant = 'white' }) {
                   {product.AmazonPhotoURL && <Image alt="" fill sizes="96px" src={product.AmazonPhotoURL} />}
                 </span>
                 <span className={styles.name}>
-                  {/* Hidden so the link text matches the product cards: "Purchase <name>" in GA4 and for screen readers. */}
-                  <span className={styles['hidden-label']}>Purchase </span>
+                  {/* Hidden so the link text matches the product cards: "Check price on Amazon <name>" in GA4 and for screen readers. */}
+                  <span className={styles['hidden-label']}>Check price on Amazon </span>
                   {product.ProductName}
                 </span>
               </a>

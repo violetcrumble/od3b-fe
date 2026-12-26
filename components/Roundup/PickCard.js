@@ -3,14 +3,13 @@ import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import markdownLinkComponents from '../../utils/markdownLinkComponents';
 import cloudinaryOptimize from '../../utils/cloudinaryOptimize';
-import { AFFILIATE_LINK_PATTERN } from '../../utils/affiliateLink';
+import { buyLabel, buyRel } from '../../utils/buyLink';
 import { reviewHref } from '../../utils/reviewSections';
 import { pickAnchor } from '../../utils/roundup';
 import styles from './Roundup.module.scss';
 
 export default function PickCard({ number, pick }) {
   const photoSrc = cloudinaryOptimize(pick.photo?.url, 500) || pick.photoUrl;
-  const isAffiliate = AFFILIATE_LINK_PATTERN.test(pick.link || '');
 
   return (
     <section id={pickAnchor(number)} className={`${styles['pick-card']} ${photoSrc ? '' : styles['no-photo']}`}>
@@ -38,9 +37,10 @@ export default function PickCard({ number, pick }) {
             className={styles['pick-buy']}
             href={pick.link}
             target="_blank"
-            rel={isAffiliate ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
+            rel={buyRel(pick.link)}
+            data-affiliate-placement="pick_card"
           >
-            Purchase <span className={styles['hidden-name']}>{pick.name}</span>
+            {buyLabel(pick.link)} <span className={styles['hidden-name']}>{pick.name}</span>
           </a>
           {pick.review?.reviewUrlSlug && (
             <Link className={styles['pick-review']} href={reviewHref(pick.review)}>

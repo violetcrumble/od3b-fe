@@ -40,6 +40,7 @@ import {
   canAddBottles,
   changeLocation,
   editBottles,
+  dismissSessionLost,
   openSignIn,
   reloadBottles,
   removeBottle,
@@ -682,7 +683,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
 }
 
 export default function MyBar({ recipes, barGroups }) {
-  const { status, bar, bottles, barError, bottlesError, firstName } = useAccount();
+  const { status, bar, bottles, barError, bottlesError, firstName, sessionLost } = useAccount();
 
   let body;
   if (!accountsEnabled) {
@@ -692,6 +693,36 @@ export default function MyBar({ recipes, barGroups }) {
     body = <p>My Bar isn&apos;t available right now. Check back soon.</p>;
   } else if ((status !== 'signedIn' && status !== 'signedOut') || !bar || !bottles) {
     body = <p role="status">Loading your bar...</p>;
+  } else if (status === 'signedOut' && sessionLost === 'ended') {
+    body = (
+      <>
+        <p className={styles.error} role="alert">
+          You&apos;ve been signed out. Your bottles are still saved on your account. Sign in to see your bar.
+        </p>
+        <p>
+          <button type="button" onClick={() => openSignIn({ trigger: 'retry' })}>
+            Sign in
+          </button>{' '}
+          <button type="button" onClick={dismissSessionLost}>
+            Stay signed out
+          </button>
+        </p>
+      </>
+    );
+  } else if (status === 'signedOut' && sessionLost) {
+    body = (
+      <>
+        <p className={styles.error} role="alert">
+          We couldn&apos;t reach your account, so your bar isn&apos;t showing. Your bottles are still saved. Check your
+          connection and try again.
+        </p>
+        <p>
+          <button type="button" onClick={() => window.location.reload()}>
+            Try again
+          </button>
+        </p>
+      </>
+    );
   } else if (bottlesError) {
     body = (
       <>

@@ -53,6 +53,7 @@ const SERVER_STATE = Object.freeze({
   barError: false,
   bottles: null,
   bottlesError: false,
+  sessionLost: null,
   ratings: NO_RATINGS,
   ratedRecipes: null,
 });
@@ -60,6 +61,31 @@ const SERVER_STATE = Object.freeze({
 let state = SERVER_STATE;
 let initialized = false;
 let clientPromise = null;
+let signingOut = false;
+const SESSION_WAIT = 10000;
+const SESSION_ENDED_KEY = 'cu-session-ended';
+
+function noteSessionEnded(ended) {
+  try {
+    if (ended) window.localStorage.setItem(SESSION_ENDED_KEY, '1');
+    else window.localStorage.removeItem(SESSION_ENDED_KEY);
+  } catch {
+    return;
+  }
+}
+
+function sessionEndedBefore() {
+  try {
+    return window.localStorage.getItem(SESSION_ENDED_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+export function dismissSessionLost() {
+  noteSessionEnded(false);
+  setState({ sessionLost: null });
+}
 const listeners = new Set();
 
 function setState(patch) {
@@ -107,7 +133,11 @@ function loadClient() {
           const user = session?.user ? { id: session.user.id, email: session.user.email } : null;
           const unchanged = (user?.id ?? null) === (state.user?.id ?? null) && state.status !== 'loading';
           if (unchanged) return;
+          const hadSession = state.status === 'signedIn' || state.status === 'loading';
+          const ended = !user && hadSession && !signingOut;
+          if (ended || user) noteSessionEnded(ended);
           setState({
+            sessionLost: ended ? 'ended' : null,
             status: user ? 'signedIn' : 'signedOut',
             user,
             firstName: firstNameOf(session?.user),
@@ -145,6 +175,7 @@ function loadClient() {
         clientPromise = null;
         setState({
           status: 'signedOut',
+          sessionLost: hasStoredSession() ? 'failed' : null,
           user: null,
           favorites: null,
           bar: deviceBar(),
@@ -1073,14 +1104,28 @@ function init() {
   if (hasStoredSession()) {
     state = { ...state, status: 'loading', firstName: storedFirstName() };
     loadClient().catch(() => {});
+    window.setTimeout(() => {
+      if (state.status !== 'loading') return;
+      setState({ status: 'signedOut', sessionLost: 'failed', user: null, bar: deviceBar(), bottles: deviceBottles() });
+    }, SESSION_WAIT);
   } else {
-    state = { ...state, status: 'signedOut', bar: deviceBar(), bottles: deviceBottles() };
+    state = {
+      ...state,
+      status: 'signedOut',
+      sessionLost: sessionEndedBefore() ? 'ended' : null,
+      bar: deviceBar(),
+      bottles: deviceBottles(),
+    };
   }
 
   // Signing in on another tab writes the session to localStorage. Pick it up
   // here so this tab's header updates too.
   window.addEventListener('storage', (event) => {
     if (event.key === STORAGE_KEY && event.newValue && !clientPromise) loadClient().catch(() => {});
+    const deviceBarChanged = event.key === null || event.key === DEVICE_BAR_KEY || event.key === DEVICE_BOTTLES_KEY;
+    if (deviceBarChanged && state.status === 'signedOut' && !state.sessionLost) {
+      setState({ bar: deviceBar(), bottles: deviceBottles() });
+    }
   });
 }
 
@@ -1208,6 +1253,7 @@ export async function signInWithGoogle() {
 }
 
 export async function signOut() {
+  signingOut = true;
   try {
     const client = await loadClient();
     // 'local' signs out this browser only, not their phone too.
@@ -1225,6 +1271,8 @@ export async function signOut() {
       ratings: NO_RATINGS,
       ratedRecipes: null,
     });
+  } finally {
+    signingOut = false;
   }
 }
 
@@ -1258,9 +1306,12 @@ export async function deleteAccount() {
 
     trackEvent('account_delete');
     // The login no longer exists, so this just clears this browser's copy.
+    signingOut = true;
     await client.auth.signOut({ scope: 'local' }).catch(() => {});
+    signingOut = false;
     setState({
       status: 'signedOut',
+      sessionLost: null,
       user: null,
       favorites: null,
       bar: deviceBar(),

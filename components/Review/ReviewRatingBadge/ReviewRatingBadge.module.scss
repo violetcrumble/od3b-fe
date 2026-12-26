@@ -18,6 +18,13 @@
     &.filled {
       color: colors.$brand-orange;
     }
+
+    &.half {
+      background: linear-gradient(90deg, colors.$brand-orange 50%, colors.$gray 50%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
   }
 
   .score {

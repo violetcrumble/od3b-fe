@@ -17,6 +17,8 @@ query {
   recipes(pagination: { limit: 1000 }) {
     title
     recipeUrlSlug
+    videoUploadDate
+    createdAt
     spirits {
       spirit
     }

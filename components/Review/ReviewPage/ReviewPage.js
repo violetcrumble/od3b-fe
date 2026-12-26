@@ -83,7 +83,11 @@ export default function ReviewPage({ review, section, affiliates = [], boxPartne
           <Byline authorName={authorName} date={review.reviewDate} />
 
           <ReviewRatingBadge rating={review.rating} />
-          <ReviewVerdictBox verdict={review.verdict} />
+          <ReviewVerdictBox
+            verdict={review.verdict}
+            buyUrl={isThcReview(review) ? null : review.buyUrl}
+            productName={review.productName}
+          />
 
           {section.sidebar === 'thc_partners' && (
             <DrinkingNowBox partners={boxPartners} campaign={review.reviewUrlSlug} />

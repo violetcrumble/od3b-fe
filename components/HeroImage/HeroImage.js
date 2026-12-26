@@ -3,6 +3,7 @@ import Link from 'next/link';
 import trackEvent from '../../utils/analytics';
 import styles from './HeroImage.module.scss';
 import cloudinaryImageLoader from '../../image-loader';
+import SITE_URL from '../../utils/siteUrl';
 
 const heroes = {
   default: {
@@ -37,15 +38,23 @@ const heroes = {
       href: '/blog/christmas-cocktails',
     },
   },
+  newYear: {
+    image: '/hero4.jpg',
+    alt: "Four sparkling cocktails lined up on the bar for New Year's Eve",
+    heading: "New Year's Eve cocktails from the basement",
+    cta: { key: 'new_year', label: 'French 75 Recipe', href: '/cocktail-recipes/french-75-cocktail-recipe' },
+  },
 };
 
 // Set to 'halloween' for October and 'christmas' for December; the entries above stay for next year.
-export const activeHero = 'christmas';
+export const activeHero = 'newYear';
 const hero = heroes[activeHero];
 const heroBanner = hero.image;
 
 // The homepage's social preview uses the same photo, cropped to the 1200x630 card.
-export const heroShareImage = heroBanner.replace('/upload/', '/upload/c_fill,w_1200,h_630,q_auto,f_auto/');
+export const heroShareImage = heroBanner.startsWith('/')
+  ? `${SITE_URL}${heroBanner}`
+  : heroBanner.replace('/upload/', '/upload/c_fill,w_1200,h_630,q_auto,f_auto/');
 
 // deviceSizes stops at 1200; the hero is the one image that needs its full 1600.
 const heroFull = cloudinaryImageLoader({ src: heroBanner, width: 1600 });

@@ -2,8 +2,11 @@ import {
   ALSO_COVERED_BY,
   ANY_WHISKEY_KEYS,
   BITTERS_GROUP,
+  EQUAL_PARTS,
   EXTRA_WORDS,
   FLAVORED_SPIRIT,
+  FOR_THE_GLASS,
+  GLASS_RINSE,
   ANY_RUM_KEYS,
   ANY_TEQUILA_KEYS,
   GARNISH_ADD_ON,
@@ -115,6 +118,28 @@ export function createBarReader(barItems) {
     return withCovers(word.key);
   }
 
+  const styleKeys = new Map(matchers.filter((matcher) => !matcher.fromBrand).map(({ phrase, key }) => [phrase, key]));
+
+  function narrowByNotes(keys, notes) {
+    if (keys.length < 2) return keys;
+    const narrowed = notes
+      .map((note) => note.split(/\bor\b/).map((style) => styleKeys.get(style.trim())))
+      .find((named) => named.every((key) => keys.includes(key)));
+    return narrowed ? [...new Set(narrowed)] : keys;
+  }
+
+  function readTogether(text) {
+    const parts = text.split(EQUAL_PARTS.test(text) ? /,|\band\b|&/ : /\band\b|&|\+/);
+    if (parts.length < 2) return null;
+    const read = parts.map(readOption);
+    const keyed = read.filter((option) => option?.keys);
+    const distinct = keyed.filter(
+      (option, index) => keyed.findIndex((other) => other.keys.join() === option.keys.join()) === index,
+    );
+    if (distinct.length < 2) return null;
+    return read.includes('blocked') ? 'blocked' : distinct.map((option) => option.keys);
+  }
+
   const extraKeys = barItems.filter((item) => EXTRA_WORDS[item.key]).map((item) => item.key);
 
   function readExtra(text) {
@@ -139,22 +164,28 @@ export function createBarReader(barItems) {
     if (recipe.spirits?.some((entry) => entry.spirit === 'thc')) blockers.push('THC recipe');
 
     (recipe.cocktailIngredients?.ingredients || []).forEach((line) => {
-      const text = normalize(
-        String(line)
-          .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // markdown links: keep the words
-          .replace(/\([^)]*\)/g, ''), // bracketed notes: "(I used Novo Fogo)"
-      ).replace(GARNISH_ADD_ON, '');
+      const plain = normalize(String(line).replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')).replace(/\bst\.\s*/g, 'st ');
+      const notes = [...plain.matchAll(/\(([^)]*)\)/g)].map((match) => match[1]);
+      const unrinsed = plain.replace(/\([^)]*\)/g, '').replace(GARNISH_ADD_ON, '');
+      const text = GLASS_RINSE.test(unrinsed) ? unrinsed.replace(FOR_THE_GLASS, '') : unrinsed;
       if (GARNISH_LINE.test(text)) return;
-      if (SKIP_LINE.test(text)) return addExtra(text);
+      const addNeed = (keys) => {
+        if (!needs.some((seen) => seen.join() === keys.join())) needs.push(keys);
+      };
 
-      const options = text.split(/\bor\b/).map(readOption);
+      const choices = text.split(/\bor\b/).filter((choice) => !SKIP_LINE.test(choice));
+      if (choices.length === 0) return addExtra(text);
+      const together = choices.length === 1 ? readTogether(choices[0]) : null;
+      if (together === 'blocked') return blockers.push(line);
+      if (together) return together.forEach(addNeed);
+
+      const options = choices.map(readOption);
       if (options.includes('free')) return addExtra(text);
       if (options.every((option) => option === null)) return ICE_LINE.test(text) ? undefined : addExtra(text);
-      const keys = [...new Set(options.flatMap((option) => option?.keys || []))];
+      const keys = narrowByNotes([...new Set(options.flatMap((option) => option?.keys || []))], notes);
       // Two rums in a Mai Tai are one bottle to tick, so a repeated need is listed once.
-      if (keys.length > 0) {
-        if (!needs.some((seen) => seen.join() === keys.join())) needs.push(keys);
-      } else if (options.includes('blocked')) blockers.push(line);
+      if (keys.length > 0) addNeed(keys);
+      else if (options.includes('blocked')) blockers.push(line);
     });
 
     return { needs, blockers, extras };

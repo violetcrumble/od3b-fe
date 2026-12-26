@@ -10,7 +10,7 @@ import { strapiQueryCached } from '../../../utils/strapiQuery';
 import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/CocktailRecipes.module.scss';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
-import { listedRecipes } from '../../../utils/recipePhoto';
+import { listedRecipes, newestRecipesFirst } from '../../../utils/recipePhoto';
 
 const CATEGORY_CONTENT = {
   tequila: {
@@ -139,9 +139,11 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
   const data = await strapiQueryCached(GET_ALL_RECIPE_SUMMARIES);
 
-  const recipes = filterRecipesByCategory(
-    CATEGORY_CONTENT[params.categorySlug].spirit || params.categorySlug,
-    listedRecipes(data.recipes),
+  const recipes = newestRecipesFirst(
+    filterRecipesByCategory(
+      CATEGORY_CONTENT[params.categorySlug].spirit || params.categorySlug,
+      listedRecipes(data.recipes),
+    ),
   );
 
   return {
@@ -198,6 +200,12 @@ export default function CategoryRecipes({ categorySlug, recipes }) {
         </div>
 
         <h2 className="sr-only">Recipes</h2>
+
+        {visibleRecipes.length === 0 && searchTerm && (
+          <p role="status">
+            No recipe names match &ldquo;{searchTerm}&rdquo;. Search looks at drink names, so try a shorter word.
+          </p>
+        )}
 
         <div className="listings-3-col">
           {visibleRecipes.map((recipe, index) => (

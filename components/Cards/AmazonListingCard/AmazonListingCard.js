@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { buyLabel } from '../../../utils/buyLink';
 import styles from './AmazonListingCard.module.scss';
 
 export default function AmazonListingCard(props) {
@@ -22,7 +23,7 @@ export default function AmazonListingCard(props) {
       </div>
 
       <a href={props.amazonLink} target="_blank" rel="sponsored noopener noreferrer">
-        Purchase <span className={styles['hidden-name']}>{props.productName}</span>
+        {buyLabel(props.amazonLink)} <span className={styles['hidden-name']}>{props.productName}</span>
       </a>
     </div>
   );
