@@ -42,7 +42,7 @@ const heroes = {
     image: '/hero4.jpg',
     alt: "Four sparkling cocktails lined up on the bar for New Year's Eve",
     heading: "New Year's Eve cocktails from the basement",
-    cta: { key: 'new_year', label: 'French 75 Recipe', href: '/cocktail-recipes/french-75-cocktail-recipe' },
+    cta: { key: 'new_year', label: 'Champagne Cocktail Recipes', href: '/blog/champagne-cocktails' },
   },
 };
 
@@ -91,19 +91,19 @@ export default function HeroImage() {
         <h1>{hero.heading}</h1>
         <div className={styles['hero-buttons']}>
           <Link
-            href="/alcohol-alternatives"
-            className={styles['thc-button']}
-            onClick={() => trackEvent('hero_cta_click', { cta: 'alcohol_alternatives' })}
-          >
-            Alcohol Alternatives
-          </Link>
-          <Link
             href={hero.cta.href}
             {...(hero.cta.external && { target: '_blank', rel: 'noopener noreferrer' })}
             className={styles['youtube-button']}
             onClick={() => trackEvent('hero_cta_click', { cta: hero.cta.key })}
           >
             {hero.cta.label}
+          </Link>
+          <Link
+            href="/alcohol-alternatives"
+            className={styles['thc-button']}
+            onClick={() => trackEvent('hero_cta_click', { cta: 'alcohol_alternatives' })}
+          >
+            Alcohol Alternatives
           </Link>
         </div>
       </div>
