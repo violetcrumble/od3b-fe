@@ -955,3 +955,22 @@ $wall: colors.$brand-teal-800;
 .backing {
   fill: colors.$brand-teal-800;
 }
+
+.merge {
+  p {
+    margin: 0 0 12px;
+  }
+}
+
+.merge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+.merge .merge-note {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: colors.$gray-darker;
+}

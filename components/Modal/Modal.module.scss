@@ -111,10 +111,13 @@
 .toast {
   position: absolute;
   top: 8px;
-  right: 56px;
+  right: 8px;
   left: 8px;
   z-index: 2;
-  padding: 10px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 4px 4px 4px 14px;
   font-size: 0.9375rem;
   font-weight: bold;
   line-height: 1.35;
@@ -124,7 +127,29 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   animation: toast-in 0.2s ease-out;
 
-  button {
+  .toast-text {
+    flex: 1 1 auto;
+    padding: 8px 0;
+  }
+
+  .toast-close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    color: colors.$white;
+    border-radius: 50%;
+    background: none;
+
+    &:hover {
+      background-color: colors.$brand-purple-700;
+    }
+  }
+
+  .toast-text button {
     min-height: 0;
     padding: 0;
     font: inherit;

@@ -6,3 +6,13 @@ export default function trackEvent(event, params = {}) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...params });
 }
+
+export function reportError(where, error) {
+  const detail = error?.code || error?.name || error?.status || typeof error;
+  trackEvent('app_error', {
+    error_where: where,
+    error_code: String(detail).slice(0, 60),
+    error_message: String(error?.message || '').slice(0, 150),
+    page_path: typeof window === 'undefined' ? '' : window.location.pathname,
+  });
+}

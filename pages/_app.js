@@ -3,6 +3,7 @@ import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import { useRouter } from 'next/router';
 import useAffiliateClickTracking from '../utils/trackAffiliateClicks';
 import useScrollDepthTracking from '../utils/trackScrollDepth';
+import ErrorBoundary from '../components/ErrorBoundary/ErrorBoundary';
 import SignInDialog from '../components/Account/SignInDialog/SignInDialog';
 import { accountsEnabled } from '../utils/accountStore';
 import '../styles/globals.scss';
@@ -31,7 +32,9 @@ function MyApp({ Component, pageProps }) {
   return (
     <>
       <div className={montserrat.className}>
-        <Component key={pageKey} {...pageProps} />
+        <ErrorBoundary key={pageKey}>
+          <Component key={pageKey} {...pageProps} />
+        </ErrorBoundary>
         {accountsEnabled && <SignInDialog />}
         {!holdAnalytics && <GoogleAnalytics gaId="G-DG1D4YR0Y6" />}
         {!holdAnalytics && gtmEnabled && <GoogleTagManager gtmId={gtmId} />}

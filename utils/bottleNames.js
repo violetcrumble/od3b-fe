@@ -1,4 +1,4 @@
-import { looseText } from './barShelf';
+import { looseText } from './barShelf.js';
 
 const FILLER = new Set(['the', 'whiskey', 'whisky', 'liqueur']);
 const MIN_LENGTH = 4;
@@ -27,7 +27,17 @@ function distance(a, b, limit) {
   return row[b.length];
 }
 
-export const tidyName = (name) => String(name).trim().replace(/\s+/g, ' ');
+const SMALL_WORDS = new Set(['a', 'and', 'da', 'de', 'del', 'des', 'di', 'du', 'la', 'le', 'of', 'the', 'y']);
+const capitalize = (part) => part.charAt(0).toLocaleUpperCase() + part.slice(1);
+
+export function tidyName(name) {
+  const tidy = String(name).trim().replace(/\s+/g, ' ');
+  if (tidy !== tidy.toLocaleLowerCase()) return tidy;
+  return tidy
+    .split(' ')
+    .map((word, index) => (index > 0 && SMALL_WORDS.has(word) ? word : word.split('-').map(capitalize).join('-')))
+    .join(' ');
+}
 
 export const knownBrands = (kinds) => kinds.flatMap((kind) => kind.brands.map((name) => ({ name, kind })));
 

@@ -133,3 +133,26 @@
   font-size: 0.8125rem;
   color: colors.$gray-darker;
 }
+
+.content .sent-note {
+  margin: 12px 0 16px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: colors.$gray-darker;
+}
+
+.back {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0;
+  font-weight: normal;
+  color: colors.$brand-teal;
+  text-decoration: underline;
+  border-radius: 0;
+  background: none;
+
+  &:hover {
+    color: colors.$brand-teal-700;
+    background: none;
+  }
+}

@@ -1,0 +1,14 @@
+.broken {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 64px 20px;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}

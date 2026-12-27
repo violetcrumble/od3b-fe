@@ -10,6 +10,7 @@ import BarPills from '../../components/Account/BarPills/BarPills';
 import AddBottleForm from '../../components/Account/Bottles/AddBottleForm';
 import BottleShelf from '../../components/Account/Bottles/BottleShelf';
 import ProductCard, { ProductRow, UndoButton } from '../../components/Account/Bottles/BottleRows';
+import DeviceMerge from '../../components/Account/Bottles/DeviceMerge';
 import LocationManager from '../../components/Account/Bottles/LocationManager';
 import ShareBar from '../../components/Account/ShareBar/ShareBar';
 import Modal from '../../components/Modal/Modal';
@@ -187,7 +188,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
 
   useEffect(() => {
     if (!notice) return undefined;
-    const timer = window.setTimeout(() => setNotice(null), 7000);
+    const timer = window.setTimeout(() => setNotice(null), 4000);
     return () => window.clearTimeout(timer);
   }, [notice]);
 
@@ -442,6 +443,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
               toast={
                 notice && {
                   id: notice.id,
+                  onDismiss: () => setNotice(null),
                   content: (
                     <>
                       {notice.text}{' '}
@@ -722,7 +724,9 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
 }
 
 export default function MyBar({ recipes, barGroups }) {
-  const { status, bar, bottles, barError, bottlesError, firstName, sessionLost } = useAccount();
+  const { status, bar, bottles, barError, bottlesError, firstName, sessionLost, deviceMerge, bottlesLeftOut } =
+    useAccount();
+  const [mergeLater, setMergeLater] = useState(false);
 
   let body;
   if (!accountsEnabled) {
@@ -787,6 +791,25 @@ export default function MyBar({ recipes, barGroups }) {
               Sign in
             </button>{' '}
             to keep it and use it anywhere.
+          </p>
+        )}
+        {deviceMerge && mergeLater && (
+          <p className={styles.notice}>
+            This device still has {deviceMerge.count} {deviceMerge.count === 1 ? 'bottle' : 'bottles'} that{' '}
+            {deviceMerge.count === 1 ? "isn't" : "aren't"} in your account.{' '}
+            <button type="button" onClick={() => setMergeLater(false)}>
+              Decide now
+            </button>
+          </p>
+        )}
+        {deviceMerge && !mergeLater && bottles && (
+          <DeviceMerge merge={deviceMerge} accountCount={bottles.length} onLater={() => setMergeLater(true)} />
+        )}
+        {bottlesLeftOut > 0 && (
+          <p className={styles.error} role="alert">
+            My Bar can keep {ACCOUNT_BOTTLES_MAX.toLocaleString('en-US')} bottles, so {bottlesLeftOut} from this device{' '}
+            {bottlesLeftOut === 1 ? "wasn't" : "weren't"} added. {bottlesLeftOut === 1 ? "It's" : "They're"} still saved
+            on this device.
           </p>
         )}
         {/* Keyed so signing out starts again from the top, on this browser's bar. */}

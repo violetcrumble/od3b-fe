@@ -17,7 +17,7 @@ const ANY_WHISKEY = [
   'canadian-whisky',
   'japanese-whisky',
 ];
-const ANY_TEQUILA = ['tequila', 'tequila-reposado', 'tequila-anejo'];
+const ANY_TEQUILA = ['tequila', 'tequila-reposado', 'tequila-anejo', 'tequila-cristalino'];
 const ANY_RUM = ['rum', 'rum-aged', 'rum-dark', 'rum-overproof', 'rhum-agricole'];
 
 test('a plain spirit line needs that kind', () => {
@@ -127,4 +127,23 @@ test('a whole recipe', () => {
     ['campari'],
     ['sweet-vermouth'],
   ]);
+});
+
+test('a bare peel, twist, or wheel line is a garnish', () => {
+  assert.deepEqual(read('1 oz gin', '1 oz Campari', '1 oz sweet vermouth', 'Orange peel').extras, []);
+  assert.deepEqual(read('2 oz rye whiskey', 'Lemon or orange peel').extras, []);
+  assert.deepEqual(read('1 oz gin', 'Orange wheels').extras, []);
+  assert.deepEqual(read('2 oz gin', '1 oz orange juice').extras, [{ key: 'oranges' }]);
+});
+
+test('cristalino covers a plain tequila line and its own name, not a named style', () => {
+  assert.deepEqual(needs('2 oz tequila'), [ANY_TEQUILA]);
+  assert.deepEqual(needs('2 oz cristalino tequila'), [['tequila-cristalino']]);
+  assert.deepEqual(needs('2 oz Don Julio 70 Cristalino'), [['tequila-cristalino']]);
+  assert.deepEqual(needs('2 oz añejo tequila'), [['tequila-anejo']]);
+  assert.deepEqual(needs('2 oz blanco tequila'), [['tequila']]);
+});
+
+test('a flavored gin never stands in for gin', () => {
+  assert.deepEqual(needs('2 oz gin'), [['gin']]);
 });

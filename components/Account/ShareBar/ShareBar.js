@@ -16,6 +16,12 @@ export default function ShareBar({ suggestedHandle, signedOut }) {
   const [notice, setNotice] = useState(null);
 
   useEffect(() => {
+    if (!notice) return undefined;
+    const timer = window.setTimeout(() => setNotice(null), 4000);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
+  useEffect(() => {
     if (signedOut) return undefined;
     let current = true;
     loadShare()
@@ -33,6 +39,8 @@ export default function ShareBar({ suggestedHandle, signedOut }) {
   }, [suggestedHandle, signedOut]);
 
   if (share === undefined && !signedOut) return null;
+
+  const say = (text) => setNotice({ id: Date.now(), content: text, onDismiss: () => setNotice(null) });
 
   const link = share ? `${window.location.origin}${sharePath(share.handle)}` : null;
   const changed = share && (handle !== share.handle || name.trim() !== share.name || levels !== share.levels);
@@ -57,7 +65,7 @@ export default function ShareBar({ suggestedHandle, signedOut }) {
     if (result.error === 'taken') setProblem('Someone already has that one. Try another.');
     else if (result.error) setProblem("That didn't save. Check your connection and try again.");
     else {
-      setNotice(share ? 'Saved.' : 'Your bar is shared.');
+      say(share ? 'Saved.' : 'Your bar is shared.');
       setShare(result.share);
       setName(result.share.name);
     }
@@ -74,16 +82,16 @@ export default function ShareBar({ suggestedHandle, signedOut }) {
       return;
     }
     setShare(null);
-    setNotice('Sharing is off. The link no longer works.');
+    say('Sharing is off. The link no longer works.');
   }
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(link);
-      setNotice('Link copied.');
+      say('Link copied.');
       trackEvent('bar_share', { share_action: 'copy' });
     } catch {
-      setNotice('Copy the link from the box.');
+      say('Copy the link from the box.');
     }
   }
 
@@ -137,7 +145,14 @@ export default function ShareBar({ suggestedHandle, signedOut }) {
       {toggle}
 
       {open && (
-        <Modal title={share ? 'Sharing my bar' : 'Share my bar'} onClose={() => setOpen(false)}>
+        <Modal
+          title={share ? 'Sharing my bar' : 'Share my bar'}
+          toast={notice}
+          onClose={() => {
+            setOpen(false);
+            setNotice(null);
+          }}
+        >
           <form className={styles.panel} onSubmit={save}>
             <p>
               {share
@@ -223,12 +238,6 @@ export default function ShareBar({ suggestedHandle, signedOut }) {
             </div>
           </form>
         </Modal>
-      )}
-
-      {notice && (
-        <p className={styles.notice} role="status">
-          {notice}
-        </p>
       )}
     </div>
   );

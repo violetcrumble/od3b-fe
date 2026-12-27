@@ -65,7 +65,7 @@ export const ALSO_COVERED_BY = {
 // agricole lines reach their own kinds through match words in Strapi.
 export const NAMED_TEQUILA = /blanco|silver|plata/;
 export const TEQUILA_KEY = 'tequila';
-export const ANY_TEQUILA_KEYS = ['tequila', 'tequila-reposado', 'tequila-anejo'];
+export const ANY_TEQUILA_KEYS = ['tequila', 'tequila-reposado', 'tequila-anejo', 'tequila-cristalino'];
 export const NAMED_RUM = /white|light|silver|blanco|unaged|platinum/;
 export const RUM_KEY = 'rum';
 export const ANY_RUM_KEYS = ['rum', 'rum-aged', 'rum-dark', 'rum-overproof', 'rhum-agricole'];
@@ -93,7 +93,8 @@ export const OTHER_ALCOHOL =
 // so that line still counts as mint. An ICE_LINE is dropped the same way, but
 // only when nothing on it is alcohol ("2 oz bourbon over ice" is still bourbon).
 export const GARNISH_ADD_ON = /,?\s*\bplus\b.*\bgarnish.*$/;
-export const GARNISH_LINE = /garnish|for the rim|for the glass|for serving|cocktail smoker|cherries/;
+export const GARNISH_LINE =
+  /garnish|for the rim|for the glass|for serving|cocktail smoker|cherries|\b(?:peels?|twists?|wheels?)\b/;
 export const ICE_LINE = /\bice\b(?! cream)/;
 export const GLASS_RINSE = /\b(rinse|wash)\b/;
 export const FOR_THE_GLASS = /,?\s*for the glass/;

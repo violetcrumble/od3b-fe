@@ -1,6 +1,6 @@
 import { BOTTLE_SIZES, DEFAULT_SIZE, LOCATION_MAX } from '../data/barShelf';
 import { useSyncExternalStore } from 'react';
-import trackEvent from './analytics';
+import trackEvent, { reportError } from './analytics';
 
 // Who's signed in, kept outside React as a small external store and read with
 // useSyncExternalStore (same idea as ThcNoticeBar). Every page is prebuilt,
@@ -53,6 +53,8 @@ const SERVER_STATE = Object.freeze({
   barError: false,
   bottles: null,
   bottlesError: false,
+  deviceMerge: null,
+  bottlesLeftOut: 0,
   sessionLost: null,
   ratings: NO_RATINGS,
   ratedRecipes: null,
@@ -62,6 +64,7 @@ let state = SERVER_STATE;
 let initialized = false;
 let clientPromise = null;
 let signingOut = false;
+let lastFailure = null;
 const SESSION_WAIT = 10000;
 const SESSION_ENDED_KEY = 'cu-session-ended';
 
@@ -88,7 +91,13 @@ export function dismissSessionLost() {
 }
 const listeners = new Set();
 
+const ERROR_FLAGS = ['barError', 'bottlesError', 'favoritesError'];
+
 function setState(patch) {
+  ERROR_FLAGS.forEach((flag) => {
+    if (patch[flag] === true && !state[flag]) reportError(flag, lastFailure);
+  });
+  lastFailure = null;
   state = { ...state, ...patch };
   listeners.forEach((listener) => listener());
 }
@@ -148,6 +157,8 @@ function loadClient() {
             bar: user ? null : deviceBar(),
             bottles: user ? null : deviceBottles(),
             bottlesError: false,
+            deviceMerge: null,
+            bottlesLeftOut: 0,
             barError: false,
             ratings: NO_RATINGS,
             ratedRecipes: null,
@@ -155,6 +166,7 @@ function loadClient() {
           });
           // Signed out: the next sign-in gets a fresh go at claiming ratings.
           if (!user) forgetClaimAttempt();
+          if (!user) askToSignInForHeart();
           // Deferred so the queries run after Supabase lets go of its lock.
           if (user) {
             // Kept as a promise so loadRatedRecipes can wait for ratings made
@@ -172,6 +184,7 @@ function loadClient() {
         return client;
       })
       .catch((error) => {
+        reportError('session_load', error);
         clientPromise = null;
         setState({
           status: 'signedOut',
@@ -185,6 +198,7 @@ function loadClient() {
           ratings: NO_RATINGS,
           ratedRecipes: null,
         });
+        askToSignInForHeart();
         throw error;
       });
   }
@@ -226,10 +240,15 @@ async function loadFavorites(client, userId) {
     .order('created_at', { ascending: false });
   // Signed out, or someone else signed in, while this was loading.
   if (state.user?.id !== userId) return;
+  lastFailure = error;
   setState({ favorites: error ? [] : data.map((row) => row.recipe_slug), favoritesError: Boolean(error) });
 
   const pending = takePendingFavorite();
   if (pending && !state.favorites.includes(pending)) setFavorite(pending, true);
+
+  const tapped = heartWhileLoading;
+  heartWhileLoading = null;
+  if (tapped && tapped !== pending && !error) setFavorite(tapped, !state.favorites.includes(tapped));
 }
 
 export async function reloadFavorites() {
@@ -276,15 +295,30 @@ async function setFavorite(slug, shouldBeFavorite) {
   trackEvent('recipe_favorite', { recipe_slug: slug, action: shouldBeFavorite ? 'add' : 'remove' });
 }
 
+let heartWhileLoading = null;
+
+function askToSignInForHeart() {
+  if (!heartWhileLoading) return;
+  setPendingFavorite(heartWhileLoading);
+  heartWhileLoading = null;
+  openSignIn({ returnHere: true, trigger: 'favorite' });
+}
+
 export function toggleFavorite(slug) {
   if (!accountsEnabled) return;
+  if (state.status === 'loading') {
+    heartWhileLoading = slug;
+    return;
+  }
   if (state.status !== 'signedIn') {
     setPendingFavorite(slug);
     openSignIn({ returnHere: true, trigger: 'favorite' });
     return;
   }
-  // Favorites still loading: ignore the tap rather than guess.
-  if (!state.favorites) return;
+  if (!state.favorites) {
+    heartWhileLoading = slug;
+    return;
+  }
   setFavorite(slug, !state.favorites.includes(slug));
 }
 
@@ -332,6 +366,7 @@ async function loadBar(client, userId) {
   const { data, error } = await client.from('bar_items').select('item_key, bottle_name');
   if (state.user?.id !== userId) return;
   if (error) {
+    lastFailure = error;
     setState({ bar: {}, barError: true });
     return;
   }
@@ -544,39 +579,90 @@ async function fetchBottles(client) {
   return data.map(bottleFromRow);
 }
 
+const bottleNameId = (bottle) => `${bottle.key}|${bottle.name.trim().toLowerCase()}`;
+
+function unclaimedDeviceBottles(accountBottles) {
+  const known = new Set(accountBottles.map((bottle) => bottle.id));
+  return deviceBottles().filter((bottle) => !known.has(bottle.id));
+}
+
+async function claimBottles(client, userId, accountBottles, wanted, leftover = []) {
+  const claimed = wanted.slice(0, Math.max(0, ACCOUNT_BOTTLES_MAX - accountBottles.length));
+  const leftOut = wanted.slice(claimed.length);
+  if (claimed.length === 0) {
+    if (state.user?.id === userId) writeDeviceBottles([...leftOut, ...leftover]);
+    return { bottles: accountBottles, failed: false, leftOut: leftOut.length };
+  }
+  const { error } = await client
+    .from('bar_bottles')
+    .upsert(claimed.map(bottleRow), { onConflict: 'id', ignoreDuplicates: true });
+  if (error) {
+    lastFailure = error;
+    return { bottles: accountBottles, failed: true, leftOut: 0 };
+  }
+  const bottles = await fetchBottles(client);
+  if (state.user?.id === userId) {
+    writeDeviceBottles([...leftOut, ...leftover]);
+    trackEvent('bar_bottle_claim', { bottle_count: claimed.length });
+  }
+  return { bottles, failed: false, leftOut: leftOut.length };
+}
+
 async function loadBottles(client, userId) {
   let bottles;
   let mergeFailed = false;
+  let deviceMerge = null;
+  let bottlesLeftOut = 0;
   try {
     bottles = await fetchBottles(client);
-    const waiting = deviceBottles();
-    if (waiting.length > 0 && state.user?.id === userId) {
-      const known = new Set(bottles.map((bottle) => bottle.id));
-      const fresh = waiting.filter((bottle) => !known.has(bottle.id));
-      const claimed = fresh.slice(0, Math.max(0, ACCOUNT_BOTTLES_MAX - bottles.length));
-      const { error } =
-        claimed.length > 0
-          ? await client
-              .from('bar_bottles')
-              .upsert(claimed.map(bottleRow), { onConflict: 'id', ignoreDuplicates: true })
-          : { error: null };
-      if (error) mergeFailed = true;
-      else {
-        if (claimed.length > 0) bottles = await fetchBottles(client);
-        if (state.user?.id === userId) {
-          writeDeviceBottles(fresh.slice(claimed.length));
-          if (claimed.length > 0) trackEvent('bar_bottle_claim', { bottle_count: claimed.length });
-        }
-      }
-    }
-  } catch {
+    const fresh = state.user?.id === userId ? unclaimedDeviceBottles(bottles) : [];
+    if (fresh.length > 0 && bottles.length > 0) {
+      const names = new Set(bottles.map(bottleNameId));
+      deviceMerge = { count: fresh.length, same: fresh.filter((bottle) => names.has(bottleNameId(bottle))).length };
+    } else if (fresh.length > 0) {
+      const result = await claimBottles(client, userId, bottles, fresh);
+      bottles = result.bottles;
+      mergeFailed = result.failed;
+      bottlesLeftOut = result.leftOut;
+    } else if (state.user?.id === userId && deviceBottles().length > 0) writeDeviceBottles([]);
+  } catch (error) {
+    lastFailure = error;
     if (state.user?.id === userId) setState({ bottles: [], bottlesError: true });
     return;
   }
   if (state.user?.id !== userId) return;
   savedBottleValues.clear();
   bottles.forEach(rememberSaved);
-  setState({ bottles, bottlesError: false, ...(mergeFailed ? { barError: true } : {}) });
+  setState({ bottles, bottlesError: false, deviceMerge, bottlesLeftOut, ...(mergeFailed ? { barError: true } : {}) });
+}
+
+export async function resolveDeviceMerge(choice) {
+  if (state.status !== 'signedIn' || !state.deviceMerge || !state.bottles) return;
+  const userId = state.user.id;
+  if (choice === 'none') {
+    writeDeviceBottles([]);
+    setState({ deviceMerge: null });
+    trackEvent('bar_bottle_merge', { merge_choice: 'none', bottle_count: 0 });
+    return;
+  }
+  const fresh = unclaimedDeviceBottles(state.bottles);
+  const names = new Set(state.bottles.map(bottleNameId));
+  const wanted = choice === 'new' ? fresh.filter((bottle) => !names.has(bottleNameId(bottle))) : fresh;
+  try {
+    const result = await claimBottles(await loadClient(), userId, state.bottles, wanted);
+    if (state.user?.id !== userId) return;
+    if (result.failed) {
+      setState({ barError: true });
+      return;
+    }
+    savedBottleValues.clear();
+    result.bottles.forEach(rememberSaved);
+    setState({ bottles: result.bottles, deviceMerge: null, bottlesLeftOut: result.leftOut, barError: false });
+    trackEvent('bar_bottle_merge', { merge_choice: choice, bottle_count: wanted.length - result.leftOut });
+  } catch (error) {
+    lastFailure = error;
+    if (state.user?.id === userId) setState({ barError: true });
+  }
 }
 
 export async function reloadBottles() {
@@ -1107,6 +1193,7 @@ function init() {
     window.setTimeout(() => {
       if (state.status !== 'loading') return;
       setState({ status: 'signedOut', sessionLost: 'failed', user: null, bar: deviceBar(), bottles: deviceBottles() });
+      askToSignInForHeart();
     }, SESSION_WAIT);
   } else {
     state = {
@@ -1233,6 +1320,27 @@ export async function signInWithEmail(email) {
     });
     return error ? error.message || GENERIC_ERROR : null;
   } catch {
+    return GENERIC_ERROR;
+  }
+}
+
+export const signInCodeEnabled = process.env.NEXT_PUBLIC_SIGN_IN_CODE === '1';
+
+export async function signInWithCode(email, code) {
+  try {
+    const client = await loadClient();
+    const { data, error } = await client.auth.verifyOtp({ email, token: code, type: 'email' });
+    if (error || !data?.user) return "That code didn't work. Check it, or ask for a new email.";
+    const confirmedAt = Date.parse(data.user.email_confirmed_at || data.user.created_at);
+    const origin = takeSignInOrigin();
+    trackEvent(Date.now() - confirmedAt < 5 * 60 * 1000 ? 'sign_up' : 'login', {
+      method: 'email_code',
+      sign_in_trigger: origin.trigger,
+      start_path: origin.path,
+    });
+    return null;
+  } catch (error) {
+    reportError('sign_in_code', error);
     return GENERIC_ERROR;
   }
 }

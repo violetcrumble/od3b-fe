@@ -450,6 +450,24 @@
     }
   },
   {
+    "key": "tequila-cristalino",
+    "matchWords": "cristalino tequila, tequila cristalino, cristalino",
+    "excludeWords": "mezcal, rum, rhum, ron",
+    "brands": "Don Julio 70 Cristalino, Maestro Dobel Diamante, Herradura Ultra Añejo, 1800 Cristalino, Hornitos Cristalino",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
+    "key": "flavored-gin",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": "Tanqueray Rangpur Lime, Malfy Con Limone, Four Pillars Bloody Shiraz",
+    "barGroup": {
+      "handle": "spirits"
+    }
+  },
+  {
     "key": "flavored-tequila",
     "matchWords": null,
     "excludeWords": null,

@@ -40,7 +40,20 @@ export default function Modal({ title, onClose, doneLabel, wide, toast, children
     >
       {toast && (
         <div key={toast.id} className={styles.toast} role="status">
-          {toast.content}
+          <div className={styles['toast-text']}>{toast.content}</div>
+          {toast.onDismiss && (
+            <button type="button" className={styles['toast-close']} aria-label="Dismiss" onClick={toast.onDismiss}>
+              <svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                <path
+                  d="M3 3l12 12M15 3L3 15"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          )}
         </div>
       )}
       <div className={styles.head}>

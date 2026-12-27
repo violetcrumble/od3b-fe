@@ -5,7 +5,7 @@ import {
   PLAIN_TICK_GROUPS,
   WHISKEY_FILTER_KEYS,
   kindLabel,
-} from '../data/barShelf';
+} from '../data/barShelf.js';
 
 export const shortName = (name) => name.replace(/\s*\(.*\)$/, '');
 

@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import trackEvent from '../../../utils/analytics';
-import { closeSignIn, signInWithEmail, signInWithGoogle, useAccount } from '../../../utils/accountStore';
+import {
+  closeSignIn,
+  signInCodeEnabled,
+  signInWithCode,
+  signInWithEmail,
+  signInWithGoogle,
+  useAccount,
+} from '../../../utils/accountStore';
 import styles from './SignInDialog.module.scss';
 
 // One copy lives in _app.js. Anything on the site opens it with openSignIn()
@@ -40,6 +47,8 @@ function SignInForm() {
   const [newsletter, setNewsletter] = useState(false);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | google
   const [errorMessage, setErrorMessage] = useState('');
+  const [code, setCode] = useState('');
+  const [checking, setChecking] = useState(false);
   const busy = status === 'sending' || status === 'google';
 
   async function handleGoogle() {
@@ -80,6 +89,15 @@ function SignInForm() {
     }
   }
 
+  async function handleCode(event) {
+    event.preventDefault();
+    setChecking(true);
+    setErrorMessage('');
+    const error = await signInWithCode(email, code);
+    setChecking(false);
+    if (error) setErrorMessage(error);
+  }
+
   return (
     <div className={styles.content}>
       <button type="button" className={styles.close} aria-label="Close" onClick={closeSignIn}>
@@ -91,10 +109,55 @@ function SignInForm() {
       </h2>
 
       {status === 'sent' ? (
-        <p className={styles.sent} role="status">
-          Check your inbox. We sent a sign-in link to <strong>{email}</strong>. It can take a minute to arrive, and
-          it&apos;s worth a look in spam if it doesn&apos;t.
-        </p>
+        <>
+          <p className={styles.sent} role="status">
+            Check your inbox. We sent a sign-in link to <strong>{email}</strong>. It can take a minute to arrive, and
+            it&apos;s worth a look in spam if it doesn&apos;t.
+          </p>
+          <p className={styles['sent-note']}>
+            Open the link on this device, in this browser. Mail apps like Gmail often open links in their own browser,
+            and you&apos;d end up signed in there, not here.{' '}
+            {signInCodeEnabled
+              ? 'If that happens, type the code from the email below.'
+              : 'If that happens, copy the link from the email and paste it into this browser.'}
+          </p>
+          {signInCodeEnabled && (
+            <form onSubmit={handleCode} className={styles.form}>
+              <label htmlFor="sign-in-code">Code from the email</label>
+              <input
+                id="sign-in-code"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9]{6,10}"
+                maxLength={10}
+                required
+                value={code}
+                onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))}
+                disabled={checking}
+              />
+              <button type="submit" disabled={checking}>
+                {checking ? 'Checking...' : 'Sign in with the code'}
+              </button>
+            </form>
+          )}
+          {errorMessage && (
+            <p className={styles.error} role="alert">
+              {errorMessage}
+            </p>
+          )}
+          <button
+            type="button"
+            className={styles.back}
+            onClick={() => {
+              setStatus('idle');
+              setCode('');
+              setErrorMessage('');
+            }}
+          >
+            Use a different email
+          </button>
+        </>
       ) : (
         <>
           <p>Save your favorite recipes and keep track of what&apos;s in your bar.</p>
