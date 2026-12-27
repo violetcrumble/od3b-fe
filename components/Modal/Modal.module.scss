@@ -107,3 +107,46 @@
     padding: 12px 22px 14px;
   }
 }
+
+.toast {
+  position: absolute;
+  top: 8px;
+  right: 56px;
+  left: 8px;
+  z-index: 2;
+  padding: 10px 14px;
+  font-size: 0.9375rem;
+  font-weight: bold;
+  line-height: 1.35;
+  color: colors.$white;
+  border-radius: 10px;
+  background-color: colors.$brand-purple-800;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  animation: toast-in 0.2s ease-out;
+
+  button {
+    min-height: 0;
+    padding: 0;
+    font: inherit;
+    color: colors.$white;
+    text-decoration: underline;
+    border-radius: 0;
+    background: none;
+
+    &:hover {
+      color: colors.$brand-purple-100;
+      background: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}

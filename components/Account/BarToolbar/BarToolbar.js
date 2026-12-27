@@ -199,6 +199,7 @@ export default function BarToolbar({
                 <button
                   key={value}
                   type="button"
+                  className="button-toggle"
                   aria-pressed={filters.state === value}
                   onClick={() => onFilter('state', value)}
                 >

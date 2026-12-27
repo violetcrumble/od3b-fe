@@ -5,24 +5,12 @@
   display: contents;
 }
 
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
+button.toggle {
   padding: 8px 12px;
-  font-weight: bold;
-  color: colors.$brand-teal;
-  background-color: colors.$white;
-  border: 2px solid colors.$brand-teal;
 
   @media (min-width: grids.$breakpoint-sm) {
     margin-left: -8px;
     padding: 8px 20px;
-  }
-
-  &:hover {
-    background-color: colors.$brand-teal-50;
   }
 
   span {
@@ -31,15 +19,6 @@
     @media (min-width: grids.$breakpoint-sm) {
       display: inline;
     }
-  }
-}
-
-.on {
-  color: colors.$white;
-  background-color: colors.$brand-teal;
-
-  &:hover {
-    background-color: colors.$brand-teal-700;
   }
 }
 

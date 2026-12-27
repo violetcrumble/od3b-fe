@@ -138,7 +138,9 @@ function BarSection({ bar, bottles, bottlesError, barGroups, recipes }) {
       <>
         <p>Tell us which bottles you have at home and we&apos;ll show you what you can make with them.</p>
         <p className={styles['see-all']}>
-          <Link href="/account/my-bar">Set up my bar</Link>
+          <Link className="button-primary" href="/account/my-bar">
+            Set up my bar
+          </Link>
         </p>
       </>
     );
@@ -166,7 +168,7 @@ function BarSection({ bar, bottles, bottlesError, barGroups, recipes }) {
           </>
         )}
         <p className={styles['see-all']}>
-          <Link href="/account/my-bar">
+          <Link className="button-primary" href="/account/my-bar">
             {matches.length > PREVIEW_COUNT ? `See all ${matches.length} recipes for your bar` : 'Go to My Bar'}
           </Link>
         </p>
@@ -180,7 +182,7 @@ function BarSection({ bar, bottles, bottlesError, barGroups, recipes }) {
         <div className={styles['bar-head']}>
           <h2 className="text-brand-purple">My Bar</h2>
           {shelfShown && (
-            <Link href="/account/my-bar" className={styles['bar-open']}>
+            <Link href="/account/my-bar" className="button-secondary">
               {clipped ? `See all ${bottleCount} bottles` : 'Open my bar'}
             </Link>
           )}

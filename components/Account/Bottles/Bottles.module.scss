@@ -1,25 +1,14 @@
 @use '../../../styles/colors';
 @use '../../../styles/grids';
+@use '../../../styles/buttons';
 
 $wall: colors.$brand-teal-800;
-
-.ghost {
-  min-height: 44px;
-  padding: 8px 16px;
-  font-size: 0.9375rem;
-  color: colors.$brand-teal;
-  background: none;
-  border: 1px solid colors.$brand-teal;
-
-  &:hover {
-    background-color: colors.$brand-teal-50;
-  }
-}
 
 .link {
   min-height: 44px;
   padding: 8px 4px;
   font-size: 0.9375rem;
+  font-weight: normal;
   color: colors.$brand-teal;
   text-decoration: underline;
   background: none;
@@ -163,9 +152,9 @@ $wall: colors.$brand-teal-800;
     font-size: 1rem;
     font-weight: normal;
     color: colors.$brand-teal-800;
-    border: 1px solid colors.$brand-teal-200;
+    border: 1px solid colors.$brand-teal;
     border-radius: 10px;
-    background-color: colors.$brand-teal-50;
+    background-color: colors.$white;
 
     &:hover {
       border-color: colors.$brand-teal;
@@ -200,17 +189,6 @@ $wall: colors.$brand-teal-800;
 
   &:hover {
     background-color: colors.$save-green-dark;
-  }
-}
-
-.cancel {
-  color: colors.$brand-orange-800;
-  border: 1px solid colors.$brand-orange-800;
-  background-color: colors.$white;
-
-  &:hover {
-    color: colors.$brand-orange-900;
-    background-color: colors.$brand-orange-100;
   }
 }
 
@@ -446,9 +424,9 @@ $wall: colors.$brand-teal-800;
     font: inherit;
     font-size: 1rem;
     color: colors.$brand-teal-800;
-    border: 1px solid colors.$brand-teal-200;
+    border: 1px solid colors.$brand-teal;
     border-radius: 10px;
-    background-color: colors.$brand-teal-50;
+    background-color: colors.$white;
   }
 
   select:hover {
@@ -494,7 +472,7 @@ $wall: colors.$brand-teal-800;
   font-size: 0.9375rem;
   font-weight: bold;
   color: colors.$brand-orange-800;
-  border-radius: 10px;
+  border-radius: buttons.$button-radius;
   background: none;
 
   &:hover {
@@ -778,6 +756,7 @@ $wall: colors.$brand-teal-800;
     border-radius: 0;
     background-color: colors.$white;
     color: colors.$black;
+    font-weight: normal;
     text-align: left;
 
     &:hover {
@@ -881,12 +860,6 @@ $wall: colors.$brand-teal-800;
   align-items: center;
   gap: 10px;
   max-width: 360px;
-}
-
-.added {
-  margin: 0;
-  color: colors.$brand-teal;
-  font-weight: bold;
 }
 
 .form-actions {

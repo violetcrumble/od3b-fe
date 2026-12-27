@@ -1,11 +1,12 @@
 @use '../../styles/colors';
+@use '../../styles/buttons';
 
 // Matches the print and share buttons it sits beside on the recipe page.
 .favorite-button {
-  background-color: colors.$brand-orange;
+  background-color: colors.$brand-orange-700;
   color: colors.$white;
   border: none;
-  border-radius: 0;
+  border-radius: buttons.$button-radius;
   font: inherit;
   font-weight: bold;
   text-transform: uppercase;

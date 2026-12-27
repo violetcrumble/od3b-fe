@@ -39,7 +39,7 @@ export default function AccountFooter() {
           <button type="button" className={styles.danger} onClick={handleDelete} disabled={deleting}>
             {deleting ? 'Deleting...' : 'Yes, delete my account'}
           </button>
-          <button type="button" className={styles.cancel} onClick={() => setConfirming(false)} disabled={deleting}>
+          <button type="button" className="button-secondary" onClick={() => setConfirming(false)} disabled={deleting}>
             Cancel
           </button>
           {errorMessage && (

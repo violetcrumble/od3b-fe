@@ -51,45 +51,9 @@
   }
 }
 
-.bar-open {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 18px;
-  font-weight: bold;
-  border: 2px solid colors.$brand-teal;
-  border-radius: 10px;
-
-  &:link,
-  &:visited {
-    color: colors.$brand-teal;
-    text-decoration: none;
-  }
-
-  &:hover {
-    color: colors.$white;
-    background-color: colors.$brand-teal;
-  }
-}
-
 .see-all {
   text-align: center;
   margin: 8px 0 0;
-
-  a:link,
-  a:visited {
-    display: inline-block;
-    background-color: colors.$brand-teal;
-    color: colors.$white;
-    padding: 12px 24px;
-    border-radius: 10px;
-    text-decoration: none;
-  }
-
-  a:hover,
-  a:active {
-    background-color: colors.$brand-teal-700;
-  }
 
   a:focus-visible {
     outline: 2px solid colors.$brand-teal;

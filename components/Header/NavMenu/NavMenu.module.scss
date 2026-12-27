@@ -1,5 +1,6 @@
 @use '../../../styles/colors';
 @use '../../../styles/grids';
+@use '../../../styles/buttons';
 
 .nav-menu {
   position: absolute;
@@ -243,10 +244,15 @@
     width: auto;
     margin: 5px 0 5px 8px;
     padding: 6px 14px;
-    border: 1px solid colors.$brand-purple-300;
-    border-radius: 999px;
+    border-radius: buttons.$button-radius;
+    background-color: colors.$brand-purple;
+    &:link,
+    &:visited,
     &:hover {
-      border-color: colors.$brand-purple;
+      color: colors.$white;
+    }
+    &:hover {
+      background-color: colors.$brand-purple-700;
     }
   }
   .account-top-menu .sub-menu {

@@ -1,5 +1,6 @@
 import { createHmac } from 'crypto';
 import { createClient } from '@supabase/supabase-js';
+import fromAnotherSite from '../../utils/sameOrigin';
 
 const STRAPI_URL = process.env.STRAPIBASEURL;
 // `npm run dev:local` points STRAPIBASEURL at local Strapi, which has its own
@@ -353,6 +354,7 @@ export default async function handler(req, res) {
     res.setHeader('Allow', ['GET', 'POST']);
     return res.status(405).json({ error: 'Method not allowed' });
   }
+  if (req.method === 'POST' && fromAnotherSite(req)) return res.status(403).json({ error: 'Forbidden' });
 
   const config = {
     STRAPIBASEURL: STRAPI_URL,

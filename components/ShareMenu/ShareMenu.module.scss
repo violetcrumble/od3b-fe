@@ -1,18 +1,23 @@
 @use '../../styles/colors';
+@use '../../styles/buttons';
 
 .share-menu {
   position: relative;
   display: flex;
+
+  @media (max-width: 767px) {
+    position: static;
+  }
 
   @media print {
     display: none;
   }
 
   .share-button {
-    background-color: colors.$brand-orange;
+    background-color: colors.$brand-orange-700;
     color: colors.$white;
     border: none;
-    border-radius: 0;
+    border-radius: buttons.$button-radius;
     font: inherit;
     font-weight: bold;
     text-transform: uppercase;
@@ -77,15 +82,15 @@
       }
 
       button {
-        background-color: colors.$brand-orange;
-        border-radius: 0;
+        background-color: colors.$brand-orange-700;
+        border-radius: buttons.$button-radius;
         padding: 8px 14px;
         font-size: 0.85rem;
         font-weight: bold;
         text-transform: uppercase;
 
         &:hover {
-          background-color: colors.$brand-orange-700;
+          background-color: colors.$brand-orange-800;
         }
       }
     }

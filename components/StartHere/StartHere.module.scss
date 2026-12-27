@@ -131,26 +131,8 @@
   .list-link {
     margin: 0;
 
-    a:link,
-    a:visited {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      // The site's purchase button: purple pill, white text, the same on
-      // every band color (matches the "Purchase" buttons on product cards).
-      background-color: colors.$brand-purple;
-      color: colors.$white;
-      padding: 12px 20px;
-      border-radius: 24px;
-      text-decoration: none;
-      line-height: 1.25;
+    a {
       white-space: nowrap;
-    }
-
-    a:hover,
-    a:active {
-      background-color: colors.$brand-purple-300;
     }
 
     a:focus-visible {

@@ -181,7 +181,9 @@ export default function Shop({ categories, totalCount, featuredProducts, newestP
           </div>
 
           <p className={styles['see-all']}>
-            <Link href="/home-bar-supplies/all">See all {totalCount} supplies</Link>
+            <Link className="button-primary" href="/home-bar-supplies/all">
+              See all {totalCount} supplies
+            </Link>
           </p>
         </section>
       </div>

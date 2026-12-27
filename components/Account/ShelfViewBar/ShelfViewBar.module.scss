@@ -1,4 +1,5 @@
 @use '../../../styles/colors';
+@use '../../../styles/buttons';
 
 .stage-bar {
   display: flex;
@@ -20,28 +21,17 @@
 .views {
   display: inline-flex;
   overflow: hidden;
-  border: 1px solid colors.$brand-teal-100;
-  border-radius: 10px;
+  border-radius: buttons.$button-radius;
 
   button {
-    min-height: 44px;
+    @include buttons.button-shape;
+    @include buttons.button-colors(colors.$brand-teal, colors.$white, colors.$brand-teal-400);
     padding: 4px 16px;
     font-size: 0.9375rem;
-    color: colors.$white;
     border-radius: 0;
-    background-color: transparent;
-
-    &:hover {
-      background-color: colors.$brand-teal;
-    }
 
     &[aria-pressed='true'] {
-      color: colors.$brand-teal-800;
-      background-color: colors.$brand-teal-100;
-    }
-
-    + button {
-      border-left: 1px solid colors.$brand-teal-100;
+      @include buttons.button-colors(colors.$brand-teal-100, colors.$brand-teal-800, colors.$brand-teal-100);
     }
   }
 }
@@ -58,15 +48,13 @@
     font-style: italic;
     font-weight: bold;
     line-height: 1;
-    color: colors.$brand-teal-100;
-    border: 1px solid colors.$brand-teal-100;
+    color: colors.$brand-teal-700;
     border-radius: 50%;
-    background-color: transparent;
+    background-color: colors.$brand-teal-100;
 
     &:hover,
     &[aria-expanded='true'] {
-      color: colors.$brand-teal-800;
-      background-color: colors.$brand-teal-100;
+      background-color: colors.$brand-teal-200;
     }
   }
 }

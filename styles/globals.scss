@@ -2,6 +2,7 @@
 @use './colors.scss';
 @use './colorUtilities.scss';
 @use './grids.scss';
+@use './buttons';
 
 body {
   background-color: colors.$gray-lighter;
@@ -86,12 +87,48 @@ button {
   background-color: colors.$brand-teal;
   color: colors.$white;
   border: none;
-  border-radius: 10px;
+  border-radius: buttons.$button-radius;
   padding: 12px 24px;
   font-size: 1rem;
+  font-weight: bold;
   cursor: pointer;
 
   &:hover {
     background-color: colors.$brand-teal-700;
   }
+}
+
+.button-primary {
+  @include buttons.button-primary;
+}
+
+.button-secondary {
+  @include buttons.button-secondary;
+}
+
+.button-buy {
+  @include buttons.button-buy;
+}
+
+.button-buy-secondary {
+  @include buttons.button-buy-secondary;
+}
+
+.button-toggle {
+  @include buttons.button-secondary;
+
+  &[aria-pressed='true'] {
+    @include buttons.button-colors(colors.$brand-teal, colors.$white, colors.$brand-teal-700);
+  }
+}
+
+.button-compact {
+  min-height: 32px;
+  padding: 4px 14px;
+  font-size: 0.9rem;
+}
+
+.button-block {
+  display: flex;
+  width: 100%;
 }

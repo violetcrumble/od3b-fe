@@ -20,7 +20,7 @@ export default function QuickPicks({ picks }) {
             )}
             {pick.link && (
               <a
-                className={styles['quick-picks-buy']}
+                className={`button-buy button-compact ${styles['quick-picks-buy']}`}
                 href={pick.link}
                 target="_blank"
                 rel={buyRel(pick.link)}

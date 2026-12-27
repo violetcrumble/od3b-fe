@@ -207,7 +207,7 @@ export default function CategoryRecipes({ categorySlug, recipes }) {
           </p>
         )}
 
-        <div className="listings-3-col">
+        <div className={`listings-3-col ${styles['recipe-grid']}`}>
           {visibleRecipes.map((recipe, index) => (
             <RecipeListingCard key={recipe.recipeUrlSlug} recipe={recipe} priority={index === 0} />
           ))}

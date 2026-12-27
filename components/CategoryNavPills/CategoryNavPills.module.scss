@@ -1,4 +1,5 @@
 @use '../../styles/colors';
+@use '../../styles/buttons';
 
 .category-nav-pills {
   margin-bottom: 44px;
@@ -6,7 +7,7 @@
   a {
     display: inline-block;
     background-color: colors.$brand-teal-100;
-    border-radius: 10px;
+    border-radius: buttons.$button-radius;
     padding: 10px;
     margin-right: 5px;
     margin-bottom: 5px;

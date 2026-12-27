@@ -10,7 +10,7 @@ export default function ReviewVerdictBox({ verdict, buyUrl, productName }) {
       <Markdown components={markdownLinkComponents}>{verdict}</Markdown>
       {buyUrl && (
         <a
-          className={styles['verdict-buy']}
+          className={`button-buy ${styles['verdict-buy']}`}
           href={buyUrl}
           target="_blank"
           rel={buyRel(buyUrl)}

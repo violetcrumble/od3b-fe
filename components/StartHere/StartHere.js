@@ -37,7 +37,7 @@ export default function StartHere({ products, listUrl, variant = 'white' }) {
         <div className={styles.actions}>
           {listUrl && (
             <p className={styles['list-link']}>
-              <a href={listUrl} target="_blank" rel="sponsored noopener noreferrer">
+              <a className="button-buy" href={listUrl} target="_blank" rel="sponsored noopener noreferrer">
                 See the list on Amazon
                 {/* Arrow-out-of-a-box icon: the usual sign that a link leaves the site. */}
                 <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18">

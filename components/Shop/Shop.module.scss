@@ -227,21 +227,6 @@
   // A link to another page on the site, so it looks like the site's regular
   // teal button ("View All Recipes" on the home page). The purple pill is
   // kept for purchase links.
-  a:link,
-  a:visited {
-    display: inline-block;
-    background-color: colors.$brand-teal;
-    color: colors.$white;
-    padding: 12px 24px;
-    border-radius: 10px;
-    text-decoration: none;
-  }
-
-  a:hover,
-  a:active {
-    background-color: colors.$brand-teal-700;
-  }
-
   a:focus-visible {
     outline: 2px solid colors.$brand-teal;
     outline-offset: 2px;

@@ -1,5 +1,6 @@
 @use '../../../styles/colors';
 @use '../../../styles/card';
+@use '../../../styles/buttons';
 
 .amazon-listing-card {
   display: flex;
@@ -30,13 +31,20 @@
   a:link,
   a:visited {
     background-color: colors.$brand-purple;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 57px;
+    box-sizing: border-box;
     margin-top: auto;
     color: colors.$white;
-    padding: 12px;
+    padding: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.15;
     text-align: center;
     text-decoration: none;
-    border-radius: 24px;
+    border-radius: buttons.$button-radius;
   }
   a::after {
     content: '';
@@ -46,7 +54,7 @@
 
   &:hover a,
   a:active {
-    background-color: colors.$brand-purple-300;
+    background-color: colors.$brand-purple-700;
   }
   .hidden-name {
     display: inline-block;

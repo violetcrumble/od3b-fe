@@ -99,7 +99,7 @@ function BottleRow({ bottle, sized, locations, onUpdate, onRemove, onManageLocat
         <span className={`${styles.state} ${styles.sealed}`}>Sealed</span>
         <button
           type="button"
-          className={styles.ghost}
+          className="button-secondary"
           aria-label={`Open this ${name}`}
           onClick={() => {
             setPopped(true);
@@ -139,7 +139,7 @@ function BottleRow({ bottle, sized, locations, onUpdate, onRemove, onManageLocat
       {bottle.fill === 100 && (
         <button
           type="button"
-          className={styles.ghost}
+          className="button-secondary"
           aria-label={`Mark this ${name} as sealed`}
           onClick={() => onUpdate(bottle.id, { sealed: true, fill: 100 })}
         >
@@ -221,7 +221,7 @@ function EditProduct({ product, kinds, onSave, onCancel }) {
         <button type="submit" className={styles.save} disabled={!changed || !typed}>
           Save
         </button>
-        <button type="button" className={styles.cancel} onClick={onCancel}>
+        <button type="button" className="button-secondary" onClick={onCancel}>
           Cancel
         </button>
       </div>
@@ -352,7 +352,7 @@ export default function ProductCard({
         {low && sealed === 0 && <span className={`${styles.tag} ${styles.low}`}>Running low</span>}
         {low && sealed > 0 && <span className={`${styles.tag} ${styles.plain}`}>Low, {sealed} sealed behind it</span>}
         {panel && (
-          <button type="button" className={`${styles.ghost} ${styles.done}`} onClick={onClose}>
+          <button type="button" className={`button-secondary ${styles.done}`} onClick={onClose}>
             Done
           </button>
         )}

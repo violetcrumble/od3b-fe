@@ -22,7 +22,7 @@ function LocationRow({ location, count, others, onChange }) {
         <button type="button" className={styles['place-remove']} onClick={() => onChange(location, '')}>
           Yes, remove
         </button>
-        <button type="button" className={styles.ghost} onClick={() => setRemoving(false)}>
+        <button type="button" className="button-secondary" onClick={() => setRemoving(false)}>
           Cancel
         </button>
       </li>

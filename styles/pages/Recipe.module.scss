@@ -1,5 +1,6 @@
 @use '../../styles/colors';
 @use '../../styles/affiliateLinks';
+@use '../buttons';
 
 .recipe-page {
   .recipe-header {
@@ -9,17 +10,19 @@
     justify-content: space-between;
 
     .recipe-share-buttons {
+      position: relative;
       display: flex;
+      gap: 8px;
       height: 44px;
       margin-top: 0;
       margin-bottom: 24px;
 
       .print-button {
         display: none;
-        background-color: colors.$brand-orange;
+        background-color: colors.$brand-orange-700;
         color: colors.$white;
         border: none;
-        border-radius: 0;
+        border-radius: buttons.$button-radius;
         font: inherit;
         font-weight: bold;
         text-transform: uppercase;
@@ -125,7 +128,7 @@
     align-items: center;
     gap: 8px;
     padding: 8px 14px;
-    border-radius: 999px;
+    border-radius: buttons.$button-radius;
     background-color: #cc0000;
     color: colors.$white;
     font-size: 0.9rem;

@@ -64,8 +64,8 @@ export default function AddBottleForm({
   preset,
   matchCount,
   recipeKeys,
-  onSeeRecipes,
   onAdd,
+  onNotice,
   onClose,
 }) {
   const [modeKind, setModeKind] = useState(() => (preset?.kindKey ? kindByKey.get(preset.kindKey) || null : null));
@@ -75,20 +75,19 @@ export default function AddBottleForm({
   const [open, setOpen] = useState(1);
   const [level, setLevel] = useState(100);
   const [size, setSize] = useState(DEFAULT_SIZE);
-  const [added, setAdded] = useState(null);
   const [active, setActive] = useState(0);
   const listId = useId();
   const searchRef = useRef(null);
   const submitRef = useRef(null);
   const kindRef = useRef(null);
   const pickedName = pick?.name;
-  const pickedCustom = Boolean(pick?.custom);
+  const needsKind = Boolean(pick) && !pick.kind;
 
   useEffect(() => {
     if (!pickedName) return;
-    if (pickedCustom) kindRef.current?.focus();
-    else submitRef.current?.focus({ preventScroll: true });
-  }, [pickedName, pickedCustom]);
+    if (!needsKind) submitRef.current?.focus({ preventScroll: true });
+    else if (window.matchMedia('(pointer: fine)').matches) kindRef.current?.focus();
+  }, [pickedName, needsKind]);
 
   const typed = query.trim();
   const wanted = looseText(typed);
@@ -173,7 +172,7 @@ export default function AddBottleForm({
       ...Array.from({ length: sealed }, () => ({ ...entry, sealed: true, fill: 100 })),
     ]);
     if (accepted === false) return;
-    setAdded({ text: `Added ${total} ${total === 1 ? 'bottle' : 'bottles'} of ${pick.name}.`, before: matchCount });
+    onNotice({ text: `Added ${total} ${total === 1 ? 'bottle' : 'bottles'} of ${pick.name}.`, before: matchCount });
     setPick(null);
     setModeKind(null);
     setQuery('');
@@ -234,6 +233,7 @@ export default function AddBottleForm({
               </select>
             </label>
           )}
+          {needsKind && <p className={styles['no-match']}>Choose a kind, then tap Add to my bar.</p>}
           {pick.kind && recipeKeys && !recipeKeys.has(pick.kind.key) && (
             <p className={styles['no-match']}>
               No recipes here call for this kind of bottle yet, so it won&apos;t add to your recipe list. It still goes
@@ -276,7 +276,6 @@ export default function AddBottleForm({
               onChange={(event) => {
                 setQuery(event.target.value);
                 setActive(0);
-                setAdded(null);
               }}
             />
           </label>
@@ -308,7 +307,8 @@ export default function AddBottleForm({
                     {...optionProps(custom, styles['new-result'])}
                     onClick={() => setPick(customPick(typed))}
                   >
-                    Add “{typed}” as a new bottle
+                    <span>Use “{typed}”</span>
+                    <span className={`${styles.tag} ${styles.plain}`}>New bottle</span>
                   </button>
                 </li>
               )}
@@ -363,19 +363,6 @@ export default function AddBottleForm({
           />
         </label>
       </div>
-
-      {added && (
-        <p className={styles.added} role="status">
-          {added.text}{' '}
-          {matchCount > added.before &&
-            `That's ${matchCount - added.before} more ${matchCount - added.before === 1 ? 'recipe that matches' : 'recipes that match'} your bottles. `}
-          {matchCount > 0 && (
-            <button type="button" className={styles.link} onClick={onSeeRecipes}>
-              See all {matchCount}
-            </button>
-          )}
-        </p>
-      )}
 
       <div className={styles['form-actions']}>
         <button ref={submitRef} type="submit" disabled={!ready}>

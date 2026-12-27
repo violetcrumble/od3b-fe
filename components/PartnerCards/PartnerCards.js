@@ -10,7 +10,7 @@ function CopyCodeButton({ code }) {
   return (
     <button
       type="button"
-      className={styles['copy-btn']}
+      className="button-buy-secondary"
       onClick={() => {
         navigator.clipboard
           ?.writeText(code)
@@ -61,7 +61,7 @@ function PartnerCard({ partner, campaign, HeadingTag }) {
       )}
 
       <a
-        className={styles['cta-link']}
+        className={`button-buy button-block ${styles['cta-link']}`}
         href={affiliateLink(partner.baseUrl, {
           medium: 'shop_partners',
           campaign,

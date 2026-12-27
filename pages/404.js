@@ -20,9 +20,15 @@ export default function NotFound() {
         <p>Whatever you were after is off the menu. Maybe it moved, maybe the link had one too many.</p>
         <p>Either way, the bar is still open.</p>
         <div className={styles.links}>
-          <Link href="/cocktail-recipes">Cocktail Recipes</Link>
-          <Link href="/alcohol-alternatives">Alcohol Alternatives</Link>
-          <Link href="/">Homepage</Link>
+          <Link className="button-primary" href="/cocktail-recipes">
+            Cocktail Recipes
+          </Link>
+          <Link className="button-primary" href="/alcohol-alternatives">
+            Alcohol Alternatives
+          </Link>
+          <Link className="button-primary" href="/">
+            Homepage
+          </Link>
         </div>
       </div>
     </ContentWrapper>

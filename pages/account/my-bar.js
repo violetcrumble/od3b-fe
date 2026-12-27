@@ -179,6 +179,17 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
   const [addLocation, setAddLocation] = useState('');
   const [managingPlaces, setManagingPlaces] = useState(false);
   const [deviceFull, setDeviceFull] = useState(false);
+  const [notice, setNotice] = useState(null);
+  const closeForm = () => {
+    setForm(null);
+    setNotice(null);
+  };
+
+  useEffect(() => {
+    if (!notice) return undefined;
+    const timer = window.setTimeout(() => setNotice(null), 7000);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
 
   useEffect(() => {
     if (!removed) return undefined;
@@ -402,7 +413,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
             <button
               ref={addButtonRef}
               type="button"
-              className={styles.add}
+              className={`button-primary ${styles.add}`}
               aria-label="Add a bottle"
               aria-haspopup="dialog"
               onClick={() => openForm(null)}
@@ -425,7 +436,33 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
           )}
 
           {form && (
-            <Modal title="Add a bottle" onClose={() => setForm(null)}>
+            <Modal
+              title="Add a bottle"
+              onClose={closeForm}
+              toast={
+                notice && {
+                  id: notice.id,
+                  content: (
+                    <>
+                      {notice.text}{' '}
+                      {matches.length > notice.before &&
+                        `That's ${matches.length - notice.before} more ${matches.length - notice.before === 1 ? 'recipe that matches' : 'recipes that match'} your bottles. `}
+                      {matches.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            closeForm();
+                            window.setTimeout(seeRecipes, 0);
+                          }}
+                        >
+                          See all {matches.length}
+                        </button>
+                      )}
+                    </>
+                  ),
+                }
+              }
+            >
               <AddBottleForm
                 key={form.id}
                 kinds={kinds}
@@ -437,10 +474,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
                 onManageLocations={() => setManagingPlaces(true)}
                 preset={form.preset}
                 matchCount={matches.length}
-                onSeeRecipes={() => {
-                  setForm(null);
-                  window.setTimeout(seeRecipes, 0);
-                }}
+                onNotice={(added) => setNotice({ ...added, id: Date.now() })}
                 recipeKeys={recipeKeys}
                 onAdd={(entries) => {
                   if (!canAddBottles(entries.length)) {
@@ -452,7 +486,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
                   showEverything();
                   return true;
                 }}
-                onClose={() => setForm(null)}
+                onClose={closeForm}
               />
             </Modal>
           )}
@@ -633,7 +667,12 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
         <section className={styles['on-hand']}>
           <div className={styles['summary-heading']}>
             <h2 className={styles.heading}>Also on hand{onHandCount > 0 && ` (${onHandCount})`}</h2>
-            <button type="button" className={styles.edit} aria-haspopup="dialog" onClick={() => setEditingOnHand(true)}>
+            <button
+              type="button"
+              className="button-secondary"
+              aria-haspopup="dialog"
+              onClick={() => setEditingOnHand(true)}
+            >
               Edit
             </button>
           </div>

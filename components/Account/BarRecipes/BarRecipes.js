@@ -77,10 +77,20 @@ export default function BarRecipes({ matches, kinds, ownedKeys, headingRef, shar
           )}
           {splits && (
             <div className={styles.ready} role="group" aria-label="Which recipes to show">
-              <button type="button" aria-pressed={!readyOnly} onClick={() => setReadyOnly(false)}>
+              <button
+                type="button"
+                className="button-toggle"
+                aria-pressed={!readyOnly}
+                onClick={() => setReadyOnly(false)}
+              >
                 All ({ofKind.length})
               </button>
-              <button type="button" aria-pressed={readyOnly} onClick={() => setReadyOnly(true)}>
+              <button
+                type="button"
+                className="button-toggle"
+                aria-pressed={readyOnly}
+                onClick={() => setReadyOnly(true)}
+              >
                 Ready now ({ready.length})
               </button>
             </div>

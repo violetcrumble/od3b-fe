@@ -23,6 +23,7 @@
 .link {
   padding: 12px 0;
   font-size: inherit;
+  font-weight: normal;
   color: colors.$gray-darker;
   text-decoration: underline;
   background: none;
@@ -52,16 +53,6 @@
 
   &:hover {
     background-color: colors.$brand-orange-800;
-  }
-}
-
-.cancel {
-  color: colors.$gray-darker;
-  background-color: colors.$white;
-  border: 1px solid colors.$gray;
-
-  &:hover {
-    background-color: colors.$gray-lighter;
   }
 }
 

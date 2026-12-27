@@ -29,7 +29,7 @@ function CopyCodeButton({ code }) {
   return (
     <button
       type="button"
-      className={styles['copy-btn']}
+      className="button-buy-secondary"
       onClick={() => {
         navigator.clipboard.writeText(code);
         setCopied(true);
@@ -131,7 +131,7 @@ export default function THCDiscounts({ partners }) {
               )}
 
               <a
-                className={styles['cta-link']}
+                className={`button-buy button-block ${styles['cta-link']}`}
                 href={affiliateLink(partner.baseUrl, {
                   medium: 'discounts_page',
                   campaign: 'thc_discounts',

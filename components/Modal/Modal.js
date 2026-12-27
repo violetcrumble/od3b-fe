@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
 import styles from './Modal.module.scss';
 
-export default function Modal({ title, onClose, doneLabel, wide, children }) {
+export default function Modal({ title, onClose, doneLabel, wide, toast, children }) {
   const dialogRef = useRef(null);
   const titleId = useId();
 
@@ -38,6 +38,11 @@ export default function Modal({ title, onClose, doneLabel, wide, children }) {
         if (!inside) onClose();
       }}
     >
+      {toast && (
+        <div key={toast.id} className={styles.toast} role="status">
+          {toast.content}
+        </div>
+      )}
       <div className={styles.head}>
         <h2 id={titleId} tabIndex={-1}>
           {title}

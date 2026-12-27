@@ -34,7 +34,7 @@ export default function PickCard({ number, pick }) {
         )}
         <div className={styles['pick-buttons']}>
           <a
-            className={styles['pick-buy']}
+            className={`button-buy ${styles['pick-buy']}`}
             href={pick.link}
             target="_blank"
             rel={buyRel(pick.link)}
@@ -43,7 +43,7 @@ export default function PickCard({ number, pick }) {
             {buyLabel(pick.link)} <span className={styles['hidden-name']}>{pick.name}</span>
           </a>
           {pick.review?.reviewUrlSlug && (
-            <Link className={styles['pick-review']} href={reviewHref(pick.review)}>
+            <Link className={`button-buy-secondary ${styles['pick-review']}`} href={reviewHref(pick.review)}>
               Read my review
             </Link>
           )}

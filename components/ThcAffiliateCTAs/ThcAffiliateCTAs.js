@@ -22,6 +22,7 @@ export default function ThcAffiliateCTAs({ affiliates, campaign }) {
               )}
             </div>
             <a
+              className="button-buy button-block"
               href={affiliateLink(affiliate.baseUrl, {
                 medium: 'blog_sidebar_cta',
                 campaign,

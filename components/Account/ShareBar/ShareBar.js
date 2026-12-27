@@ -90,7 +90,7 @@ export default function ShareBar({ suggestedHandle, signedOut }) {
   const toggle = (
     <button
       type="button"
-      className={`${styles.toggle} ${share ? styles.on : ''}`}
+      className={`${share ? 'button-primary' : 'button-secondary'} ${styles.toggle}`}
       aria-label={share ? 'Sharing is on. Sharing options' : 'Share my bar'}
       aria-haspopup="dialog"
       onClick={() => setOpen(true)}
