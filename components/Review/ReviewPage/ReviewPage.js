@@ -101,6 +101,11 @@ export default function ReviewPage({ review, section, affiliates = [], boxPartne
         </div>
 
         <div className={`${styles['sidebar']}`}>
+          <p className={styles.disclaimer}>
+            Links marked with a cart icon{relatedProducts.length > 0 ? ' and the product links in the sidebar' : ''} are
+            affiliate links. We may earn a commission if you buy through one, at no extra cost to you. As an Amazon
+            Associate, Cocktail Underground earns from qualifying purchases.
+          </p>
           {section.sidebar === 'thc_partners' && (
             <ThcAffiliateCTAs affiliates={affiliates} campaign={review.reviewUrlSlug} />
           )}

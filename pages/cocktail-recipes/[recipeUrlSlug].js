@@ -320,7 +320,8 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
 
             <p className={styles.disclaimer}>
               Links marked with a cart icon and the product links in the sidebar are affiliate links. We may earn a
-              commission if you buy through one, at no extra cost to you.
+              commission if you buy through one, at no extra cost to you. As an Amazon Associate, Cocktail Underground
+              earns from qualifying purchases.
             </p>
 
             <ThcAffiliateCTAs affiliates={affiliates} campaign={recipe.recipeUrlSlug} />
