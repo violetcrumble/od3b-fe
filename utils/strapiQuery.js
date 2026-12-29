@@ -1,3 +1,5 @@
+import { withFreshAmazonPhotos } from './amazonImages';
+
 const URL = process.env.STRAPIBASEURL;
 const PREVIEW_DRAFTS = process.env.STRAPI_PREVIEW_DRAFTS === 'true' && process.env.NODE_ENV !== 'production';
 const PREVIEW_PLACEHOLDER_PHOTO = {
@@ -48,6 +50,7 @@ export async function strapiQuery(query, variables) {
   if (errors?.length) {
     throw new Error(`Strapi query failed: ${errors[0].message}`);
   }
+  withFreshAmazonPhotos(data);
   return PREVIEW_DRAFTS ? fillDraftGaps(data) : data;
 }
 

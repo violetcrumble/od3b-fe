@@ -21,9 +21,11 @@ export default function StartHere({ products, listUrl, variant = 'white' }) {
           {products.map((product) => (
             <li key={product.documentId}>
               <a href={product.AmazonLink} target="_blank" rel="sponsored noopener noreferrer">
-                <span className={styles.thumb}>
-                  {product.AmazonPhotoURL && <Image alt="" fill sizes="96px" src={product.AmazonPhotoURL} />}
-                </span>
+                {product.AmazonPhotoURL && (
+                  <span className={styles.thumb}>
+                    <Image alt="" fill sizes="96px" src={product.AmazonPhotoURL} />
+                  </span>
+                )}
                 <span className={styles.name}>
                   {/* Hidden so the link text matches the product cards: "Check price on Amazon <name>" in GA4 and for screen readers. */}
                   <span className={styles['hidden-label']}>Check price on Amazon </span>

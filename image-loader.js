@@ -8,8 +8,7 @@
 // - Local assets (/logo.svg etc.) pass through untouched.
 export default function cloudinaryImageLoader({ src, width }) {
   if (src.includes('m.media-amazon.com')) {
-    // Amazon sizes by filename modifier: ._AC_SL1500_.jpg -> ._AC_SL640_.jpg
-    return src.replace(/_SL\d+_/, `_SL${width}_`);
+    return src.replace(/_SL\d+_/, `_SL${Math.min(width, 500)}_`);
   }
 
   if (!src.includes('res.cloudinary.com') || !src.includes('/upload/')) {

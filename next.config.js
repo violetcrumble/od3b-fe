@@ -11,12 +11,6 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'ws-na.amazon-adsystem.com',
-        port: '',
-        pathname: '/widgets/**',
-      },
-      {
-        protocol: 'https',
         hostname: 'm.media-amazon.com',
         port: '',
         pathname: '/images/**',
