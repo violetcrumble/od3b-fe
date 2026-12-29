@@ -32,7 +32,7 @@ import {
   splitBarGroups,
 } from '../../utils/barShelf';
 import { WHISKEY_FILTER_KEYS } from '../../data/barShelf';
-import { BOTTLE_FAMILIES } from '../../data/barIngredientRules';
+import { BOTTLE_FAMILIES, THC_KEYS } from '../../data/barIngredientRules';
 import { downloadBarCsv } from '../../utils/exportBar';
 import {
   accountsEnabled,
@@ -201,8 +201,9 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signed
   const readyCount = matches.filter(({ needed }) => needed.length === 0).length;
   const unlocks = bottleUnlockRecipes(ownedKeys, recipes);
   const familyOf = (key) => BOTTLE_FAMILIES.find((family) => family.includes(key));
+  const hasThc = ownedKeys.some((key) => THC_KEYS.includes(key));
   const oneBottleAway = kinds
-    .filter((kind) => unlocks[kind.key])
+    .filter((kind) => unlocks[kind.key] && (hasThc || !THC_KEYS.includes(kind.key)))
     .sort((a, b) => unlocks[b.key].length - unlocks[a.key].length)
     .filter((kind, index, sorted) => {
       const family = familyOf(kind.key);

@@ -135,6 +135,24 @@
     }
   },
   {
+    "key": "thc-spirit",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "alcohol-free"
+    }
+  },
+  {
+    "key": "thc-drink-mix",
+    "matchWords": null,
+    "excludeWords": null,
+    "brands": null,
+    "barGroup": {
+      "handle": "alcohol-free"
+    }
+  },
+  {
     "key": "bourbon",
     "matchWords": "bourbon, jim beam",
     "excludeWords": null,

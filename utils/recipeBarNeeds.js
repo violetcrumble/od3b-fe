@@ -21,7 +21,11 @@ import {
   OTHER_ALCOHOL,
   SKIP_LINE,
   SPIRITS_GROUP,
+  THC_CANNED,
+  THC_DRINK_MIX,
+  THC_DRINK_MIX_KEY,
   THC_PRODUCT,
+  THC_SPIRIT_KEY,
   WHISKEY_KEY,
 } from '../data/barIngredientRules.js';
 
@@ -91,7 +95,11 @@ export function createBarReader(barItems) {
   // 'blocked'  alcohol that isn't on the checklist, so nobody can tick it
   // null       not alcohol
   function readOption(text) {
-    if (THC_PRODUCT.test(text)) return 'blocked';
+    if (THC_PRODUCT.test(text)) {
+      if (THC_CANNED.test(text)) return 'blocked';
+      const thcKey = THC_DRINK_MIX.test(text) ? THC_DRINK_MIX_KEY : THC_SPIRIT_KEY;
+      return itemKeys.has(thcKey) ? { keys: [thcKey] } : 'blocked';
+    }
     // Bitters only look at bitters items, so "Jack Daniel's bitters" isn't whiskey.
     if (/bitters/.test(text)) {
       const bitters = findItem(text, true) || findItem(text, true, true);
@@ -161,7 +169,8 @@ export function createBarReader(barItems) {
       const id = extra.key || extra.name;
       if (!extras.some((seen) => (seen.key || seen.name) === id)) extras.push(extra);
     };
-    if (recipe.spirits?.some((entry) => entry.spirit === 'thc')) blockers.push('THC recipe');
+    const taggedThc = recipe.spirits?.some((entry) => entry.spirit === 'thc');
+    let thcLines = 0;
 
     (recipe.cocktailIngredients?.ingredients || []).forEach((line) => {
       const plain = normalize(String(line).replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')).replace(/\bst\.\s*/g, 'st ');
@@ -173,7 +182,9 @@ export function createBarReader(barItems) {
         if (!needs.some((seen) => seen.join() === keys.join())) needs.push(keys);
       };
 
-      const choices = text.split(/\bor\b/).filter((choice) => !SKIP_LINE.test(choice));
+      if (THC_PRODUCT.test(text)) thcLines += 1;
+
+      const choices = text.split(/\bor\b/).filter((choice) => THC_PRODUCT.test(choice) || !SKIP_LINE.test(choice));
       if (choices.length === 0) return addExtra(text);
       const together = choices.length === 1 ? readTogether(choices[0]) : null;
       if (together === 'blocked') return blockers.push(line);
@@ -188,6 +199,7 @@ export function createBarReader(barItems) {
       else if (options.includes('blocked')) blockers.push(line);
     });
 
+    if (taggedThc && thcLines === 0) blockers.push('THC recipe');
     return { needs, blockers, extras };
   };
 }

@@ -84,7 +84,7 @@ test('St. Germain with a period', () => {
   assert.deepEqual(needs('0.5 oz St. Germain'), [['elderflower-liqueur']]);
 });
 
-test('flavored spirits and THC block the recipe', () => {
+test('flavored spirits and canned THC drinks block the recipe', () => {
   assert.equal(read('1.5 oz Citron vodka').blockers.length, 1);
   assert.equal(read('2 oz rock and rye').blockers.length, 1);
   assert.equal(read('1 oz gin and 1 oz THC seltzer').blockers.length, 1);
@@ -92,6 +92,26 @@ test('flavored spirits and THC block the recipe', () => {
     readRecipe({ spirits: [{ spirit: 'thc' }], cocktailIngredients: { ingredients: [] } }).blockers.length,
     1,
   );
+});
+
+test('a THC line needs the THC spirit or the THC drink mix kind', () => {
+  assert.deepEqual(needs("1.5 oz / 45 ml Willie's Remedy (10mg)"), [['thc-spirit']]);
+  assert.deepEqual(needs('1.5 oz / 45 ml Ellora THC-Infused Spirit Alternative (10 mg per pour)'), [['thc-spirit']]);
+  assert.deepEqual(needs('2 oz / 60 ml Artet Cannabis Aperitif'), [['thc-spirit']]);
+  assert.deepEqual(needs('2 oz / 60 ml citrus THC spirit of your choice (Ellora or Nowadays)'), [['thc-spirit']]);
+  assert.deepEqual(needs('1 packet Elevate Fresh Lemon THC drink mixer (5 mg or 10 mg)'), [['thc-drink-mix']]);
+  assert.deepEqual(needs('1 PoolSide Mango THC drink mix pouch (0.5 oz / 15 ml, 10 mg THC)'), [['thc-drink-mix']]);
+  assert.deepEqual(needs('1 oz gin and 1 oz THC spirit'), [['gin'], ['thc-spirit']]);
+  assert.deepEqual(needs('2 oz / 60 ml Artet Cannabis Aperitif', '1 oz / 30 ml Sweet vermouth'), [
+    ['thc-spirit'],
+    ['sweet-vermouth'],
+  ]);
+});
+
+test('a THC line blocks the recipe when the THC kinds are not in Strapi yet', () => {
+  const withoutThcKinds = createBarReader(barItems.filter((item) => !item.key.startsWith('thc-')));
+  const recipe = { spirits: [{ spirit: 'thc' }], cocktailIngredients: { ingredients: ["1.5 oz Willie's Remedy"] } };
+  assert.equal(withoutThcKinds(recipe).blockers.length, 1);
 });
 
 test('extracts, vinegar, and syrups are never bottles', () => {

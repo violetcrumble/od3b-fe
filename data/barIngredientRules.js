@@ -13,9 +13,16 @@
 export const SKIP_LINE =
   /garnish|for the rim|for the glass|for serving|cocktail smoker|syrup|cherries|non-alcoholic|zero proof|alternative|extract|vinegar/;
 
-// THC products. A recipe built on one never matches. The THC drink kind only
-// files a bottle on the shelf.
+// THC products. A line naming one needs the THC drink mix kind when it reads
+// like a packet or pouch (THC_DRINK_MIX), and the THC spirit kind otherwise.
+// A canned drink (THC_CANNED) still blocks the recipe: the THC drink kind for
+// cans and seltzers only files a bottle on the shelf.
 export const THC_PRODUCT = /\bthc\b|cannabis|willie's remedy|artet|grind with gratitude|calmezzi|elevate/;
+export const THC_DRINK_MIX = /drink mix|mixer|packet|pouch|stick pack|elevate|poolside/;
+export const THC_CANNED = /seltzer|\bsoda\b|sparkling|\bcans?\b|\bbeer\b/;
+export const THC_SPIRIT_KEY = 'thc-spirit';
+export const THC_DRINK_MIX_KEY = 'thc-drink-mix';
+export const THC_KEYS = ['thc-drink', THC_SPIRIT_KEY, THC_DRINK_MIX_KEY];
 
 // Two Bar Group handles mean something to the matching, so they must stay as
 // they are in Strapi (the groups' names and order are free to change):
