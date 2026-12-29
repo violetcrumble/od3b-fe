@@ -154,7 +154,6 @@ const GET_INDIVIDUAL_RECIPE = `
       relatedProducts {
         AmazonLink
         AmazonASIN
-        AmazonPhotoURL
         ProductName
         ProductCategory
       }
@@ -168,7 +167,6 @@ query {
     documentId
     AmazonLink
     AmazonASIN
-    AmazonPhotoURL
     ProductName
     ProductCategory
   }
@@ -184,7 +182,6 @@ query {
     documentId
     AmazonLink
     AmazonASIN
-    AmazonPhotoURL
     ProductName
     ProductCategory
   }
@@ -198,7 +195,6 @@ query {
     documentId
     AmazonLink
     AmazonASIN
-    AmazonPhotoURL
     ProductName
     ProductCategory
   }
@@ -294,7 +290,6 @@ const GET_BLOG_POST = `
       relatedProducts(pagination: { limit: 50 }) {
         AmazonLink
         AmazonASIN
-        AmazonPhotoURL
         ProductName
         ProductCategory
       }
@@ -385,7 +380,6 @@ const GET_REVIEW = `
       relatedProducts {
         AmazonLink
         AmazonASIN
-        AmazonPhotoURL
         ProductName
         ProductCategory
       }

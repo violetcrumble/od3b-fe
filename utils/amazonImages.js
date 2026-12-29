@@ -3,7 +3,6 @@ import path from 'path';
 
 const FILE = path.join(process.cwd(), '.next', 'cache', 'amazon-products.json');
 const MAX_AGE_MS = 13 * 60 * 60 * 1000;
-const AMAZON_IMAGE = /media-amazon\.com/;
 
 let loaded = { mtimeMs: 0, items: {} };
 
@@ -30,7 +29,7 @@ function walk(node, items) {
     return;
   }
   if (!node || typeof node !== 'object') return;
-  if ('AmazonPhotoURL' in node && (!node.AmazonPhotoURL || AMAZON_IMAGE.test(node.AmazonPhotoURL))) {
+  if ('AmazonASIN' in node) {
     node.AmazonPhotoURL = photoFor(node.AmazonASIN, items);
   }
   Object.values(node).forEach((child) => walk(child, items));

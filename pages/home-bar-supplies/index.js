@@ -174,7 +174,6 @@ export default function Shop({ categories, totalCount, featuredProducts, newestP
                 productName={product.ProductName}
                 productCategory={product.ProductCategory}
                 amazonLink={product.AmazonLink}
-                amazonASIN={product.AmazonASIN}
                 amazonPhotoURL={product.AmazonPhotoURL}
               />
             ))}
