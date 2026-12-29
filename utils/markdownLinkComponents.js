@@ -1,4 +1,5 @@
 import { AFFILIATE_LINK_PATTERN } from './affiliateLink';
+import { guideAmazonLink } from './amazonTag';
 
 const OUTSIDE_LINK_PATTERN =
   /^https?:\/\/(?!([a-z0-9-]+\.)*(cocktailunderground|onedrinkthreebars)\.com(?=[\/:?#]|$))/i;
@@ -14,6 +15,11 @@ const markdownLinkComponents = {
     ),
   // Markdown bodies never hold a page's first image (heroes and cards use next/image), so these can all lazy-load.
   img: ({ node, ...props }) => <img {...props} alt={props.alt || ''} loading="lazy" decoding="async" />,
+};
+
+export const guideLinkComponents = {
+  ...markdownLinkComponents,
+  a: (props) => markdownLinkComponents.a({ ...props, href: guideAmazonLink(props.href) }),
 };
 
 export default markdownLinkComponents;

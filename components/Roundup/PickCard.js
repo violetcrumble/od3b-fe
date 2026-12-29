@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import markdownLinkComponents from '../../utils/markdownLinkComponents';
+import { guideLinkComponents } from '../../utils/markdownLinkComponents';
+import { guideAmazonLink } from '../../utils/amazonTag';
 import cloudinaryOptimize from '../../utils/cloudinaryOptimize';
 import { buyLabel, buyRel } from '../../utils/buyLink';
 import { reviewHref } from '../../utils/reviewSections';
@@ -28,14 +29,14 @@ export default function PickCard({ number, pick }) {
         <h2>{pick.name}</h2>
         {pick.priceNote && <p className={styles['pick-price']}>{pick.priceNote}</p>}
         {pick.writeUp && (
-          <Markdown components={markdownLinkComponents} remarkPlugins={[remarkGfm]}>
+          <Markdown components={guideLinkComponents} remarkPlugins={[remarkGfm]}>
             {pick.writeUp}
           </Markdown>
         )}
         <div className={styles['pick-buttons']}>
           <a
             className={`button-buy ${styles['pick-buy']}`}
-            href={pick.link}
+            href={guideAmazonLink(pick.link)}
             target="_blank"
             rel={buyRel(pick.link)}
             data-affiliate-placement="pick_card"

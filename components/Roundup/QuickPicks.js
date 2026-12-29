@@ -1,5 +1,6 @@
 import { buyLabel, buyRel } from '../../utils/buyLink';
 import { pickAnchor } from '../../utils/roundup';
+import { guideAmazonLink } from '../../utils/amazonTag';
 import styles from './Roundup.module.scss';
 
 // The summary box for a roundup post: one row per pick, each jumping down to its card.
@@ -21,7 +22,7 @@ export default function QuickPicks({ picks }) {
             {pick.link && (
               <a
                 className={`button-buy button-compact ${styles['quick-picks-buy']}`}
-                href={pick.link}
+                href={guideAmazonLink(pick.link)}
                 target="_blank"
                 rel={buyRel(pick.link)}
                 data-affiliate-placement="quick_picks"

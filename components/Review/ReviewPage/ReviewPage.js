@@ -9,7 +9,7 @@ import ReviewVerdictBox from '../ReviewVerdictBox/ReviewVerdictBox';
 import ReviewProsCons from '../ReviewProsCons/ReviewProsCons';
 import Byline from '../../Byline/Byline';
 import DrinkingNowBox from '../../DrinkingNowBox/DrinkingNowBox';
-import markdownLinkComponents from '../../../utils/markdownLinkComponents';
+import { guideLinkComponents } from '../../../utils/markdownLinkComponents';
 import cloudinaryOptimize from '../../../utils/cloudinaryOptimize';
 import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/Review.module.scss';
@@ -93,7 +93,7 @@ export default function ReviewPage({ review, section, affiliates = [], boxPartne
             <DrinkingNowBox partners={boxPartners} campaign={review.reviewUrlSlug} />
           )}
 
-          <Markdown components={markdownLinkComponents}>{review.reviewBody}</Markdown>
+          <Markdown components={guideLinkComponents}>{review.reviewBody}</Markdown>
 
           <ReviewProsCons pros={review.pros?.items || []} cons={review.cons?.items || []} />
 

@@ -20,7 +20,7 @@ import Byline from '../../components/Byline/Byline';
 import { stripMarkdown } from '../../utils/recipeSteps';
 import SITE_URL from '../../utils/siteUrl';
 import cloudinaryOptimize from '../../utils/cloudinaryOptimize';
-import markdownLinkComponents from '../../utils/markdownLinkComponents';
+import { guideLinkComponents } from '../../utils/markdownLinkComponents';
 import PickCard from '../../components/Roundup/PickCard';
 import QuickPicks from '../../components/Roundup/QuickPicks';
 import GiftCallout from '../../components/Roundup/GiftCallout';
@@ -55,7 +55,7 @@ const FIRST_MARKDOWN_IMAGE = /!\[[^\]]*\]\(([^)\s]+)/;
 
 function createBlogMarkdownComponents(firstImageSrc) {
   return {
-    ...markdownLinkComponents,
+    ...guideLinkComponents,
     table: ({ node, ...props }) => (
       <div className={styles['table-scroll']}>
         <table {...props} />

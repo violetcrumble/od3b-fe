@@ -1,6 +1,6 @@
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import markdownLinkComponents from '../../utils/markdownLinkComponents';
+import { guideLinkComponents } from '../../utils/markdownLinkComponents';
 import { activeHero } from '../HeroImage/HeroImage';
 import styles from './Roundup.module.scss';
 
@@ -19,7 +19,7 @@ export default function GiftCallout({ text }) {
   return (
     <aside className={`${styles['gift-callout']} ${festive ? styles['gift-festive'] : ''}`}>
       {festive && <SantaHat />}
-      <Markdown components={markdownLinkComponents} remarkPlugins={[remarkGfm]}>
+      <Markdown components={guideLinkComponents} remarkPlugins={[remarkGfm]}>
         {text}
       </Markdown>
     </aside>
