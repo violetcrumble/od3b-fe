@@ -1,4 +1,4 @@
-import { withFreshAmazonPhotos } from './amazonImages';
+import { withFreshAmazonData } from './amazonImages';
 
 const URL = process.env.STRAPIBASEURL;
 const PREVIEW_DRAFTS = process.env.STRAPI_PREVIEW_DRAFTS === 'true' && process.env.NODE_ENV !== 'production';
@@ -50,7 +50,7 @@ export async function strapiQuery(query, variables) {
   if (errors?.length) {
     throw new Error(`Strapi query failed: ${errors[0].message}`);
   }
-  withFreshAmazonPhotos(data);
+  withFreshAmazonData(data);
   return PREVIEW_DRAFTS ? fillDraftGaps(data) : data;
 }
 
