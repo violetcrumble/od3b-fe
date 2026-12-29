@@ -7,6 +7,7 @@ import BarToolbar, { NO_PLACE } from '../../components/Account/BarToolbar/BarToo
 import ShelfViewBar from '../../components/Account/ShelfViewBar/ShelfViewBar';
 import BarRecipes from '../../components/Account/BarRecipes/BarRecipes';
 import BarPills from '../../components/Account/BarPills/BarPills';
+import ShoppingList from '../../components/Account/ShoppingList/ShoppingList';
 import AddBottleForm from '../../components/Account/Bottles/AddBottleForm';
 import BottleShelf from '../../components/Account/Bottles/BottleShelf';
 import ProductCard, { ProductRow, UndoButton } from '../../components/Account/Bottles/BottleRows';
@@ -17,7 +18,7 @@ import Modal from '../../components/Modal/Modal';
 import { GET_ALL_RECIPE_BAR_SUMMARIES } from '../../graphql/queries.js';
 import { strapiQueryCached } from '../../utils/strapiQuery';
 import loadBarItems from '../../utils/loadBarItems';
-import { bottleUnlocks, rankBarMatches } from '../../utils/matchRecipesToBar';
+import { bottleUnlockRecipes, pantryShoppingList, rankBarMatches } from '../../utils/matchRecipesToBar';
 import { recipesWithBarNeeds } from '../../utils/recipeBarNeeds';
 import groupBarItems from '../../utils/barItems';
 import {
@@ -55,22 +56,17 @@ const FEEDBACK_MAILTO = `mailto:bonnie@cocktailunderground.com?subject=${encodeU
 
 export async function getStaticProps() {
   const [{ recipes }, barItems] = await Promise.all([strapiQueryCached(GET_ALL_RECIPE_BAR_SUMMARIES), loadBarItems()]);
+  const shopLinks = Object.fromEntries(
+    barItems.filter((item) => item.product?.AmazonLink).map((item) => [item.key, item.product.AmazonLink]),
+  );
 
   return {
     props: {
       barGroups: groupBarItems(barItems),
       recipes: recipesWithBarNeeds(recipes, barItems),
+      shopLinks,
     },
   };
-}
-
-function UnlockTag({ count }) {
-  if (!count) return null;
-  return (
-    <span className={styles.unlock}>
-      +{count} {count === 1 ? 'recipe' : 'recipes'}
-    </span>
-  );
 }
 
 function Checklist({ groups, bar }) {
@@ -151,7 +147,7 @@ function validKindFilter(products, kindFilter) {
   return owned.has(kindFilter);
 }
 
-function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstName }) {
+function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signedOut, firstName }) {
   const { tickGroups, kinds, kindByKey } = splitBarGroups(barGroups);
   const tickItems = tickGroups.flatMap((group) => group.items);
   const onHandCount = tickItems.filter((item) => bar[item.key] !== undefined).length;
@@ -181,6 +177,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
   const [managingPlaces, setManagingPlaces] = useState(false);
   const [deviceFull, setDeviceFull] = useState(false);
   const [notice, setNotice] = useState(null);
+  const [crossedOff, setCrossedOff] = useState([]);
   const closeForm = () => {
     setForm(null);
     setNotice(null);
@@ -202,16 +199,26 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
   const tickNames = new Map(tickItems.map((item) => [item.key, shortName(item.name).toLowerCase()]));
   const matches = rankBarMatches(ownedKeys, recipes, bar, tickNames);
   const readyCount = matches.filter(({ needed }) => needed.length === 0).length;
-  const unlocks = bottleUnlocks(ownedKeys, recipes);
+  const unlocks = bottleUnlockRecipes(ownedKeys, recipes);
   const familyOf = (key) => BOTTLE_FAMILIES.find((family) => family.includes(key));
   const oneBottleAway = kinds
     .filter((kind) => unlocks[kind.key])
-    .sort((a, b) => unlocks[b.key] - unlocks[a.key])
+    .sort((a, b) => unlocks[b.key].length - unlocks[a.key].length)
     .filter((kind, index, sorted) => {
       const family = familyOf(kind.key);
       return !family || !sorted.slice(0, index).some((earlier) => family.includes(earlier.key));
     })
-    .slice(0, 3);
+    .map((kind) => ({ key: kind.key, name: kind.fullName || kind.name, recipes: unlocks[kind.key] }));
+  const barBeforeCrossingOff = Object.fromEntries(Object.entries(bar).filter(([key]) => !crossedOff.includes(key)));
+  const pantry = pantryShoppingList(ownedKeys, recipes, barBeforeCrossingOff).map((item) => ({
+    ...item,
+    name: shortName(tickItems.find((tick) => tick.key === item.key)?.name || item.key),
+    done: bar[item.key] !== undefined,
+  }));
+  const tickFromList = (key, have) => {
+    setCrossedOff((current) => (have ? [...current, key] : current.filter((crossed) => crossed !== key)));
+    setBarItem(key, have);
+  };
 
   const products = groupProducts(bottles, kinds, kindByKey);
   const locations = [...new Set(bottles.map((bottle) => bottle.location).filter(Boolean))].sort((a, b) =>
@@ -643,29 +650,6 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
       </section>
 
       <div className={styles.pair}>
-        {bottles.length > 0 && oneBottleAway.length > 0 && (
-          <section>
-            <h2 className={`${styles.heading} ${styles['away-heading']}`}>One bottle away</h2>
-            <ul className={styles.away}>
-              {oneBottleAway.map((kind) => (
-                <li key={kind.key}>
-                  <span>
-                    {kind.fullName || kind.name}
-                    <UnlockTag count={unlocks[kind.key]} />
-                  </span>
-                  <button
-                    type="button"
-                    aria-label={`Add ${kind.name} to your bar`}
-                    onClick={() => openForm({ kindKey: kind.key })}
-                  >
-                    Add
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
         <section className={styles['on-hand']}>
           <div className={styles['summary-heading']}>
             <h2 className={styles.heading}>Also on hand{onHandCount > 0 && ` (${onHandCount})`}</h2>
@@ -689,6 +673,17 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
           )}
         </section>
       </div>
+
+      {bottles.length > 0 && (oneBottleAway.length > 0 || pantry.length > 0) && (
+        <ShoppingList
+          summary={`${bottles.length} ${bottles.length === 1 ? 'bottle' : 'bottles'} on your shelf ${bottles.length === 1 ? 'makes' : 'make'} ${matches.length} ${matches.length === 1 ? 'recipe' : 'recipes'}. ${readyCount} need nothing else.`}
+          bottles={oneBottleAway}
+          pantry={pantry}
+          links={shopLinks}
+          onAddBottle={(kindKey) => openForm({ kindKey })}
+          onTick={tickFromList}
+        />
+      )}
 
       <BarRecipes headingRef={recipesRef} matches={matches} kinds={kinds} ownedKeys={ownedKeys} />
 
@@ -723,7 +718,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, signedOut, firstN
   );
 }
 
-export default function MyBar({ recipes, barGroups }) {
+export default function MyBar({ recipes, barGroups, shopLinks }) {
   const { status, bar, bottles, barError, bottlesError, firstName, sessionLost, deviceMerge, bottlesLeftOut } =
     useAccount();
   const [mergeLater, setMergeLater] = useState(false);
@@ -820,6 +815,7 @@ export default function MyBar({ recipes, barGroups }) {
           barError={barError}
           barGroups={barGroups}
           recipes={recipes}
+          shopLinks={shopLinks}
           signedOut={status === 'signedOut'}
           firstName={firstName}
         />

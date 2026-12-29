@@ -1,5 +1,6 @@
 @use '../../styles/colors';
 @use '../../styles/buttons';
+@use '../../styles/zindices';
 
 .share-menu {
   position: relative;
@@ -37,7 +38,7 @@
     position: absolute;
     top: calc(100% + 8px);
     left: 0;
-    z-index: 10;
+    z-index: zindices.$popup;
     width: min(300px, 85vw);
 
     @media (min-width: 768px) {

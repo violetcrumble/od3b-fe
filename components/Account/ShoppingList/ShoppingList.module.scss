@@ -1,0 +1,318 @@
+@use '../../../styles/colors';
+@use '../../../styles/buttons';
+@use '../../../styles/zindices';
+
+$line: 44px;
+$ink: #1f2a44;
+$paper: #fff8b8;
+$paper-dark: #f6ea8e;
+$rule: #9fc4dd;
+$margin: #e0736f;
+$binding: #6b2323;
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: zindices.$drawer;
+  width: min(440px, calc(100vw - 56px));
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.open {
+  transform: none;
+
+  .tab {
+    @media (max-width: 599px) {
+      display: none;
+    }
+  }
+
+  .pad {
+    box-shadow: -4px 0 18px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.tab {
+  position: absolute;
+  top: 38%;
+  right: 100%;
+  width: 44px;
+  padding: 16px 0;
+  border: none;
+  border-radius: buttons.$button-radius 0 0 buttons.$button-radius;
+  background-color: $paper;
+  box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.3);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 44px;
+  color: colors.$brand-purple;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+
+  @media (max-width: 599px) {
+    top: 78px;
+    width: auto;
+    padding: 0 14px;
+    font-size: 1.375rem;
+    line-height: 36px;
+    white-space: nowrap;
+    writing-mode: horizontal-tb;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: $paper-dark;
+  }
+}
+
+.pad {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.binding {
+  flex: none;
+  height: 34px;
+  background-color: $binding;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.sheet {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 14px $line 58px;
+  background-color: $paper;
+  background-attachment: local;
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 43px,
+      $margin 43px,
+      $margin 44px,
+      transparent 44px,
+      transparent 47px,
+      $margin 47px,
+      $margin 48px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(to bottom, transparent 0, transparent $line - 1px, $rule $line - 1px, $rule $line);
+  color: $ink;
+  line-height: $line;
+
+  h2 {
+    margin: 0;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: $line;
+    color: colors.$brand-purple;
+  }
+
+  h3 {
+    margin: $line 0 0;
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: $line;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: colors.$brand-teal;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: $line;
+  }
+
+  ol,
+  ul {
+    margin: 0;
+    line-height: $line;
+  }
+
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.row {
+  position: relative;
+}
+
+.top {
+  display: flex;
+  gap: 10px;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.625rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.count {
+  flex: none;
+  font-size: 0.9375rem;
+  font-weight: bold;
+  white-space: nowrap;
+  color: colors.$brand-purple;
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  left: -52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: $line;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: 2px solid $ink;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.5);
+    font-size: 1.25rem;
+    font-weight: bold;
+    line-height: 1;
+    color: colors.$brand-purple;
+  }
+
+  &:hover:not(:disabled) {
+    background: none;
+  }
+}
+
+.done {
+  .name {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    opacity: 0.55;
+  }
+
+  .count,
+  .acts {
+    opacity: 0.7;
+  }
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  font-size: 0.875rem;
+
+  &:empty {
+    display: none;
+  }
+
+  > * {
+    flex: none;
+    width: auto;
+  }
+}
+
+.add,
+.buy {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -6px 0;
+  }
+}
+
+.add {
+  @include buttons.button-primary(true);
+
+  margin: 6px 0;
+}
+
+.buy {
+  @include buttons.button-buy(true);
+
+  flex: none;
+  align-self: flex-start;
+  gap: 0;
+  min-height: 26px;
+  margin: 9px 0;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+
+  &::after {
+    inset: -9px 0;
+  }
+}
+
+.wide {
+  margin-left: 0.25em;
+
+  @media (max-width: 599px) {
+    display: none;
+  }
+}
+
+.text {
+  @include buttons.button-text;
+
+  font-size: 0.875rem;
+}
+
+.recipes {
+  padding: 0 0 0 18px;
+  font-size: 1.375rem;
+
+  li {
+    font-size: inherit;
+    line-height: $line;
+  }
+
+  a {
+    color: colors.$brand-teal;
+  }
+}
+
+.sheet .disclose {
+  min-height: $line;
+  font-size: 0.8125rem;
+  line-height: $line * 0.5;
+  color: colors.$gray-darker;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,6 +1,7 @@
 @use '../../../styles/colors';
 @use '../../../styles/grids';
 @use '../../../styles/buttons';
+@use '../../../styles/zindices';
 
 $wall: colors.$brand-teal-800;
 
@@ -58,7 +59,7 @@ $wall: colors.$brand-teal-800;
 .panel {
   position: sticky;
   bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-  z-index: 5;
+  z-index: zindices.$sticky;
   max-height: 78vh;
   max-height: calc(78dvh - env(safe-area-inset-bottom, 0px));
   margin-top: 10px;

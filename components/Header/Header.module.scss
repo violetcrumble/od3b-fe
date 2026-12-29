@@ -1,5 +1,6 @@
 @use '../../styles/colors';
 @use '../../styles/grids';
+@use '../../styles/zindices';
 
 .header {
   background-color: colors.$black;
@@ -48,7 +49,7 @@
     margin-left: 12px;
     white-space: nowrap;
     position: relative;
-    z-index: 30;
+    z-index: zindices.$logo;
   }
 
   @media (min-width: grids.$breakpoint-nav) {

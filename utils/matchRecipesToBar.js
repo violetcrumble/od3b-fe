@@ -28,11 +28,11 @@ export function rankBarMatches(ownedKeys, allRecipes, bar, tickNames) {
     .sort((a, b) => a.needed.length - b.needed.length || photosFirst(a.recipe, b.recipe));
 }
 
-// For each bottle not in the bar, how many more recipes adding just that one
-// bottle would open up. Returns an object of key to count, counts of 1 and up.
-export function bottleUnlocks(ownedKeys, allRecipes) {
+// For each bottle not in the bar, the recipes that adding just that one
+// bottle would open up. Returns an object of key to recipes.
+export function bottleUnlockRecipes(ownedKeys, allRecipes) {
   const owned = new Set(ownedKeys);
-  const counts = {};
+  const byKey = {};
   allRecipes.forEach((recipe) => {
     if (!recipe.barNeeds) return;
     const stillNeeded = missing(recipe, owned);
@@ -42,8 +42,23 @@ export function bottleUnlocks(ownedKeys, allRecipes) {
     stillNeeded[0]
       .filter((key) => !standIns.includes(key))
       .forEach((key) => {
-        counts[key] = (counts[key] || 0) + 1;
+        byKey[key] = [...(byKey[key] || []), recipe];
       });
   });
-  return counts;
+  return byKey;
+}
+
+export function pantryShoppingList(ownedKeys, allRecipes, bar) {
+  const items = new Map();
+  matchRecipesToBar(ownedKeys, allRecipes).forEach((recipe) => {
+    const lacking = (recipe.extras || []).filter((extra) => !extra.key || bar[extra.key] === undefined);
+    lacking.forEach((extra) => {
+      if (!extra.key) return;
+      const item = items.get(extra.key) || { key: extra.key, finishes: [], inRecipes: 0 };
+      item.inRecipes += 1;
+      if (lacking.length === 1) item.finishes.push(recipe);
+      items.set(extra.key, item);
+    });
+  });
+  return [...items.values()].sort((a, b) => b.finishes.length - a.finishes.length || b.inRecipes - a.inRecipes);
 }

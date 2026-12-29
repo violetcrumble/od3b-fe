@@ -1,6 +1,7 @@
 @use '../../../styles/colors';
 @use '../../../styles/grids';
 @use '../../../styles/buttons';
+@use '../../../styles/zindices';
 
 .tools {
   display: flex;
@@ -130,7 +131,7 @@
   position: absolute;
   top: calc(100% + 6px);
   right: -1px;
-  z-index: 5;
+  z-index: zindices.$sticky;
   display: grid;
   gap: 12px;
   box-sizing: border-box;

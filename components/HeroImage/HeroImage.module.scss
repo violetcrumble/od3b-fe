@@ -1,5 +1,6 @@
 @use '../../styles/colors';
 @use '../../styles/grids';
+@use '../../styles/zindices';
 
 .hero {
   position: relative;
@@ -88,7 +89,7 @@
 
   .heroContent {
     position: relative;
-    z-index: 1;
+    z-index: zindices.$raised;
     border-top: solid 1px transparent;
     text-align: center;
 

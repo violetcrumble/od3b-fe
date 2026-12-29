@@ -70,6 +70,10 @@ query {
 }
 `;
 
+const GET_ALL_BAR_ITEMS_WITH_PRODUCTS = barItemsQuery(`brands
+    product {
+      AmazonLink
+    }`);
 const GET_ALL_BAR_ITEMS = barItemsQuery('brands');
 const GET_ALL_BAR_ITEMS_WITHOUT_BRANDS = barItemsQuery('');
 
@@ -522,6 +526,7 @@ export {
   GET_ALL_RECIPE_SLUGS,
   GET_ALL_RECIPE_SUMMARIES,
   GET_ALL_RECIPE_BAR_SUMMARIES,
+  GET_ALL_BAR_ITEMS_WITH_PRODUCTS,
   GET_ALL_BAR_ITEMS,
   GET_ALL_BAR_ITEMS_WITHOUT_BRANDS,
   GET_ALL_THC_RECIPES,

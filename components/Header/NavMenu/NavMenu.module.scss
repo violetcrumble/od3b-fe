@@ -1,13 +1,14 @@
 @use '../../../styles/colors';
 @use '../../../styles/grids';
 @use '../../../styles/buttons';
+@use '../../../styles/zindices';
 
 .nav-menu {
   position: absolute;
   background-color: colors.$black;
   right: 0;
   top: 0;
-  z-index: 20;
+  z-index: zindices.$nav;
 }
 
 .menu {
@@ -192,7 +193,7 @@
 
 .sub-menu {
   position: relative;
-  z-index: 10;
+  z-index: zindices.$popup;
   background-color: colors.$black;
 }
 
