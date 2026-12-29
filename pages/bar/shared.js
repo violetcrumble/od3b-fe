@@ -130,11 +130,11 @@ export default function SharedBar({ recipes, barGroups }) {
       <div className="constrained-content">
         <Breadcrumb items={[{ name: 'Home', url: '/' }, { name: 'Shared bar' }]} />
         <h1 className="text-brand-purple">{title}</h1>
-        {body}
         <p className={styles.yours}>
           <Link href="/account/my-bar">Build your own bar</Link>
           {" and see what you can make with the bottles you have. It's free."}
         </p>
+        {body}
       </div>
     </ContentWrapper>
   );
