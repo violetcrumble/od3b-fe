@@ -265,6 +265,19 @@ const GET_RECIPE_HUB_POSTS = `{
   }
 }`;
 
+const GET_SEARCH_GLOSSARY_TERMS = `
+  query {
+    glossaryTerms(pagination: { limit: 1000 }) {
+      term
+      anchor
+      glossary {
+        handle
+        name
+      }
+    }
+  }
+`;
+
 // The glossaries that have at least one term, for the Articles page's
 // "Look It Up" band. A glossary only gets a page once it has a term.
 const GET_GLOSSARY_LINKS = `
@@ -554,6 +567,7 @@ export {
   GET_ALL_BLOG_POSTS,
   GET_ARTICLES_PAGE_POSTS,
   GET_RECIPE_HUB_POSTS,
+  GET_SEARCH_GLOSSARY_TERMS,
   GET_GLOSSARY_LINKS,
   GET_BLOG_POST,
   GET_ALL_REVIEW_SLUGS,

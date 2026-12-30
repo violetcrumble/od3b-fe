@@ -89,7 +89,8 @@ A blog body is split into chunks before it reaches react-markdown (`pages/blog/[
 - Posts and reviews end with `components/KeepGoing`: three links picked at build time by `utils/keepGoing.js`. A post gets other posts from its own Articles section; a review gets up to two other reviews from its section, then buying guides (or THC posts on a THC review). The picks rotate by a hash of the slug, so they're stable between builds.
 - A recipe's breadcrumb has a level for its first spirit that has a category page, and a "See all tequila cocktails" link sits under You Might Also Like (`utils/spiritCategory.js`; a new spirit category needs an entry there). A recipe with no such spirit shows the three newest recipes.
 - A recipe that a post links to (a link in the body or a `[[recipes]]` strip) shows a card to that post above You Might Also Like (`components/HubCard`, picked at build time by `utils/recipeHubs.js`). Linking a recipe from a new post is all it takes.
-- `/cocktail-recipes?q=word` opens the recipe list already searched; the 404 page's search box uses it.
+- The recipe list and each spirit page render `components/RecipeBrowser`: search, a Spirit dropdown (`utils/recipeCategories.js`; a new spirit page needs an entry) that goes to that spirit's page, a sort, and 48 cards at a time. Search and sort live in the address (`?q=`, `?sort=az`). A typed search also finds recipes with no photo.
+- `/search` searches recipes, articles, reviews, glossary terms, and shop products from an index built at build time (`utils/siteSearch.js`). It's `noindex`. The header's magnifying glass and the 404's search box go there.
 
 ## Affiliate links and analytics
 

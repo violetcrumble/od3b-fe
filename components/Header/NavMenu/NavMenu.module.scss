@@ -286,3 +286,40 @@
     display: none;
   }
 }
+
+.search-item a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: breakpoints.$breakpoint-nav) {
+  .top-level-menu-item.search-item {
+    margin-left: 16px;
+    padding-left: 16px;
+    border-left: 1px solid colors.$gray-darker;
+  }
+
+  .top-level-menu-item.search-item a {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background-color: colors.$gray-darker;
+    border-radius: 50%;
+
+    &:hover {
+      background-color: colors.$brand-purple;
+      color: colors.$white;
+    }
+  }
+
+  .search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

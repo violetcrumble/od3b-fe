@@ -21,10 +21,10 @@ export default function NotFound() {
         <p>Whatever you were after is off the menu. Maybe it moved, maybe the link had one too many.</p>
         <p>Either way, the bar is still open.</p>
 
-        <form className={styles.search} action="/cocktail-recipes" method="get" role="search">
-          <label htmlFor="not-found-search">Looking for a drink?</label>
+        <form className={styles.search} action="/search" method="get" role="search">
+          <label htmlFor="not-found-search">Looking for something?</label>
           <div className={styles['search-row']}>
-            <input id="not-found-search" type="search" name="q" placeholder="Search recipes..." />
+            <input id="not-found-search" type="search" name="q" placeholder="Search the site..." />
             <button type="submit">Search</button>
           </div>
         </form>

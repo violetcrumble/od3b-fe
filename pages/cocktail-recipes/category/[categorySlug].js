@@ -1,15 +1,12 @@
-import { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import ContentWrapper from '../../../components/ContentWrapper';
-import RecipeListingCard from '../../../components/Cards/RecipeListingCard/RecipeListingCard';
-import CategoryNavPills from '../../../components/CategoryNavPills/CategoryNavPills';
+import RecipeBrowser from '../../../components/RecipeBrowser/RecipeBrowser';
 import filterRecipesByCategory from '../../../utils/filterRecipesByCategory.js';
 import { GET_ALL_RECIPE_BAR_SUMMARIES, GET_ALL_RECIPE_SUMMARIES } from '../../../graphql/queries.js';
-import { addSearchText, searchRecipes } from '../../../utils/recipeSearch';
+import { addSearchText } from '../../../utils/recipeSearch';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import SITE_URL from '../../../utils/siteUrl';
-import styles from '../../../styles/pages/CocktailRecipes.module.scss';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 import { listedRecipes, newestRecipesFirst } from '../../../utils/recipePhoto';
 
@@ -159,10 +156,7 @@ export async function getStaticProps({ params }) {
 }
 
 export default function CategoryRecipes({ categorySlug, recipes }) {
-  const [searchTerm, setSearchTerm] = useState('');
   const content = CATEGORY_CONTENT[categorySlug];
-
-  const visibleRecipes = searchRecipes(recipes, searchTerm);
 
   const canonicalUrl = `${SITE_URL}/cocktail-recipes/category/${encodeURIComponent(categorySlug)}`;
 
@@ -178,7 +172,7 @@ export default function CategoryRecipes({ categorySlug, recipes }) {
         <meta property="og:url" content={canonicalUrl} />
       </Head>
 
-      <div className={`${styles['category-page']} constrained-content`}>
+      <div className="constrained-content">
         <Breadcrumb
           items={[
             { name: 'Home', url: '/' },
@@ -190,32 +184,7 @@ export default function CategoryRecipes({ categorySlug, recipes }) {
         <h1 className="text-brand-purple">{content.h1}</h1>
         <p>{content.intro}</p>
 
-        <CategoryNavPills activeCategory={categorySlug} />
-
-        <div className={styles['recipe-controls']}>
-          <input
-            type="search"
-            placeholder="Search recipes..."
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
-            aria-label="Search recipes"
-          />
-        </div>
-
-        <h2 className="sr-only">Recipes</h2>
-
-        {visibleRecipes.length === 0 && searchTerm && (
-          <p role="status">
-            No recipes match &ldquo;{searchTerm}&rdquo;. Search looks at drink names, spirits, and ingredients, so try a
-            shorter word.
-          </p>
-        )}
-
-        <div className={`listings-3-col ${styles['recipe-grid']}`}>
-          {visibleRecipes.map((recipe, index) => (
-            <RecipeListingCard key={recipe.recipeUrlSlug} recipe={recipe} priority={index === 0} />
-          ))}
-        </div>
+        <RecipeBrowser key={categorySlug} recipes={recipes} category={categorySlug} />
       </div>
     </ContentWrapper>
   );

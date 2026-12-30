@@ -56,7 +56,6 @@ const nextConfig = {
       { source: '/account/bar', destination: '/account/my-bar', permanent: true },
       { source: '/shop', destination: '/home-bar-supplies', permanent: true },
       { source: '/recipes', destination: '/cocktail-recipes', permanent: true },
-      { source: '/search', destination: '/cocktail-recipes', permanent: false },
       { source: '/guides', destination: '/blog', permanent: false },
       { source: '/glossary', destination: '/glossary/functional-beverages', permanent: false },
       { source: '/discounts', destination: '/home-bar-supplies#partners', permanent: true },
