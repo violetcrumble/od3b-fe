@@ -99,11 +99,11 @@ export default function HeroImage() {
             {hero.cta.label}
           </Link>
           <Link
-            href="/alcohol-alternatives"
+            href="/cocktail-recipes"
             className={styles['thc-button']}
-            onClick={() => trackEvent('hero_cta_click', { cta: 'alcohol_alternatives' })}
+            onClick={() => trackEvent('hero_cta_click', { cta: 'all_recipes' })}
           >
-            Alcohol Alternatives
+            All Cocktail Recipes
           </Link>
         </div>
       </div>

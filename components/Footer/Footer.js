@@ -102,9 +102,6 @@ export default function Footer() {
             <li>
               <Link href="/cocktail-recipes/category/alcohol-free">Alcohol-Free Recipes</Link>
             </li>
-            <li>
-              <Link href="/cocktail-recipes/category/thc">THC Drink Recipes</Link>
-            </li>
           </ul>
         </nav>
 
@@ -118,22 +115,13 @@ export default function Footer() {
               <Link href="/blog/thc-drink-alternatives">What to Drink Instead</Link>
             </li>
             <li>
-              <Link href="/thc-drinks">THC Drinks</Link>
-            </li>
-            <li>
-              <Link href="/thc-drinks/reviews">THC Drink Reviews</Link>
-            </li>
-            <li>
-              <Link href="/thc-drinks/recipes">THC Drink Recipes</Link>
-            </li>
-            <li>
-              <Link href="/thc-drinks/guides">THC Guides</Link>
-            </li>
-            <li>
               <Link href="/blog/kava-drinks">Kava Drinks</Link>
             </li>
             <li>
               <Link href="/glossary/functional-beverages">Functional Beverage Glossary</Link>
+            </li>
+            <li>
+              <Link href="/thc-drinks">THC Drinks</Link>
             </li>
             <li>
               <Link href="/blog/best-thc-drinks">Best THC Drinks</Link>

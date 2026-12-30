@@ -410,6 +410,8 @@ const GET_ALL_AFFILIATE_PARTNERS = `
       baseUrl
       cta
       photoUrl
+      discountCode
+      discountDetails
     }
   }
 `;

@@ -1,4 +1,5 @@
 @use '../../styles/colors';
+@use '../../styles/buttons';
 
 .box {
   box-sizing: border-box;
@@ -13,21 +14,76 @@
     margin: 0 0 8px;
   }
 
-  ul {
-    margin: 0 0 12px;
-    padding-left: 20px;
-  }
-
-  li {
-    margin-bottom: 4px;
-  }
-
   .headline {
     color: colors.$brand-purple;
     font-size: 1.15rem;
     font-weight: bold;
     line-height: 1.3;
     margin-bottom: 6px;
+  }
+
+  .lead {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 10px 0 12px;
+  }
+
+  .photo {
+    position: relative;
+    flex: 0 0 auto;
+    width: 78px;
+    height: 132px;
+
+    img {
+      object-fit: contain;
+    }
+  }
+
+  .name {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin: 0;
+  }
+
+  .what {
+    color: colors.$gray-darker;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+  }
+
+  .note {
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
+  .code {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 8px 14px;
+    background-color: colors.$brand-purple-100;
+    border-radius: buttons.$button-radius;
+    color: colors.$brand-purple-800;
+    font-size: 0.92rem;
+
+    strong {
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .next {
+    font-size: 0.92rem;
+    margin: 14px 0 12px;
+  }
+
+  .fine {
+    color: colors.$gray-darker;
+    font-size: 0.75rem;
+    margin: 12px 0 0;
   }
 
   @media print {

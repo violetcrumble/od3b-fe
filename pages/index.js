@@ -7,7 +7,13 @@ import { strapiQuery, strapiQueryCached } from '../utils/strapiQuery';
 import SITE_URL from '../utils/siteUrl';
 import { hasPhoto } from '../utils/recipePhoto';
 
-const ALTERNATIVE_RECIPE_SLUGS = ['cranberry-yuzu-kava-cocktail', 'corona-sunrise-mocktail'];
+const ALTERNATIVE_RECIPE_SLUGS = ['cranberry-yuzu-kava-cocktail', 'corona-sunrise-mocktail', 'softcore-martini'];
+const POPULAR_RECIPE_SLUGS = [
+  'mexican-water-hazard',
+  'jack-daniels-blackberry-old-fashioned',
+  'passion-fruit-margarita-chinola',
+  'root-beer-rye-old-fashioned',
+];
 
 export async function getStaticProps(context) {
   const [data, latestData] = await Promise.all([
@@ -15,19 +21,22 @@ export async function getStaticProps(context) {
     strapiQuery(GET_LATEST_RECIPES),
   ]);
 
-  const alternativeRecipes = ALTERNATIVE_RECIPE_SLUGS.map((slug) =>
-    data.recipes.find((recipe) => recipe.recipeUrlSlug === slug),
-  ).filter(hasPhoto);
+  const pickRecipes = (slugs) =>
+    slugs.map((slug) => data.recipes.find((recipe) => recipe.recipeUrlSlug === slug)).filter(hasPhoto);
+  const alternativeRecipes = pickRecipes(ALTERNATIVE_RECIPE_SLUGS);
+  const popularRecipes = pickRecipes(POPULAR_RECIPE_SLUGS);
   const latestRecipe = latestData.recipes.find(
     (recipe) =>
       hasPhoto(recipe) &&
       !ALTERNATIVE_RECIPE_SLUGS.includes(recipe.recipeUrlSlug) &&
+      !POPULAR_RECIPE_SLUGS.includes(recipe.recipeUrlSlug) &&
       !recipe.spirits?.some((entry) => entry.spirit === 'thc'),
   );
 
   return {
     props: {
       alternativeRecipes,
+      popularRecipes,
       latestRecipe: latestRecipe || null,
     },
   };
@@ -69,7 +78,7 @@ const SITE_JSON_LD = {
   }),
 };
 
-export default function Home({ recipes, alternativeRecipes, latestRecipe }) {
+export default function Home({ recipes, alternativeRecipes, popularRecipes, latestRecipe }) {
   return (
     <ContentWrapper showCallout quoteTag="alcohol">
       <Head>
@@ -89,7 +98,12 @@ export default function Home({ recipes, alternativeRecipes, latestRecipe }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={SITE_JSON_LD} key="site-jsonld" />
       </Head>
 
-      <HomePage recipes={recipes} alternativeRecipes={alternativeRecipes} latestRecipe={latestRecipe} />
+      <HomePage
+        recipes={recipes}
+        alternativeRecipes={alternativeRecipes}
+        popularRecipes={popularRecipes}
+        latestRecipe={latestRecipe}
+      />
     </ContentWrapper>
   );
 }

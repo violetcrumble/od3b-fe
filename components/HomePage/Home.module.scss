@@ -5,67 +5,108 @@
   h1 {
     color: colors.$brand-teal;
   }
-
-  button {
-    margin: 16px 0 8px;
-  }
 }
 
-.thc-grid {
+.recipe-band {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
-  align-items: stretch;
+  gap: 32px;
+  align-items: start;
 
   @media (min-width: grids.$breakpoint-md) {
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1fr 2fr;
+  }
+
+  h2 {
+    margin-bottom: 16px;
+  }
+
+  a {
+    text-decoration: none;
   }
 }
 
-.thc-panel {
+.latest-recipe,
+.popular-recipes {
   min-width: 0;
+}
+
+.band-button {
+  margin-top: 16px;
+}
+
+.popular-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin: 32px 0 0;
+
+  @media (min-width: grids.$breakpoint-sm) {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+}
+
+.door {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background-color: colors.$white;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 26px 28px;
+  min-width: 0;
+
+  h2 {
+    margin: 0 0 8px;
+  }
+
+  p {
+    margin: 0 0 18px;
+    max-width: 60ch;
+  }
+
+  a {
+    margin-top: auto;
+  }
+}
+
+.door-bar {
+  background-color: colors.$brand-teal-700;
+  border-color: transparent;
+  color: colors.$white;
+
+  h2 {
+    color: colors.$brand-seafoam-100;
+  }
 }
 
 .intro-text {
   max-width: 65ch;
 }
 
-.thc-recipe-cards {
+.alternatives-panel {
+  margin: 32px 0 24px;
+  min-width: 0;
+}
+
+.alternative-cards {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
-  margin-bottom: 24px;
 
   @media (min-width: grids.$breakpoint-sm) {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 
   a {
     text-decoration: none;
   }
-}
-
-.latest-recipe-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background-color: colors.$brand-seafoam-100;
-  border-radius: 14px;
-  padding: 26px 28px;
-  margin: 24px 0;
-  min-width: 0;
-
-  h2 {
-    margin-top: 0;
-  }
-
-  a {
-    text-decoration: none;
-  }
-}
-
-.centered-cta {
-  text-align: center;
 }
 
 .browse-about-grid {

@@ -33,10 +33,6 @@ const THC_STATE_LEGALITY = [
         label: 'Cullman Tribune on Alabama after the federal change, December 12, 2026',
         url: 'https://www.cullmantribune.com/2026/12/12/part-5-hemp-at-a-crossroads-federal-hemp-restrictions-take-effect-as-wagon-trail-awaits-medical-cannabis-license/',
       },
-      {
-        label: 'CSG South hemp beverage overview',
-        url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
-      },
     ],
   },
   {
@@ -45,11 +41,24 @@ const THC_STATE_LEGALITY = [
     status: 'restricted',
     summary: 'Dispensary only. Hemp THC drinks are off the table.',
     details:
-      'Alaska bars any detectable delta-9 THC in consumable hemp products, so hemp seltzers cannot be sold at ordinary retail. THC drinks exist, but only through licensed cannabis stores.',
+      'Alaska’s hemp rules bar any detectable delta-9 THC in hemp products meant to be eaten or drunk, so hemp seltzers can’t be sold at ordinary retail. A federal magistrate judge upheld those limits in May 2025. The Division of Agriculture has said the federal 0.4mg cap doesn’t change anything here, because the state rule was already stricter. THC drinks exist, but only through licensed cannabis stores.',
     shipping:
       'Officially no. THC products here move through licensed cannabis stores, and dispensaries cannot mail THC, so the legal route is a licensed cannabis store. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
-    lastReviewed: '2026-10-19',
-    sources: [{ label: 'Floral state law guide (Alaska)', url: 'https://tryfloral.com/pages/thc-laws-alaska' }],
+    lastReviewed: '2026-12-30',
+    sources: [
+      {
+        label: 'Alaska Division of Agriculture industrial hemp page',
+        url: 'https://plants.alaska.gov/industrialhemp.htm',
+      },
+      {
+        label: 'Alaska Public Media on the May 2025 ruling',
+        url: 'https://alaskapublic.org/news/politics/2025-05-29/judge-alaska-limits-on-intoxicating-hemp-products-do-not-violate-the-u-s-constitution',
+      },
+      {
+        label: 'Alaska Current on the federal change, December 15, 2025',
+        url: 'https://thealaskacurrent.com/?p=23419',
+      },
+    ],
   },
   {
     code: 'AZ',
@@ -57,31 +66,55 @@ const THC_STATE_LEGALITY = [
     status: 'restricted',
     summary: 'Dispensary only.',
     details:
-      'Arizona pushed intoxicating hemp products into its licensed cannabis system. You can buy THC drinks, just not at grocery or liquor stores.',
+      'Arizona doesn’t have a hemp drink law. The Attorney General reads existing law to say only licensed marijuana dispensaries can sell THC products made to be eaten or drunk, sent warning letters in March 2025, and began enforcing on April 24, 2025. A Maricopa County judge declined to block that in June 2025 and the hemp trade group appealed; no ruling on the appeal has been reported. You can buy THC drinks, just not at grocery or liquor stores.',
     shipping:
-      'Officially no. The law routes hemp THC through licensed dispensaries, so mail order is not a legal sales channel. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
-    lastReviewed: '2026-08-08',
+      'Officially no. The Attorney General’s position routes THC drinks through licensed dispensaries, so mail order isn’t a legal sales channel. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         label: 'Fennemore on the Arizona AG enforcement letters',
         url: 'https://www.fennemorelaw.com/arizona-attorney-general-warns-sale-of-the-thc-infused-products-by-non-licensed-entities-is-illegal/',
+      },
+      {
+        label: 'AZFamily on the licensing rules, November 2025',
+        url: 'https://www.azfamily.com/2025/11/18/spending-bill-close-thc-loophole-arizona-clarifies-licensing-rules/',
+      },
+      {
+        label: 'KJZZ on the federal ban in Arizona, December 15, 2026',
+        url: 'https://www.kjzz.org/text/politics/2026-12-15/a-new-federal-ban-will-eviscerate-the-market-for-hemp-thc-seltzers-and-gummies-industry-says',
       },
     ],
   },
   {
     code: 'AR',
     name: 'Arkansas',
-    status: 'banned',
-    summary: 'Banned, with active enforcement.',
+    status: 'restricted',
+    summary: 'Medical card only. Hemp THC drinks are banned, with active enforcement.',
     details:
-      'Act 629 (2023) banned intoxicating hemp products outside medical dispensaries, and Act 934 (2025) expanded the ban after court challenges. The state has seized thousands of products from retailers.',
+      'Act 629 (2023) banned intoxicating hemp products. A federal judge blocked it that year, the Eighth Circuit reversed that in June 2025, and the state later won a final judgment. Act 934 (2025) expanded the law and took effect April 22, 2026, when the attorney general certified that the lawsuit was over. The only hemp products allowed now top out at 1mg of total THC per container, with far more CBD than THC, sold by stores holding a state Tobacco Control permit. The attorney general says the state seized more than 6,000 hemp products in under three months after the 2025 ruling. The legal route is the medical marijuana program: its rules allow food or drink with up to 10mg of THC per portion, and licensed dispensaries sell THC sodas to cardholders. Out-of-state patients can apply for a 90-day visiting patient approval, but the Department of Health says some dispensaries stopped serving visitors in late 2026, so call first.',
     shipping:
       'No. The ban covers mail order, and the state actively enforces it. Some out-of-state sites will still take your order and ship it; we do not recommend testing that in a state that seizes product.',
-    lastReviewed: '2026-08-08',
+    lastReviewed: '2026-12-30',
     sources: [
       {
-        label: 'CSG South hemp beverage overview',
-        url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
+        label: 'Arkansas Department of Health medical marijuana program',
+        url: 'https://healthy.arkansas.gov/programs-services/data-statistics-registries/medical-marijuana/',
+      },
+      {
+        label: 'Arkansas medical marijuana amendment and rules',
+        url: 'https://www.dfa.arkansas.gov/wp-content/uploads/Medical%5FMarijuana%5FRules%5F1.pdf',
+      },
+      {
+        label: 'Arkansas Attorney General on certifying Act 934, April 22, 2026',
+        url: 'https://arkansasag.gov/news-release/attorney-general-griffin-certifies-act-934-of-2025-expanding-the-law-on-intoxicating-hemp-derived-products/',
+      },
+      {
+        label: 'Arkansas hemp statutes (Department of Finance and Administration)',
+        url: 'https://www.dfa.arkansas.gov/wp-content/uploads/Hemp-Statutes-for-Website.pdf',
+      },
+      {
+        label: 'Arkansas Advocate on the certification',
+        url: 'https://arkadelphian.com/2026/04/22/arkansas-advocate-attorney-general-certifies-hemp-regulating-law/',
       },
     ],
   },
@@ -89,13 +122,21 @@ const THC_STATE_LEGALITY = [
     code: 'CA',
     name: 'California',
     status: 'restricted',
-    summary: 'Dispensary only. No intoxicating hemp outside the cannabis market.',
+    summary: 'Dispensary only, and only cannabis drinks. Hemp THC drinks can’t be sold anywhere.',
     details:
-      'California’s AB 45 rules and the emergency regulations that followed ban intoxicating hemp products outside the licensed cannabis market. THC drinks are on dispensary shelves, not at the corner store.',
+      'AB 8, signed October 2, 2025, made California’s 2024 emergency rules permanent, and most of it took effect January 1, 2026. Hemp food and drinks can’t contain any detectable THC, which is stricter than the federal 0.4mg cap. THC drinks made from cannabis are on dispensary shelves, not at the corner store. Hemp-derived THC drinks aren’t sold there either: the Department of Cannabis Control says licensed retailers can’t sell hemp products, and that doesn’t change until January 1, 2028, when intoxicating hemp moves into the licensed cannabis system.',
     shipping:
       'Officially no. California keeps intoxicating hemp out of ordinary retail, and some brands, Crescent Canna included, list it as a no-ship state, so the legal route is dispensary shelves. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
-    lastReviewed: '2026-10-19',
+    lastReviewed: '2026-12-30',
     sources: [
+      {
+        label: 'California Department of Cannabis Control hemp page',
+        url: 'https://www.cannabis.ca.gov/cannabis-laws/hemp/',
+      },
+      {
+        label: 'California Department of Public Health AB 8 FAQ',
+        url: 'https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/AssemblyBill8FAQ.aspx',
+      },
       {
         label: 'Gilmore Law on AB 8 and the federal ban',
         url: 'https://shaygilmorelaw.com/new-federal-ban-set-to-meet-californias-ab-8-in-regulatory-squeeze-hemp-industry/',
@@ -117,7 +158,6 @@ const THC_STATE_LEGALITY = [
         label: 'Marijuana Moment on Colorado’s December 11, 2026 statement',
         url: 'https://www.marijuanamoment.net/colorado-governor-and-willie-nelson-team-up-to-slam-new-federal-hemp-ban/',
       },
-      { label: 'BudPop 50-state guide', url: 'https://budpop.com/are-thc-drinks-legal-in-my-state/' },
     ],
   },
   {
@@ -190,10 +230,6 @@ const THC_STATE_LEGALITY = [
         label: 'Florida Phoenix on the lawsuit against the department, December 17, 2026',
         url: 'https://floridaphoenix.com/2026/12/17/florida-hemp-companies-file-lawsuit-against-state-for-enforcing-federal-ban/',
       },
-      {
-        label: 'CSG South hemp beverage overview',
-        url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
-      },
     ],
   },
   {
@@ -224,32 +260,53 @@ const THC_STATE_LEGALITY = [
         label: 'Georgia DOR bulletin on hemp in liquor stores',
         url: 'https://dor.georgia.gov/document/document/atd-policy-bulletin-2025-01-overview-restriction-hemp-products-retail-package/download',
       },
-      {
-        label: 'CSG South hemp beverage overview',
-        url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
-      },
     ],
   },
   {
     code: 'HI',
     name: 'Hawaii',
-    status: 'banned',
-    summary: 'Banned. No retail path.',
+    status: 'restricted',
+    summary:
+      'Hemp drinks are capped at 0.5mg of THC per container. Medical dispensaries sell cannabis drinks to cardholders only.',
     details:
-      'Hawaii applies a total-THC standard and bars intoxicating hemp products, leaving no legal retail path for hemp THC drinks.',
-    shipping: 'No. No retail path means no mail-order path either.',
-    lastReviewed: '2026-08-03',
-    sources: [{ label: 'BudPop 50-state guide', url: 'https://budpop.com/are-thc-drinks-legal-in-my-state/' }],
+      'Hawaii uses a total-THC standard and bans converted cannabinoids like delta-8. State hemp rules do allow beverages, but only up to 0.5mg of total THC per container, so the 5mg and 10mg drinks sold elsewhere can’t be sold here. Since July 1, 2026 anyone selling hemp products in Hawaii, online sellers included, needs a state registration. On December 11, 2026 the Department of Health said it will keep regulating hemp products under state law, and that following Hawaii’s rules doesn’t make a product legal under federal law, where the cap is 0.4mg. Hawaii has no adult-use stores. Medical dispensary rules allow cannabis drinks, and you need a medical cannabis card to shop there.',
+    shipping:
+      'No. Out-of-state sellers need a Hawaii registration and have to meet the 0.5mg cap, so mainstream THC drinks can’t legally be shipped in.',
+    lastReviewed: '2026-12-30',
+    sources: [
+      {
+        label: 'Hawaii Department of Health hemp retailer and distributor FAQ',
+        url: 'https://health.hawaii.gov/hempprogram/retailer-distributor-registry-faq/',
+      },
+      {
+        label: 'Hawaii Department of Health notice on the federal change, December 11, 2026',
+        url: 'https://health.hawaii.gov/hempprogram/files/2026/12/FedHempNotification-12112026.pdf',
+      },
+      {
+        label: 'Hawaii Department of Health medical cannabis edibles FAQ',
+        url: 'https://health.hawaii.gov/medicalcannabis/?p=2225',
+      },
+    ],
   },
   {
     code: 'ID',
     name: 'Idaho',
     status: 'banned',
     summary: 'Banned. Zero tolerance for any THC.',
-    details: 'Idaho prohibits any amount of THC, full stop. There is no legal hemp THC product of any kind here.',
+    details:
+      'Idaho requires 0% THC in any hemp product sold. The Department of Agriculture’s hemp FAQ says THC is illegal in all manufactured hemp products, drinks included. HB 879, in effect since July 1, 2026, put stores that sell hemp products under the state hemp law without loosening anything, and a medical cannabis initiative didn’t make the November 2026 ballot. There is no legal THC drink of any kind here.',
     shipping: 'No. Zero-tolerance means zero shipping. Any vendor offering to ship THC to Idaho is one to avoid.',
-    lastReviewed: '2026-08-03',
-    sources: [{ label: 'BudPop 50-state guide', url: 'https://budpop.com/are-thc-drinks-legal-in-my-state/' }],
+    lastReviewed: '2026-12-30',
+    sources: [
+      {
+        label: 'Idaho State Department of Agriculture hemp FAQ',
+        url: 'https://agri.idaho.gov/ag-inspections/agricultural-services/hemp/frequently-asked-questions/',
+      },
+      {
+        label: 'Idaho HB 879 (2026)',
+        url: 'https://legislature.idaho.gov/sessioninfo/2026/legislation/H0879/',
+      },
+    ],
   },
   {
     code: 'IL',
@@ -258,10 +315,10 @@ const THC_STATE_LEGALITY = [
     summary:
       'Dispensary-only since November 12, 2026. A federal judge declined to pause the law on November 19, so the reprieve for the businesses that sued is over.',
     details:
-      'Illinois was one of the friendlier states for hemp drinks until SB 3222 ended that. The governor signed it on June 12, 2026. Sales to anyone under 21 stopped immediately, and on November 12, 2026 the state adopted the same 0.4mg total THC per container line the federal government is using, which pushes anything stronger into the licensed cannabis system. Illinois wrote the 0.4mg cap and the November 12 date into its own statute, deliberately aligned with the federal timetable rather than adopted by reference to it, so when Congress pushed the federal drinks deadline to December 11, 2026, the Illinois date did not move with it. That is why the cap landed here a month before most of the country. The Department of Agriculture’s October 21, 2026 bulletin spells out the rules: delta-9, delta-8, THCa, THC-O, HHC and THC-P all count toward the 0.4mg total, and anything over that line can only be sold by a licensed cannabis dispensary, with unlicensed sales treated as unlicensed cannabis sales and penalties to match. Retailers don’t need a license for what still counts as hemp, and the bulletin says nothing about a sell-through period for stock over the cap. A court challenge hasn’t stopped it. On November 5, 2026 the Illinois Healthy Alternatives Association and five hemp businesses sued Attorney General Raoul and the heads of five state agencies in federal court in Chicago (Illinois Healthy Alternatives Association v. Raoul, N.D. Ill. 1:26-cv-13799, assigned to Judge Martha Pacold on November 6) and asked for a temporary restraining order, arguing the law discriminates against out-of-state companies under the Commerce Clause. In a joint court filing reported on November 9, the state agreed not to enforce the Hemp Act against the plaintiffs or the association’s members, roughly 250 companies, until the court hears the request for a restraining order and preliminary injunction on November 19. That agreement never suspended the law statewide, and it’s over now. On November 19 Judge Pacold denied the restraining order from the bench, and the state’s promise not to enforce expired at 5pm that day, so the cap applies to every seller, the plaintiffs included. The state’s lawyers didn’t say when enforcement against those businesses would start. The request for a preliminary injunction is still pending, the next court date is December 15, and the plaintiffs’ attorney says they’re exploring an appeal. For shoppers, most of the shelf was already gone: liquor stores and breweries were clearing their THC drinks the first week of November, the United Center and the Salt Shed planned to drop them on November 12, and Governor Pritzker’s post-election agenda, released November 4, asked Congress to let the federal ban take effect on December 11 too, which it did.',
+      'Illinois was one of the friendlier states for hemp drinks until SB 3222 ended that. The governor signed it on June 12, 2026. Sales to anyone under 21 stopped immediately, and on November 12, 2026 the state adopted the same 0.4mg total THC per container line the federal government is using, which pushes anything stronger into the licensed cannabis system. Illinois wrote the 0.4mg cap and the November 12 date into its own statute, deliberately aligned with the federal timetable rather than adopted by reference to it, so when Congress pushed the federal drinks deadline to December 11, 2026, the Illinois date did not move with it. That is why the cap landed here a month before most of the country. The Department of Agriculture’s October 21, 2026 bulletin spells out the rules: delta-9, delta-8, THCa, THC-O, HHC and THC-P all count toward the 0.4mg total, and anything over that line can only be sold by a licensed cannabis dispensary, with unlicensed sales treated as unlicensed cannabis sales and penalties to match. Retailers don’t need a license for what still counts as hemp, and the bulletin says nothing about a sell-through period for stock over the cap. A court challenge hasn’t stopped it. On November 5, 2026 the Illinois Healthy Alternatives Association and five hemp businesses sued Attorney General Raoul and the heads of five state agencies in federal court in Chicago (Illinois Healthy Alternatives Association v. Raoul, N.D. Ill. 1:26-cv-13799, assigned to Judge Martha Pacold on November 6) and asked for a temporary restraining order, arguing the law discriminates against out-of-state companies under the Commerce Clause. In a joint court filing reported on November 9, the state agreed not to enforce the Hemp Act against the plaintiffs or the association’s members, roughly 250 companies, until the court hears the request for a restraining order and preliminary injunction on November 19. That agreement never suspended the law statewide, and it’s over now. On November 19 Judge Pacold denied the restraining order from the bench, and the state’s promise not to enforce expired at 5pm that day, so the cap applies to every seller, the plaintiffs included. The state’s lawyers didn’t say when enforcement against those businesses would start. The judge left the door open to a preliminary injunction, and a December 15 court date has passed with no ruling reported, so the cap is still in force for everyone. The plaintiffs’ attorney said in November they were exploring an appeal. For shoppers, most of the shelf was already gone: liquor stores and breweries were clearing their THC drinks the first week of November, the United Center and the Salt Shed planned to drop them on November 12, and Governor Pritzker’s post-election agenda, released November 4, asked Congress to let the federal ban take effect on December 11 too, which it did.',
     shipping:
       'Officially no, since November 12, 2026. Illinois now treats anything over 0.4mg of total THC per container as cannabis, so the legal route is a licensed dispensary. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
-    lastReviewed: '2026-11-20',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         label: 'Marijuana Moment on the signed bill',
@@ -408,10 +465,6 @@ const THC_STATE_LEGALITY = [
         label: 'Alcoholic Beverage Control memo to license holders, December 11, 2026',
         url: 'https://governor.ky.gov/attachments/2026_12_11_ABC_CIB_Guidance.pdf',
       },
-      {
-        label: 'CSG South hemp beverage overview',
-        url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
-      },
     ],
   },
   {
@@ -433,10 +486,6 @@ const THC_STATE_LEGALITY = [
       {
         label: 'KALB on the Louisiana Department of Health notice, December 10, 2026',
         url: 'https://www.kalb.com/2026/12/10/louisiana-department-health-warns-new-federal-hemp-restrictions/',
-      },
-      {
-        label: 'CSG South hemp beverage overview',
-        url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
       },
     ],
   },
@@ -475,14 +524,22 @@ const THC_STATE_LEGALITY = [
     status: 'restricted',
     summary: 'Dispensary only since 2023.',
     details:
-      'Maryland requires intoxicating hemp products to be sold through licensed cannabis dispensaries. The rule survived court challenges and keeps hemp drinks out of ordinary retail.',
+      'Maryland requires hemp products over 0.5mg of THC per serving or 2.5mg per package to be sold through licensed cannabis dispensaries. A court order kept the state from enforcing that against hemp shops from October 2023 until the Appellate Court of Maryland reversed it on September 9, 2025. On December 21, 2026 the Maryland Cannabis Administration told dispensaries they can sell hemp products in their public waiting areas, said it will keep enforcing state law, and warned that selling products over the federal 0.4mg cap carries federal risk. A 2026 bill to allow THC drinks in liquor stores didn’t pass.',
     shipping:
       'Officially no. Dispensary-only at retail means mail order is not a legal sales channel, so the legal route is a licensed dispensary. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
-    lastReviewed: '2026-10-19',
+    lastReviewed: '2026-12-30',
     sources: [
       {
-        label: 'Marijuana Herald 50-state status',
-        url: 'https://themarijuanaherald.com/2025/11/legal-status-of-hemp-derived-thc-products-in-all-50-states-november-2025/',
+        label: 'Maryland Cannabis Administration bulletin, December 21, 2026',
+        url: 'https://cannabis.maryland.gov/laws-reports/bulletins-notices/federal-changes-impacting-sale-hemp-derived-products-dispensaries-revision',
+      },
+      {
+        label: 'Maryland Cannabis Administration notice on the appeals ruling, September 18, 2025',
+        url: 'https://cannabis.maryland.gov/Documents/2025_PDF_Files/Bulletins/Update%20on%20Intoxicating%20THC%20Products.pdf',
+      },
+      {
+        label: 'Maryland SB 1008 (2026)',
+        url: 'https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/SB1008?ys=2026RS',
       },
     ],
   },
@@ -513,14 +570,22 @@ const THC_STATE_LEGALITY = [
     status: 'restricted',
     summary: 'Regulated like cannabis, sold through dispensaries.',
     details:
-      'Michigan set potency caps for hemp drinks back in 2021 (10mg per serving, 100mg per container) but routes sales through licensed marijuana retailers rather than ordinary stores.',
+      'Michigan treats THC drinks as marijuana products. The limits are 10mg per serving and 100mg per container, and sales run through licensed marijuana retailers, not ordinary stores. On December 15, 2026 the Cannabis Regulatory Agency repeated that outside the licensed marijuana system, THC and CBD aren’t approved ingredients in food or drinks. Senate bills introduced in December 2026 would allow low-THC drinks through the alcohol system, but none has passed.',
     shipping:
       'Officially no. Hemp drinks route through licensed marijuana retailers, which cannot mail THC. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
-    lastReviewed: '2026-08-08',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         label: 'CSG Midwest hemp products overview',
         url: 'https://csgmidwest.org/2026/06/04/farm-bill-loophole-has-led-to-a-booming-industry-for-hemp-derived-products-and-a-mix-of-state-laws-a-new-federal-framework-is-coming-soon/',
+      },
+      {
+        label: 'Michigan Cannabis Regulatory Agency on the federal hemp changes, December 15, 2026',
+        url: 'https://www.michigan.gov/lara/news-releases/2026/12/15/press-release-cra-provides-information-on-michigan-cannabis-requirements-and-federal-hemp-changes',
+      },
+      {
+        label: 'Michigan SB 1236 (2026)',
+        url: 'https://legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-1236',
       },
     ],
   },
@@ -552,16 +617,28 @@ const THC_STATE_LEGALITY = [
   {
     code: 'MS',
     name: 'Mississippi',
-    status: 'banned',
-    summary: 'Effectively banned.',
+    status: 'restricted',
+    summary: 'Medical card only. Hemp THC drinks are effectively banned.',
     details:
-      'There is no legal framework for hemp THC products, and a June 2025 attorney general opinion tightened the screws. SB 2645, which would have banned hemp, THC, and kratom beverages outright, died in committee in February 2026, but that changes nothing on the ground. Do not count on finding drinks here.',
+      'Mississippi has no legal framework for hemp THC drinks. A June 2025 attorney general opinion says hemp products made to be eaten or drunk are illegal unless the FDA approved them or a licensed medical cannabis dispensary sells them. Enforcement was uneven, county by county, and some stores kept selling THC drinks until the federal cap took effect on December 11, 2026. A Gulf Coast shop that had sold THC soda for years told WLOX that week that everything it carried was over the new limit. SB 2645, which would have banned hemp, THC, and kratom beverages outright, died in committee in February 2026. The legal route is the medical cannabis program: its rules list beverages as an allowed product, and licensed dispensaries sell THC seltzers and drink shots to cardholders. Visitors with a card from another state can apply for a 15-day Mississippi card, twice a year at most. Without a card, don’t count on finding drinks here.',
     shipping: 'No. Effectively banned at retail and by mail alike.',
-    lastReviewed: '2026-08-10',
+    lastReviewed: '2026-12-30',
     sources: [
       {
-        label: 'CSG South hemp beverage overview',
-        url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
+        label: 'Mississippi medical cannabis processing rules',
+        url: 'https://www.mmcp.ms.gov/sites/default/files/Documents/Title15Part22Subpt6Processing.pdf',
+      },
+      {
+        label: 'Mississippi Code 41-137-39, nonresident cards',
+        url: 'https://codes.findlaw.com/ms/title-41-public-health/ms-code-sect-41-137-39/',
+      },
+      {
+        label: 'Mississippi Public Broadcasting on the attorney general opinion',
+        url: 'https://www.mpbonline.org/blogs/news/ag-opinion-on-hemp-triggers-legal-chaos-for-cbd-sellers-consumers/',
+      },
+      {
+        label: 'WLOX on Gulf Coast shops and the federal ban, December 2026',
+        url: 'https://www.wlox.com/2026/12/10/gulf-coast-business-owners-prepare-federal-ban-hemp-derived-thc-products-takes-effect-dec-11/',
       },
     ],
   },
@@ -582,10 +659,6 @@ const THC_STATE_LEGALITY = [
         url: 'https://www.kbia.org/missouri-news/2026-12-14/missouris-ban-on-hemp-thc-drinks-in-effect-but-a-push-to-bring-them-back-is-underway',
       },
       {
-        label: 'CSG South hemp beverage overview',
-        url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
-      },
-      {
         label: 'KCUR on the Missouri ban and the federal stopgap',
         url: 'https://www.kcur.org/politics-elections-and-government/2026-08-17/missouri-hemp-thc-drinks-ban-congress',
       },
@@ -603,14 +676,24 @@ const THC_STATE_LEGALITY = [
     code: 'MT',
     name: 'Montana',
     status: 'restricted',
-    summary: 'Caps so low the market is effectively gone.',
+    summary: 'Hemp THC products can’t be sold to consumers. Licensed dispensaries only.',
     details:
-      'HB 49 (2025) capped hemp products at 0.5mg THC per serving and 2mg per package. Mainstream drinks run 2.5 to 10mg per serving, so roughly the whole beverage market fell out of compliance overnight.',
-    shipping:
-      'No. The 0.5mg serving cap applies regardless of how the product arrives, so mainstream drinks cannot legally be shipped in.',
-    lastReviewed: '2026-08-03',
+      'Montana has capped hemp products at 0.5mg of THC per serving and 2mg per package since 2023. In May 2025, SB 375 went further: a hemp product containing any delta-9 THC can’t be sold to a consumer in Montana unless the FDA has authorized it as a food or drug. That rules out hemp THC drinks entirely. Marijuana products can only be sold by licensed dispensaries.',
+    shipping: 'No. The ban covers any sale to a Montana consumer, however the product arrives.',
+    lastReviewed: '2026-12-30',
     sources: [
-      { label: 'US Hemp Roundtable on HB 49', url: 'https://hempsupporter.com/bill/protect-hemp-products-in-montana/' },
+      {
+        label: 'Montana Code 50-31-239, hemp products containing THC',
+        url: 'https://mca.legmt.gov/bills/mca/title_0500/chapter_0310/part_0020/section_0390/0500-0310-0020-0390.html',
+      },
+      {
+        label: 'Montana Code 16-12-117, the per-serving and per-package caps',
+        url: 'https://mca.legmt.gov/bills/mca/title_0160/chapter_0120/part_0010/section_0170/0160-0120-0010-0170.html',
+      },
+      {
+        label: 'Montana Department of Revenue 2025 legislative updates',
+        url: 'https://revenue.mt.gov/cannabis/2025-legislative-updates',
+      },
     ],
   },
   {
@@ -641,11 +724,15 @@ const THC_STATE_LEGALITY = [
     status: 'restricted',
     summary: 'Dispensary only.',
     details:
-      'Nevada’s Cannabis Compliance Board decided that anything containing THC that can get you high is a cannabis product, which means licensed dispensaries only. No hemp seltzers at the mini-mart, even in Vegas.',
+      'Nevada has no law allowing hemp THC drinks to be sold at bars, liquor stores, grocery stores, or convenience stores, and state food rules require hemp ingredients in food and drinks to be FDA approved. Converted THC like delta-8 is banned outright. That leaves licensed dispensaries as the only place for THC drinks. No hemp seltzers at the mini-mart, even in Vegas. A state study committee reported in 2026 and recommended staying in line with the federal 0.4mg cap; any new framework is up to the 2027 Legislature.',
     shipping:
-      'Officially no. The Cannabis Compliance Board treats anything intoxicating as a cannabis product, so the legal route is a licensed dispensary. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
-    lastReviewed: '2026-10-19',
+      'Officially no. There’s no legal route for hemp THC drinks outside the licensed cannabis system, so the legal route is a licensed dispensary. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
+    lastReviewed: '2026-12-30',
     sources: [
+      {
+        label: 'Nevada hemp study report to the Legislature under AB 76 (2026)',
+        url: 'https://www.leg.state.nv.us/Division/Research/Documents/RTTL_2025_AB076_Sec54.3_2026.pdf',
+      },
       {
         label: 'Marijuana Herald 50-state status',
         url: 'https://themarijuanaherald.com/2025/11/legal-status-of-hemp-derived-thc-products-in-all-50-states-november-2025/',
@@ -783,10 +870,6 @@ const THC_STATE_LEGALITY = [
         label: 'Carolina Journal on the federal cap and House Bill 328',
         url: 'https://www.carolinajournal.com/federal-hemp-ban-set-to-limit-legal-products-in-nc/',
       },
-      {
-        label: 'CSG South hemp beverage overview',
-        url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
-      },
     ],
   },
   {
@@ -795,9 +878,9 @@ const THC_STATE_LEGALITY = [
     status: 'banned',
     summary: 'Banned.',
     details:
-      'North Dakota adopted a strict total-THC hemp definition in 2023 and treats converted cannabinoids like delta-8 as controlled substances. There is no retail path for THC drinks. State rules do allow hemp products with up to 5mg of total THC per serving, and that opening has closed too. On November 24, 2026 the Department of Agriculture said North Dakota can’t be less restrictive than federal law, so since December 11, 2026 every hemp product sold here has to come in under 0.4mg of THC per container. Retailers were told to pull anything over that line before then.',
+      'North Dakota adopted a strict total-THC hemp definition in 2023 and treats converted cannabinoids like delta-8 as controlled substances. State rules allowed hemp products with up to 5mg of total THC per serving, and that opening has closed. On November 24, 2026 the Department of Agriculture said North Dakota can’t be less restrictive than federal law, so since December 11, 2026 every hemp product sold here has to come in under 0.4mg of THC per container. Retailers were told to pull anything over that line before then. There is no retail path for THC drinks now.',
     shipping: 'No. Banned at retail and by mail alike.',
-    lastReviewed: '2026-11-29',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         label: 'North Dakota Department of Agriculture notice, November 24, 2026',
@@ -883,10 +966,6 @@ const THC_STATE_LEGALITY = [
         url: 'https://www.news9.com/oklahoma-city-news/oklahoma-retailers-losses-federal-hemp-restrictions',
       },
       {
-        label: 'CSG South hemp beverage overview',
-        url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
-      },
-      {
         label: 'Oklahoma Legislature bill history for SB 1257 (2026)',
         url: 'http://www.oklegislature.gov/BillInfo.aspx?Bill=SB1257&Session=2600',
       },
@@ -915,7 +994,6 @@ const THC_STATE_LEGALITY = [
         label: 'Oregon Department of Agriculture and OLCC notice, December 7, 2026',
         url: 'https://content.govdelivery.com/accounts/ORODA/bulletins/435793e',
       },
-      { label: 'BudPop 50-state guide', url: 'https://budpop.com/are-thc-drinks-legal-in-my-state/' },
       {
         label: 'OLCC hemp-derived beverage guidance',
         url: 'https://www.oregon.gov/olcc/marijuana/Pages/Hemp-Beverage-Guidance.aspx',
@@ -1022,13 +1100,21 @@ const THC_STATE_LEGALITY = [
   {
     code: 'SD',
     name: 'South Dakota',
-    status: 'banned',
-    summary: 'Banned.',
+    status: 'restricted',
+    summary: 'Medical card only. Hemp THC drinks are banned.',
     details:
-      'South Dakota banned chemically converted cannabinoids from hemp in 2024 and tightened its hemp definitions again in 2026. Delta-9 drinks were still sold in some bars, liquor stores and grocery stores until December 11, 2026, when businesses pulled them. Attorney General Marty Jackley told KELO he’ll “work with federal authorities and law enforcement to provide the resources needed to uphold the new regulations.” There’s no retail path for THC drinks now.',
+      'South Dakota banned chemically converted cannabinoids from hemp in 2024 and tightened its hemp definitions again in 2026. Delta-9 drinks were still sold in some bars, liquor stores and grocery stores until December 11, 2026, when businesses pulled them. Attorney General Marty Jackley told KELO he’ll “work with federal authorities and law enforcement to provide the resources needed to uphold the new regulations.” The legal route is the medical cannabis program: its rules allow cannabis beverages, and licensed dispensaries sell THC drink mixes to cardholders. Patients with a card from another state can register with the Department of Health to buy at up to two dispensaries. Without a card, there’s no retail path for THC drinks now.',
     shipping: 'No. Banned at retail and by mail alike.',
-    lastReviewed: '2026-12-15',
+    lastReviewed: '2026-12-30',
     sources: [
+      {
+        label: 'South Dakota medical cannabis rules (ARSD 44:90)',
+        url: 'https://sdlegislature.gov/api/Rules/Rule/44:90.html?all=true',
+      },
+      {
+        label: 'South Dakota Codified Law 34-20G-1, nonresident cardholders',
+        url: 'https://sdlegislature.gov/api/Statutes/34-20G-1.html',
+      },
       {
         label: 'KELO on South Dakota businesses pulling THC drinks, December 11, 2026',
         url: 'https://www.yahoo.com/news/politics/articles/thc-ban-forces-businesses-pull-222355511.html',
@@ -1061,10 +1147,6 @@ const THC_STATE_LEGALITY = [
       {
         label: 'Hemp Law Group TABC switchover FAQ',
         url: 'https://www.hemplawgroup.com/tennessee-hemp-tabc-faq',
-      },
-      {
-        label: 'CSG South hemp beverage overview',
-        url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
       },
     ],
   },
@@ -1125,28 +1207,49 @@ const THC_STATE_LEGALITY = [
     code: 'UT',
     name: 'Utah',
     status: 'banned',
-    summary: 'Banned.',
+    summary: 'Banned. Hemp cannabinoids can’t be sold in food or drinks.',
     details:
-      'Utah treats intoxicating hemp cannabinoids as controlled substances and forbids products with meaningful THC. There is no retail path for THC drinks.',
+      'Utah lets registered hemp products carry up to 5mg of THC per serving, but state law makes it illegal to sell a cannabinoid product that’s added to a conventional food or beverage. That rules out THC seltzers and drink mixes. HB 389, in effect since May 6, 2026, kept that ban. Medical cannabis pharmacies don’t sell drinks either, so there is no retail path for THC drinks.',
     shipping: 'No. Banned at retail and by mail alike.',
-    lastReviewed: '2026-08-03',
+    lastReviewed: '2026-12-30',
     sources: [
       {
-        label: 'Marijuana Herald 50-state status',
-        url: 'https://themarijuanaherald.com/2025/11/legal-status-of-hemp-derived-thc-products-in-all-50-states-november-2025/',
+        label: 'Utah Code 4-41-102, hemp and cannabinoid definitions',
+        url: 'https://le.utah.gov/xcode/Title4/Chapter41/C4-41-S102_2026050620260701.html',
+      },
+      {
+        label: 'Utah HB 389 (2026), enrolled text',
+        url: 'https://le.utah.gov/Session/2026/bills/enrolled/HB0389.pdf',
       },
     ],
   },
   {
     code: 'VT',
     name: 'Vermont',
-    status: 'banned',
-    summary: 'Banned outside the cannabis market.',
+    status: 'restricted',
+    summary: 'Dispensary only. Licensed cannabis stores sell their own THC drinks, and hemp THC drinks are banned.',
     details:
-      'Vermont bans intoxicating hemp products outside its regulated cannabis system, so hemp THC drinks have no retail path.',
-    shipping: 'No. Banned outside the cannabis market, shipping included.',
-    lastReviewed: '2026-08-03',
-    sources: [{ label: 'BudPop 50-state guide', url: 'https://budpop.com/are-thc-drinks-legal-in-my-state/' }],
+      'Vermont’s Cannabis Control Board bans hemp-derived intoxicating products outside its regulated cannabis system. A hemp product is presumed prohibited over 1.5mg of THC per serving or 10mg per package, and delta-8 and similar converted cannabinoids are banned. THC drinks made by licensed Vermont producers are sold in licensed adult-use cannabis stores to anyone 21 and over. A June 2026 law moved hemp under the Cannabis Control Board, which says it’s still building its hemp licensing system now that the federal cap is in effect.',
+    shipping: 'No. Hemp THC drinks are banned outside the licensed cannabis market, shipping included.',
+    lastReviewed: '2026-12-30',
+    sources: [
+      {
+        label: 'Vermont Cannabis Control Board Rule 2.17',
+        url: 'https://www.law.cornell.edu/regulations/vermont/25-002-Code-Vt-R-25-000-002-X',
+      },
+      {
+        label: 'Vermont statute on hemp product registration (7 V.S.A. 854)',
+        url: 'https://legislature.vermont.gov/statutes/section/07/031/00854',
+      },
+      {
+        label: 'WCAX on the federal hemp restrictions in Vermont, December 10, 2026',
+        url: 'https://www.wcax.com/2026/12/10/how-new-federal-hemp-restrictions-affect-vermont-cbd-makers/',
+      },
+      {
+        label: 'Valley News on the federal hemp restrictions, December 21, 2026',
+        url: 'https://vnews.com/2026/12/21/federal-hemp-restrictions-impact-vermont/',
+      },
+    ],
   },
   {
     code: 'VA',
@@ -1187,11 +1290,20 @@ const THC_STATE_LEGALITY = [
     status: 'restricted',
     summary: 'Dispensary only since 2023.',
     details:
-      'Washington was an early mover, banning intoxicating hemp products outside the regulated cannabis market in 2023. THC drinks are dispensary-only.',
+      'Washington banned products with any detectable THC outside the regulated cannabis market in 2023 (SB 5367). THC drinks are sold only in licensed cannabis stores, and those stores can only carry products made inside Washington’s licensed system, so national hemp brands aren’t on their shelves. The Liquor and Cannabis Board says it still seizes hemp THC products it finds in other stores.',
     shipping:
       'Officially no. Dispensary-only since 2023, so the legal route is a licensed cannabis store. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
-    lastReviewed: '2026-10-19',
-    sources: [{ label: 'BudPop 50-state guide', url: 'https://budpop.com/are-thc-drinks-legal-in-my-state/' }],
+    lastReviewed: '2026-12-30',
+    sources: [
+      {
+        label: 'Washington Liquor and Cannabis Board guide to products containing THC',
+        url: 'https://lcb.wa.gov/sites/default/files/2025-05/CIB-87-Products-Containing-THC-Guide_5625.pdf',
+      },
+      {
+        label: 'KOMO News on the federal hemp rules in Washington, December 11, 2026',
+        url: 'https://komonews.com/news/consumer/hemp-cbd-drinks-face-a-federal-thc-limit-what-washington-state-consumers-should-know-jake-sitler',
+      },
+    ],
   },
   {
     code: 'WV',
@@ -1220,10 +1332,6 @@ const THC_STATE_LEGALITY = [
       {
         label: 'WDTV on a Buckhannon shop closing, December 11, 2026',
         url: 'https://www.wdtv.com/2026/12/11/local-business-shuttered-following-federal-hemp-ban/',
-      },
-      {
-        label: 'CSG South hemp beverage overview',
-        url: 'https://csgsouth.org/policies/hemp-beverages-high-risk-or-high-reward/',
       },
     ],
   },
@@ -1256,13 +1364,21 @@ const THC_STATE_LEGALITY = [
     code: 'WY',
     name: 'Wyoming',
     status: 'unclear',
-    summary: 'Gray area. Converted THC is a controlled substance here.',
+    summary: 'Stores sold hemp THC drinks until the federal cap took effect. The state hasn’t said what happens now.',
     details:
-      'Wyoming allows hemp at or below 0.3% delta-9 but treats isomerized or converted THC as controlled substances, which covers how most hemp drink THC is actually made. Between that and a strict enforcement climate, this is not a state to assume anything in.',
+      'Wyoming allows hemp under 0.3% THC and treats converted THC like delta-8 as a controlled substance, under a 2024 law a federal appeals court upheld in 2025. Some shops still sold drinks with 10mg or more of hemp delta-9 THC until December 11, 2026. WyoFile reported that the federal 0.4mg cap pushed those products off shelves, and no Wyoming official has said how the state will handle it. This is not a state to assume anything in.',
     shipping:
-      'Gray. Some brands shipped here, but Wyoming’s treatment of converted THC puts most hemp drink formulations on the wrong side of the line. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
-    lastReviewed: '2026-08-03',
+      'Gray. Some brands shipped here, but Wyoming’s treatment of converted THC put most hemp drink formulations on the wrong side of the line. Most national brands stopped taking online orders around December 11, 2026, when federal protection for shipping hemp drinks across state lines ended.',
+    lastReviewed: '2026-12-30',
     sources: [
+      {
+        label: 'WyoFile on the federal ban and Wyoming shops, December 17, 2026',
+        url: 'https://wyofile.com/federal-ban-on-hemp-derived-thc-hits-wyoming-businesses-already-beleaguered-by-restrictions/',
+      },
+      {
+        label: 'WyoFile on the delta-8 court ruling, November 2025',
+        url: 'https://wyofile.com/wyoming-hemp-vendors-reel-from-delta-8-court-loss-new-federal-ban/',
+      },
       {
         label: 'Marijuana Herald 50-state status',
         url: 'https://themarijuanaherald.com/2025/11/legal-status-of-hemp-derived-thc-products-in-all-50-states-november-2025/',

@@ -17,7 +17,7 @@ export default function AboutSection() {
         <p className={styles.eyebrow}>The lady in the basement</p>
         <h2 className={styles.heading}>Hi, I&apos;m Bonnie</h2>
         <p>
-          Since 2021, I&apos;ve been testing cocktail recipes and THC drinks from my home bar,{' '}
+          Since 2021, I&apos;ve been making cocktails and testing bottles and bar gear in my basement bar,{' '}
           <a href="https://www.youtube.com/@CocktailUnderground" target="_blank" rel="noopener noreferrer">
             camera rolling the whole time
           </a>
