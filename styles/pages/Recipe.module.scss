@@ -73,6 +73,66 @@
   .recipe-ingredients p:first-child {
     margin: 0;
   }
+
+  .jump-to-steps {
+    margin: 4px 0 0;
+    font-weight: bold;
+
+    @media screen and (min-width: breakpoints.$breakpoint-tablet) {
+      display: none;
+    }
+  }
+
+  .recipe-body-heading {
+    scroll-margin-top: 16px;
+  }
+
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+
+    li {
+      position: relative;
+      padding-left: 44px;
+      counter-increment: step;
+    }
+
+    li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: -3px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: colors.$brand-teal;
+      color: colors.$white;
+      font-weight: bold;
+      line-height: 30px;
+      text-align: center;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+  }
+
+  .tips {
+    margin-top: 24px;
+    padding-top: 8px;
+    border-top: 1px solid colors.$gray;
+
+    h3 {
+      margin: 8px 0;
+      color: colors.$brand-teal;
+      font-size: 1.125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+
   // Affiliate links in the intro and method get the same cart icon as the ingredient list.
   :global(.recipe-intro) a:global(.affiliate-link),
   .recipe-body a:global(.affiliate-link) {
@@ -234,6 +294,7 @@
     .made-on-camera,
     .recipe-page-col-2,
     .related-recipes,
+    .jump-to-steps,
     .newsletter-narrow,
     .newsletter-wide,
     .disclaimer,
@@ -302,6 +363,21 @@
       grid-column: 1 / -1;
       font-size: 15pt;
       margin: 18pt 0 6pt;
+    }
+
+    .steps li::before {
+      background: none;
+      color: colors.$black;
+      content: counter(step) '.';
+      text-align: left;
+    }
+
+    .steps li {
+      padding-left: 18pt;
+    }
+
+    .tips h3 {
+      font-size: 11pt;
     }
 
     .recipe-body {

@@ -1,0 +1,61 @@
+@use '../../styles/colors';
+@use '../../styles/tokens';
+@use '../../styles/breakpoints';
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: tokens.$tap-min;
+  margin: 12px 0 0;
+  font-size: 0.95rem;
+  cursor: pointer;
+
+  input {
+    position: relative;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 24px;
+    margin: 0;
+    border-radius: 12px;
+    background-color: colors.$gray-mid;
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  input::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: colors.$white;
+    transition: transform 0.15s;
+  }
+
+  input:checked {
+    background-color: colors.$brand-teal;
+  }
+
+  input:checked::after {
+    transform: translateX(16px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    input,
+    input::after {
+      transition: none;
+    }
+  }
+
+  @media screen and (min-width: breakpoints.$breakpoint-tablet) {
+    display: none;
+  }
+
+  @media print {
+    display: none;
+  }
+}

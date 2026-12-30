@@ -38,3 +38,15 @@ export function getRecipeSteps(recipebody) {
     .flatMap(splitSentences)
     .map((text) => ({ '@type': 'HowToStep', text }));
 }
+
+export function splitRecipeBody(recipebody) {
+  const blocks = (recipebody || '')
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+  const firstNote = blocks.findIndex((block) => NOTE_PARAGRAPH.test(block));
+  const plain = (block) => !/^(#{1,6}\s|[-*+]\s|\d+[.)]\s|!\[|>|\|)/.test(block);
+  const steps = firstNote === -1 ? blocks : blocks.slice(0, firstNote);
+  const tips = firstNote === -1 ? [] : blocks.slice(firstNote);
+  return { steps, tips, numbered: steps.length > 1 && steps.every(plain) };
+}

@@ -21,7 +21,8 @@ import {
 } from '../../utils/affiliateIngredients';
 import { PARTNER_CATEGORIES, partnersInCategory, partnersOrDrinks } from '../../utils/partnerCategory';
 import getArticle from '../../utils/getArticle';
-import { getRecipeSteps, stripMarkdown } from '../../utils/recipeSteps';
+import { getRecipeSteps, splitRecipeBody, stripMarkdown } from '../../utils/recipeSteps';
+import KeepScreenOn from '../../components/KeepScreenOn/KeepScreenOn';
 import { isAmazonLink } from '../../utils/buyLink';
 import formatDate from '../../utils/formatDate';
 import { getFaqJsonLd, getRecipeFaqs } from '../../utils/recipeFaq';
@@ -130,6 +131,8 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
     };
     return { __html: JSON.stringify(jsonLd) };
   }
+  const body = splitRecipeBody(recipe.recipebody);
+
   return (
     <ContentWrapper thcPage={isThcRecipe} showCallout>
       <Head>
@@ -240,13 +243,19 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
           )}
           <div className={`${styles['recipe-page-col-1']}`}>
             <h2 className={styles['recipe-ingredients-heading']}>{recipe.title} Ingredients</h2>
-            <div className={`${styles['recipe-ingredients']}`}>
+            <div className={styles['recipe-ingredients']}>
               <Markdown components={markdownLinkComponents}>
                 {affiliates?.length
                   ? linkifyAffiliateIngredients(recipe.ingredients, affiliates, recipe.recipeUrlSlug)
                   : recipe.ingredients}
               </Markdown>
             </div>
+            <KeepScreenOn key={`awake-${recipe.recipeUrlSlug}`} />
+            {youTubeEmbedUrl && (
+              <p className={styles['jump-to-steps']}>
+                <a href="#how-to-make">Jump to the steps</a>
+              </p>
+            )}
 
             {accountsEnabled && !isThcRecipe && (
               <p className={styles['my-bar-prompt']}>
@@ -295,12 +304,28 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
               </div>
             )}
 
-            <h2 className={`${styles['recipe-body-heading']} text-brand-teal`}>
+            <h2 id="how-to-make" className={`${styles['recipe-body-heading']} text-brand-teal`}>
               How to make {getArticle(recipe.title)}
               {recipe.title}
             </h2>
             <div className={`${styles['recipe-body']}`}>
-              <Markdown components={markdownLinkComponents}>{recipe.recipebody}</Markdown>
+              {body.numbered ? (
+                <ol className={styles.steps}>
+                  {body.steps.map((step, index) => (
+                    <li key={index}>
+                      <Markdown components={markdownLinkComponents}>{step}</Markdown>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <Markdown components={markdownLinkComponents}>{body.steps.join('\n\n')}</Markdown>
+              )}
+              {body.tips.length > 0 && (
+                <div className={styles.tips}>
+                  <h3>Tips</h3>
+                  <Markdown components={markdownLinkComponents}>{body.tips.join('\n\n')}</Markdown>
+                </div>
+              )}
             </div>
 
             {recipe.RecipeIntro && (
