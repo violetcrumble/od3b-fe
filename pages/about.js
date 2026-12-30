@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '../components/Seo/Seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import ContentWrapper from '../components/ContentWrapper.js';
@@ -31,22 +31,14 @@ const ABOUT_JSON_LD = {
 export default function About() {
   return (
     <ContentWrapper>
-      <Head>
-        <title>{PAGE_TITLE}</title>
-        <meta name="description" content={PAGE_DESCRIPTION} />
-        <link rel="canonical" href={`${SITE_URL}/about`} />
-        <meta property="og:title" content={PAGE_TITLE} />
-        <meta property="og:type" content="profile" />
-        <meta property="og:description" content={PAGE_DESCRIPTION} />
-        <meta property="og:url" content={`${SITE_URL}/about`} />
-        <meta property="og:site_name" content="Cocktail Underground" />
+      <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/about" type="profile">
         <script type="application/ld+json" dangerouslySetInnerHTML={ABOUT_JSON_LD} key="about-jsonld" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={breadcrumbJsonLd([{ name: 'Home', url: '/' }, { name: 'About' }])}
           key="breadcrumb-jsonld"
         />
-      </Head>
+      </Seo>
 
       <div className="constrained-content">
         <Breadcrumb items={[{ name: 'Home', url: '/' }, { name: 'About' }]} />

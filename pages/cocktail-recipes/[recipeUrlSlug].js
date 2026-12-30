@@ -350,7 +350,9 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
               ''
             )}
 
-            <NewsletterSignup />
+            <div className={styles['newsletter-wide']}>
+              <NewsletterSignup />
+            </div>
 
             {recipe.PhotoPinterest?.url && (
               <Image
@@ -391,6 +393,10 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
             </p>
           </div>
         )}
+
+        <div className={styles['newsletter-narrow']}>
+          <NewsletterSignup />
+        </div>
       </div>
     </ContentWrapper>
   );

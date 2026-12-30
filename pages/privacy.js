@@ -1,8 +1,7 @@
-import Head from 'next/head';
+import Seo from '../components/Seo/Seo';
 import Link from 'next/link';
 import ContentWrapper from '../components/ContentWrapper.js';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
-import SITE_URL from '../utils/siteUrl';
 
 const LAST_UPDATED = 'December 30, 2026';
 const CONTACT_EMAIL = 'bonnie@cocktailunderground.com';
@@ -13,14 +12,7 @@ export default function Privacy() {
 
   return (
     <ContentWrapper>
-      <Head>
-        <title>Privacy - Cocktail Underground</title>
-        <meta name="description" content={description} />
-        <link rel="canonical" href={`${SITE_URL}/privacy`} />
-        <meta property="og:title" content="Privacy - Cocktail Underground" />
-        <meta property="og:type" content="website" />
-        <meta property="og:description" content={description} />
-      </Head>
+      <Seo title="Privacy - Cocktail Underground" description={description} path="/privacy" />
 
       <div className="constrained-content">
         <Breadcrumb items={[{ name: 'Home', url: '/' }, { name: 'Privacy' }]} />

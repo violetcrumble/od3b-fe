@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '../../../components/Seo/Seo';
 import Link from 'next/link';
 import ContentWrapper from '../../../components/ContentWrapper';
 import RecipeBrowser from '../../../components/RecipeBrowser/RecipeBrowser';
@@ -6,7 +6,6 @@ import filterRecipesByCategory from '../../../utils/filterRecipesByCategory.js';
 import { GET_ALL_RECIPE_BAR_SUMMARIES, GET_ALL_RECIPE_SUMMARIES } from '../../../graphql/queries.js';
 import { addSearchText } from '../../../utils/recipeSearch';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
-import SITE_URL from '../../../utils/siteUrl';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 import { listedRecipes, newestRecipesFirst } from '../../../utils/recipePhoto';
 
@@ -158,19 +157,13 @@ export async function getStaticProps({ params }) {
 export default function CategoryRecipes({ categorySlug, recipes }) {
   const content = CATEGORY_CONTENT[categorySlug];
 
-  const canonicalUrl = `${SITE_URL}/cocktail-recipes/category/${encodeURIComponent(categorySlug)}`;
-
   return (
     <ContentWrapper thcPage={categorySlug === 'thc'}>
-      <Head>
-        <title>{`Cocktail Underground - ${content.title}`}</title>
-        <meta name="description" content={content.metaDescription} />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:title" content={`Cocktail Underground - ${content.title}`} />
-        <meta property="og:type" content="website" />
-        <meta property="og:description" content={content.metaDescription} />
-        <meta property="og:url" content={canonicalUrl} />
-      </Head>
+      <Seo
+        title={`Cocktail Underground - ${content.title}`}
+        description={content.metaDescription}
+        path={`/cocktail-recipes/category/${encodeURIComponent(categorySlug)}`}
+      />
 
       <div className="constrained-content">
         <Breadcrumb

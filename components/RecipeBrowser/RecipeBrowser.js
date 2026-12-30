@@ -74,7 +74,12 @@ export default function RecipeBrowser({ recipes, searchOnlyRecipes, category = '
 
       <div className={`listings-3-col ${styles.grid}`}>
         {shown.map((recipe, index) => (
-          <RecipeListingCard key={recipe.recipeUrlSlug} recipe={recipe} priority={index === 0} />
+          <RecipeListingCard
+            key={recipe.recipeUrlSlug}
+            recipe={recipe}
+            priority={index === 0}
+            sizes="(max-width: 599px) 40vw, (max-width: 899px) 39vw, (max-width: 1599px) 24vw, 378px"
+          />
         ))}
       </div>
 

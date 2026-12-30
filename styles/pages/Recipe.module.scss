@@ -191,6 +191,20 @@
     font-style: italic;
   }
 
+  .newsletter-narrow {
+    margin-top: 32px;
+
+    @media screen and (min-width: breakpoints.$breakpoint-tablet) {
+      display: none;
+    }
+  }
+
+  .newsletter-wide {
+    @media screen and (max-width: (breakpoints.$breakpoint-tablet - 1px)) {
+      display: none;
+    }
+  }
+
   .related-recipes {
     margin-top: 40px;
 
@@ -220,6 +234,8 @@
     .made-on-camera,
     .recipe-page-col-2,
     .related-recipes,
+    .newsletter-narrow,
+    .newsletter-wide,
     .disclaimer,
     .my-bar-prompt,
     :global(.recipe-intro) {

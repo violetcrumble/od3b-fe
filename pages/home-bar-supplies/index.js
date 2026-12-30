@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '../../components/Seo/Seo';
 import Link from 'next/link';
 import ContentWrapper from '../../components/ContentWrapper';
 import AmazonListingCard from '../../components/Cards/AmazonListingCard/AmazonListingCard';
@@ -15,7 +15,6 @@ import {
 import { strapiQueryCached } from '../../utils/strapiQuery';
 import { REVIEW_SECTIONS, reviewsInSection } from '../../utils/reviewSections';
 import PRODUCT_CATEGORIES from '../../utils/productCategories';
-import SITE_URL from '../../utils/siteUrl';
 import getBreadcrumbJsonLd from '../../utils/breadcrumbJsonLd';
 import PartnerCards from '../../components/PartnerCards/PartnerCards';
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../utils/partnerCategory';
@@ -24,7 +23,6 @@ import styles from '../../components/Shop/Shop.module.scss';
 // The same picks as an Amazon idea list, for people who'd rather shop them in one place.
 const ESSENTIALS_LIST_URL = 'https://www.amazon.com/shop/onedrinkthree/list/2K4NI2OS65O49?tag=onedrinkthree-20';
 
-const PAGE_URL = `${SITE_URL}/home-bar-supplies`;
 const PAGE_TITLE = 'Home Bar Supplies and Cocktail Gear I Use | Cocktail Underground';
 const PAGE_DESCRIPTION =
   "Shop the home bar supplies I use in my videos: a starter kit of essential bar tools, plus glassware, ice molds, bitters, syrups and gear I've reviewed.";
@@ -105,15 +103,7 @@ export async function getStaticProps() {
 export default function Shop({ categories, totalCount, featuredProducts, newestProducts, reviews, partnerGroups }) {
   return (
     <ContentWrapper>
-      <Head>
-        <title>{PAGE_TITLE}</title>
-        <meta name="description" content={PAGE_DESCRIPTION} />
-        <link rel="canonical" href={PAGE_URL} />
-        <meta property="og:title" content={PAGE_TITLE} />
-        <meta property="og:type" content="website" />
-        <meta property="og:description" content={PAGE_DESCRIPTION} />
-        <meta property="og:url" content={PAGE_URL} />
-        <meta property="og:site_name" content="Cocktail Underground" />
+      <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/home-bar-supplies">
         <script type="application/ld+json" dangerouslySetInnerHTML={BREADCRUMB_JSON_LD} key="breadcrumb-jsonld" />
         {featuredProducts.length > 0 && (
           <script
@@ -122,7 +112,7 @@ export default function Shop({ categories, totalCount, featuredProducts, newestP
             key="start-here-jsonld"
           />
         )}
-      </Head>
+      </Seo>
 
       <div className="constrained-content">
         <div className={styles.hero}>

@@ -1,9 +1,8 @@
-import Head from 'next/head';
+import Seo from '../components/Seo/Seo';
 import Link from 'next/link';
 import ContentWrapper from '../components/ContentWrapper.js';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
 import breadcrumbJsonLd from '../utils/breadcrumbJsonLd';
-import SITE_URL from '../utils/siteUrl';
 
 // DRAFT WORDING (2026-12-06) for Bonnie to edit. Lines in [square brackets] are
 // questions for her and must be gone before this ships. Every promise on this
@@ -16,15 +15,7 @@ const PAGE_DESCRIPTION =
 export default function Disclosure() {
   return (
     <ContentWrapper>
-      <Head>
-        <title>{PAGE_TITLE}</title>
-        <meta name="description" content={PAGE_DESCRIPTION} />
-        <link rel="canonical" href={`${SITE_URL}/disclosure`} />
-        <meta property="og:title" content={PAGE_TITLE} />
-        <meta property="og:type" content="website" />
-        <meta property="og:description" content={PAGE_DESCRIPTION} />
-        <meta property="og:url" content={`${SITE_URL}/disclosure`} />
-        <meta property="og:site_name" content="Cocktail Underground" />
+      <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/disclosure">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={breadcrumbJsonLd([
@@ -33,7 +24,7 @@ export default function Disclosure() {
           ])}
           key="breadcrumb-jsonld"
         />
-      </Head>
+      </Seo>
 
       <div className="constrained-content">
         <Breadcrumb items={[{ name: 'Home', url: '/' }, { name: 'How This Site Makes Money' }]} />

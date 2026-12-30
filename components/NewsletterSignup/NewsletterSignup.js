@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import trackEvent from '../../utils/analytics';
 import styles from './NewsletterSignup.module.scss';
 
 export default function NewsletterSignup() {
+  const errorId = useId();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
@@ -66,7 +67,7 @@ export default function NewsletterSignup() {
             onChange={(event) => setEmail(event.target.value)}
             aria-label="Email address"
             aria-invalid={status === 'error' ? 'true' : undefined}
-            aria-describedby={status === 'error' ? 'newsletter-signup-error' : undefined}
+            aria-describedby={status === 'error' ? errorId : undefined}
             disabled={status === 'loading'}
           />
           <button type="submit" disabled={status === 'loading'}>
@@ -75,7 +76,7 @@ export default function NewsletterSignup() {
         </form>
       )}
 
-      <div role="alert" id="newsletter-signup-error">
+      <div role="alert" id={errorId}>
         {status === 'error' && <p className={styles.error}>{errorMessage}</p>}
       </div>
     </div>

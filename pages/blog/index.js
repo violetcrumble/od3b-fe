@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '../../components/Seo/Seo';
 import Link from 'next/link';
 import ContentWrapper from '../../components/ContentWrapper';
 import ListingCard from '../../components/Cards/ListingCard/ListingCard';
@@ -8,12 +8,10 @@ import LookItUp from '../../components/Articles/LookItUp';
 import { GET_ALL_BLOG_POSTS, GET_ARTICLES_PAGE_POSTS, GET_GLOSSARY_LINKS } from '../../graphql/queries';
 import { strapiQueryCached } from '../../utils/strapiQuery';
 import { featuredPosts, groupPostsByTopic, newestFirst } from '../../utils/articleTopics';
-import SITE_URL from '../../utils/siteUrl';
 import getBreadcrumbJsonLd from '../../utils/breadcrumbJsonLd';
 import REDIRECTED_BLOG_SLUGS from '../../utils/redirectedBlogSlugs';
 import styles from '../../components/Articles/Articles.module.scss';
 
-const PAGE_URL = `${SITE_URL}/blog`;
 const PAGE_TITLE = 'Cocktail Underground - Cocktail Blog Posts and Cocktail Articles';
 const PAGE_DESCRIPTION =
   'Cocktail articles from Cocktail Underground: drink guides, alcohol alternatives, THC drink news and laws, product picks, and stories from the home bar.';
@@ -82,17 +80,9 @@ export default function BlogListing({ topics, featured, referenceLinks }) {
 
   return (
     <ContentWrapper>
-      <Head>
-        <title>{PAGE_TITLE}</title>
-        <meta name="description" content={PAGE_DESCRIPTION} />
-        <link rel="canonical" href={PAGE_URL} />
-        <meta property="og:title" content={PAGE_TITLE} />
-        <meta property="og:type" content="website" />
-        <meta property="og:description" content={PAGE_DESCRIPTION} />
-        <meta property="og:url" content={PAGE_URL} />
-        <meta property="og:site_name" content="Cocktail Underground" />
+      <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/blog">
         <script type="application/ld+json" dangerouslySetInnerHTML={BREADCRUMB_JSON_LD} key="breadcrumb-jsonld" />
-      </Head>
+      </Seo>
 
       <div className="constrained-content">
         <div className={styles.hero}>

@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '../components/Seo/Seo';
 import Link from 'next/link';
 import ContentWrapper from '../components/ContentWrapper';
 import NewsletterSignup from '../components/NewsletterSignup/NewsletterSignup';
@@ -7,7 +7,6 @@ import RecipeBand from '../components/RecipeBand/RecipeBand';
 import filterRecipesByCategory from '../utils/filterRecipesByCategory';
 import { GET_ALL_RECIPE_SUMMARIES } from '../graphql/queries';
 import { strapiQueryCached } from '../utils/strapiQuery';
-import SITE_URL from '../utils/siteUrl';
 import thcStyles from '../styles/pages/THC.module.scss';
 import { listedRecipes } from '../utils/recipePhoto';
 
@@ -56,14 +55,7 @@ export async function getStaticProps() {
 export default function AlcoholAlternatives({ recipes }) {
   return (
     <ContentWrapper>
-      <Head>
-        <title>{PAGE_TITLE}</title>
-        <meta name="description" content={PAGE_DESCRIPTION} />
-        <link rel="canonical" href={`${SITE_URL}/alcohol-alternatives`} />
-        <meta property="og:title" content={PAGE_TITLE} />
-        <meta property="og:description" content={PAGE_DESCRIPTION} />
-        <meta property="og:url" content={`${SITE_URL}/alcohol-alternatives`} />
-      </Head>
+      <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/alcohol-alternatives" />
       <div className={`${thcStyles['thc-page']} constrained-content`}>
         <Breadcrumb items={[{ name: 'Home', url: '/' }, { name: 'Alcohol Alternatives' }]} />
 
