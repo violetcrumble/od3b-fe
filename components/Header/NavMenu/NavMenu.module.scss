@@ -31,7 +31,7 @@
   text-decoration: none;
   color: colors.$white;
   &:hover {
-    color: colors.$brand-purple;
+    color: colors.$brand-purple-300;
   }
 }
 
@@ -114,11 +114,17 @@
   vertical-align: middle;
 }
 .menu-icon {
+  background: none;
+  border-radius: 0;
   cursor: pointer;
   float: right;
   padding: 27px 20px 28px;
   position: relative;
   user-select: none;
+
+  &:hover {
+    background: none;
+  }
 }
 
 .menu-icon .navicon {
@@ -149,25 +155,12 @@
   top: -8px;
 }
 
-// Hidden from view but not display: none, which would also take it away from
-// the keyboard and leave no way to open the menu without a mouse or a tap.
-.menu-btn {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
-.menu-btn:focus-visible ~ .menu-icon {
+.menu-icon:focus-visible {
   outline: 2px solid colors.$brand-purple-300;
   outline-offset: -8px;
 }
 
-.menu-btn:checked ~ .menu {
+.menu.open {
   max-height: 950px;
   visibility: visible;
   transition:
@@ -175,20 +168,17 @@
     visibility 0s;
 }
 
-.menu-btn:checked ~ .menu-icon .navicon {
+.menu-icon.open .navicon {
   background: transparent;
 }
 
-.menu-btn:checked ~ .menu-icon .navicon:before {
+.menu-icon.open .navicon:before {
   transform: rotate(-45deg);
+  top: 0;
 }
 
-.menu-btn:checked ~ .menu-icon .navicon:after {
+.menu-icon.open .navicon:after {
   transform: rotate(45deg);
-}
-
-.menu-btn:checked ~ .menu-icon:not(.steps) .navicon:before,
-.menu-btn:checked ~ .menu-icon:not(.steps) .navicon:after {
   top: 0;
 }
 
@@ -218,8 +208,6 @@
     max-height: none;
     visibility: visible;
   }
-  // No hamburger at this width, so the checkbox shouldn't take focus either.
-  .menu-btn,
   .menu-icon {
     display: none;
   }

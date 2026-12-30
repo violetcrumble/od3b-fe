@@ -14,7 +14,7 @@ export default function RecipeListingCard(props) {
     <div className={`listing-card ${styles.wrapper}`}>
       <Link className={styles.link} href={`/cocktail-recipes/${props.recipe.recipeUrlSlug}`}>
         <div className={styles['recipe-listing-card']}>
-          <div className="imageWrapper">
+          <div className="imageWrapper" aria-hidden="true">
             {hasPhoto(props.recipe) ? (
               <Image
                 src={props.recipe.PhotoMain[0].url}

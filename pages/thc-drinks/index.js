@@ -68,8 +68,8 @@ export default function THCMain({ recipes, guides, reviews }) {
           ))}
           <div className="listing-card"></div>
         </div>
-        <Link href="/thc-drinks/reviews">
-          <button>View All THC Reviews</button>
+        <Link href="/thc-drinks/reviews" className="button-primary">
+          View All THC Reviews
         </Link>
 
         <hr></hr>
@@ -79,8 +79,8 @@ export default function THCMain({ recipes, guides, reviews }) {
           Most of the brands we reviewed have stopped taking orders. Any brand that&apos;s still shipping is on the
           discount codes page, along with where it ships.
         </p>
-        <Link href="/thc-drinks/discounts">
-          <button>THC Discount Codes Page</button>
+        <Link href="/thc-drinks/discounts" className="button-primary">
+          THC Discount Codes Page
         </Link>
 
         <hr></hr>
@@ -90,8 +90,8 @@ export default function THCMain({ recipes, guides, reviews }) {
           Depends on the state, and the rules change constantly. Our 50-state map tracks where hemp THC drinks are sold
           at regular stores, where they are dispensary-only, and where they are banned, with sources for every state.
         </p>
-        <Link href="/thc-drinks/legal-states">
-          <button>Check Your State</button>
+        <Link href="/thc-drinks/legal-states" className="button-primary">
+          Check Your State
         </Link>
 
         <hr></hr>
@@ -102,8 +102,8 @@ export default function THCMain({ recipes, guides, reviews }) {
             <RecipeListingCard key={recipe.recipeUrlSlug} recipe={recipe} priority={index === 0} />
           ))}
         </div>
-        <Link href="/thc-drinks/recipes">
-          <button>View All THC Recipes</button>
+        <Link href="/thc-drinks/recipes" className="button-primary">
+          View All THC Recipes
         </Link>
 
         <hr></hr>
@@ -126,8 +126,8 @@ export default function THCMain({ recipes, guides, reviews }) {
                 </Link>
               ))}
             </div>
-            <Link href="/thc-drinks/guides">
-              <button>View All THC Guides</button>
+            <Link href="/thc-drinks/guides" className="button-primary">
+              View All THC Guides
             </Link>
           </>
         )}

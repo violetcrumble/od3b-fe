@@ -14,7 +14,7 @@ export default function ReviewProsCons({ pros, cons }) {
         </ul>
       </div>
       <div className={styles.column}>
-        <h3 className="text-brand-orange">Cons</h3>
+        <h3 className={styles['cons-heading']}>Cons</h3>
         <ul>
           {cons.map((con) => (
             <li key={con} className={styles.con}>

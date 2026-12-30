@@ -3,6 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Markdown from 'react-markdown';
 import ContentWrapper from '../../../components/ContentWrapper';
+import scrollBehavior from '../../../utils/scrollBehavior';
 import ThcAffiliateCTAs from '../../../components/ThcAffiliateCTAs/ThcAffiliateCTAs';
 import NewsletterSignup from '../../../components/NewsletterSignup/NewsletterSignup';
 import THC_STATE_LEGALITY, { FEDERAL_BAN, STATUS_LABELS } from '../../../data/thcStateLegality';
@@ -44,9 +45,14 @@ const guidesByCode = Object.fromEntries(THC_STATE_GUIDES.map((guide) => [guide.c
 export default function LegalStates({ affiliates }) {
   const [selectedCode, setSelectedCode] = useState('');
 
-  const jumpToState = (code) => {
+  const focusState = (code) => {
+    document.getElementById(`state-heading-${code}`)?.focus({ preventScroll: true });
+  };
+
+  const jumpToState = (code, { moveFocus = false } = {}) => {
     setSelectedCode(code);
-    document.getElementById(`state-${code}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(`state-${code}`)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    if (moveFocus) focusState(code);
   };
 
   const counts = THC_STATE_LEGALITY.reduce((acc, state) => {
@@ -110,6 +116,9 @@ export default function LegalStates({ affiliates }) {
               onChange={(event) => {
                 if (event.target.value) jumpToState(event.target.value);
               }}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && selectedCode) focusState(selectedCode);
+              }}
             >
               <option value="">Pick a state...</option>
               {THC_STATE_LEGALITY.map((state) => (
@@ -129,7 +138,7 @@ export default function LegalStates({ affiliates }) {
             ))}
           </ul>
 
-          <div className={styles['tile-map']} role="img" aria-label="Map of THC drink legality by state">
+          <div className={styles['tile-map']} role="group" aria-label="Map of THC drink legality by state">
             {TILE_ROWS.flat().map((code, index) =>
               code ? (
                 <button
@@ -138,7 +147,7 @@ export default function LegalStates({ affiliates }) {
                   className={`${styles.tile} ${styles[`status-${statesByCode[code].status}`]}`}
                   title={`${statesByCode[code].name}: ${STATUS_LABELS[statesByCode[code].status]}`}
                   aria-label={`${statesByCode[code].name}: ${STATUS_LABELS[statesByCode[code].status]}`}
-                  onClick={() => jumpToState(code)}
+                  onClick={() => jumpToState(code, { moveFocus: true })}
                 >
                   {code}
                 </button>
@@ -164,7 +173,7 @@ export default function LegalStates({ affiliates }) {
               id={`state-${state.code}`}
               className={`${styles['state-section']} ${selectedCode === state.code ? styles.highlighted : ''}`}
             >
-              <h3 className="text-brand-teal">
+              <h3 className="text-brand-teal" id={`state-heading-${state.code}`} tabIndex={-1}>
                 {state.name}
                 <span className={`${styles['status-badge']} ${styles[`status-${state.status}`]}`}>
                   {STATUS_LABELS[state.status]}

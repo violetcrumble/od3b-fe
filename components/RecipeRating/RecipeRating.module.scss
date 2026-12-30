@@ -1,9 +1,11 @@
 @use '../../styles/colors';
+@use '../../styles/tokens';
 
 .recipe-rating {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 4px 12px;
   margin-bottom: 16px;
 
   @media print {
@@ -17,20 +19,22 @@
   .star {
     background: none;
     border: none;
-    padding: 0 2px;
+    padding: 0;
+    min-width: 36px;
+    min-height: tokens.$tap-min;
     font-size: 28px;
     line-height: 1;
-    color: colors.$gray;
+    color: colors.$gray-mid;
     cursor: pointer;
 
     &.filled {
-      color: colors.$brand-orange;
+      color: colors.$brand-orange-700;
     }
 
     // community average, shown before the visitor has rated — lighter so a
     // full-orange hover preview still reads as "your" action
     &.filled-average {
-      color: colors.$brand-orange-200;
+      color: colors.$brand-orange-600;
     }
 
     &:disabled {

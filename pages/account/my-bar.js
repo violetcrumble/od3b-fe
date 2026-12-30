@@ -51,6 +51,7 @@ import {
   updateBottle,
   useAccount,
 } from '../../utils/accountStore';
+import scrollBehavior from '../../utils/scrollBehavior';
 import styles from '../../styles/pages/MyBar.module.scss';
 
 const FEEDBACK_MAILTO = `mailto:bonnie@cocktailunderground.com?subject=${encodeURIComponent('My Bar feedback')}`;
@@ -316,7 +317,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signed
 
   const filterSetters = { kind: setKindFilter, place: setPlaceFilter, sort: setSort, state: setStateFilter };
   const seeRecipes = () => {
-    recipesRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    recipesRef.current?.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
     recipesRef.current?.focus({ preventScroll: true });
   };
   const recipeKeys = new Set(recipes.flatMap((recipe) => (recipe.barNeeds || []).flat()));
@@ -365,7 +366,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signed
     const target = [...(shelfSectionRef.current?.querySelectorAll('[data-jump]') || [])].find(
       (element) => element.dataset.jump === id,
     );
-    target?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    target?.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
   };
 
   const panelOpen = Boolean(selected) && view === 'shelf' && shown.length > 0;
@@ -691,7 +692,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signed
                   selectedId={selectedId}
                   onSelect={(id, element) => {
                     setShowHelp(false);
-                    if (selectedId !== id) element?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+                    if (selectedId !== id) element?.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
                     setSelectedId(selectedId === id ? null : id);
                   }}
                 />

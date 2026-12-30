@@ -165,7 +165,7 @@ export default function RecipeRating({ slug, initialCount, initialTotal }) {
         ))}
       </div>
 
-      <span className={styles.summary}>
+      <span className={styles.summary} role="status">
         {status === 'grace' && 'Thanks for rating! Tap a different star to change it.'}
         {status === 'locked' && 'Thanks for rating!'}
         {status === 'already' && 'You already rated this recipe.'}

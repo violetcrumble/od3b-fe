@@ -160,3 +160,12 @@ button {
 .tall-page {
   min-height: 100svh;
 }
+
+:where(a, button, select, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid colors.$brand-purple;
+  outline-offset: 2px;
+}
+
+:where(header, footer) :where(a, button, select, input, summary):focus-visible {
+  outline-color: colors.$brand-purple-300;
+}

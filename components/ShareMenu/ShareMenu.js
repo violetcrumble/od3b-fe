@@ -10,6 +10,7 @@ export default function ShareMenu({ url, title, image, showPinterest = true }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const menuRef = useRef(null);
+  const buttonRef = useRef(null);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -17,7 +18,9 @@ export default function ShareMenu({ url, title, image, showPinterest = true }) {
       if (menuRef.current && !menuRef.current.contains(event.target)) setOpen(false);
     }
     function handleEscape(event) {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      buttonRef.current?.focus();
     }
     document.addEventListener('mousedown', handleOutsideClick);
     document.addEventListener('keydown', handleEscape);
@@ -46,7 +49,13 @@ export default function ShareMenu({ url, title, image, showPinterest = true }) {
 
   return (
     <div className={styles['share-menu']} ref={menuRef}>
-      <button type="button" className={styles['share-button']} aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button
+        type="button"
+        ref={buttonRef}
+        className={styles['share-button']}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
         <Image src={shareIcon} alt="" height={24} width={24} unoptimized />
         share
       </button>
@@ -79,6 +88,9 @@ export default function ShareMenu({ url, title, image, showPinterest = true }) {
             <button type="button" onClick={handleCopy}>
               {copied ? 'copied!' : 'copy'}
             </button>
+            <span className="sr-only" role="status">
+              {copied ? 'Link copied' : ''}
+            </span>
           </div>
         </div>
       )}

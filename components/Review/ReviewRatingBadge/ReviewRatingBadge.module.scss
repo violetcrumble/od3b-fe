@@ -13,14 +13,14 @@
   .star {
     font-size: 28px;
     line-height: 1;
-    color: colors.$gray;
+    color: colors.$gray-mid;
 
     &.filled {
-      color: colors.$brand-orange;
+      color: colors.$brand-orange-700;
     }
 
     &.half {
-      background: linear-gradient(90deg, colors.$brand-orange 50%, colors.$gray 50%);
+      background: linear-gradient(90deg, colors.$brand-orange-700 50%, colors.$gray-mid 50%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;

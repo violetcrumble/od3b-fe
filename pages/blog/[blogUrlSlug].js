@@ -58,7 +58,7 @@ function createBlogMarkdownComponents(firstImageSrc, imageSizes) {
   return {
     ...guideLinkComponents,
     table: ({ node, ...props }) => (
-      <div className={styles['table-scroll']}>
+      <div className={styles['table-scroll']} tabIndex={0} role="region" aria-label="Table">
         <table {...props} />
       </div>
     ),

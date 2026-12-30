@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { accountsEnabled, openSignIn, signOut, useAccount } from '../../../utils/accountStore';
 import styles from './NavMenu.module.scss';
@@ -10,17 +11,43 @@ export default function NavMenu() {
   // the account menu straight away instead of flashing "Sign in" first.
   const showAccount = status === 'signedIn' || status === 'loading';
   const showMyBarLink = accountsEnabled;
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef(null);
   const currentPath = asPath.split(/[?#]/)[0];
   const activeClass = (href) =>
     currentPath === href || currentPath.startsWith(`${href}/`) ? styles.active : undefined;
 
   return (
-    <nav className={styles['nav-menu']}>
-      <input className={styles['menu-btn']} type="checkbox" id="menu-btn" aria-label="Navigation menu" />
-      <label className={styles['menu-icon']} htmlFor="menu-btn" aria-hidden="true">
+    <nav
+      className={styles['nav-menu']}
+      aria-label="Main"
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape' || !open) return;
+        setOpen(false);
+        toggleRef.current?.focus();
+      }}
+      onBlur={(event) => {
+        if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        ref={toggleRef}
+        className={`${styles['menu-icon']} ${open ? styles.open : ''}`}
+        aria-label="Menu"
+        aria-expanded={open}
+        aria-controls="main-menu"
+        onClick={() => setOpen(!open)}
+      >
         <span className={styles.navicon}></span>
-      </label>
-      <ul className={`${styles.menu} ${showMyBarLink && !showAccount ? styles['six-items'] : ''}`}>
+      </button>
+      <ul
+        id="main-menu"
+        className={`${styles.menu} ${open ? styles.open : ''} ${showMyBarLink && !showAccount ? styles['six-items'] : ''}`}
+        onClick={(event) => {
+          if (event.target.closest('a')) setOpen(false);
+        }}
+      >
         <li className={`${styles['top-level-menu-item']} ${styles['cocktail-recipes-top-menu']}`}>
           <Link href="/cocktail-recipes" className={activeClass('/cocktail-recipes')}>
             Cocktail Recipes
@@ -179,8 +206,7 @@ export default function NavMenu() {
                 type="button"
                 className={styles['menu-button']}
                 onClick={() => {
-                  const menuToggle = document.getElementById('menu-btn');
-                  if (menuToggle) menuToggle.checked = false;
+                  setOpen(false);
                   openSignIn({ trigger: 'nav' });
                 }}
               >
