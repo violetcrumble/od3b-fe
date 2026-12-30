@@ -1,4 +1,5 @@
 @use '../colors';
+@use '../tokens';
 
 .not-found {
   text-align: center;
@@ -29,6 +30,31 @@
     max-width: 480px;
     margin: 0 auto 32px;
     color: colors.$gray-darker;
+  }
+
+  .search {
+    max-width: 480px;
+    margin: 0 auto 32px;
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid colors.$brand-teal-100;
+      border-radius: tokens.$radius;
+      font-size: 1rem;
+    }
   }
 
   .links {

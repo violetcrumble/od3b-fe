@@ -79,6 +79,12 @@ A blog body is split into chunks before it reaches react-markdown (`pages/blog/[
 - Markers are stripped from the JSON-LD `articleBody`.
 - The first image in the body loads eagerly because it's often the mobile LCP; the rest lazy-load. Tables get a scroll wrapper.
 
+## Getting around
+
+- Posts and reviews end with `components/KeepGoing`: three links picked at build time by `utils/keepGoing.js`. A post gets other posts from its own Articles section; a review gets up to two other reviews from its section, then buying guides (or THC posts on a THC review). The picks rotate by a hash of the slug, so they're stable between builds.
+- A recipe's breadcrumb has a level for its first spirit that has a category page, and a "See all tequila cocktails" link sits under You Might Also Like (`utils/spiritCategory.js`; a new spirit category needs an entry there). A recipe with no such spirit shows the three newest recipes.
+- `/cocktail-recipes?q=word` opens the recipe list already searched; the 404 page's search box uses it.
+
 ## Affiliate links and analytics
 
 - A partner card is `PartnerCard` in `components/PartnerCards/PartnerCards.js` everywhere: `PartnerCards` lays out the full cards (Shop page and `/thc-drinks/discounts`, which pass `medium`), and `ThcAffiliateCTAs` renders the `compact` version for sidebars. Use `SPONSORED_REL` from `utils/buyLink.js` for the `rel` on an affiliate link.

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Head from 'next/head';
 import RecipeListingCard from '../../components/Cards/RecipeListingCard/RecipeListingCard';
 import CategoryNavPills from '../../components/CategoryNavPills/CategoryNavPills';
@@ -23,8 +23,13 @@ export async function getStaticProps() {
   };
 }
 
+const subscribeToNothing = () => () => {};
+const readAskedSearch = () => new URLSearchParams(window.location.search).get('q') || '';
+
 export default function Recipes({ recipes }) {
-  const [searchTerm, setSearchTerm] = useState('');
+  const asked = useSyncExternalStore(subscribeToNothing, readAskedSearch, () => '');
+  const [typed, setTyped] = useState(null);
+  const searchTerm = typed ?? asked;
 
   const visibleRecipes = searchRecipes(recipes, searchTerm);
 
@@ -56,7 +61,7 @@ export default function Recipes({ recipes }) {
             type="search"
             placeholder="Search recipes..."
             value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
+            onChange={(event) => setTyped(event.target.value)}
             aria-label="Search recipes"
           />
         </div>

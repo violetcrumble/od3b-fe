@@ -52,6 +52,13 @@ const nextConfig = {
     return [
       // There's no separate contact page; the email lives on About.
       { source: '/contact', destination: '/about#contact', permanent: true },
+      { source: '/my-bar', destination: '/account/my-bar', permanent: true },
+      { source: '/account/bar', destination: '/account/my-bar', permanent: true },
+      { source: '/shop', destination: '/home-bar-supplies', permanent: true },
+      { source: '/recipes', destination: '/cocktail-recipes', permanent: true },
+      { source: '/search', destination: '/cocktail-recipes', permanent: false },
+      { source: '/guides', destination: '/blog', permanent: false },
+      { source: '/glossary', destination: '/glossary/functional-beverages', permanent: false },
       { source: '/discounts', destination: '/home-bar-supplies#partners', permanent: true },
       { source: '/home-bar-supplies/filming-equipment', destination: '/home-bar-supplies', permanent: true },
       {

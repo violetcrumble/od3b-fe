@@ -193,6 +193,11 @@
 
   .related-recipes {
     margin-top: 40px;
+
+    .see-all {
+      margin: 16px 0 0;
+      font-weight: bold;
+    }
   }
 
   @media print {

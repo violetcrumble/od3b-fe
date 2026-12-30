@@ -14,7 +14,7 @@ const DEFAULT_TOPIC = 'cocktail_guides';
 
 const TOPIC_VALUES = ARTICLE_TOPICS.map((topic) => topic.dbValue);
 
-function sectionFor(post) {
+export function sectionFor(post) {
   return TOPIC_VALUES.includes(post.topic) ? post.topic : DEFAULT_TOPIC;
 }
 

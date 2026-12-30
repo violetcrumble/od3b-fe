@@ -5,6 +5,7 @@ import {
   GET_ALL_AFFILIATE_PARTNERS,
   GET_GLOSSARY_TERMS,
   GET_ALL_RECIPE_SUMMARIES,
+  GET_ARTICLES_PAGE_POSTS,
 } from '../../graphql/queries';
 import { strapiQuery, strapiQueryCached } from '../../utils/strapiQuery';
 import ContentWrapper from '../../components/ContentWrapper';
@@ -19,6 +20,8 @@ import AmazonListingCard from '../../components/Cards/AmazonListingCard/AmazonLi
 import Byline from '../../components/Byline/Byline';
 import { stripMarkdown } from '../../utils/recipeSteps';
 import { bodyImageProps, bodyImageSizes } from '../../utils/bodyImages';
+import { keepGoingForPost } from '../../utils/keepGoing';
+import KeepGoing from '../../components/KeepGoing/KeepGoing';
 import SITE_URL from '../../utils/siteUrl';
 import cloudinaryOptimize from '../../utils/cloudinaryOptimize';
 import { guideLinkComponents } from '../../utils/markdownLinkComponents';
@@ -76,7 +79,15 @@ function createBlogMarkdownComponents(firstImageSrc, imageSizes) {
   };
 }
 
-export default function BlogPost({ blogPost, affiliates, boxPartners, glossaryTerms, stripRecipes, imageSizes }) {
+export default function BlogPost({
+  blogPost,
+  affiliates,
+  boxPartners,
+  glossaryTerms,
+  stripRecipes,
+  imageSizes,
+  keepGoing,
+}) {
   const blogMarkdownComponents = createBlogMarkdownComponents(
     blogPost.BlogPostBody?.match(FIRST_MARKDOWN_IMAGE)?.[1],
     imageSizes,
@@ -210,6 +221,7 @@ export default function BlogPost({ blogPost, affiliates, boxPartners, glossaryTe
                 </Markdown>
               );
             })}
+          <KeepGoing items={keepGoing} />
         </div>
 
         <div className={`${styles['sidebar']}`}>
@@ -270,6 +282,7 @@ export async function getStaticProps({ params }) {
       glossaryTerms,
       stripRecipes,
       imageSizes: await bodyImageSizes(attrs.BlogPostBody),
+      keepGoing: keepGoingForPost(attrs, (await strapiQueryCached(GET_ARTICLES_PAGE_POSTS)).blogPosts),
     },
   };
 }

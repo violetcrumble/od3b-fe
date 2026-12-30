@@ -1,0 +1,93 @@
+@use '../../styles/colors';
+@use '../../styles/breakpoints';
+@use '../../styles/tokens';
+
+.keep-going {
+  clear: both;
+  margin: 32px 0 48px;
+
+  @media print {
+    display: none;
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 24px;
+  }
+
+  .list {
+    display: grid;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: breakpoints.$breakpoint-sm) {
+      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  li {
+    max-width: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 16px;
+    background-color: colors.$white;
+    box-shadow: tokens.$shadow-card;
+    text-decoration: none;
+
+    @media (min-width: breakpoints.$breakpoint-sm) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &:hover .title {
+      text-decoration: underline;
+    }
+  }
+
+  .photo {
+    position: relative;
+    flex: 0 0 auto;
+    width: 96px;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+
+    img {
+      object-fit: cover;
+    }
+
+    @media (min-width: breakpoints.$breakpoint-sm) {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+    }
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .kind {
+    color: colors.$gray-darker;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .title {
+    color: colors.$brand-teal;
+    font-weight: bold;
+    line-height: 1.3;
+  }
+}

@@ -27,7 +27,8 @@ import { getFaqJsonLd, getRecipeFaqs } from '../../utils/recipeFaq';
 import { BONNIE } from '../../utils/authorSchema';
 import cloudinaryOptimize, { cloudinarySocialImage, cloudinarySchemaCrop43 } from '../../utils/cloudinaryOptimize';
 import getRelatedRecipes from '../../utils/getRelatedRecipes';
-import { DEFAULT_RECIPE_PHOTO, hasPhoto, listedRecipes } from '../../utils/recipePhoto';
+import { DEFAULT_RECIPE_PHOTO, hasPhoto, listedRecipes, newestRecipesFirst } from '../../utils/recipePhoto';
+import spiritCategory from '../../utils/spiritCategory';
 import NewsletterSignup from '../../components/NewsletterSignup/NewsletterSignup';
 import ThcAffiliateCTAs from '../../components/ThcAffiliateCTAs/ThcAffiliateCTAs';
 import RecipeRating from '../../components/RecipeRating/RecipeRating';
@@ -55,6 +56,7 @@ function recipePageTitle(title, searchTitle) {
 }
 
 export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe }) {
+  const category = spiritCategory(recipe);
   const pageTitle = recipePageTitle(recipe.title, recipe.searchTitle);
   const faqs = getRecipeFaqs(recipe.RecipeIntro);
   const photographed = hasPhoto(recipe);
@@ -158,6 +160,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
           items={[
             { name: 'Home', url: '/' },
             { name: 'Cocktail Recipes', url: '/cocktail-recipes' },
+            ...(category ? [{ name: category.name, url: category.url }] : []),
             { name: recipe.title },
           ]}
         />
@@ -377,6 +380,11 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
                 <RecipeListingCard key={related.recipeUrlSlug} recipe={related} />
               ))}
             </div>
+            <p className={styles['see-all']}>
+              <Link href={category ? category.url : '/cocktail-recipes'}>
+                See all {category ? category.all : 'cocktail recipes'}
+              </Link>
+            </p>
           </div>
         )}
       </div>
@@ -404,7 +412,13 @@ export async function getStaticProps({ params }) {
 
   const allRecipesData = await strapiQueryCached(GET_ALL_RECIPE_SUMMARIES);
 
-  const relatedRecipes = getRelatedRecipes(attrs, listedRecipes(allRecipesData.recipes));
+  const listed = listedRecipes(allRecipesData.recipes);
+  const sameSpirit = getRelatedRecipes(attrs, listed);
+  const relatedRecipes = sameSpirit.length
+    ? sameSpirit
+    : newestRecipesFirst(listed)
+        .filter((other) => other.recipeUrlSlug !== attrs.recipeUrlSlug)
+        .slice(0, 3);
 
   // THC recipes get affiliate CTA boxes in the sidebar. Each shows only the
   // partner whose product it actually uses; if no partner matches (e.g. a

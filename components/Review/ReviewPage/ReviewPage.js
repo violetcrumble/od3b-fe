@@ -14,12 +14,13 @@ import cloudinaryOptimize from '../../../utils/cloudinaryOptimize';
 import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/Review.module.scss';
 import Breadcrumb from '../../Breadcrumb/Breadcrumb';
+import KeepGoing from '../../KeepGoing/KeepGoing';
 import authorSchema from '../../../utils/authorSchema';
 import { isThcReview } from '../../../utils/reviewSections';
 
 // One template for every review. `section` (from utils/reviewSections) sets
 // the canonical URL, the breadcrumb trail and which sidebar to show.
-export default function ReviewPage({ review, section, affiliates = [], boxPartners = [], imageSizes }) {
+export default function ReviewPage({ review, section, affiliates = [], boxPartners = [], imageSizes, keepGoing }) {
   const canonicalUrl = `${SITE_URL}${section.basePath}/${review.reviewUrlSlug}`;
   const authorName = review.review_authors[0]?.AuthorName || 'Cocktail Underground';
   const listingImageUrl = review.listingCardImage?.url;
@@ -98,6 +99,8 @@ export default function ReviewPage({ review, section, affiliates = [], boxPartne
           <ReviewProsCons pros={review.pros?.items || []} cons={review.cons?.items || []} />
 
           {review.disclaimer && <p className={styles.disclaimer}>{review.disclaimer}</p>}
+
+          <KeepGoing items={keepGoing} />
         </div>
 
         <div className={`${styles['sidebar']}`}>
