@@ -1,4 +1,3 @@
-import { montserrat } from '../utils/fonts';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import { useRouter } from 'next/router';
 import useAffiliateClickTracking from '../utils/trackAffiliateClicks';
@@ -7,6 +6,7 @@ import useTrackingStatus from '../utils/trackingOptOut';
 import ErrorBoundary from '../components/ErrorBoundary/ErrorBoundary';
 import SignInDialog from '../components/Account/SignInDialog/SignInDialog';
 import { accountsEnabled } from '../utils/accountStore';
+import '../styles/fonts.scss';
 import '../styles/globals.scss';
 import '../styles/print.scss';
 
@@ -34,7 +34,7 @@ function MyApp({ Component, pageProps }) {
 
   return (
     <>
-      <div className={montserrat.className} data-clarity-mask={hideFromClarity ? 'true' : undefined}>
+      <div className="font-montserrat" data-clarity-mask={hideFromClarity ? 'true' : undefined}>
         <ErrorBoundary key={pageKey}>
           <Component key={pageKey} {...pageProps} />
         </ErrorBoundary>

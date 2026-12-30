@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Caveat } from 'next/font/google';
 import styles from './ShoppingList.module.scss';
 
-const caveat = Caveat({ subsets: ['latin'], weight: ['500', '700'] });
 const PREVIEW = 5;
 const plural = (count) => (count === 1 ? 'recipe' : 'recipes');
 
 function Recipes({ id, recipes }) {
   return (
-    <ul id={id} className={`${styles.recipes} ${caveat.className}`}>
+    <ul id={id} className={`${styles.recipes} font-caveat`}>
       {recipes.map((recipe) => (
         <li key={recipe.recipeUrlSlug}>
           <Link href={`/cocktail-recipes/${recipe.recipeUrlSlug}`}>{recipe.title}</Link>
@@ -42,7 +40,7 @@ function Row({ id, name, count, done, tick, aside, children, recipes }) {
     <li className={`${styles.row} ${done ? styles.done : ''}`}>
       {tick}
       <div className={styles.top}>
-        <span className={`${styles.name} ${caveat.className}`}>{name}</span>
+        <span className={`${styles.name} font-caveat`}>{name}</span>
         {aside}
         <span className={styles.count}>{count}</span>
       </div>
@@ -97,7 +95,7 @@ export default function ShoppingList({ summary, bottles, pantry, links, onAddBot
     <div className={`${styles.drawer} ${open ? styles.open : ''}`}>
       <button
         type="button"
-        className={`${styles.tab} ${caveat.className}`}
+        className={`${styles.tab} font-caveat`}
         aria-expanded={open}
         aria-controls="shopping-list"
         onClick={() => setOpen(!open)}
@@ -113,7 +111,7 @@ export default function ShoppingList({ summary, bottles, pantry, links, onAddBot
         <div className={styles.binding} />
         <div className={styles.sheet}>
           <div className={styles.title}>
-            <h2 id="shopping-list-heading" className={caveat.className}>
+            <h2 id="shopping-list-heading" className="font-caveat">
               Shopping list
             </h2>
             <button type="button" className={styles.text} onClick={() => setOpen(false)}>
