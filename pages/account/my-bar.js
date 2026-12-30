@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 import ContentWrapper from '../../components/ContentWrapper.js';
 import AccountFooter from '../../components/Account/AccountFooter/AccountFooter';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
@@ -13,6 +14,9 @@ import BottleShelf from '../../components/Account/Bottles/BottleShelf';
 import ProductCard, { ProductRow, UndoButton } from '../../components/Account/Bottles/BottleRows';
 import DeviceMerge from '../../components/Account/Bottles/DeviceMerge';
 import LocationManager from '../../components/Account/Bottles/LocationManager';
+import FirstSteps, { StaplesPrompt, STEP_BOTTLES } from '../../components/Account/FirstSteps/FirstSteps';
+import { BadgeEarned, BadgeList, BadgeRow, BadgeToast } from '../../components/Account/Badges/Badges';
+import { badgeProgress, readSeenBadges, saveSeenBadges } from '../../utils/barBadges';
 import ShareBar from '../../components/Account/ShareBar/ShareBar';
 import Modal from '../../components/Modal/Modal';
 import { GET_ALL_RECIPE_BAR_SUMMARIES } from '../../graphql/queries.js';
@@ -31,7 +35,7 @@ import {
   shortName,
   splitBarGroups,
 } from '../../utils/barShelf';
-import { WHISKEY_FILTER_KEYS } from '../../data/barShelf';
+import { STARTER_KEYS, WHISKEY_FILTER_KEYS } from '../../data/barShelf';
 import { BOTTLE_FAMILIES, THC_KEYS } from '../../data/barIngredientRules';
 import { downloadBarCsv } from '../../utils/exportBar';
 import {
@@ -147,6 +151,28 @@ function validKindFilter(products, kindFilter) {
   return owned.has(kindFilter);
 }
 
+const FAMILY_NAMES = ['Any whiskey', 'Any tequila', 'Any rum'];
+const STAPLES_SHOWN = 6;
+const STAPLES_ENOUGH = 3;
+
+function recipeStart(recipe, kindByKey, ownedKeys) {
+  if (!recipe?.barNeeds) return null;
+  const rows = recipe.barNeeds
+    .map((keys) => {
+      const family = BOTTLE_FAMILIES.findIndex((members) => members.includes(keys[0]) && keys.length >= members.length);
+      const names = keys.map((key) => kindByKey.get(key)?.name).filter(Boolean);
+      if (names.length === 0) return null;
+      return {
+        id: keys.join(),
+        name: family === -1 ? names.slice(0, 2).join(' or ') : FAMILY_NAMES[family],
+        kindKey: family === -1 ? keys[0] : null,
+        have: keys.some((key) => ownedKeys.includes(key)),
+      };
+    })
+    .filter(Boolean);
+  return rows.length > 0 ? { title: recipe.title, slug: recipe.recipeUrlSlug, rows } : null;
+}
+
 function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signedOut, firstName }) {
   const { tickGroups, kinds, kindByKey } = splitBarGroups(barGroups);
   const tickItems = tickGroups.flatMap((group) => group.items);
@@ -178,6 +204,9 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signed
   const [deviceFull, setDeviceFull] = useState(false);
   const [notice, setNotice] = useState(null);
   const [crossedOff, setCrossedOff] = useState([]);
+  const router = useRouter();
+  const [newBadge, setNewBadge] = useState(null);
+  const [showBadges, setShowBadges] = useState(false);
   const closeForm = () => {
     setForm(null);
     setNotice(null);
@@ -188,6 +217,12 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signed
     const timer = window.setTimeout(() => setNotice(null), 4000);
     return () => window.clearTimeout(timer);
   }, [notice]);
+
+  useEffect(() => {
+    if (!newBadge) return undefined;
+    const timer = window.setTimeout(() => setNewBadge(null), 10000);
+    return () => window.clearTimeout(timer);
+  }, [newBadge]);
 
   useEffect(() => {
     if (!removed) return undefined;
@@ -220,6 +255,39 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signed
     setCrossedOff((current) => (have ? [...current, key] : current.filter((crossed) => crossed !== key)));
     setBarItem(key, have);
   };
+
+  const fromSlug = typeof router.query.from === 'string' ? router.query.from : null;
+  const fromRecipe = fromSlug
+    ? recipeStart(
+        recipes.find((recipe) => recipe.recipeUrlSlug === fromSlug),
+        kindByKey,
+        ownedKeys,
+      )
+    : null;
+  const seen = Number(router.query.seen);
+  const seenCount = Number.isInteger(seen) && seen > 0 && seen < 1000 ? seen : null;
+  const starters = STARTER_KEYS.map((key) => kindByKey.get(key)).filter(Boolean);
+  const badges = badgeProgress({ bottles: bottles.length, recipes: matches.length });
+  const earnedIds = badges.filter((badge) => badge.earned).map((badge) => badge.id);
+  const [seenBadges, setSeenBadges] = useState(() => readSeenBadges() ?? earnedIds);
+  const freshBadges = earnedIds.filter((id) => !seenBadges.includes(id));
+  if (freshBadges.length > 0) {
+    setSeenBadges([...seenBadges, ...freshBadges]);
+    setNewBadge({ id: freshBadges.at(-1), more: freshBadges.length - 1 });
+  }
+
+  useEffect(() => {
+    saveSeenBadges(seenBadges);
+  }, [seenBadges]);
+
+  const earnedBadge = newBadge && badges.find((badge) => badge.id === newBadge.id);
+  const staples =
+    bottles.length > 0 && onHandCount < STAPLES_ENOUGH
+      ? pantry
+          .filter((item) => !item.done)
+          .sort((a, b) => b.inRecipes - a.inRecipes)
+          .slice(0, STAPLES_SHOWN)
+      : [];
 
   const products = groupProducts(bottles, kinds, kindByKey);
   const locations = [...new Set(bottles.map((bottle) => bottle.location).filter(Boolean))].sort((a, b) =>
@@ -415,6 +483,38 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signed
         </p>
       )}
 
+      {bottles.length < STEP_BOTTLES && (
+        <FirstSteps
+          bottleCount={bottles.length}
+          onHandCount={onHandCount}
+          matchCount={matches.length}
+          readyCount={readyCount}
+          starters={starters}
+          ownedKeys={ownedKeys}
+          fromRecipe={fromRecipe}
+          seenCount={seenCount}
+          onFind={() => openForm(null)}
+          onPickKind={(kindKey) => openForm(kindKey ? { kindKey } : null)}
+        />
+      )}
+
+      {bottles.length >= STEP_BOTTLES && <BadgeRow badges={badges} onSeeAll={() => setShowBadges(true)} />}
+
+      {showBadges && (
+        <Modal wide title="Badges" doneLabel="Done" onClose={() => setShowBadges(false)}>
+          <BadgeList badges={badges} />
+        </Modal>
+      )}
+
+      {staples.length > 0 && (
+        <StaplesPrompt
+          items={staples}
+          matchCount={matches.length}
+          readyCount={readyCount}
+          onTick={(key) => setBarItem(key, true)}
+        />
+      )}
+
       <section ref={shelfSectionRef} className={styles.summary}>
         <div>
           <div ref={headingRef} className={`${styles['summary-heading']} ${styles['shelf-heading']}`}>
@@ -437,22 +537,20 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signed
             {bottles.length > 0 && <ShareBar suggestedHandle={firstName} signedOut={signedOut} />}
           </div>
 
-          {bottles.length === 0 && (
-            <p>
-              Add the bottles you have at home: which ones, how many, and how full they are. The recipes you can make
-              show up below.
-            </p>
-          )}
-
           {form && (
             <Modal
               title="Add a bottle"
               onClose={closeForm}
               toast={
-                notice && {
-                  id: notice.id,
-                  onDismiss: () => setNotice(null),
-                  content: (
+                (notice || earnedBadge) && {
+                  id: notice ? notice.id : earnedBadge.id,
+                  onDismiss: () => {
+                    setNotice(null);
+                    setNewBadge(null);
+                  },
+                  content: !notice ? (
+                    <BadgeEarned badge={earnedBadge} more={newBadge.more} />
+                  ) : (
                     <>
                       {notice.text}{' '}
                       {matches.length > notice.before &&
@@ -468,6 +566,7 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signed
                           See all {matches.length}
                         </button>
                       )}
+                      {earnedBadge && <BadgeEarned after badge={earnedBadge} more={newBadge.more} />}
                     </>
                   ),
                 }
@@ -486,6 +585,9 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signed
                 matchCount={matches.length}
                 onNotice={(added) => setNotice({ ...added, id: Date.now() })}
                 recipeKeys={recipeKeys}
+                tickItems={tickItems}
+                bar={bar}
+                onTick={(key) => setBarItem(key, true)}
                 onAdd={(entries) => {
                   if (!canAddBottles(entries.length)) {
                     setDeviceFull(true);
@@ -703,6 +805,18 @@ function BarBody({ bar, bottles, barError, barGroups, recipes, shopLinks, signed
         />
       )}
 
+      {earnedBadge && !form && !showBadges && (
+        <BadgeToast
+          badge={earnedBadge}
+          more={newBadge.more}
+          onDismiss={() => setNewBadge(null)}
+          onSeeAll={() => {
+            setNewBadge(null);
+            setShowBadges(true);
+          }}
+        />
+      )}
+
       {removed && !panelOpen && (
         <p key={removed.id} className={styles.undo} role="status">
           Removed {removed.name}.
@@ -780,7 +894,7 @@ export default function MyBar({ recipes, barGroups, shopLinks }) {
       <>
         {/* Signed out, My Bar still works: the bottles and ticks are kept in this
             browser and join the account at sign-in. */}
-        {status === 'signedOut' && (
+        {status === 'signedOut' && (bottles.length > 0 || Object.keys(bar).length > 0) && (
           <p className={styles.notice}>
             Your bar is saved on this device.{' '}
             <button type="button" onClick={() => openSignIn({ trigger: 'my_bar_notice' })}>

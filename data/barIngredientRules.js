@@ -86,13 +86,13 @@ export const BOTTLE_FAMILIES = [ANY_WHISKEY_KEYS, ANY_TEQUILA_KEYS, ANY_RUM_KEYS
 // a recipe built on one never matches. The flavored kinds only file a bottle
 // on the shelf. Only applied to bottles in the spirits group.
 export const FLAVORED_SPIRIT =
-  /honey|\bapples?\b(?! brandy)|blackberry|pineapple|peach|limon|citron|orange vodka|habanero|jalapeno|coconut|malibu|cinnamon|fireball|peanut butter|skrewball|cherry|caramel|vanilla|maple|tennessee fire|infused|root beer|bam bam|empress|rock and rye|flavou?red|spiced/;
+  /honey|\bapples?\b(?! brandy)|blackberry|pineapple|peach|limon|citron|orange vodka|habanero|jalapeno|coconut|malibu|cinnamon|fireball|peanut butter|skrewball|cherry|caramel|vanilla|maple|tennessee fire|infused|root beer|bam bam|rock and rye|flavou?red|spiced/;
 
 // Wording that means alcohol even when no Bar Item claims it. A recipe with a
 // line like this stays out of "Recipes for your bar" until a Bar Item's match
 // words cover it, instead of showing to people who can't make it.
 export const OTHER_ALCOHOL =
-  /liqueur|amaro|amaretto|\bdram\b|vermouth|\bwine\b|schnapps|moonshine|\bspirit\b|chartreuse|curacao|sherry|\bsake\b|pisco|sotol|raicilla|bacanora|clairin|arrack|creme de|pastis|malibu|aperitif|\bscotch\b(?! bonnet)|whisk|\bgin\b|vodka|tequila|mezcal|\brh?um\b|brandy|cognac/;
+  /liqueur|amaro|amaretto|\bdram\b|vermouth|\bwine\b|schnapps|moonshine|\bspirit\b|chartreuse|curacao|sherry|\bsake\b|pisco|sotol|raicilla|bacanora|clairin|arrack|creme de|pastis|malibu|aperitif|\bscotch\b(?! bonnet)|whisk|\bgin\b|vodka|tequila|mezcal|\brh?um\b|brandy|cognac|\bport\b|madeira|marsala|genever|armagnac|calvados|kirsch|eau de vie|grappa|aquavit|akvavit|fernet|maraschino(?! cherr)|lillet|punt e mes|carpano|cocchi|dubonnet|bonal|byrrh|aperitivo|cappelletti|b&b|soju|shochu|baijiu|ouzo|sambuca/;
 
 // Garnish, rim, and serving lines are dropped completely: they're never a
 // bottle and never an "Also needs". GARNISH_ADD_ON trims a garnish note off the
@@ -106,15 +106,19 @@ export const ICE_LINE = /\bice\b(?! cream)/;
 export const GLASS_RINSE = /\b(rinse|wash)\b/;
 export const FOR_THE_GLASS = /,?\s*for the glass/;
 export const EQUAL_PARTS = /equal parts/;
+export const OPTIONAL_LINE = /\boptional\b/;
+export const NEXT_MEASURE = /,\s*(?=[\d.½¼¾⅓⅔]+\s*(?:oz|ml|parts?|dash|dashes|barspoons?)\b)/;
+const NOT_THE_FRUIT = '(?! bitters| soda| syrup| liqueur)';
 
 // Wording for the plain ticks under "Also on hand". A non-alcohol line that
 // matches one shows on recipe cards as that item until it's ticked. Anything
 // that matches none keeps its own words.
 export const EXTRA_WORDS = {
-  limes: /(?<!lemon[- ])\blimes?\b/,
-  lemons: /\blemons?\b(?![- ]lime)/,
-  oranges: /\boranges?\b(?! flower| blossom)/,
-  'simple-syrup': /(?<![a-z] )simple syrup|\b(?:rich|of|or|oz|ml|tsp|tbsp|cups?|parts?) simple syrup/,
+  limes: new RegExp(`(?<!lemon[- ])\\blimes?\\b${NOT_THE_FRUIT}`),
+  lemons: new RegExp(`\\blemons?\\b(?![- ]lime)${NOT_THE_FRUIT}`),
+  oranges: new RegExp(`\\boranges?\\b(?! flower| blossom)${NOT_THE_FRUIT}`),
+  'simple-syrup':
+    /(?<![a-z] )simple syrup|\b(?:rich|of|or|oz|ml|tsp|tbsp|cups?|parts?|barspoons?|teaspoons?|tablespoons?|dash|dashes|splash) simple syrup/,
   'demerara-syrup': /demerara/,
   'agave-nectar': /agave (nectar|syrup)/,
   'honey-syrup': /(?<!hot |spicy )\bhoney\b(?! ginger)/,
@@ -130,8 +134,8 @@ export const EXTRA_WORDS = {
   lemonade: /lemonade/,
   'pineapple-juice': /pineapple juice/,
   'cranberry-juice': /cranberry juice/,
-  'yuzu-juice': /yuzu/,
-  mint: /\bmint\b/,
+  'yuzu-juice': new RegExp(`yuzu${NOT_THE_FRUIT}`),
+  mint: new RegExp(`\\bmint\\b${NOT_THE_FRUIT}`),
   eggs: /\beggs?\b/,
   'heavy-cream': /heavy (whipping )?cream/,
   espresso: /espresso|\bcoffee\b/,

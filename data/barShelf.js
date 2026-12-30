@@ -16,6 +16,17 @@ export const WHISKEY_FILTER_KEYS = [
 
 export const OTHER_LIQUEUR_KEY = 'other-liqueur';
 
+export const STARTER_KEYS = [
+  'gin',
+  'vodka',
+  'bourbon',
+  'tequila',
+  'rum',
+  'orange-liqueur',
+  'sweet-vermouth',
+  'campari',
+];
+
 export const BOTTLE_SIZES = [50, 200, 375, 750, 1000, 1750];
 export const DEFAULT_SIZE = 750;
 export const sizeLabel = (ml) => (ml >= 1000 ? `${ml / 1000} L` : `${ml} ml`);

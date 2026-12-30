@@ -249,7 +249,11 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
 
             {accountsEnabled && !isThcRecipe && (
               <p className={styles['my-bar-prompt']}>
-                Got a few bottles at home? <Link href="/account/my-bar">See what else you can make with My Bar</Link>.
+                Got a few bottles at home?{' '}
+                <Link href={`/account/my-bar?from=${recipe.recipeUrlSlug}`}>
+                  See what else you can make with My Bar
+                </Link>
+                .
               </p>
             )}
 

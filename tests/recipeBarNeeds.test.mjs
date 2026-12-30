@@ -167,3 +167,93 @@ test('cristalino covers a plain tequila line and its own name, not a named style
 test('a flavored gin never stands in for gin', () => {
   assert.deepEqual(needs('2 oz gin'), [['gin']]);
 });
+
+test('"or" in brackets adds a choice when it names another kind', () => {
+  assert.deepEqual(needs('.25 to .5 oz / 8 to 15 ml Chambord (or crème de cassis)'), [
+    ['raspberry-liqueur', 'creme-de-cassis'],
+  ]);
+  assert.deepEqual(
+    needs('1.75 oz / 52 ml Amburana-aged cachaça (or an aged rhum agricole, which is what St. George uses)'),
+    [['cachaca', 'rhum-agricole']],
+  );
+  assert.deepEqual(needs('.5 oz / 15 ml Licor 43 (or vanilla syrup)'), [['licor-43']]);
+  assert.deepEqual(read('1 oz / 30 ml Simple syrup (or cucumber mint syrup)').extras, [{ key: 'simple-syrup' }]);
+});
+
+test('an optional line is never needed', () => {
+  assert.deepEqual(read('.75 oz / 22 ml Ole Smoky Blue Raspberry Moonshine (optional, mostly for color)'), {
+    needs: [],
+    blockers: [],
+    extras: [],
+  });
+  assert.deepEqual(needs('3 to 4 dashes Elemakule tiki bitters (optional)'), []);
+  assert.deepEqual(read('1 Egg white (optional)').extras, []);
+});
+
+test('Empress 1908 is gin', () => {
+  assert.deepEqual(read('0.75 oz / 22 ml Empress 1908 gin'), { needs: [['gin']], blockers: [], extras: [] });
+});
+
+test('a style before "or" borrows the family word after it', () => {
+  assert.deepEqual(needs('2 oz / 60 ml Light or gold rum'), [['rum', 'rum-aged', 'rum-dark']]);
+  assert.deepEqual(needs('2 oz / 60 ml Blanco or reposado tequila'), [['tequila', 'tequila-reposado']]);
+  assert.deepEqual(needs('1 oz sweet or dry vermouth'), [['sweet-vermouth', 'dry-vermouth']]);
+  assert.deepEqual(read('1 oz lime or lemon juice').needs, []);
+});
+
+test('a brand that names the style beats a shorter word on the line', () => {
+  assert.deepEqual(needs('2 oz Jim Beam Rye'), [['rye-whiskey']]);
+  assert.deepEqual(needs('2 oz Jim Beam'), [['bourbon', 'tennessee-whiskey']]);
+  assert.deepEqual(needs('2 oz St. George Dry Rye gin'), [['gin']]);
+  assert.deepEqual(needs('2 oz Rye whiskey (I used Jim Beam Rye)'), [['rye-whiskey']]);
+});
+
+test('a comma before the next measure splits two bottles', () => {
+  assert.deepEqual(needs('1.5 oz Gin, 1 oz Campari'), [['gin'], ['campari']]);
+  assert.deepEqual(needs('2 oz / 60 ml Bourbon, 100 proof or higher (I used Bulleit Barrel Strength)'), [
+    ['bourbon', 'tennessee-whiskey'],
+  ]);
+});
+
+test('soda, bitters, and syrup named after a fruit are not the fruit', () => {
+  assert.deepEqual(read('Orange soda, to top').extras, [{ name: 'orange soda' }]);
+  assert.deepEqual(read('2 dashes Lemon Bitters or Orange Bitters').extras, [
+    { name: 'lemon bitters or orange bitters' },
+  ]);
+  assert.deepEqual(read('0.5 oz Japanese Yuzu Syrup').extras, [{ name: 'japanese yuzu syrup' }]);
+  assert.deepEqual(read('2-3 dashes Chili lime bitters').extras, [{ name: 'chili lime bitters' }]);
+  assert.deepEqual(read('1 oz / 30 ml Orange juice').extras, [{ key: 'oranges' }]);
+  assert.deepEqual(read('0.5 oz yuzu juice').extras, [{ key: 'yuzu-juice' }]);
+});
+
+test('a barspoon of simple syrup is simple syrup', () => {
+  assert.deepEqual(read('1 barspoon Simple syrup').extras, [{ key: 'simple-syrup' }]);
+  assert.deepEqual(read('0.5 oz blueberry simple syrup').extras, [{ name: 'blueberry simple syrup' }]);
+});
+
+test('alcohol with no kind of its own blocks the recipe', () => {
+  [
+    '1 oz Punt e Mes',
+    '1 oz Carpano Antica',
+    '1 oz Cocchi Americano',
+    '1 oz Lillet Rosé',
+    '1 oz Dubonnet',
+    '1 oz tawny port',
+    '1 oz madeira',
+    '1 oz fino sherry',
+    '2 oz genever',
+    '2 oz armagnac',
+    '0.5 oz kirsch',
+    '1 oz pear eau de vie',
+    '1 oz grappa',
+    '1 oz aquavit',
+    '1 oz Cappelletti',
+    '1 oz Select Aperitivo',
+    '0.5 oz B&B',
+    '0.25 oz Maraschino',
+    '0.25 oz Fernet',
+  ].forEach((line) => assert.deepEqual(read(line).blockers, [line], line));
+  assert.deepEqual(needs('1 oz Lillet Blanc'), [['lillet-blanc']]);
+  assert.deepEqual(read('2 maraschino cherries').blockers, []);
+  assert.deepEqual(read('4 oz ginger beer').blockers, []);
+});

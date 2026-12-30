@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { BOTTLE_SIZES, DEFAULT_SIZE, OTHER_LIQUEUR_KEY, hasSizes, kindLabel, sizeLabel } from '../../../data/barShelf';
-import { looseText, normalizeText, kindGroups, kindTag } from '../../../utils/barShelf';
+import { looseText, normalizeText, kindGroups, kindTag, shortName } from '../../../utils/barShelf';
 import { matchKnownName, tidyName } from '../../../utils/bottleNames';
+import { EXTRA_WORDS } from '../../../data/barIngredientRules';
 import LocationPicker from './LocationPicker';
 import styles from './Bottles.module.scss';
 
@@ -64,6 +65,9 @@ export default function AddBottleForm({
   preset,
   matchCount,
   recipeKeys,
+  tickItems = [],
+  bar = {},
+  onTick,
   onAdd,
   onNotice,
   onClose,
@@ -97,6 +101,31 @@ export default function AddBottleForm({
     const match = matchKnownName(name, known);
     if (match?.exact) return { name: match.name, kind: match.kind };
     return { name, kind: guessKind(name, kinds) || modeKind, custom: true, suggestion: match };
+  };
+  const typedPlain = normalizeText(typed);
+  const tickResults =
+    wanted && !modeKind && onTick
+      ? tickItems
+          .filter(
+            (item) =>
+              EXTRA_WORDS[item.key]?.test(typedPlain) ||
+              (wanted.length >= 4 && looseText(item.name).startsWith(wanted)),
+          )
+          .slice(0, 2)
+          .map((item) => ({ tick: item, have: bar[item.key] !== undefined }))
+      : [];
+  const tickOff = ({ tick, have }) => {
+    if (!have) {
+      onTick(tick.key);
+      onNotice({ text: `Checked off ${shortName(tick.name)} under Also on hand.`, before: matchCount });
+    }
+    setQuery('');
+    window.setTimeout(() => searchRef.current?.focus(), 0);
+  };
+  const wordStart = (name) => {
+    const text = looseText(name);
+    if (text.startsWith(wanted)) return 0;
+    return ` ${text}`.includes(` ${wanted}`) ? 1 : 2;
   };
   let results = [];
   let kindResults = [];
@@ -134,16 +163,13 @@ export default function AddBottleForm({
   if (wanted) {
     results = known
       .filter((entry) => looseText(entry.name).includes(wanted))
-      .sort(
-        (a, b) =>
-          looseText(b.name).startsWith(wanted) - looseText(a.name).startsWith(wanted) || a.name.localeCompare(b.name),
-      )
+      .sort((a, b) => wordStart(a.name) - wordStart(b.name) || a.name.localeCompare(b.name))
       .slice(0, MAX_RESULTS);
   } else if (modeKind) {
     results = [...new Set(modeKind.brands)].map((name) => ({ name, kind: modeKind }));
   }
   const custom = wanted ? { custom: true } : null;
-  const options = [...topKinds, ...results, ...otherKinds, ...(custom ? [custom] : [])];
+  const options = [...tickResults, ...topKinds, ...results, ...otherKinds, ...(custom ? [custom] : [])];
   const activeOption = options[Math.min(active, options.length - 1)];
   const optionId = (option) => `${listId}-${options.indexOf(option)}`;
   const optionProps = (option, className = '') => ({
@@ -154,7 +180,8 @@ export default function AddBottleForm({
   });
   const choose = (option) => {
     if (!option) return;
-    if (option.custom) setPick(customPick(typed));
+    if (option.tick) tickOff(option);
+    else if (option.custom) setPick(customPick(typed));
     else if (option.kind) setPick({ name: option.name, kind: option.kind });
     else browseKind(option);
   };
@@ -251,7 +278,7 @@ export default function AddBottleForm({
               data-autofocus
               value={query}
               maxLength={120}
-              placeholder="Start typing, like Buffalo Trace or Campari"
+              placeholder="Start typing a brand or a kind"
               autoFocus
               enterKeyHint="done"
               autoCapitalize="words"
@@ -286,6 +313,16 @@ export default function AddBottleForm({
           )}
           {(results.length > 0 || kindResults.length > 0 || wanted) && (
             <ul id={listId} className={styles.results} role="listbox" aria-label="Matching bottles">
+              {tickResults.map((option) => (
+                <li key={`tick|${option.tick.key}`} role="presentation">
+                  <button type="button" {...optionProps(option)} onClick={() => tickOff(option)}>
+                    <span>{shortName(option.tick.name)}</span>
+                    <span className={`${styles.tag} ${styles.plain}`}>
+                      {option.have ? 'Already checked off' : 'Also on hand. Check it off'}
+                    </span>
+                  </button>
+                </li>
+              ))}
               {topKinds.map(kindRow)}
               {results.map((entry) => (
                 <li key={`${entry.kind.key}|${entry.name}`} role="presentation">

@@ -1,0 +1,279 @@
+@use '../../../styles/colors';
+@use '../../../styles/buttons';
+@use '../../../styles/zindices';
+
+.pin {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: colors.$shelf-gold;
+  border-radius: 50%;
+  background-color: colors.$brand-teal-800;
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  b {
+    position: absolute;
+    right: -10px;
+    bottom: -6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    font-size: 0.75rem;
+    color: colors.$black;
+    border-radius: 13px;
+    background-color: colors.$shelf-gold-dark;
+    box-shadow: 0 0 0 2px colors.$white;
+  }
+}
+
+.recipes {
+  color: colors.$white;
+  background-color: colors.$brand-purple-700;
+}
+
+.large {
+  width: 72px;
+  height: 72px;
+  margin: 8px;
+  box-shadow:
+    0 0 0 3px colors.$white,
+    0 0 0 6px colors.$shelf-gold-dark;
+
+  svg {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.small {
+  width: 36px;
+  height: 36px;
+  margin: 4px;
+  box-shadow:
+    0 0 0 2px colors.$white,
+    0 0 0 4px colors.$shelf-gold-dark;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.locked {
+  color: colors.$gray;
+  background-color: colors.$gray-lighter;
+  box-shadow:
+    0 0 0 3px colors.$white,
+    0 0 0 5px colors.$gray;
+
+  b {
+    color: colors.$white;
+    background-color: colors.$gray-darker;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin: 12px 0 24px;
+  padding: 8px 16px;
+  border-radius: buttons.$button-radius;
+  background-color: colors.$white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+
+  > button {
+    @include buttons.button-text;
+    min-height: 44px;
+  }
+}
+
+.pins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+}
+
+.next {
+  flex: 1 1 240px;
+
+  strong {
+    color: colors.$brand-purple;
+  }
+}
+
+.list {
+  h3 {
+    margin: 8px 0 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: colors.$brand-teal;
+  }
+
+  section + section h3 {
+    margin-top: 24px;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    @media (min-width: 600px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    padding: 12px 10px;
+    text-align: center;
+    border-radius: buttons.$button-radius;
+    background-color: colors.$gray-lighter;
+
+    strong {
+      line-height: 1.25;
+    }
+
+    .note {
+      font-size: 0.875rem;
+      line-height: 1.3;
+      color: colors.$gray-darker;
+    }
+  }
+
+  .waiting strong {
+    color: colors.$gray-darker;
+  }
+}
+
+.bar {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: colors.$white;
+
+  i {
+    display: block;
+    height: 100%;
+    background-color: colors.$brand-purple;
+  }
+}
+
+.earned {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: normal;
+
+  small {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: colors.$brand-teal-50;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  strong {
+    display: block;
+    font-size: 1.0625rem;
+  }
+
+  > span:last-child > span {
+    font-size: 0.875rem;
+  }
+}
+
+.after {
+  margin-top: 8px;
+}
+
+.toast {
+  position: fixed;
+  right: 12px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 12px;
+  z-index: zindices.$floating;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  max-width: 460px;
+  padding: 8px 6px 8px 12px;
+  margin: 0 auto;
+  color: colors.$white;
+  border-radius: 12px;
+  border: 2px solid colors.$brand-teal-200;
+  background-color: colors.$brand-teal-800;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+  animation: badge-in 0.25s ease-out;
+
+  .earned {
+    flex: 1 1 auto;
+  }
+
+  button {
+    flex: none;
+    min-height: 44px;
+    color: colors.$white;
+    background: none;
+
+    &:hover {
+      background-color: colors.$brand-teal-700;
+    }
+  }
+
+  .see {
+    padding: 0 10px;
+    font-weight: bold;
+    text-decoration: underline;
+  }
+
+  .close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes badge-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

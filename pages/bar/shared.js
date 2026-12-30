@@ -63,6 +63,12 @@ function SharedShelf({ shared, barGroups, recipes }) {
           </>
         )}
         .
+        {matches.length > 0 && (
+          <>
+            {' '}
+            <Link href={`/account/my-bar?seen=${matches.length}`}>What does yours make?</Link>
+          </>
+        )}
       </p>
 
       <BottleShelf products={products} grouped plain={!shared.levels} />

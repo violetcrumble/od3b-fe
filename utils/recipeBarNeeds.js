@@ -18,6 +18,8 @@ import {
   ICE_LINE,
   NAMED_WHISKEY,
   NAMED_WHISKEY_KEYS,
+  NEXT_MEASURE,
+  OPTIONAL_LINE,
   OTHER_ALCOHOL,
   SKIP_LINE,
   SPIRITS_GROUP,
@@ -31,10 +33,18 @@ import {
 
 // Lowercase, accents off ("Bénédictine" and "benedictine" are the same word),
 // curly apostrophes straightened.
-const normalize = (text) => String(text).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’]/g, "'");
+const normalize = (text) =>
+  String(text)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[‘’]/g, "'")
+    .replace(/\bst\.\s*/g, 'st ');
 
 const LEADING_WORD =
   /^([\d.,/½¼¾⅓⅔–-]+|oz|ml|dash|dashes|dropper|droppers|drop|drops|barspoon|barspoons|tsp|tbsp|teaspoon|teaspoons|tablespoon|tablespoons|cup|cups|part|parts|pinch|splash|slice|slices|sprig|sprigs|leaves|scoop|scoops|can|cans|of|off|to|a|an|few|about|top|with|fresh|freshly|squeezed|large|small|whole|the)$/;
+
+const SEVERAL_BOTTLES = new RegExp(`\\band\\b|&|\\+|${NEXT_MEASURE.source}`);
 
 const splitWords = (words) =>
   normalize(words || '')
@@ -112,6 +122,9 @@ export function createBarReader(barItems) {
     if ((word?.isSpirit || brand?.isSpirit) && FLAVORED_SPIRIT.test(text)) return 'blocked';
     const withCovers = (key) => ({ keys: [key, ...(ALSO_COVERED_BY[key] || [])] });
     if (!word) return withCovers(brand.key);
+    const brandNamesMore =
+      brand && brand.key !== word.key && brand.phrase.length > word.phrase.length && word.pattern.test(brand.phrase);
+    if (brandNamesMore) return withCovers(brand.key);
 
     // A brand settles a line that only names the family ("Appleton Estate rum"
     // is aged rum). A line that names a style keeps it ("Buffalo Trace rye").
@@ -137,7 +150,7 @@ export function createBarReader(barItems) {
   }
 
   function readTogether(text) {
-    const parts = text.split(EQUAL_PARTS.test(text) ? /,|\band\b|&/ : /\band\b|&|\+/);
+    const parts = text.split(EQUAL_PARTS.test(text) ? /,|\band\b|&/ : SEVERAL_BOTTLES);
     if (parts.length < 2) return null;
     const read = parts.map(readOption);
     const keyed = read.filter((option) => option?.keys);
@@ -146,6 +159,22 @@ export function createBarReader(barItems) {
     );
     if (distinct.length < 2) return null;
     return read.includes('blocked') ? 'blocked' : distinct.map((option) => option.keys);
+  }
+
+  function readShortChoice(choice, familyWord) {
+    const words = choice.trim().split(/\s+/).filter(Boolean);
+    while (words.length > 0 && LEADING_WORD.test(words[0])) words.shift();
+    if (words.length === 0 || words.length > 2) return null;
+    const option = readOption(`${words.join(' ')} ${familyWord}`);
+    return option?.keys ? option : null;
+  }
+
+  function readNoteChoices(notes) {
+    return notes
+      .map((note) => note.trim())
+      .filter((note) => /^or\b/.test(note))
+      .map((note) => note.replace(/^or\s+/, '').split(',')[0])
+      .filter((choice) => readOption(choice)?.keys);
   }
 
   const extraKeys = barItems.filter((item) => EXTRA_WORDS[item.key]).map((item) => item.key);
@@ -173,7 +202,8 @@ export function createBarReader(barItems) {
     let thcLines = 0;
 
     (recipe.cocktailIngredients?.ingredients || []).forEach((line) => {
-      const plain = normalize(String(line).replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')).replace(/\bst\.\s*/g, 'st ');
+      const plain = normalize(String(line).replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'));
+      if (OPTIONAL_LINE.test(plain)) return;
       const notes = [...plain.matchAll(/\(([^)]*)\)/g)].map((match) => match[1]);
       const unrinsed = plain.replace(/\([^)]*\)/g, '').replace(GARNISH_ADD_ON, '');
       const text = GLASS_RINSE.test(unrinsed) ? unrinsed.replace(FOR_THE_GLASS, '') : unrinsed;
@@ -184,13 +214,18 @@ export function createBarReader(barItems) {
 
       if (THC_PRODUCT.test(text)) thcLines += 1;
 
-      const choices = text.split(/\bor\b/).filter((choice) => THC_PRODUCT.test(choice) || !SKIP_LINE.test(choice));
-      if (choices.length === 0) return addExtra(text);
+      const written = text.split(/\bor\b/).filter((choice) => THC_PRODUCT.test(choice) || !SKIP_LINE.test(choice));
+      if (written.length === 0) return addExtra(text);
+      const choices = [...written, ...readNoteChoices(notes)];
       const together = choices.length === 1 ? readTogether(choices[0]) : null;
       if (together === 'blocked') return blockers.push(line);
       if (together) return together.forEach(addNeed);
 
-      const options = choices.map(readOption);
+      const familyWord = written.at(-1).trim().split(/\s+/).at(-1);
+      const options = choices.map(
+        (choice, index) =>
+          readOption(choice) ?? (index < written.length - 1 ? readShortChoice(choice, familyWord) : null),
+      );
       if (options.includes('free')) return addExtra(text);
       if (options.every((option) => option === null)) return ICE_LINE.test(text) ? undefined : addExtra(text);
       const keys = narrowByNotes([...new Set(options.flatMap((option) => option?.keys || []))], notes);
