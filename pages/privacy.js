@@ -4,7 +4,7 @@ import ContentWrapper from '../components/ContentWrapper.js';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';
 import SITE_URL from '../utils/siteUrl';
 
-const LAST_UPDATED = 'December 26, 2026';
+const LAST_UPDATED = 'December 30, 2026';
 const CONTACT_EMAIL = 'bonnie@cocktailunderground.com';
 
 export default function Privacy() {
@@ -67,9 +67,9 @@ export default function Privacy() {
           <li>
             <strong>Deleting it: </strong>use <em>Delete my account</em> at the bottom of{' '}
             <Link href="/account/my-bar">My Bar</Link> or <Link href="/account/favorites">My Favorites</Link>. It
-            removes your login and everything saved with it straight away. Star ratings you gave stay in each
-            recipe&apos;s total, but they&apos;re no longer tied to you. You can also email us and we&apos;ll do it for
-            you.
+            removes your login and everything saved with it from the site straight away. Backup copies we keep in case
+            something breaks are deleted within 30 days. Star ratings you gave stay in each recipe&apos;s total, but
+            they&apos;re no longer tied to you. You can also email us and we&apos;ll do it for you.
           </li>
           <li>
             <strong>Age: </strong>accounts are for people 21 and older.
@@ -91,7 +91,8 @@ export default function Privacy() {
           <li>
             <strong>How pages get used: </strong>we use Microsoft Clarity to see how people move through a page, like
             how far they scroll and what they tap. It records scrolling, clicks and taps, and hides anything typed into
-            a form. It uses cookies, doesn&apos;t tell us who you are, and isn&apos;t used on account pages.
+            a form. On account pages and shared bar pages it also hides the words on the page, so your name, your
+            bottles, and your recipes aren&apos;t recorded. It uses cookies and doesn&apos;t tell us who you are.
           </li>
           <li>
             <strong>Recipe ratings: </strong>a star rating is added to that recipe&apos;s total without your name. To

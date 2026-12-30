@@ -2,11 +2,14 @@ import SocialLinks from '../SocialLinks/SocialLinks';
 import NewsletterSignup from '../NewsletterSignup/NewsletterSignup';
 import Link from 'next/link';
 import Image from 'next/image';
+import useTrackingStatus from '../../utils/trackingOptOut';
 import styles from './Footer.module.scss';
 
 var currentTime = new Date();
 
 export default function Footer() {
+  const tracking = useTrackingStatus();
+
   return (
     <footer className={styles.footer}>
       <div className={styles['footer-grid-main']}>
@@ -142,6 +145,11 @@ export default function Footer() {
         As an Amazon Associate, Cocktail Underground earns from qualifying purchases.{' '}
         <Link href="/privacy">Privacy</Link> &middot; <Link href="/disclosure">Affiliate Disclosure</Link>
       </p>
+      {tracking.deviceOptOut && (
+        <p className={styles['footer-disclosure']}>
+          Tracking is off on this device. <Link href="/?notrack=0">Turn it back on</Link>
+        </p>
+      )}
     </footer>
   );
 }

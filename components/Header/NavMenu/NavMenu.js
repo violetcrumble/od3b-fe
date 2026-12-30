@@ -129,7 +129,10 @@ export default function NavMenu() {
                 <Link href="/account" className={styles['account-link']}>
                   {firstName ? (
                     <>
-                      Hi <span className={styles['account-name']}>{firstName}</span>
+                      Hi{' '}
+                      <span className={styles['account-name']} data-clarity-mask="true">
+                        {firstName}
+                      </span>
                     </>
                   ) : (
                     'Account'

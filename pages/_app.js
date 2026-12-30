@@ -3,6 +3,7 @@ import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import { useRouter } from 'next/router';
 import useAffiliateClickTracking from '../utils/trackAffiliateClicks';
 import useScrollDepthTracking from '../utils/trackScrollDepth';
+import useTrackingStatus from '../utils/trackingOptOut';
 import ErrorBoundary from '../components/ErrorBoundary/ErrorBoundary';
 import SignInDialog from '../components/Account/SignInDialog/SignInDialog';
 import { accountsEnabled } from '../utils/accountStore';
@@ -27,11 +28,13 @@ function MyApp({ Component, pageProps }) {
   // Once sign-in finishes the callback page moves on to a normal page, this
   // turns false and the tags load there with a clean address. Events pushed in
   // the meantime (login, sign_up) wait in the dataLayer and go out then.
-  const holdAnalytics = urlHasSignInTokens(pathname);
+  const tracking = useTrackingStatus();
+  const holdAnalytics = urlHasSignInTokens(pathname) || !tracking.allowed;
+  const hideFromClarity = pathname.startsWith('/account') || pathname.startsWith('/bar');
 
   return (
     <>
-      <div className={montserrat.className}>
+      <div className={montserrat.className} data-clarity-mask={hideFromClarity ? 'true' : undefined}>
         <ErrorBoundary key={pageKey}>
           <Component key={pageKey} {...pageProps} />
         </ErrorBoundary>
