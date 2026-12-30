@@ -933,7 +933,7 @@ export default function MyBar({ recipes, barGroups, shopLinks }) {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className={`constrained-content ${styles.page}`}>
+      <div className={`constrained-content tall-page ${styles.page}`}>
         <Breadcrumb
           items={[
             status === 'signedOut' ? { name: 'Home', url: '/' } : { name: 'My Account', url: '/account' },

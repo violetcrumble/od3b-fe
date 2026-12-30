@@ -18,6 +18,7 @@ import ThcAffiliateCTAs from '../../components/ThcAffiliateCTAs/ThcAffiliateCTAs
 import AmazonListingCard from '../../components/Cards/AmazonListingCard/AmazonListingCard';
 import Byline from '../../components/Byline/Byline';
 import { stripMarkdown } from '../../utils/recipeSteps';
+import { bodyImageProps, bodyImageSizes } from '../../utils/bodyImages';
 import SITE_URL from '../../utils/siteUrl';
 import cloudinaryOptimize from '../../utils/cloudinaryOptimize';
 import { guideLinkComponents } from '../../utils/markdownLinkComponents';
@@ -53,7 +54,7 @@ import { hasPhoto } from '../../utils/recipePhoto';
 // "First" is read from the markdown source rather than counted during render, which keeps server and client in sync.
 const FIRST_MARKDOWN_IMAGE = /!\[[^\]]*\]\(([^)\s]+)/;
 
-function createBlogMarkdownComponents(firstImageSrc) {
+function createBlogMarkdownComponents(firstImageSrc, imageSizes) {
   return {
     ...guideLinkComponents,
     table: ({ node, ...props }) => (
@@ -65,17 +66,21 @@ function createBlogMarkdownComponents(firstImageSrc) {
       if (NEGRONI_FAMILY_TREE_SRC_PATTERN.test(props.src || '')) {
         return <NegroniFamilyTree fallbackSrc={props.src} alt={props.alt} />;
       }
+      const sized = { ...props, ...bodyImageProps(props.src, imageSizes) };
       return props.src === firstImageSrc ? (
-        <img {...props} alt={props.alt || ''} fetchpriority="high" decoding="async" />
+        <img {...sized} alt={props.alt || ''} fetchpriority="high" decoding="async" />
       ) : (
-        <img {...props} alt={props.alt || ''} loading="lazy" decoding="async" />
+        <img {...sized} alt={props.alt || ''} loading="lazy" decoding="async" />
       );
     },
   };
 }
 
-export default function BlogPost({ blogPost, affiliates, boxPartners, glossaryTerms, stripRecipes }) {
-  const blogMarkdownComponents = createBlogMarkdownComponents(blogPost.BlogPostBody?.match(FIRST_MARKDOWN_IMAGE)?.[1]);
+export default function BlogPost({ blogPost, affiliates, boxPartners, glossaryTerms, stripRecipes, imageSizes }) {
+  const blogMarkdownComponents = createBlogMarkdownComponents(
+    blogPost.BlogPostBody?.match(FIRST_MARKDOWN_IMAGE)?.[1],
+    imageSizes,
+  );
   const canonicalUrl = `${SITE_URL}/blog/${blogPost.urlSlug}`;
   const metaDescription = blogPost.seoDescription || blogPost.TextPreviewSnippet;
 
@@ -264,6 +269,7 @@ export async function getStaticProps({ params }) {
       boxPartners: drinkingNowPartners(affiliatesData.affiliatePartners),
       glossaryTerms,
       stripRecipes,
+      imageSizes: await bodyImageSizes(attrs.BlogPostBody),
     },
   };
 }

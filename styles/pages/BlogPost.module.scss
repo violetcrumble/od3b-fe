@@ -72,6 +72,9 @@
   .blog-post-content li {
     max-width: 70ch;
   }
+  .blog-post-content img {
+    height: auto;
+  }
   .blog-post-content p:not([class]) img {
     // 340px cap: on wide screens 45% made photos taller than the text beside them,
     // leaving a gap before the next entry.

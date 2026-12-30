@@ -8,7 +8,7 @@
 // - Local assets (/logo.svg etc.) pass through untouched.
 export default function cloudinaryImageLoader({ src, width }) {
   if (src.includes('m.media-amazon.com')) {
-    return src.replace(/_SL\d+_/, `_SL${Math.min(width, 500)}_`);
+    return src.replace(/_S([LXY])\d+_/, (match, axis) => `_S${axis}${Math.min(width, 500)}_`);
   }
 
   if (!src.includes('res.cloudinary.com') || !src.includes('/upload/')) {

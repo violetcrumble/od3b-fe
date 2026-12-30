@@ -246,7 +246,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
             {accountsEnabled && !isThcRecipe && (
               <p className={styles['my-bar-prompt']}>
                 Got a few bottles at home?{' '}
-                <Link href={`/account/my-bar?from=${recipe.recipeUrlSlug}`}>
+                <Link href={`/account/my-bar?from=${recipe.recipeUrlSlug}`} prefetch={false}>
                   See what else you can make with My Bar
                 </Link>
                 .

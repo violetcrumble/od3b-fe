@@ -30,6 +30,10 @@ const nextConfig = {
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
+        source: '/:file((?!_next/).*\\.(?:svg|jpg|jpeg|png|gif|webp|ico))',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
+      },
+      {
         source: '/:path*',
         headers: [
           // next dev serves one of its own manifests as JSON, which nosniff blocks

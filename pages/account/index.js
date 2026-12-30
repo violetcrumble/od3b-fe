@@ -168,7 +168,7 @@ function BarSection({ bar, bottles, bottlesError, barGroups, recipes }) {
   }
 
   return (
-    <div className="constrained-content">
+    <div className="constrained-content tall-page">
       <section className={styles.section}>
         <div className={styles['bar-head']}>
           <h2 className="text-brand-purple">My Bar</h2>
@@ -195,7 +195,7 @@ function TopRatedSection({ ratedRecipes, favorites, recipes }) {
   if (top.length === 0) return null;
 
   return (
-    <div className="constrained-content">
+    <div className="constrained-content tall-page">
       <section className={`${styles.section} ${styles['after-band']}`}>
         <h2 className="text-brand-purple">Your top rated</h2>
         <p>The ones you gave 4 or 5 stars.</p>
@@ -224,7 +224,7 @@ export default function AccountHome({ recipes, barGroups }) {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className="constrained-content">
+      <div className="constrained-content tall-page">
         <div className={styles.hero}>
           <h1 className="text-brand-purple">
             {status !== 'signedOut' && firstName ? `Hi ${firstName}` : 'My Account'}
@@ -263,7 +263,7 @@ export default function AccountHome({ recipes, barGroups }) {
         </>
       )}
 
-      <div className="constrained-content">
+      <div className="constrained-content tall-page">
         <AccountFooter />
       </div>
     </ContentWrapper>

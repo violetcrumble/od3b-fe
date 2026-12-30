@@ -95,6 +95,8 @@ A blog body is split into chunks before it reaches react-markdown (`pages/blog/[
 - `next/image` uses the custom loader in `image-loader.js`, which serves sizes straight from Cloudinary (and Amazon) so Vercel's optimizer isn't billed. It chains its transform after any already in the URL.
 - A Cloudinary URL used outside `next/image` (og:image, JSON-LD) goes through `utils/cloudinaryOptimize.js`; `cloudinarySocialImage` crops square recipe photos to 1200x630.
 - New remote image hosts need a `remotePatterns` entry in `next.config.js`.
+- Photos inside article and review bodies are plain `<img>` tags. `utils/bodyImages.js` asks Cloudinary for each one's width and height at build time (`bodyImageSizes`, in the page's `getStaticProps`; a failed lookup just leaves the attributes off) and adds a `srcset` of 480 and 640 wide versions beside the size written in the address, so the page doesn't jump as photos load and phones get a smaller file.
+- Images and icons in `public/` are cached by browsers for a week (`next.config.js`), so a changed one needs a new file name to show up right away.
 
 ## SEO conventions
 

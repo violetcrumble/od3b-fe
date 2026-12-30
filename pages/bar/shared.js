@@ -124,7 +124,7 @@ export default function SharedBar({ recipes, barGroups }) {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className="constrained-content">
+      <div className="constrained-content tall-page">
         <Breadcrumb items={[{ name: 'Home', url: '/' }, { name: 'Shared bar' }]} />
         <h1 className="text-brand-purple">{title}</h1>
         <p className={styles.yours}>

@@ -1,6 +1,7 @@
 import { AFFILIATE_LINK_PATTERN } from './affiliateLink';
 import { guideAmazonLink } from './amazonTag';
 import { SPONSORED_REL } from './buyLink';
+import { bodyImageProps } from './bodyImages';
 
 const OUTSIDE_LINK_PATTERN =
   /^https?:\/\/(?!([a-z0-9-]+\.)*(cocktailunderground|onedrinkthreebars)\.com(?=[\/:?#]|$))/i;
@@ -22,5 +23,20 @@ export const guideLinkComponents = {
   ...markdownLinkComponents,
   a: (props) => markdownLinkComponents.a({ ...props, href: guideAmazonLink(props.href) }),
 };
+
+export function guideComponentsWithImageSizes(imageSizes) {
+  return {
+    ...guideLinkComponents,
+    img: ({ node, ...props }) => (
+      <img
+        {...props}
+        {...bodyImageProps(props.src, imageSizes)}
+        alt={props.alt || ''}
+        loading="lazy"
+        decoding="async"
+      />
+    ),
+  };
+}
 
 export default markdownLinkComponents;

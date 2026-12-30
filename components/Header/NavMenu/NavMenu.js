@@ -131,7 +131,7 @@ export default function NavMenu() {
         </li>
         {showMyBarLink && (
           <li className={`${styles['top-level-menu-item']} ${showAccount ? styles['my-bar-signed-in'] : ''}`}>
-            <Link href="/account/my-bar" className={activeClass('/account/my-bar')}>
+            <Link href="/account/my-bar" prefetch={false} className={activeClass('/account/my-bar')}>
               My Bar
             </Link>
           </li>
@@ -163,7 +163,9 @@ export default function NavMenu() {
                     <Link href="/account/favorites">My Favorites</Link>
                   </li>
                   <li>
-                    <Link href="/account/my-bar">My Bar</Link>
+                    <Link href="/account/my-bar" prefetch={false}>
+                      My Bar
+                    </Link>
                   </li>
                   <li>
                     <button type="button" className={styles['menu-button']} onClick={signOut}>
