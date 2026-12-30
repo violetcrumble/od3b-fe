@@ -105,14 +105,14 @@ function SignInForm() {
       </button>
 
       <h2 id="sign-in-heading" className="text-brand-purple">
-        Sign in
+        {status === 'sent' ? 'Check your inbox' : 'Sign in or create a free account'}
       </h2>
 
       {status === 'sent' ? (
         <>
           <p className={styles.sent} role="status">
-            Check your inbox. We sent a sign-in link to <strong>{email}</strong>. It can take a minute to arrive, and
-            it&apos;s worth a look in spam if it doesn&apos;t.
+            We sent a sign-in link to <strong>{email}</strong>. It can take a minute to arrive, and it&apos;s worth a
+            look in spam if it doesn&apos;t.
           </p>
           <p className={styles['sent-note']}>
             Open the link on this device, in this browser. Mail apps like Gmail often open links in their own browser,
@@ -160,7 +160,10 @@ function SignInForm() {
         </>
       ) : (
         <>
-          <p>Save your favorite recipes and keep track of what&apos;s in your bar.</p>
+          <p>
+            It&apos;s free, and the same form does both. Save your favorite recipes, keep your bar, use it on your
+            phone, and share it.
+          </p>
 
           <button type="button" className={styles.google} onClick={handleGoogle} disabled={busy}>
             <GoogleLogo />

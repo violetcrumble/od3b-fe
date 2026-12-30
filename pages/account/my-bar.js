@@ -17,6 +17,7 @@ import LocationManager from '../../components/Account/Bottles/LocationManager';
 import FirstSteps, { StaplesPrompt, STEP_BOTTLES } from '../../components/Account/FirstSteps/FirstSteps';
 import { BadgeEarned, BadgeList, BadgeRow, BadgeToast } from '../../components/Account/Badges/Badges';
 import { badgeProgress, readSeenBadges, saveSeenBadges } from '../../utils/barBadges';
+import SavePrompt from '../../components/Account/SavePrompt/SavePrompt';
 import ShareBar from '../../components/Account/ShareBar/ShareBar';
 import Modal from '../../components/Modal/Modal';
 import { GET_ALL_RECIPE_BAR_SUMMARIES } from '../../graphql/queries.js';
@@ -895,13 +896,7 @@ export default function MyBar({ recipes, barGroups, shopLinks }) {
         {/* Signed out, My Bar still works: the bottles and ticks are kept in this
             browser and join the account at sign-in. */}
         {status === 'signedOut' && (bottles.length > 0 || Object.keys(bar).length > 0) && (
-          <p className={styles.notice}>
-            Your bar is saved on this device.{' '}
-            <button type="button" onClick={() => openSignIn({ trigger: 'my_bar_notice' })}>
-              Sign in
-            </button>{' '}
-            to keep it and use it anywhere.
-          </p>
+          <SavePrompt bottleCount={bottles.length} />
         )}
         {deviceMerge && mergeLater && (
           <p className={styles.notice}>

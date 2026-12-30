@@ -1,0 +1,63 @@
+@use '../../../styles/colors';
+@use '../../../styles/buttons';
+
+.line {
+  margin: 12px 0 24px;
+  padding: 0 16px;
+  border: 2px solid colors.$brand-teal;
+  border-radius: buttons.$button-radius;
+  background-color: colors.$white;
+
+  button {
+    padding: 13px 0;
+    font-size: inherit;
+    font-weight: bold;
+    color: colors.$brand-teal;
+    text-align: left;
+    text-decoration: underline;
+    border-radius: 0;
+    background: none;
+
+    &:hover {
+      color: colors.$brand-teal-700;
+      background: none;
+    }
+  }
+}
+
+.nudge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 24px;
+  padding: 16px;
+  border: 2px solid colors.$brand-purple;
+  border-radius: buttons.$button-radius;
+  background-color: colors.$white;
+
+  p {
+    flex: 1 1 320px;
+    margin: 0;
+  }
+
+  strong {
+    color: colors.$brand-purple;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: center;
+}
+
+.create {
+  @include buttons.button-buy;
+}
+
+.later {
+  @include buttons.button-text;
+}
