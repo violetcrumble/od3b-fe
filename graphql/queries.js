@@ -252,6 +252,19 @@ const GET_ARTICLES_PAGE_POSTS = `{
   }
 }`;
 
+const GET_RECIPE_HUB_POSTS = `{
+  blogPosts(pagination: { limit: 1000 }) {
+    urlSlug
+    Title
+    topic
+    TextPreviewSnippet
+    ListingCardImage {
+      url
+    }
+    BlogPostBody
+  }
+}`;
+
 // The glossaries that have at least one term, for the Articles page's
 // "Look It Up" band. A glossary only gets a page once it has a term.
 const GET_GLOSSARY_LINKS = `
@@ -540,6 +553,7 @@ export {
   GET_ALL_BLOG_SLUGS,
   GET_ALL_BLOG_POSTS,
   GET_ARTICLES_PAGE_POSTS,
+  GET_RECIPE_HUB_POSTS,
   GET_GLOSSARY_LINKS,
   GET_BLOG_POST,
   GET_ALL_REVIEW_SLUGS,

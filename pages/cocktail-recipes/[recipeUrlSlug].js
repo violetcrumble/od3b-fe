@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {
   GET_ALL_RECIPE_SLUGS,
   GET_ALL_RECIPE_SUMMARIES,
+  GET_RECIPE_HUB_POSTS,
   GET_INDIVIDUAL_RECIPE,
   GET_ALL_AFFILIATE_PARTNERS,
 } from '../../graphql/queries';
@@ -29,6 +30,8 @@ import cloudinaryOptimize, { cloudinarySocialImage, cloudinarySchemaCrop43 } fro
 import getRelatedRecipes from '../../utils/getRelatedRecipes';
 import { DEFAULT_RECIPE_PHOTO, hasPhoto, listedRecipes, newestRecipesFirst } from '../../utils/recipePhoto';
 import spiritCategory from '../../utils/spiritCategory';
+import { hubForRecipe, hubsByRecipe } from '../../utils/recipeHubs';
+import HubCard from '../../components/HubCard/HubCard';
 import NewsletterSignup from '../../components/NewsletterSignup/NewsletterSignup';
 import ThcAffiliateCTAs from '../../components/ThcAffiliateCTAs/ThcAffiliateCTAs';
 import RecipeRating from '../../components/RecipeRating/RecipeRating';
@@ -55,7 +58,7 @@ function recipePageTitle(title, searchTitle) {
   return `${title} cocktail recipe`;
 }
 
-export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe }) {
+export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe, hub }) {
   const category = spiritCategory(recipe);
   const pageTitle = recipePageTitle(recipe.title, recipe.searchTitle);
   const faqs = getRecipeFaqs(recipe.RecipeIntro);
@@ -371,6 +374,8 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
         </div>
         {/* end col container */}
 
+        <HubCard hub={hub} />
+
         {relatedRecipes.length > 0 && (
           <div className={`${styles['related-recipes']}`}>
             <h2 className="text-brand-teal">You Might Also Like</h2>
@@ -402,6 +407,12 @@ export async function getStaticPaths() {
     paths,
     fallback: false,
   };
+}
+
+let hubIndex;
+function loadHubIndex() {
+  hubIndex ||= strapiQueryCached(GET_RECIPE_HUB_POSTS).then((data) => hubsByRecipe(data.blogPosts));
+  return hubIndex;
 }
 
 export async function getStaticProps({ params }) {
@@ -436,6 +447,7 @@ export async function getStaticProps({ params }) {
     props: {
       recipe: attrs,
       relatedRecipes,
+      hub: hubForRecipe(attrs, await loadHubIndex()),
       affiliates,
       isThcRecipe,
     },
