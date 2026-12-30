@@ -13,7 +13,7 @@ export const BONNIE = {
     'https://www.instagram.com/cocktail_underground/',
     'https://www.tiktok.com/@cocktailunderground',
     'https://www.facebook.com/cocktailunderground/',
-    'https://www.pinterest.com/onedrinkthreebars',
+    'https://www.pinterest.com/cocktailunderground',
   ],
 };
 

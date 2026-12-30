@@ -32,7 +32,7 @@ export default function SocialLinks() {
         </a>
       </li>
       <li>
-        <a href="https://www.pinterest.com/onedrinkthreebars" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.pinterest.com/cocktailunderground" target="_blank" rel="noopener noreferrer">
           <Image src={pinterestIcon} alt="Follow me on Pinterest" height={32} width={32} unoptimized />
         </a>
       </li>

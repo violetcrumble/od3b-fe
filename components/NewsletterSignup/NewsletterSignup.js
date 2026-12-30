@@ -53,7 +53,7 @@ export default function NewsletterSignup() {
       </p>
 
       {status === 'success' ? (
-        <p className={styles.success}>You&apos;re in! Check your inbox to confirm your subscription.</p>
+        <p className={styles.success}>You&apos;re in! A hello from me is on its way.</p>
       ) : (
         <form onSubmit={handleSubmit} className={styles.form}>
           <input
