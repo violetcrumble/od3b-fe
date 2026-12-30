@@ -1,11 +1,10 @@
-import Head from 'next/head';
+import Seo from '../../../components/Seo/Seo';
 import Link from 'next/link';
 import ContentWrapper from '../../../components/ContentWrapper';
 import ListingCard from '../../../components/Cards/ListingCard/ListingCard';
 import { GET_ALL_BLOG_POSTS } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import THC_GUIDE_SLUGS from '../../../utils/thcGuideSlugs';
-import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/THC.module.scss';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 
@@ -24,15 +23,11 @@ export async function getStaticProps() {
 export default function THCGuides({ guides }) {
   return (
     <ContentWrapper>
-      <Head>
-        <title>Cocktail Underground - THC Drinks - Guides</title>
-        <meta
-          name="description"
-          content="Practical guides to hemp-derived THC drinks: how much to drink, how they compare to alcohol, THC vs CBD, hangovers, and legality, all from real testing."
-        />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href={`${SITE_URL}/thc-drinks/guides`} />
-      </Head>
+      <Seo
+        title="Cocktail Underground - THC Drinks - Guides"
+        description="Practical guides to hemp-derived THC drinks: how much to drink, how they compare to alcohol, THC vs CBD, hangovers, and legality, all from real testing."
+        path="/thc-drinks/guides"
+      />
       <div className={`${styles['thc-page']} constrained-content`}>
         <Breadcrumb
           items={[{ name: 'Home', url: '/' }, { name: 'THC Drinks', url: '/thc-drinks' }, { name: 'Guides' }]}

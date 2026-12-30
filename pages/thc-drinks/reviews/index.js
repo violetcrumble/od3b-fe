@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '../../../components/Seo/Seo';
 import Link from 'next/link';
 import ContentWrapper from '../../../components/ContentWrapper';
 import ListingCard from '../../../components/Cards/ListingCard/ListingCard';
@@ -6,7 +6,6 @@ import NewsletterSignup from '../../../components/NewsletterSignup/NewsletterSig
 import { GET_ALL_REVIEWS } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import { REVIEW_SECTIONS, reviewHref, reviewsInSection } from '../../../utils/reviewSections';
-import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/THC.module.scss';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 
@@ -23,15 +22,11 @@ export async function getStaticProps() {
 export default function THCReviews({ reviews }) {
   return (
     <ContentWrapper>
-      <Head>
-        <title>Cocktail Underground - THC Drinks - Reviews</title>
-        <meta
-          name="description"
-          content="Honest reviews of THC drinks and seltzers: flavor, dose, price, and lab-test checks for Willie's Remedy, Crescent 9, Artet, and more."
-        />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href={`${SITE_URL}/thc-drinks/reviews`} />
-      </Head>
+      <Seo
+        title="Cocktail Underground - THC Drinks - Reviews"
+        description="Honest reviews of THC drinks and seltzers: flavor, dose, price, and lab-test checks for Willie's Remedy, Crescent 9, Artet, and more."
+        path="/thc-drinks/reviews"
+      />
       <div className={`${styles['thc-page']} constrained-content`}>
         <Breadcrumb
           items={[{ name: 'Home', url: '/' }, { name: 'THC Drinks', url: '/thc-drinks' }, { name: 'Reviews' }]}

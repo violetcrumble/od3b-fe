@@ -76,7 +76,6 @@ export default function AccountCallback() {
       <Head>
         <title>Signing in - Cocktail Underground</title>
         <meta name="robots" content="noindex" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
 
       <div className="constrained-content">

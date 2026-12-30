@@ -152,7 +152,6 @@ export default function BlogPost({
       <Head>
         <title>{blogPost.Title}</title>
         <meta name="description" content={metaDescription} />
-        <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:title" content={blogPost.Title} />
         <meta property="og:type" content="article" />

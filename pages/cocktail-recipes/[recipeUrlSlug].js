@@ -132,7 +132,6 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
       <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={description} />
-        <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/cocktail-recipes/${recipe.recipeUrlSlug}`} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:type" content="article" />

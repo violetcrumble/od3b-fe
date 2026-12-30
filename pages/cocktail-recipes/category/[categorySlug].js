@@ -171,7 +171,6 @@ export default function CategoryRecipes({ categorySlug, recipes }) {
       <Head>
         <title>{`Cocktail Underground - ${content.title}`}</title>
         <meta name="description" content={content.metaDescription} />
-        <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:title" content={`Cocktail Underground - ${content.title}`} />
         <meta property="og:type" content="website" />

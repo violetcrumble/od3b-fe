@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bodyImageUrls, bodyImageSrcSet, bodyImageProps } from '../utils/bodyImages.js';
+import { bodyImageUrls, bodyImageSizes, bodyImageSrcSet, bodyImageProps } from '../utils/bodyImages.js';
 
 const BASE = 'https://res.cloudinary.com/onedrinkthreebars/image/upload';
 
@@ -35,4 +35,9 @@ test('adds dimensions only when they are known', () => {
   assert.deepEqual(bodyImageProps(url, { [url]: { width: 800, height: 520 } }), { width: 800, height: 520 });
   assert.deepEqual(bodyImageProps(url, {}), {});
   assert.deepEqual(bodyImageProps(url, undefined), {});
+});
+
+test('a YouTube thumbnail gets its known size without a lookup', async () => {
+  const url = 'https://i.ytimg.com/vi/abc123/maxresdefault.jpg';
+  assert.deepEqual(await bodyImageSizes(`![video](${url})`), { [url]: { width: 1280, height: 720 } });
 });

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Head from 'next/head';
+import Seo from '../../../components/Seo/Seo';
 import Link from 'next/link';
 import Markdown from 'react-markdown';
 import ContentWrapper from '../../../components/ContentWrapper';
@@ -12,7 +12,6 @@ import { GET_ALL_AFFILIATE_PARTNERS } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../../utils/partnerCategory';
 import markdownLinkComponents from '../../../utils/markdownLinkComponents';
-import SITE_URL from '../../../utils/siteUrl';
 import thcStyles from '../../../styles/pages/THC.module.scss';
 import styles from '../../../styles/pages/LegalStates.module.scss';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
@@ -62,15 +61,11 @@ export default function LegalStates({ affiliates }) {
 
   return (
     <ContentWrapper>
-      <Head>
-        <title>Cocktail Underground - Are THC Drinks Legal in My State?</title>
-        <meta
-          name="description"
-          content="State-by-state guide to where hemp THC drinks are legal, restricted, or banned, with sources and review dates for all 50 states. Check yours before you buy."
-        />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href={`${SITE_URL}/thc-drinks/legal-states`} />
-      </Head>
+      <Seo
+        title="Cocktail Underground - Are THC Drinks Legal in My State?"
+        description="State-by-state guide to where hemp THC drinks are legal, restricted, or banned, with sources and review dates for all 50 states. Check yours before you buy."
+        path="/thc-drinks/legal-states"
+      />
       <div className={`${thcStyles['thc-page']} ${styles['legal-states-page']} constrained-content`}>
         <div className={styles['legal-content']}>
           <Breadcrumb

@@ -19,7 +19,6 @@ export default function Disclosure() {
       <Head>
         <title>{PAGE_TITLE}</title>
         <meta name="description" content={PAGE_DESCRIPTION} />
-        <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/disclosure`} />
         <meta property="og:title" content={PAGE_TITLE} />
         <meta property="og:type" content="website" />

@@ -39,7 +39,6 @@ export default function GlossaryPage({ glossary, terms, affiliates }) {
       <Head>
         <title>{title}</title>
         {glossary.seoDescription && <meta name="description" content={glossary.seoDescription} />}
-        <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:title" content={title} />
         <meta property="og:type" content="article" />

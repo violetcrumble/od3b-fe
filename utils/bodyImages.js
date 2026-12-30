@@ -3,6 +3,13 @@ const CLOUDINARY_UPLOAD = /^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload
 const WIDTH_TRANSFORM = /(\/upload\/(?:[^/]+,)?)w_(\d+)(?=[,/])/;
 const SMALLER_WIDTHS = [480, 640];
 const LOOKUP_TIMEOUT_MS = 8000;
+const YOUTUBE_THUMBNAIL = /^https:\/\/i\.ytimg\.com\/vi\/[^/]+\/(maxresdefault|sddefault|hqdefault|mqdefault)\.jpg$/;
+const YOUTUBE_SIZES = {
+  maxresdefault: { width: 1280, height: 720 },
+  sddefault: { width: 640, height: 480 },
+  hqdefault: { width: 480, height: 360 },
+  mqdefault: { width: 320, height: 180 },
+};
 
 export const BODY_IMAGE_SIZES = '(max-width: 600px) 92vw, 340px';
 
@@ -33,7 +40,13 @@ export async function bodyImageSizes(markdown) {
       return lookups.get(url);
     }),
   );
-  return Object.fromEntries(urls.map((url, index) => [url, sizes[index]]).filter(([, size]) => size));
+  const thumbnails = bodyImageUrls(markdown)
+    .map((url) => [url, YOUTUBE_SIZES[url.match(YOUTUBE_THUMBNAIL)?.[1]]])
+    .filter(([, size]) => size);
+  return Object.fromEntries([
+    ...urls.map((url, index) => [url, sizes[index]]).filter(([, size]) => size),
+    ...thumbnails,
+  ]);
 }
 
 export function bodyImageSrcSet(url) {

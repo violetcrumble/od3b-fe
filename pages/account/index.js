@@ -221,7 +221,6 @@ export default function AccountHome({ recipes, barGroups }) {
       <Head>
         <title>My Account - Cocktail Underground</title>
         <meta name="robots" content="noindex" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
 
       <div className="constrained-content tall-page">

@@ -59,7 +59,6 @@ export default function AlcoholAlternatives({ recipes }) {
       <Head>
         <title>{PAGE_TITLE}</title>
         <meta name="description" content={PAGE_DESCRIPTION} />
-        <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/alcohol-alternatives`} />
         <meta property="og:title" content={PAGE_TITLE} />
         <meta property="og:description" content={PAGE_DESCRIPTION} />

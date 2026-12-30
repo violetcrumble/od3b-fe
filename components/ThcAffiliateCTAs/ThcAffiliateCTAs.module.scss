@@ -1,6 +1,25 @@
+@use '../../styles/breakpoints';
+
 .thc-ctas {
   display: flex;
   flex-direction: column;
   gap: 20px;
   margin: 0;
+
+  .see-all {
+    margin: 0;
+    font-weight: bold;
+  }
+
+  @media (max-width: calc(breakpoints.$breakpoint-md - 1px)) {
+    > :nth-child(n + 3):not(.see-all) {
+      display: none;
+    }
+  }
+
+  @media (min-width: breakpoints.$breakpoint-md) {
+    .see-all {
+      display: none;
+    }
+  }
 }

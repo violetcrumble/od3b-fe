@@ -1,9 +1,11 @@
 import { useEffect, useId, useRef } from 'react';
+import useScrollLock from '../../utils/useScrollLock';
 import styles from './Modal.module.scss';
 
 export default function Modal({ title, onClose, doneLabel, wide, toast, children }) {
   const dialogRef = useRef(null);
   const titleId = useId();
+  useScrollLock(true);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -69,7 +71,7 @@ export default function Modal({ title, onClose, doneLabel, wide, toast, children
       <div className={styles.body}>{children}</div>
       {doneLabel && (
         <div className={styles.foot}>
-          <button type="button" onClick={onClose}>
+          <button type="button" className="button-primary" onClick={onClose}>
             {doneLabel}
           </button>
         </div>

@@ -121,7 +121,6 @@ export default function SharedBar({ recipes, barGroups }) {
         <meta property="og:image:height" content="630" />
         <meta property="og:site_name" content="Cocktail Underground" />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
 
       <div className="constrained-content tall-page">

@@ -46,7 +46,7 @@ export default function NewsletterSignup() {
   }
 
   return (
-    <div className={styles['newsletter-signup']}>
+    <div className={styles['newsletter-signup']} data-newsletter-signup>
       <h3 className="text-brand-teal">Get New Recipes in Your Inbox</h3>
       <p>
         Cocktail recipes, alcohol-free picks, and home bar finds every two weeks, straight from Cocktail Underground.

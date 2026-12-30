@@ -9,6 +9,7 @@ import {
   signInWithGoogle,
   useAccount,
 } from '../../../utils/accountStore';
+import useScrollLock from '../../../utils/useScrollLock';
 import styles from './SignInDialog.module.scss';
 
 // One copy lives in _app.js. Anything on the site opens it with openSignIn()
@@ -17,6 +18,7 @@ import styles from './SignInDialog.module.scss';
 export default function SignInDialog() {
   const { signInOpen } = useAccount();
   const dialogRef = useRef(null);
+  useScrollLock(signInOpen);
 
   useEffect(() => {
     const dialog = dialogRef.current;

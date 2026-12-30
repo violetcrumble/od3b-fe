@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '../../components/Seo/Seo';
 import ContentWrapper from '../../components/ContentWrapper';
 import CreatorCard from '../../components/Cards/CreatorCard/CreatorCard';
 import allaboutthecocktail from '../../public/friends/allaboutthecocktail.jpg';
@@ -6,20 +6,15 @@ import killdevill from '../../public/friends/killdevill.jpg';
 import gnome from '../../public/friends/gnome.jpeg';
 import waxseal from '../../public/friends/waxseal.jpg';
 import styles from '../../styles/pages/Friends.module.scss';
-import SITE_URL from '../../utils/siteUrl';
 
 export default function Friends() {
   return (
     <ContentWrapper showCallout quoteTag="any">
-      <Head>
-        <title>Cocktail Underground - The Best Cocktail Content Creators</title>
-        <meta
-          name="description"
-          content="Cocktail creators we love: YouTube channels, homemade bitters, custom cocktail design, and more friends of Cocktail Underground worth a follow."
-        />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href={`${SITE_URL}/friends`} />
-      </Head>
+      <Seo
+        title="Cocktail Underground - The Best Cocktail Content Creators"
+        description="Cocktail creators we love: YouTube channels, homemade bitters, custom cocktail design, and more friends of Cocktail Underground worth a follow."
+        path="/friends"
+      />
       <div className={`${styles['friends-page']} constrained-content`}>
         <h1 className="text-brand-purple">Friends of Cocktail Underground</h1>
 

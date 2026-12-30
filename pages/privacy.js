@@ -16,7 +16,6 @@ export default function Privacy() {
       <Head>
         <title>Privacy - Cocktail Underground</title>
         <meta name="description" content={description} />
-        <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={`${SITE_URL}/privacy`} />
         <meta property="og:title" content="Privacy - Cocktail Underground" />
         <meta property="og:type" content="website" />

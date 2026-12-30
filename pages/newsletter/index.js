@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '../../components/Seo/Seo';
 import ContentWrapper from '../../components/ContentWrapper';
 import NewsletterSignup from '../../components/NewsletterSignup/NewsletterSignup';
 import ThcAffiliateCTAs from '../../components/ThcAffiliateCTAs/ThcAffiliateCTAs';
@@ -6,20 +6,15 @@ import { GET_ALL_AFFILIATE_PARTNERS } from '../../graphql/queries';
 import { strapiQueryCached } from '../../utils/strapiQuery';
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../utils/partnerCategory';
 import styles from '../../styles/pages/BlogPost.module.scss';
-import SITE_URL from '../../utils/siteUrl';
 
 export default function Newsletter({ affiliates }) {
   return (
     <ContentWrapper>
-      <Head>
-        <title>Cocktail Underground - Newsletter Signup</title>
-        <meta
-          name="description"
-          content="Sign up for the Cocktail Underground newsletter: cocktail recipes, alcohol-free picks, and home bar finds every two weeks."
-        />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href={`${SITE_URL}/newsletter`} />
-      </Head>
+      <Seo
+        title="Cocktail Underground - Newsletter Signup"
+        description="Sign up for the Cocktail Underground newsletter: cocktail recipes, alcohol-free picks, and home bar finds every two weeks."
+        path="/newsletter"
+      />
       <div className={`${styles['blog-post-page']} constrained-content`}>
         <div className={styles['blog-post-content']}>
           <h1 className="text-brand-purple">The Cocktail Underground Newsletter</h1>

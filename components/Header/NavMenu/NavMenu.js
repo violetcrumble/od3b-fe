@@ -17,6 +17,59 @@ export default function NavMenu() {
   const activeClass = (href) =>
     currentPath === href || currentPath.startsWith(`${href}/`) ? styles.active : undefined;
 
+  const accountItem = (placement) => (
+    <li className={`${styles['top-level-menu-item']} ${styles['account-top-menu']} ${styles[placement]}`}>
+      {showAccount ? (
+        <>
+          <Link href="/account" className={styles['account-link']}>
+            {firstName ? (
+              <>
+                Hi{' '}
+                <span className={styles['account-name']} data-clarity-mask="true">
+                  {firstName}
+                </span>
+              </>
+            ) : (
+              'Account'
+            )}
+            <span className={styles.chevron} aria-hidden="true">
+              ▾
+            </span>
+          </Link>
+          <ul className={styles['sub-menu']}>
+            <li>
+              <Link href="/account">My Account</Link>
+            </li>
+            <li>
+              <Link href="/account/favorites">My Favorites</Link>
+            </li>
+            <li>
+              <Link href="/account/my-bar" prefetch={false}>
+                My Bar
+              </Link>
+            </li>
+            <li>
+              <button type="button" className={styles['menu-button']} onClick={signOut}>
+                Sign out
+              </button>
+            </li>
+          </ul>
+        </>
+      ) : (
+        <button
+          type="button"
+          className={styles['menu-button']}
+          onClick={() => {
+            setOpen(false);
+            openSignIn({ trigger: 'nav' });
+          }}
+        >
+          Sign in
+        </button>
+      )}
+    </li>
+  );
+
   return (
     <nav
       className={styles['nav-menu']}
@@ -48,6 +101,7 @@ export default function NavMenu() {
           if (event.target.closest('a')) setOpen(false);
         }}
       >
+        {accountsEnabled && accountItem('account-narrow')}
         <li className={`${styles['top-level-menu-item']} ${styles['cocktail-recipes-top-menu']}`}>
           <Link href="/cocktail-recipes" className={activeClass('/cocktail-recipes')}>
             Cocktail Recipes
@@ -163,58 +217,7 @@ export default function NavMenu() {
             </Link>
           </li>
         )}
-        {accountsEnabled && (
-          <li className={`${styles['top-level-menu-item']} ${styles['account-top-menu']}`}>
-            {showAccount ? (
-              <>
-                <Link href="/account" className={styles['account-link']}>
-                  {firstName ? (
-                    <>
-                      Hi{' '}
-                      <span className={styles['account-name']} data-clarity-mask="true">
-                        {firstName}
-                      </span>
-                    </>
-                  ) : (
-                    'Account'
-                  )}
-                  <span className={styles.chevron} aria-hidden="true">
-                    ▾
-                  </span>
-                </Link>
-                <ul className={styles['sub-menu']}>
-                  <li>
-                    <Link href="/account">My Account</Link>
-                  </li>
-                  <li>
-                    <Link href="/account/favorites">My Favorites</Link>
-                  </li>
-                  <li>
-                    <Link href="/account/my-bar" prefetch={false}>
-                      My Bar
-                    </Link>
-                  </li>
-                  <li>
-                    <button type="button" className={styles['menu-button']} onClick={signOut}>
-                      Sign out
-                    </button>
-                  </li>
-                </ul>
-              </>
-            ) : (
-              <button
-                type="button"
-                className={styles['menu-button']}
-                onClick={() => {
-                  setOpen(false);
-                  openSignIn({ trigger: 'nav' });
-                }}
-              >
-                Sign in
-              </button>
-            )}
-          </li>
-        )}
+        {accountsEnabled && accountItem('account-wide')}
       </ul>
     </nav>
   );

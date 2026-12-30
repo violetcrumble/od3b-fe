@@ -79,6 +79,11 @@ A blog body is split into chunks before it reaches react-markdown (`pages/blog/[
 - Markers are stripped from the JSON-LD `articleBody`.
 - The first image in the body loads eagerly because it's often the mobile LCP; the rest lazy-load. Tables get a scroll wrapper.
 
+## Page head
+
+- New pages use `components/Seo` for the title, description, canonical, and Open Graph tags (`path` is the address after the domain; `image` defaults to the hero's share image). Extra head tags, such as JSON-LD, go in as its children. Favicons come from `ContentWrapper`, so a page never adds its own.
+- The header's account item is written twice in `NavMenu` (first for the phone menu, last for desktop), with one hidden at each width, so tab order matches what's drawn.
+
 ## Getting around
 
 - Posts and reviews end with `components/KeepGoing`: three links picked at build time by `utils/keepGoing.js`. A post gets other posts from its own Articles section; a review gets up to two other reviews from its section, then buying guides (or THC posts on a THC review). The picks rotate by a hash of the slug, so they're stable between builds.

@@ -74,7 +74,6 @@ export default function Favorites({ recipes }) {
       <Head>
         <title>My Favorites - Cocktail Underground</title>
         <meta name="robots" content="noindex" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
 
       <div className="constrained-content">

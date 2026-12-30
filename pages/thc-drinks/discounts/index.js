@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '../../../components/Seo/Seo';
 import Link from 'next/link';
 import ContentWrapper from '../../../components/ContentWrapper';
 import NewsletterSignup from '../../../components/NewsletterSignup/NewsletterSignup';
@@ -6,7 +6,6 @@ import PartnerCards from '../../../components/PartnerCards/PartnerCards';
 import { GET_AFFILIATE_DISCOUNTS } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../../utils/partnerCategory';
-import SITE_URL from '../../../utils/siteUrl';
 import thcStyles from '../../../styles/pages/THC.module.scss';
 import styles from '../../../styles/pages/Discounts.module.scss';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
@@ -24,15 +23,11 @@ export async function getStaticProps() {
 export default function THCDiscounts({ partners }) {
   return (
     <ContentWrapper>
-      <Head>
-        <title>Cocktail Underground - THC Drinks - Discount Codes</title>
-        <meta
-          name="description"
-          content="THC drink discount codes from brands we've tested. Most of our partner brands stopped taking online orders when the federal hemp ban took effect December 11, 2026."
-        />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href={`${SITE_URL}/thc-drinks/discounts`} />
-      </Head>
+      <Seo
+        title="Cocktail Underground - THC Drinks - Discount Codes"
+        description="THC drink discount codes from brands we've tested. Most of our partner brands stopped taking online orders when the federal hemp ban took effect December 11, 2026."
+        path="/thc-drinks/discounts"
+      />
       <div className={`${thcStyles['thc-page']} constrained-content`}>
         <Breadcrumb
           items={[{ name: 'Home', url: '/' }, { name: 'THC Drinks', url: '/thc-drinks' }, { name: 'Discount Codes' }]}

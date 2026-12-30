@@ -64,7 +64,6 @@ export default function ReviewPage({ review, section, affiliates = [], boxPartne
       <Head>
         <title>{review.title}</title>
         <meta name="description" content={review.seoDescription || review.previewSnippet} />
-        <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:title" content={review.title} />
         <meta property="og:type" content="article" />

@@ -94,10 +94,20 @@
     display: none;
   }
   // The account rows go first so Sign in is the first thing in the open menu,
-  // with a rule setting them apart from the site links below.
+  // with a rule setting them apart from the site links below. They're written
+  // twice in the markup, first and last, and each width shows the one that
+  // matches its reading order.
   .account-top-menu {
-    order: -1;
     border-bottom: 1px solid colors.$brand-purple-700;
+  }
+  .account-wide {
+    display: none;
+  }
+}
+
+@media (min-width: breakpoints.$breakpoint-nav) {
+  .account-narrow {
+    display: none;
   }
 }
 

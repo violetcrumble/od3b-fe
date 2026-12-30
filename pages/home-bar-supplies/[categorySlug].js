@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '../../components/Seo/Seo';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import ContentWrapper from '../../components/ContentWrapper';
@@ -7,7 +7,6 @@ import ProductCategoryPills from '../../components/ProductCategoryPills/ProductC
 import { GET_AMAZON_PRODUCTS } from '../../graphql/queries';
 import { strapiQueryCached } from '../../utils/strapiQuery';
 import PRODUCT_CATEGORIES from '../../utils/productCategories';
-import SITE_URL from '../../utils/siteUrl';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import markdownLinkComponents from '../../utils/markdownLinkComponents';
 
@@ -33,12 +32,11 @@ export async function getStaticProps({ params }) {
 export default function ProductCategory({ category, products }) {
   return (
     <ContentWrapper>
-      <Head>
-        <title>{`Cocktail Underground - Shop - ${category.name}`}</title>
-        <meta name="description" content={category.metaDescription} />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href={`${SITE_URL}/home-bar-supplies/${category.slug}`} />
-      </Head>
+      <Seo
+        title={`Cocktail Underground - Shop - ${category.name}`}
+        description={category.metaDescription}
+        path={`/home-bar-supplies/${category.slug}`}
+      />
 
       <div className="constrained-content">
         <Breadcrumb

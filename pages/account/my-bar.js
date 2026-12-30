@@ -931,7 +931,6 @@ export default function MyBar({ recipes, barGroups, shopLinks }) {
       <Head>
         <title>My Bar - Cocktail Underground</title>
         <meta name="robots" content="noindex" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
 
       <div className={`constrained-content tall-page ${styles.page}`}>

@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '../../components/Seo/Seo';
 import Link from 'next/link';
 import ContentWrapper from '../../components/ContentWrapper';
 import ListingCard from '../../components/Cards/ListingCard/ListingCard';
@@ -6,7 +6,6 @@ import NewsletterSignup from '../../components/NewsletterSignup/NewsletterSignup
 import { GET_ALL_REVIEWS } from '../../graphql/queries';
 import { strapiQueryCached } from '../../utils/strapiQuery';
 import { REVIEW_SECTIONS, reviewHref, reviewsInSection } from '../../utils/reviewSections';
-import SITE_URL from '../../utils/siteUrl';
 import styles from '../../styles/pages/THC.module.scss';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 
@@ -23,15 +22,11 @@ export async function getStaticProps() {
 export default function Reviews({ reviews }) {
   return (
     <ContentWrapper>
-      <Head>
-        <title>Cocktail Underground - Reviews</title>
-        <meta
-          name="description"
-          content="Honest reviews of home bar gear and drinks we actually use: ice makers, canned cocktails, and more, tested in real cocktails."
-        />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href={`${SITE_URL}/reviews`} />
-      </Head>
+      <Seo
+        title="Cocktail Underground - Reviews"
+        description="Honest reviews of home bar gear and drinks we actually use: ice makers, canned cocktails, and more, tested in real cocktails."
+        path="/reviews"
+      />
       <div className={`${styles['thc-page']} constrained-content`}>
         <Breadcrumb items={[{ name: 'Home', url: '/' }, { name: 'Reviews' }]} />
 

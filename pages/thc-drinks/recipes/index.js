@@ -1,11 +1,10 @@
-import Head from 'next/head';
+import Seo from '../../../components/Seo/Seo';
 import ContentWrapper from '../../../components/ContentWrapper';
 import RecipeListingCard from '../../../components/Cards/RecipeListingCard/RecipeListingCard';
 import { GET_ALL_THC_RECIPES } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import styles from '../../../styles/pages/THC.module.scss';
 import NewsletterSignup from '../../../components/NewsletterSignup/NewsletterSignup';
-import SITE_URL from '../../../utils/siteUrl';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 import stableHash from '../../../utils/stableHash';
 import { listedRecipes } from '../../../utils/recipePhoto';
@@ -24,15 +23,11 @@ export async function getStaticProps() {
 export default function THCRecipes({ recipes }) {
   return (
     <ContentWrapper>
-      <Head>
-        <title>THC Drink Recipes and Cannabis Cocktails | Cocktail Underground</title>
-        <meta
-          name="description"
-          content="THC cocktail recipes made with hemp-derived drinks: real bartending technique, exact measurements, and THC dose notes for every drink."
-        />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href={`${SITE_URL}/thc-drinks/recipes`} />
-      </Head>
+      <Seo
+        title="THC Drink Recipes and Cannabis Cocktails | Cocktail Underground"
+        description="THC cocktail recipes made with hemp-derived drinks: real bartending technique, exact measurements, and THC dose notes for every drink."
+        path="/thc-drinks/recipes"
+      />
       <div className={`${styles['thc-page']} constrained-content`}>
         <Breadcrumb
           items={[{ name: 'Home', url: '/' }, { name: 'THC Drinks', url: '/thc-drinks' }, { name: 'Recipes' }]}

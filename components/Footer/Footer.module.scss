@@ -125,4 +125,16 @@
       }
     }
   }
+
+  :global(body:has(main [data-newsletter-signup])) & {
+    .footer-newsletter {
+      display: none;
+    }
+
+    @media (min-width: breakpoints.$breakpoint-lg) {
+      .footer-grid-main {
+        grid-template-columns: 1.1fr 1fr 1.2fr 1fr;
+      }
+    }
+  }
 }

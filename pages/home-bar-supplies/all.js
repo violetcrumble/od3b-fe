@@ -1,11 +1,10 @@
-import Head from 'next/head';
+import Seo from '../../components/Seo/Seo';
 import ContentWrapper from '../../components/ContentWrapper';
 import AmazonListingCard from '../../components/Cards/AmazonListingCard/AmazonListingCard';
 import ProductCategoryPills from '../../components/ProductCategoryPills/ProductCategoryPills';
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import { GET_AMAZON_PRODUCTS } from '../../graphql/queries';
 import { strapiQueryCached } from '../../utils/strapiQuery';
-import SITE_URL from '../../utils/siteUrl';
 
 // Every product in one grid. This was the whole /home-bar-supplies page
 // before that page became the Shop landing page.
@@ -22,15 +21,11 @@ export async function getStaticProps() {
 export default function AllSupplies({ products }) {
   return (
     <ContentWrapper>
-      <Head>
-        <title>Cocktail Underground - Shop - All Supplies</title>
-        <meta
-          name="description"
-          content="Every home bar product I link to in one place: bar tools, glassware, ice molds, bitters, syrups, garnishes, mixers, appliances and cocktail books."
-        />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href={`${SITE_URL}/home-bar-supplies/all`} />
-      </Head>
+      <Seo
+        title="Cocktail Underground - Shop - All Supplies"
+        description="Every home bar product I link to in one place: bar tools, glassware, ice molds, bitters, syrups, garnishes, mixers, appliances and cocktail books."
+        path="/home-bar-supplies/all"
+      />
 
       <div className="constrained-content">
         <Breadcrumb

@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '../../../components/Seo/Seo';
 import Link from 'next/link';
 import Markdown from 'react-markdown';
 import ContentWrapper from '../../../components/ContentWrapper';
@@ -10,7 +10,6 @@ import { GET_ALL_AFFILIATE_PARTNERS } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../../utils/partnerCategory';
 import markdownLinkComponents from '../../../utils/markdownLinkComponents';
-import SITE_URL from '../../../utils/siteUrl';
 import thcStyles from '../../../styles/pages/THC.module.scss';
 import styles from '../../../styles/pages/LegalStates.module.scss';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
@@ -49,13 +48,13 @@ export default function StateGuide({ guide, stateEntry, affiliates }) {
 
   return (
     <ContentWrapper>
-      <Head>
-        <title>{`Cocktail Underground - ${guide.seoTitle}`}</title>
-        <meta name="description" content={guide.metaDescription} />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href={`${SITE_URL}/thc-drinks/legal-states/${guide.slug}`} />
+      <Seo
+        title={`Cocktail Underground - ${guide.seoTitle}`}
+        description={guide.metaDescription}
+        path={`/thc-drinks/legal-states/${guide.slug}`}
+      >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} key="faq-jsonld" />
-      </Head>
+      </Seo>
       <div className={`${thcStyles['thc-page']} ${styles['legal-states-page']} constrained-content`}>
         <div className={styles['legal-content']}>
           <Breadcrumb
