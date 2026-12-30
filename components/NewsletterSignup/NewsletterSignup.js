@@ -52,9 +52,11 @@ export default function NewsletterSignup() {
         Cocktail recipes, alcohol-free picks, and home bar finds every two weeks, straight from Cocktail Underground.
       </p>
 
-      {status === 'success' ? (
-        <p className={styles.success}>You&apos;re in! A hello from me is on its way.</p>
-      ) : (
+      <div role="status">
+        {status === 'success' && <p className={styles.success}>You&apos;re in! A hello from me is on its way.</p>}
+      </div>
+
+      {status !== 'success' && (
         <form onSubmit={handleSubmit} className={styles.form}>
           <input
             type="email"
@@ -63,6 +65,8 @@ export default function NewsletterSignup() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             aria-label="Email address"
+            aria-invalid={status === 'error' ? 'true' : undefined}
+            aria-describedby={status === 'error' ? 'newsletter-signup-error' : undefined}
             disabled={status === 'loading'}
           />
           <button type="submit" disabled={status === 'loading'}>
@@ -71,7 +75,9 @@ export default function NewsletterSignup() {
         </form>
       )}
 
-      {status === 'error' && <p className={styles.error}>{errorMessage}</p>}
+      <div role="alert" id="newsletter-signup-error">
+        {status === 'error' && <p className={styles.error}>{errorMessage}</p>}
+      </div>
     </div>
   );
 }

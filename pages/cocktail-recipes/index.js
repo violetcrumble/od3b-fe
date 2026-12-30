@@ -2,19 +2,23 @@ import { useState } from 'react';
 import Head from 'next/head';
 import RecipeListingCard from '../../components/Cards/RecipeListingCard/RecipeListingCard';
 import CategoryNavPills from '../../components/CategoryNavPills/CategoryNavPills';
-import { GET_ALL_RECIPE_SUMMARIES } from '../../graphql/queries.js';
+import { GET_ALL_RECIPE_BAR_SUMMARIES, GET_ALL_RECIPE_SUMMARIES } from '../../graphql/queries.js';
 import { strapiQueryCached } from '../../utils/strapiQuery';
 import ContentWrapper from '../../components/ContentWrapper.js';
 import SITE_URL from '../../utils/siteUrl';
 import styles from '../../styles/pages/CocktailRecipes.module.scss';
 import { listedRecipes, newestRecipesFirst } from '../../utils/recipePhoto';
+import { addSearchText, searchRecipes } from '../../utils/recipeSearch';
 
 export async function getStaticProps() {
-  const data = await strapiQueryCached(GET_ALL_RECIPE_SUMMARIES);
+  const [data, withIngredients] = await Promise.all([
+    strapiQueryCached(GET_ALL_RECIPE_SUMMARIES),
+    strapiQueryCached(GET_ALL_RECIPE_BAR_SUMMARIES),
+  ]);
 
   return {
     props: {
-      recipes: newestRecipesFirst(listedRecipes(data.recipes)),
+      recipes: addSearchText(newestRecipesFirst(listedRecipes(data.recipes)), withIngredients.recipes),
     },
   };
 }
@@ -22,7 +26,7 @@ export async function getStaticProps() {
 export default function Recipes({ recipes }) {
   const [searchTerm, setSearchTerm] = useState('');
 
-  const visibleRecipes = recipes.filter((recipe) => recipe.title.toLowerCase().includes(searchTerm.toLowerCase()));
+  const visibleRecipes = searchRecipes(recipes, searchTerm);
 
   return (
     <ContentWrapper>
@@ -61,7 +65,8 @@ export default function Recipes({ recipes }) {
 
         {visibleRecipes.length === 0 && searchTerm && (
           <p role="status">
-            No recipe names match &ldquo;{searchTerm}&rdquo;. Search looks at drink names, so try a shorter word.
+            No recipes match &ldquo;{searchTerm}&rdquo;. Search looks at drink names, spirits, and ingredients, so try a
+            shorter word.
           </p>
         )}
 

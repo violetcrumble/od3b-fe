@@ -1,4 +1,5 @@
 @use '../../styles/colors';
+@use '../../styles/breakpoints';
 
 .glossary {
   clear: both;
@@ -42,7 +43,7 @@
     font-size: 26px;
     scroll-margin-top: 16px;
 
-    @media screen and (max-width: 768px) {
+    @media screen and (max-width: breakpoints.$breakpoint-tablet) {
       font-size: 24px;
     }
   }

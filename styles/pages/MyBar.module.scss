@@ -1,5 +1,5 @@
 @use '../colors';
-@use '../grids';
+@use '../breakpoints';
 @use '../zindices';
 
 .group {
@@ -25,11 +25,11 @@
   padding: 0;
   list-style: none;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -227,7 +227,7 @@
     border-top: 1px solid colors.$brand-teal-200;
   }
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     > section + section {
@@ -311,7 +311,7 @@
   .add-more {
     display: none;
 
-    @media (min-width: grids.$breakpoint-sm) {
+    @media (min-width: breakpoints.$breakpoint-sm) {
       display: inline;
     }
   }
@@ -320,7 +320,7 @@
 .add-open {
   display: none;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     display: inline-flex;
   }
 }
@@ -346,7 +346,7 @@
   border-radius: 8px;
   background-color: colors.$white;
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
@@ -409,7 +409,7 @@
     padding-inline: 14px;
   }
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     justify-content: flex-start;
     gap: 8px 24px;
 
@@ -427,7 +427,7 @@
   font-size: 1.375rem;
   color: colors.$brand-purple;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     font-size: 1.5rem;
   }
 }
@@ -435,7 +435,7 @@
 .shelf-heading .heading {
   font-size: 1.375rem;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     font-size: 1.875rem;
   }
 }

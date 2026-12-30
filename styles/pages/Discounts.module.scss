@@ -1,5 +1,5 @@
 @use '../colors';
-@use '../grids';
+@use '../breakpoints';
 
 .discount-list {
   display: grid;
@@ -7,7 +7,7 @@
   gap: 24px;
   margin-top: 24px;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     grid-template-columns: repeat(2, 1fr);
   }
 }

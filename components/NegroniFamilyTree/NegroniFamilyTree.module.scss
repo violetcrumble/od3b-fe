@@ -1,4 +1,5 @@
 @use '../../styles/colors';
+@use '../../styles/breakpoints';
 
 .tree {
   display: block;
@@ -100,7 +101,7 @@
 }
 
 // Five columns of 34px type do not survive a phone screen, so the tree is desktop-only.
-@media screen and (max-width: 600px) {
+@media screen and (max-width: breakpoints.$breakpoint-sm) {
   .tree {
     display: none;
   }

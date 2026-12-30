@@ -1,12 +1,12 @@
 @use '../../../styles/colors';
-@use '../../../styles/grids';
+@use '../../../styles/breakpoints';
 @use '../../../styles/zindices';
 
 .heading {
   font-size: 1.375rem;
   color: colors.$brand-purple;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     font-size: 1.5rem;
   }
 
@@ -64,12 +64,12 @@
   padding: 0;
   list-style: none;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
   }
@@ -97,7 +97,7 @@
     text-decoration: underline;
   }
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
@@ -117,7 +117,7 @@
     object-fit: cover;
   }
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     width: 100%;
   }
 }
@@ -164,7 +164,7 @@
   z-index: zindices.$raised;
   transform: translateY(-50%);
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     top: 18px;
     right: 18px;
     transform: none;

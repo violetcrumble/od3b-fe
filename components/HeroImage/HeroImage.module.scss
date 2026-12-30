@@ -1,5 +1,5 @@
 @use '../../styles/colors';
-@use '../../styles/grids';
+@use '../../styles/breakpoints';
 @use '../../styles/zindices';
 
 .hero {
@@ -44,13 +44,13 @@
         margin: calc(55vw - 113px) auto 0;
 
         // Under 360px the heading wraps to three lines, so start it one line higher.
-        @media (max-width: 359px) {
+        @media (max-width: (breakpoints.$breakpoint-xxs - 1px)) {
           margin-top: calc(55vw - 153px);
         }
       }
     }
 
-    @media (min-width: grids.$breakpoint-sm) and (max-width: calc(grids.$breakpoint-md - 1px)) {
+    @media (min-width: breakpoints.$breakpoint-sm) and (max-width: calc(breakpoints.$breakpoint-md - 1px)) {
       height: 640px;
 
       .heroImg {
@@ -130,7 +130,7 @@
         filter: brightness(1.12);
       }
 
-      @media (min-width: grids.$breakpoint-sm) {
+      @media (min-width: breakpoints.$breakpoint-sm) {
         padding: 21px 43px;
         font-size: 20px;
       }
@@ -148,7 +148,7 @@
   }
 }
 
-@media (min-width: grids.$breakpoint-md) {
+@media (min-width: breakpoints.$breakpoint-md) {
   .hero {
     height: 60vh;
     &.christmas {

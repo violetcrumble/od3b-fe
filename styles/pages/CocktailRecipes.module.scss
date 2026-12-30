@@ -1,5 +1,5 @@
 @use '../../styles/colors';
-@use '../../styles/grids';
+@use '../../styles/breakpoints';
 
 .recipe-controls {
   margin-bottom: 24px;
@@ -15,7 +15,7 @@
 }
 
 .recipe-grid:global(.listings-3-col) {
-  @media (max-width: calc(grids.$breakpoint-sm - 1px)) {
+  @media (max-width: calc(breakpoints.$breakpoint-sm - 1px)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 12px;
 

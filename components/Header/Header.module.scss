@@ -1,5 +1,5 @@
 @use '../../styles/colors';
-@use '../../styles/grids';
+@use '../../styles/breakpoints';
 @use '../../styles/zindices';
 
 .header {
@@ -39,7 +39,7 @@
     color: colors.$white;
     display: inline-block;
     font-size: 20px;
-    @media (max-width: 599px) {
+    @media (max-width: (breakpoints.$breakpoint-sm - 1px)) {
       font-size: 16px;
     }
     font-weight: bold;
@@ -52,7 +52,7 @@
     z-index: zindices.$logo;
   }
 
-  @media (min-width: grids.$breakpoint-nav) {
+  @media (min-width: breakpoints.$breakpoint-nav) {
     padding: 8px 0;
     height: 105px;
 
@@ -68,13 +68,13 @@
     }
   }
 
-  @media (min-width: grids.$breakpoint-nav-wordmark) {
+  @media (min-width: breakpoints.$breakpoint-nav-wordmark) {
     .logo-text {
       display: inline-block;
     }
   }
 
-  @media (min-width: grids.$breakpoint-nav-full) {
+  @media (min-width: breakpoints.$breakpoint-nav-full) {
     .logo-text {
       font-size: 24px;
       letter-spacing: 1px;

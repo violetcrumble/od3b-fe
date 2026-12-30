@@ -1,5 +1,5 @@
 @use '../../styles/colors';
-@use '../../styles/grids';
+@use '../../styles/breakpoints';
 
 .breadcrumb {
   font-size: 14px;
@@ -8,7 +8,7 @@
   text-transform: uppercase;
   color: colors.$black;
 
-  @media screen and (min-width: grids.$breakpoint-sm) {
+  @media screen and (min-width: breakpoints.$breakpoint-sm) {
     font-size: 16px;
   }
 

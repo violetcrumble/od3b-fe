@@ -1,5 +1,5 @@
 @use '../../styles/colors';
-@use '../../styles/grids';
+@use '../../styles/breakpoints';
 @use '../../styles/zindices';
 
 .modal {
@@ -33,7 +33,7 @@
     outline-offset: 2px;
   }
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     width: calc(100vw - 48px);
     max-height: calc(100vh - 48px);
 
@@ -58,7 +58,7 @@
     outline: none;
   }
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     padding: 14px 12px 8px 22px;
   }
 }
@@ -88,7 +88,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     padding: 4px 22px 22px;
   }
 }
@@ -104,7 +104,7 @@
     font-weight: bold;
   }
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     padding: 12px 22px 14px;
   }
 }

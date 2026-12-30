@@ -1,5 +1,6 @@
 @use '../../styles/colors';
 @use '../../styles/buttons';
+@use '../../styles/breakpoints';
 
 .category-nav-pills {
   margin-bottom: 44px;
@@ -29,7 +30,7 @@
   &.single-row {
     margin-bottom: 24px;
 
-    @media (max-width: 599px) {
+    @media (max-width: (breakpoints.$breakpoint-sm - 1px)) {
       display: flex;
       flex-wrap: nowrap;
       overflow-x: auto;

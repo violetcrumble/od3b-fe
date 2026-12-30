@@ -1,5 +1,5 @@
 @use '../../../styles/colors';
-@use '../../../styles/grids';
+@use '../../../styles/breakpoints';
 @use '../../../styles/buttons';
 @use '../../../styles/zindices';
 
@@ -66,7 +66,7 @@ $wall: colors.$brand-teal-800;
   overflow-y: auto;
   overscroll-behavior: contain;
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     max-height: 60vh;
   }
   border: 2px solid colors.$brand-teal;
@@ -234,7 +234,7 @@ $wall: colors.$brand-teal-800;
     background-color: colors.$brand-teal-50;
   }
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     grid-template-columns: minmax(0, 1fr) 132px 14px;
 
     .summary-status {
@@ -505,7 +505,7 @@ $wall: colors.$brand-teal-800;
   );
   background-size: 100% var(--row);
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     --bottle-width: 108px;
     --bottle-height: 256px;
     --plank: 26px;
@@ -517,7 +517,7 @@ $wall: colors.$brand-teal-800;
 .labeled {
   --head: 50px;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     --head: 56px;
   }
 }
@@ -540,7 +540,7 @@ $wall: colors.$brand-teal-800;
   text-transform: uppercase;
   pointer-events: none;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     font-size: 11px;
   }
 }
@@ -594,7 +594,7 @@ $wall: colors.$brand-teal-800;
     white-space: nowrap;
   }
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     width: 26px;
     margin-left: 6px;
 
@@ -645,7 +645,7 @@ $wall: colors.$brand-teal-800;
   font-size: 11px;
   font-weight: bold;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     font-size: 13px;
   }
 }
@@ -665,7 +665,7 @@ $wall: colors.$brand-teal-800;
   font-weight: bold;
   white-space: nowrap;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     right: 2px;
     padding: 1px 7px;
     font-size: 10px;

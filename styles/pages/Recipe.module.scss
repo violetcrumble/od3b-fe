@@ -1,6 +1,7 @@
 @use '../../styles/colors';
 @use '../../styles/affiliateLinks';
 @use '../buttons';
+@use '../breakpoints';
 
 .recipe-page {
   .recipe-header {
@@ -88,7 +89,7 @@
     aspect-ratio: 16 / 9;
     margin-top: 20px;
 
-    @media screen and (max-width: 767px) {
+    @media screen and (max-width: (breakpoints.$breakpoint-tablet - 1px)) {
       width: 100vw;
       margin-left: calc(50% - 50vw);
     }
@@ -301,7 +302,7 @@
     }
   }
 
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: breakpoints.$breakpoint-tablet) {
     .recipe-header {
       flex-direction: row;
       align-items: flex-start;

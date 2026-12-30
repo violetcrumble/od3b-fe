@@ -1,5 +1,5 @@
 @use '../../styles/colors';
-@use '../../styles/grids';
+@use '../../styles/breakpoints';
 @use '../../styles/card';
 
 // -----------------------
@@ -25,7 +25,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     grid-template-columns: repeat(5, 1fr);
     gap: 14px;
   }
@@ -53,7 +53,7 @@
   }
 
   // Tablet and up: photo on top, name underneath.
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     flex-direction: column;
     justify-content: center;
     text-align: center;
@@ -73,7 +73,7 @@
     mix-blend-mode: multiply;
   }
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     flex: 0 0 auto;
     width: 96px;
     height: 96px;
@@ -95,7 +95,7 @@
   font-size: 14px;
   overflow-wrap: anywhere;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     font-size: inherit;
   }
 }
@@ -104,7 +104,7 @@
   font-size: 13px;
   color: colors.$gray-darker;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     font-size: 14px;
   }
 }
@@ -131,11 +131,11 @@
   grid-template-columns: 1fr;
   gap: 20px;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     grid-template-columns: repeat(3, 1fr);
   }
 }

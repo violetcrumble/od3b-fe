@@ -2,7 +2,9 @@
 @use './colors.scss';
 @use './colorUtilities.scss';
 @use './grids.scss';
+@use './breakpoints';
 @use './buttons';
+@use './zindices';
 
 body {
   background-color: colors.$gray-lighter;
@@ -32,13 +34,13 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--grid-gap, 16px);
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--grid-gap-wide, 24px);
   }
 
   &.from-tablet {
-    @media (min-width: grids.$breakpoint-sm) {
+    @media (min-width: breakpoints.$breakpoint-sm) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
@@ -48,6 +50,28 @@ body {
   line-height: 1.4;
   margin: 0 0 16px 0;
 }
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: zindices.$skip-link;
+  padding: 12px 18px;
+  border-radius: buttons.$button-radius;
+  background-color: colors.$brand-purple;
+  color: colors.$white;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+#main-content:focus {
+  outline: none;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

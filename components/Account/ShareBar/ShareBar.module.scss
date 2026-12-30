@@ -1,5 +1,5 @@
 @use '../../../styles/colors';
-@use '../../../styles/grids';
+@use '../../../styles/breakpoints';
 
 .share {
   display: contents;
@@ -8,7 +8,7 @@
 button.toggle {
   padding: 8px 12px;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     margin-left: -8px;
     padding: 8px 20px;
   }
@@ -16,7 +16,7 @@ button.toggle {
   span {
     display: none;
 
-    @media (min-width: grids.$breakpoint-sm) {
+    @media (min-width: breakpoints.$breakpoint-sm) {
       display: inline;
     }
   }

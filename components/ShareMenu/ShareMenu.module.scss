@@ -1,12 +1,13 @@
 @use '../../styles/colors';
 @use '../../styles/buttons';
 @use '../../styles/zindices';
+@use '../../styles/breakpoints';
 
 .share-menu {
   position: relative;
   display: flex;
 
-  @media (max-width: 767px) {
+  @media (max-width: (breakpoints.$breakpoint-tablet - 1px)) {
     position: static;
   }
 
@@ -41,7 +42,7 @@
     z-index: zindices.$popup;
     width: min(300px, 85vw);
 
-    @media (min-width: 768px) {
+    @media (min-width: breakpoints.$breakpoint-tablet) {
       left: auto;
       right: 0;
     }

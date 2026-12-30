@@ -1,4 +1,5 @@
 @use '../../styles/colors';
+@use '../../styles/breakpoints';
 
 // Both boxes start below any floated body photo so it can't hang into them.
 .quick-picks {
@@ -61,7 +62,7 @@
   // Jump links from the quick picks box land a little above the card.
   scroll-margin-top: 16px;
 
-  @media screen and (max-width: 600px) {
+  @media screen and (max-width: breakpoints.$breakpoint-sm) {
     grid-template-columns: minmax(0, 1fr);
   }
 

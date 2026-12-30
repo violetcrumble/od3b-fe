@@ -24,10 +24,16 @@ export default function ContentWrapper({ children, thcPage = false, showCallout 
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </Head>
 
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
       <ThcNoticeBar thcPage={thcPage} />
       <Header />
 
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
 
       {showCallout && <RandomCallout tag={calloutTag} path={path} />}
       <Footer />

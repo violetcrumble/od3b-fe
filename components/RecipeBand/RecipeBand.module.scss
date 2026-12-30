@@ -1,5 +1,5 @@
 @use '../../styles/colors';
-@use '../../styles/grids';
+@use '../../styles/breakpoints';
 @use '../../styles/card';
 
 .recipes {
@@ -10,7 +10,7 @@
   margin: 0;
   padding: 0;
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
   }
@@ -58,7 +58,7 @@
   font-weight: 700;
   line-height: 1.3;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     font-size: 17px;
   }
 }

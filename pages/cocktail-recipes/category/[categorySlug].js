@@ -5,7 +5,8 @@ import ContentWrapper from '../../../components/ContentWrapper';
 import RecipeListingCard from '../../../components/Cards/RecipeListingCard/RecipeListingCard';
 import CategoryNavPills from '../../../components/CategoryNavPills/CategoryNavPills';
 import filterRecipesByCategory from '../../../utils/filterRecipesByCategory.js';
-import { GET_ALL_RECIPE_SUMMARIES } from '../../../graphql/queries.js';
+import { GET_ALL_RECIPE_BAR_SUMMARIES, GET_ALL_RECIPE_SUMMARIES } from '../../../graphql/queries.js';
+import { addSearchText, searchRecipes } from '../../../utils/recipeSearch';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import SITE_URL from '../../../utils/siteUrl';
 import styles from '../../../styles/pages/CocktailRecipes.module.scss';
@@ -137,7 +138,10 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
-  const data = await strapiQueryCached(GET_ALL_RECIPE_SUMMARIES);
+  const [data, withIngredients] = await Promise.all([
+    strapiQueryCached(GET_ALL_RECIPE_SUMMARIES),
+    strapiQueryCached(GET_ALL_RECIPE_BAR_SUMMARIES),
+  ]);
 
   const recipes = newestRecipesFirst(
     filterRecipesByCategory(
@@ -149,7 +153,7 @@ export async function getStaticProps({ params }) {
   return {
     props: {
       categorySlug: params.categorySlug,
-      recipes,
+      recipes: addSearchText(recipes, withIngredients.recipes),
     },
   };
 }
@@ -158,7 +162,7 @@ export default function CategoryRecipes({ categorySlug, recipes }) {
   const [searchTerm, setSearchTerm] = useState('');
   const content = CATEGORY_CONTENT[categorySlug];
 
-  const visibleRecipes = recipes.filter((recipe) => recipe.title.toLowerCase().includes(searchTerm.toLowerCase()));
+  const visibleRecipes = searchRecipes(recipes, searchTerm);
 
   const canonicalUrl = `${SITE_URL}/cocktail-recipes/category/${encodeURIComponent(categorySlug)}`;
 
@@ -203,7 +207,8 @@ export default function CategoryRecipes({ categorySlug, recipes }) {
 
         {visibleRecipes.length === 0 && searchTerm && (
           <p role="status">
-            No recipe names match &ldquo;{searchTerm}&rdquo;. Search looks at drink names, so try a shorter word.
+            No recipes match &ldquo;{searchTerm}&rdquo;. Search looks at drink names, spirits, and ingredients, so try a
+            shorter word.
           </p>
         )}
 

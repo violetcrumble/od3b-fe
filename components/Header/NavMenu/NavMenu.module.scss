@@ -1,5 +1,5 @@
 @use '../../../styles/colors';
-@use '../../../styles/grids';
+@use '../../../styles/breakpoints';
 @use '../../../styles/buttons';
 @use '../../../styles/zindices';
 
@@ -68,7 +68,7 @@
 // The hamburger menu only. It's kept short enough to fit a phone screen: with
 // every spirit category listed it ran past the menu's max-height and the
 // account rows at the bottom were cut off.
-@media (max-width: (grids.$breakpoint-nav - 1px)) {
+@media (max-width: (breakpoints.$breakpoint-nav - 1px)) {
   .menu {
     display: flex;
     flex-direction: column;
@@ -79,7 +79,8 @@
   .cocktail-recipes-top-menu .sub-menu {
     display: none;
   }
-  .thc-drinks-top-menu .sub-menu {
+  .thc-drinks-top-menu .sub-menu,
+  .articles-top-menu .sub-menu {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -197,7 +198,7 @@
   background-color: colors.$black;
 }
 
-@media (min-width: grids.$breakpoint-nav) {
+@media (min-width: breakpoints.$breakpoint-nav) {
   // In the full-nav layout the menu sits in normal flow and flexbox centers
   // it vertically; absolute positioning is only for the hamburger overlay.
   .nav-menu {
@@ -232,6 +233,7 @@
   }
   .cocktail-recipes-top-menu,
   .thc-drinks-top-menu,
+  .articles-top-menu,
   .account-top-menu {
     &:hover,
     &:focus-within {
@@ -265,7 +267,7 @@
   }
 }
 
-@media (min-width: grids.$breakpoint-nav-full) {
+@media (min-width: breakpoints.$breakpoint-nav-full) {
   .top-level-menu-item a,
   .top-level-menu-item .menu-button {
     padding: 12px;
@@ -277,7 +279,7 @@
   }
 }
 
-@media (min-width: grids.$breakpoint-nav) and (max-width: (grids.$breakpoint-nav-full - 1px)) {
+@media (min-width: breakpoints.$breakpoint-nav) and (max-width: (breakpoints.$breakpoint-nav-full - 1px)) {
   .six-items .top-level-menu-item > a {
     padding-left: 4px;
     padding-right: 4px;

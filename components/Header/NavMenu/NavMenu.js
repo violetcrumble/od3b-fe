@@ -105,10 +105,24 @@ export default function NavMenu() {
             </li>
           </ul>
         </li>
-        <li className={styles['top-level-menu-item']}>
-          <Link href="/blog" className={activeClass('/blog')}>
+        <li className={`${styles['top-level-menu-item']} ${styles['articles-top-menu']}`}>
+          <Link href="/blog" className={activeClass('/blog') || activeClass('/reviews')}>
             Articles
+            <span className={styles.chevron} aria-hidden="true">
+              ▾
+            </span>
           </Link>
+          <ul className={styles['sub-menu']}>
+            <li className={styles['wide-only']}>
+              <Link href="/blog">All Articles</Link>
+            </li>
+            <li>
+              <Link href="/blog#buying-guides">Buying Guides</Link>
+            </li>
+            <li>
+              <Link href="/reviews">Reviews</Link>
+            </li>
+          </ul>
         </li>
         <li className={styles['top-level-menu-item']}>
           <Link href="/home-bar-supplies" className={activeClass('/home-bar-supplies')}>

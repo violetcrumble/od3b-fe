@@ -1,6 +1,7 @@
 @use '../../../styles/colors';
 @use '../../../styles/buttons';
 @use '../../../styles/zindices';
+@use '../../../styles/breakpoints';
 
 .pin {
   position: relative;
@@ -143,7 +144,7 @@
     margin: 0;
     list-style: none;
 
-    @media (min-width: 600px) {
+    @media (min-width: breakpoints.$breakpoint-sm) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }

@@ -1,5 +1,5 @@
 @use '../../styles/colors';
-@use '../../styles/grids';
+@use '../../styles/breakpoints';
 
 // Slim notice above the site header on THC pages. Dark purple so it reads as
 // part of the black header rather than a page banner.
@@ -40,7 +40,7 @@
   }
 
   // Phone width: drop the middle sentence so the bar stays two short lines.
-  @media (max-width: calc(grids.$breakpoint-sm - 1px)) {
+  @media (max-width: calc(breakpoints.$breakpoint-sm - 1px)) {
     font-size: 13px;
     padding: 6px 8px;
 

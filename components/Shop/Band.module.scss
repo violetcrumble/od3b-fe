@@ -1,6 +1,6 @@
 @use 'sass:color';
 @use '../../styles/colors';
-@use '../../styles/grids';
+@use '../../styles/breakpoints';
 
 .band {
   // Focus rings inside a band. The dark version overrides this.
@@ -10,7 +10,7 @@
   color: var(--band-text);
   padding: 40px 0;
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     padding: 56px 0;
   }
 

@@ -1,5 +1,5 @@
 @use '../../styles/colors';
-@use '../../styles/grids';
+@use '../../styles/breakpoints';
 
 .footer {
   background-color: colors.$black;
@@ -93,7 +93,7 @@
     }
   }
 
-  @media (min-width: grids.$breakpoint-md) {
+  @media (min-width: breakpoints.$breakpoint-md) {
     .footer-grid-main {
       grid-template-columns: repeat(2, 1fr);
 
@@ -114,7 +114,7 @@
     }
   }
 
-  @media (min-width: grids.$breakpoint-lg) {
+  @media (min-width: breakpoints.$breakpoint-lg) {
     .footer-grid-main {
       grid-template-columns: 1.1fr 1fr 1.2fr 1fr 1.6fr;
 

@@ -1,6 +1,6 @@
 @use 'sass:color';
 @use '../../styles/colors';
-@use '../../styles/grids';
+@use '../../styles/breakpoints';
 
 .callout,
 .placeholder {
@@ -8,7 +8,7 @@
   min-height: 260px;
   margin-top: 60px;
 
-  @media screen and (min-width: grids.$breakpoint-md) {
+  @media screen and (min-width: breakpoints.$breakpoint-md) {
     min-height: 430px;
   }
 
@@ -71,7 +71,7 @@
   transform: translate(-50%, -50%) rotate(-11.92deg);
   pointer-events: none;
 
-  @media screen and (max-width: grids.$breakpoint-md) {
+  @media screen and (max-width: breakpoints.$breakpoint-md) {
     left: 110px;
     width: 240px;
     height: 318px;

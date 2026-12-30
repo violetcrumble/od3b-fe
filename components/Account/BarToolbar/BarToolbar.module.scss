@@ -1,5 +1,5 @@
 @use '../../../styles/colors';
-@use '../../../styles/grids';
+@use '../../../styles/breakpoints';
 @use '../../../styles/buttons';
 @use '../../../styles/zindices';
 
@@ -8,7 +8,7 @@
   align-items: flex-start;
   gap: 8px;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     gap: 12px;
   }
 }
@@ -28,7 +28,7 @@
     border: 1px solid colors.$brand-teal;
     border-radius: 10px;
 
-    @media (min-width: grids.$breakpoint-sm) {
+    @media (min-width: breakpoints.$breakpoint-sm) {
       padding: 6px 16px;
     }
   }
@@ -50,7 +50,7 @@
     border-radius: 10px;
     background-color: colors.$white;
 
-    @media (min-width: grids.$breakpoint-sm) {
+    @media (min-width: breakpoints.$breakpoint-sm) {
       width: 150px;
       padding: 6px 12px;
     }
@@ -60,7 +60,7 @@
 .long {
   display: none;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     display: inline;
   }
 }
@@ -72,7 +72,7 @@
   border-radius: 10px;
   background-color: colors.$white;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     flex: 0 1 340px;
 
     &:has(.controls) {
@@ -98,7 +98,7 @@
   border-radius: buttons.$button-radius;
   background-color: colors.$white;
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     padding: 8px 16px;
 
     &[aria-expanded='true'] {
@@ -142,7 +142,7 @@
   background-color: colors.$white;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
 
-  @media (min-width: grids.$breakpoint-sm) {
+  @media (min-width: breakpoints.$breakpoint-sm) {
     top: 100%;
     left: -1px;
     width: auto;
