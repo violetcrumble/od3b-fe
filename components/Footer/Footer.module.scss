@@ -1,5 +1,6 @@
 @use '../../styles/colors';
 @use '../../styles/breakpoints';
+@use '../../styles/tokens';
 
 .footer {
   background-color: colors.$black;
@@ -11,7 +12,7 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: 32px;
-    max-width: 1440px;
+    max-width: tokens.$content-max;
     margin: 0 auto;
   }
 
@@ -69,7 +70,7 @@
   }
 
   .footer-social-copy {
-    max-width: 1440px;
+    max-width: tokens.$content-max;
     margin: 32px auto 0;
     padding-top: 20px;
     border-top: 1px solid colors.$gray-darker;
@@ -82,7 +83,7 @@
   }
 
   .footer-disclosure {
-    max-width: 1440px;
+    max-width: tokens.$content-max;
     margin: 12px auto 0;
     color: colors.$gray;
     font-size: 12px;

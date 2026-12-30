@@ -1,6 +1,7 @@
 @use '../colors';
 @use '../breakpoints';
 @use '../zindices';
+@use '../tokens';
 
 .group {
   margin: 0 0 28px;
@@ -39,7 +40,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
+  min-height: tokens.$tap-min;
   cursor: pointer;
 
   input {
@@ -62,7 +63,7 @@
   margin: 12px 0 24px;
   padding: 0 16px;
   border: 2px solid colors.$brand-teal;
-  border-radius: 10px;
+  border-radius: tokens.$radius;
   background-color: colors.$white;
 
   button {
@@ -124,7 +125,7 @@
   text-align: right;
 
   button {
-    min-height: 44px;
+    min-height: tokens.$tap-min;
     padding: 8px 0;
     font-size: 0.9375rem;
     font-weight: normal;
@@ -177,7 +178,7 @@
 
   button {
     flex: none;
-    min-height: 44px;
+    min-height: tokens.$tap-min;
     padding: 8px 24px;
     font-size: 1.0625rem;
     font-weight: bold;
@@ -317,14 +318,6 @@
   }
 }
 
-.add-open {
-  display: none;
-
-  @media (min-width: breakpoints.$breakpoint-sm) {
-    display: inline-flex;
-  }
-}
-
 .modal-intro {
   margin: 0 0 14px;
   color: colors.$gray-darker;
@@ -337,7 +330,7 @@
   gap: 6px;
   margin-top: -1px;
   padding: 4px 8px 10px;
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 tokens.$radius tokens.$radius;
   background-color: colors.$brand-teal-800;
 }
 

@@ -1,21 +1,11 @@
 @use '../colors';
 @use '../breakpoints';
-
-.discount-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  margin-top: 24px;
-
-  @media (min-width: breakpoints.$breakpoint-sm) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+@use '../tokens';
 
 .no-discounts {
   background-color: colors.$white;
   border: 1px solid colors.$brand-teal-100;
-  border-radius: 10px;
+  border-radius: tokens.$radius;
   padding: 20px;
   margin-top: 24px;
 
@@ -35,100 +25,5 @@
 
   li {
     margin: 0 0 4px;
-  }
-}
-
-.discount-card {
-  display: flex;
-  flex-direction: column;
-  background-color: colors.$white;
-  border: 1px solid colors.$brand-teal-100;
-  border-radius: 10px;
-  padding: 20px;
-
-  .discount-card-top {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin: 0 0 8px;
-  }
-
-  .discount-card-text {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .discount-card-photo {
-    position: relative;
-    width: 84px;
-    aspect-ratio: 480 / 850;
-    flex: 0 0 auto;
-
-    img {
-      object-fit: contain;
-    }
-  }
-
-  h2 {
-    margin: 0 0 8px;
-    font-size: 24px;
-  }
-
-  .deal {
-    color: colors.$brand-teal;
-    font-weight: bold;
-    margin: 0 0 8px;
-  }
-
-  p {
-    margin: 0 0 8px;
-  }
-
-  .code-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin: 8px 0 16px;
-  }
-
-  .code {
-    border: 2px dashed colors.$brand-purple;
-    border-radius: 6px;
-    padding: 8px 16px;
-    font-family: monospace;
-    font-size: 1.1rem;
-    font-weight: bold;
-    letter-spacing: 1px;
-  }
-
-  .no-code {
-    margin: 8px 0 16px;
-    color: colors.$gray-darker;
-  }
-
-  .seasonal {
-    margin: 0 0 16px;
-    color: colors.$brand-purple;
-    font-weight: bold;
-  }
-
-  .inline-code {
-    border: 2px dashed colors.$brand-purple;
-    border-radius: 4px;
-    padding: 1px 6px;
-    font-family: monospace;
-    letter-spacing: 1px;
-    white-space: nowrap;
-  }
-
-  .cta-link {
-    margin-top: auto;
-  }
-
-  .review-link {
-    display: block;
-    margin-bottom: 16px;
-    text-align: center;
   }
 }

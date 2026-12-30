@@ -1,6 +1,7 @@
 @use '../../../styles/colors';
 @use '../../../styles/buttons';
 @use '../../../styles/zindices';
+@use '../../../styles/tokens';
 
 .stage-bar {
   display: flex;
@@ -9,7 +10,7 @@
   gap: 12px;
   margin-bottom: 14px;
   padding: 6px 8px;
-  border-radius: 10px;
+  border-radius: tokens.$radius;
   background-color: colors.$brand-teal-800;
 }
 
@@ -41,8 +42,8 @@
   position: relative;
 
   button {
-    width: 44px;
-    height: 44px;
+    width: tokens.$tap-min;
+    height: tokens.$tap-min;
     padding: 0;
     font-family: Georgia, serif;
     font-size: 1.0625rem;
@@ -75,7 +76,7 @@
   line-height: 1.4;
   color: colors.$gray-darker;
   border: 1px solid colors.$brand-teal-200;
-  border-radius: 10px;
+  border-radius: tokens.$radius;
   background-color: colors.$white;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
 }

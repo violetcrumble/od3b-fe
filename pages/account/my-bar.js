@@ -20,12 +20,8 @@ import { badgeProgress, readSeenBadges, saveSeenBadges } from '../../utils/barBa
 import SavePrompt from '../../components/Account/SavePrompt/SavePrompt';
 import ShareBar from '../../components/Account/ShareBar/ShareBar';
 import Modal from '../../components/Modal/Modal';
-import { GET_ALL_RECIPE_BAR_SUMMARIES } from '../../graphql/queries.js';
-import { strapiQueryCached } from '../../utils/strapiQuery';
-import loadBarItems from '../../utils/loadBarItems';
+import loadBarPageData from '../../utils/loadBarPageData';
 import { bottleUnlockRecipes, pantryShoppingList, rankBarMatches } from '../../utils/matchRecipesToBar';
-import { recipesWithBarNeeds } from '../../utils/recipeBarNeeds';
-import groupBarItems from '../../utils/barItems';
 import {
   groupProducts,
   isLow,
@@ -60,17 +56,13 @@ import styles from '../../styles/pages/MyBar.module.scss';
 const FEEDBACK_MAILTO = `mailto:bonnie@cocktailunderground.com?subject=${encodeURIComponent('My Bar feedback')}`;
 
 export async function getStaticProps() {
-  const [{ recipes }, barItems] = await Promise.all([strapiQueryCached(GET_ALL_RECIPE_BAR_SUMMARIES), loadBarItems()]);
+  const { barItems, barGroups, recipes } = await loadBarPageData();
   const shopLinks = Object.fromEntries(
     barItems.filter((item) => item.product?.AmazonLink).map((item) => [item.key, item.product.AmazonLink]),
   );
 
   return {
-    props: {
-      barGroups: groupBarItems(barItems),
-      recipes: recipesWithBarNeeds(recipes, barItems),
-      shopLinks,
-    },
+    props: { barGroups, recipes, shopLinks },
   };
 }
 

@@ -5,7 +5,7 @@ import Markdown from 'react-markdown';
 import ContentWrapper from '../../../components/ContentWrapper';
 import ThcAffiliateCTAs from '../../../components/ThcAffiliateCTAs/ThcAffiliateCTAs';
 import NewsletterSignup from '../../../components/NewsletterSignup/NewsletterSignup';
-import THC_STATE_LEGALITY, { FEDERAL_BAN } from '../../../data/thcStateLegality';
+import THC_STATE_LEGALITY, { FEDERAL_BAN, STATUS_LABELS } from '../../../data/thcStateLegality';
 import THC_STATE_GUIDES from '../../../data/thcStateGuides';
 import { GET_ALL_AFFILIATE_PARTNERS } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
@@ -25,13 +25,6 @@ export async function getStaticProps() {
     },
   };
 }
-
-const STATUS_LABELS = {
-  legal: 'Legal at retail',
-  restricted: 'Restricted',
-  banned: 'Banned',
-  unclear: 'Gray area',
-};
 
 // Tile grid layout: 11 columns, roughly geographic. null = empty cell.
 const TILE_ROWS = [

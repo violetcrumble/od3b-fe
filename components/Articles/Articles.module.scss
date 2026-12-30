@@ -1,6 +1,7 @@
 @use '../../styles/colors';
 @use '../../styles/breakpoints';
 @use '../../styles/card';
+@use '../../styles/tokens';
 
 // -----------------------
 // Hero: the page title, straight on the page background
@@ -128,7 +129,7 @@
 .topic-thumb {
   position: relative;
   flex: 0 0 44px;
-  height: 44px;
+  height: tokens.$tap-min;
   border-radius: 6px;
   overflow: hidden;
   background-color: colors.$gray-lighter;

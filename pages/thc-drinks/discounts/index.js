@@ -1,12 +1,10 @@
-import { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import Image from 'next/image';
 import ContentWrapper from '../../../components/ContentWrapper';
 import NewsletterSignup from '../../../components/NewsletterSignup/NewsletterSignup';
+import PartnerCards from '../../../components/PartnerCards/PartnerCards';
 import { GET_AFFILIATE_DISCOUNTS } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
-import affiliateLink from '../../../utils/affiliateLink';
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../../utils/partnerCategory';
 import SITE_URL from '../../../utils/siteUrl';
 import thcStyles from '../../../styles/pages/THC.module.scss';
@@ -21,24 +19,6 @@ export async function getStaticProps() {
       partners: partnersInCategory(data.affiliatePartners, PARTNER_CATEGORIES.thc),
     },
   };
-}
-
-function CopyCodeButton({ code }) {
-  const [copied, setCopied] = useState(false);
-
-  return (
-    <button
-      type="button"
-      className="button-buy-secondary"
-      onClick={() => {
-        navigator.clipboard.writeText(code);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      }}
-    >
-      {copied ? 'Copied!' : 'Copy code'}
-    </button>
-  );
 }
 
 export default function THCDiscounts({ partners }) {
@@ -96,55 +76,7 @@ export default function THCDiscounts({ partners }) {
           </div>
         )}
 
-        <div className={styles['discount-list']}>
-          {partners.map((partner) => (
-            <div key={partner.name} className={styles['discount-card']}>
-              <div className={styles['discount-card-top']}>
-                <div className={styles['discount-card-text']}>
-                  <h2 className="text-brand-teal">
-                    {partner.name}
-                    {partner.discountCode ? ' Discount Code' : partner.discountDetails ? ' Discount' : ''}
-                  </h2>
-                  {partner.discountDetails && <p className={styles.deal}>{partner.discountDetails}</p>}
-                  <p>{partner.blurb}</p>
-                </div>
-                {partner.photoUrl && (
-                  <div className={styles['discount-card-photo']}>
-                    <Image src={partner.photoUrl} alt={partner.name} fill sizes="84px" />
-                  </div>
-                )}
-              </div>
-
-              {partner.discountCode ? (
-                <div className={styles['code-row']}>
-                  <span className={styles.code}>{partner.discountCode}</span>
-                  <CopyCodeButton code={partner.discountCode} />
-                </div>
-              ) : partner.discountDetails ? (
-                <p className={styles['no-code']}>No code needed. Your discount is applied through our link.</p>
-              ) : null}
-
-              {partner.reviewUrl && (
-                <Link className={styles['review-link']} href={partner.reviewUrl}>
-                  Read our full {partner.name} review
-                </Link>
-              )}
-
-              <a
-                className={`button-buy button-block ${styles['cta-link']}`}
-                href={affiliateLink(partner.baseUrl, {
-                  medium: 'discounts_page',
-                  campaign: 'thc_discounts',
-                  content: partner.name.toLowerCase().replace(/\s+/g, '_'),
-                })}
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-              >
-                {partner.cta}
-              </a>
-            </div>
-          ))}
-        </div>
+        <PartnerCards partners={partners} campaign="thc_discounts" medium="discounts_page" headingLevel="h2" />
 
         <NewsletterSignup />
 

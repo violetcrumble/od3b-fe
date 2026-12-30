@@ -1,5 +1,6 @@
 @use '../../styles/colors';
 @use '../../styles/buttons';
+@use '../../styles/tokens';
 
 .box {
   box-sizing: border-box;
@@ -8,7 +9,7 @@
   background-color: colors.$white;
   border: 1px solid colors.$brand-teal-100;
   border-left: 6px solid colors.$brand-purple;
-  border-radius: 10px;
+  border-radius: tokens.$radius;
 
   p {
     margin: 0 0 8px;

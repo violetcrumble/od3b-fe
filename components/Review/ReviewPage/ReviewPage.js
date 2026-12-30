@@ -117,7 +117,6 @@ export default function ReviewPage({ review, section, affiliates = [], boxPartne
                   <AmazonListingCard
                     key={product.AmazonASIN || product.ProductName}
                     productName={product.ProductName}
-                    productCategory={product.ProductCategory}
                     amazonLink={product.AmazonLink}
                     amazonPhotoURL={product.AmazonPhotoURL}
                   />

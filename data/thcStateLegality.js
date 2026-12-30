@@ -1387,4 +1387,11 @@ const THC_STATE_LEGALITY = [
   },
 ];
 
+export const STATUS_LABELS = {
+  legal: 'Legal at retail',
+  restricted: 'Restricted',
+  banned: 'Banned',
+  unclear: 'Gray area',
+};
+
 export default THC_STATE_LEGALITY;

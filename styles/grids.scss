@@ -1,7 +1,8 @@
 @use './breakpoints';
+@use './tokens';
 
 .constrained-content {
-  max-width: 1440px;
+  max-width: tokens.$content-max;
   width: 90%;
   margin: 0 auto;
 }

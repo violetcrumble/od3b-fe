@@ -6,12 +6,8 @@ import ContentWrapper from '../../components/ContentWrapper.js';
 import AccountFooter from '../../components/Account/AccountFooter/AccountFooter';
 import BottleShelf from '../../components/Account/Bottles/BottleShelf';
 import Band from '../../components/Shop/Band';
-import { GET_ALL_RECIPE_BAR_SUMMARIES } from '../../graphql/queries.js';
-import { strapiQueryCached } from '../../utils/strapiQuery';
 import matchRecipesToBar, { photosFirst } from '../../utils/matchRecipesToBar';
-import { recipesWithBarNeeds } from '../../utils/recipeBarNeeds';
-import groupBarItems from '../../utils/barItems';
-import loadBarItems from '../../utils/loadBarItems';
+import loadBarPageData from '../../utils/loadBarPageData';
 import { groupProducts, shelfKeys, splitBarGroups } from '../../utils/barShelf';
 import {
   accountsEnabled,
@@ -30,14 +26,9 @@ const PREVIEW_COUNT = 3;
 // bar checklist and every recipe's title, slug, photo and the bottles it needs; this person's favorites and bar come
 // from Supabase in the browser.
 export async function getStaticProps() {
-  const [{ recipes }, barItems] = await Promise.all([strapiQueryCached(GET_ALL_RECIPE_BAR_SUMMARIES), loadBarItems()]);
+  const { barGroups, recipes } = await loadBarPageData();
 
-  return {
-    props: {
-      barGroups: groupBarItems(barItems),
-      recipes: recipesWithBarNeeds(recipes, barItems),
-    },
-  };
+  return { props: { barGroups, recipes } };
 }
 
 // The page is laid out like Articles and Shop: the title on the page

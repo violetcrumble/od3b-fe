@@ -1,4 +1,5 @@
 @use '../colors';
+@use '../tokens';
 
 // Laid out like the Articles and Shop pages: the title on the page background,
 // then dark bands (components/Shop/Band) alternating with plain sections.
@@ -29,7 +30,7 @@
 
 .shelf-link {
   display: block;
-  border-radius: 10px;
+  border-radius: tokens.$radius;
   text-decoration: none;
 
   &:focus-visible {

@@ -5,7 +5,7 @@ import ContentWrapper from '../../../components/ContentWrapper';
 import ThcAffiliateCTAs from '../../../components/ThcAffiliateCTAs/ThcAffiliateCTAs';
 import NewsletterSignup from '../../../components/NewsletterSignup/NewsletterSignup';
 import THC_STATE_GUIDES from '../../../data/thcStateGuides';
-import THC_STATE_LEGALITY from '../../../data/thcStateLegality';
+import THC_STATE_LEGALITY, { STATUS_LABELS } from '../../../data/thcStateLegality';
 import { GET_ALL_AFFILIATE_PARTNERS } from '../../../graphql/queries';
 import { strapiQueryCached } from '../../../utils/strapiQuery';
 import { PARTNER_CATEGORIES, partnersInCategory } from '../../../utils/partnerCategory';
@@ -14,13 +14,6 @@ import SITE_URL from '../../../utils/siteUrl';
 import thcStyles from '../../../styles/pages/THC.module.scss';
 import styles from '../../../styles/pages/LegalStates.module.scss';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
-
-const STATUS_LABELS = {
-  legal: 'Legal at retail',
-  restricted: 'Restricted',
-  banned: 'Banned',
-  unclear: 'Gray area',
-};
 
 export async function getStaticPaths() {
   return {

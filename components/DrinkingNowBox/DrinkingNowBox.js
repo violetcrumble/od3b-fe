@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import affiliateLink from '../../utils/affiliateLink';
 import styles from './DrinkingNowBox.module.scss';
+import { SPONSORED_REL } from '../../utils/buyLink';
 
 const MEDIUM = 'drinking_now_box';
 const ROUNDUP_SLUG = 'thc-drink-alternatives';
@@ -28,7 +29,7 @@ function PartnerLink({ partner, campaign, className, children }) {
       className={className}
       href={affiliateLink(partner.baseUrl, { medium: MEDIUM, campaign, content: contentKey(partner.name) })}
       target="_blank"
-      rel="sponsored noopener noreferrer"
+      rel={SPONSORED_REL}
       data-affiliate-placement={MEDIUM}
       data-affiliate-campaign={campaign}
     >

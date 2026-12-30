@@ -1,5 +1,6 @@
 @use '../../styles/colors';
 @use '../../styles/buttons';
+@use '../../styles/tokens';
 
 // Matches the print and share buttons it sits beside on the recipe page.
 .favorite-button {
@@ -10,7 +11,7 @@
   font: inherit;
   font-weight: bold;
   text-transform: uppercase;
-  height: 44px;
+  height: tokens.$tap-min;
   padding: 0 20px;
   display: flex;
   align-items: center;
@@ -32,8 +33,8 @@
   color: colors.$brand-purple;
   border: none;
   border-radius: 50%;
-  width: 44px;
-  height: 44px;
+  width: tokens.$tap-min;
+  height: tokens.$tap-min;
   min-width: 0;
   padding: 0;
   margin: 0;

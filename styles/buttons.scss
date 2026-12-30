@@ -1,6 +1,7 @@
 @use './colors';
+@use './tokens';
 
-$button-radius: 10px;
+$button-radius: tokens.$radius;
 
 @mixin button-shape($compact: false) {
   display: inline-flex;

@@ -6,5 +6,7 @@ export const isAmazonLink = (url) => AMAZON_LINK.test(url || '');
 
 export const buyLabel = (url) => (isAmazonLink(url) ? 'Check price on Amazon' : 'Check price');
 
+export const SPONSORED_REL = 'sponsored noopener noreferrer';
+
 export const buyRel = (url) =>
-  isAmazonLink(url) || AFFILIATE_LINK_PATTERN.test(url || '') ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+  isAmazonLink(url) || AFFILIATE_LINK_PATTERN.test(url || '') ? SPONSORED_REL : 'noopener noreferrer';

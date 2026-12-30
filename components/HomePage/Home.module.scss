@@ -1,5 +1,6 @@
 @use '../../styles/colors';
 @use '../../styles/breakpoints';
+@use '../../styles/tokens';
 
 .home-page {
   h1 {
@@ -58,7 +59,7 @@
   align-items: flex-start;
   background-color: colors.$white;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
+  border-radius: tokens.$radius-lg;
   padding: 26px 28px;
   min-width: 0;
 
@@ -125,7 +126,7 @@
   background-color: colors.$white;
   min-width: 0;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
+  border-radius: tokens.$radius-lg;
   padding: 26px 28px;
 
   h2 {

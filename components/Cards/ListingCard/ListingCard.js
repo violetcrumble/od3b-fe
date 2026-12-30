@@ -17,9 +17,7 @@ export default function ListingCard({ title, authorName, date, imageUrl, imageCa
 
       {imageUrl ? (
         <div className="imageWrapper">
-          <div className="imageWrapper">
-            <Image src={imageUrl} alt={imageCaption || title} fill sizes={sizes || DEFAULT_SIZES} />
-          </div>
+          <Image src={imageUrl} alt={imageCaption || title} fill sizes={sizes || DEFAULT_SIZES} />
         </div>
       ) : (
         <div className="imageWrapper">

@@ -49,7 +49,6 @@ export default function AllSupplies({ products }) {
             <AmazonListingCard
               key={product.documentId}
               productName={product.ProductName}
-              productCategory={product.ProductCategory}
               amazonLink={product.AmazonLink}
               amazonPhotoURL={product.AmazonPhotoURL}
             />

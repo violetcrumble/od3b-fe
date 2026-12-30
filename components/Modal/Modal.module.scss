@@ -1,6 +1,7 @@
 @use '../../styles/colors';
 @use '../../styles/breakpoints';
 @use '../../styles/zindices';
+@use '../../styles/tokens';
 
 .modal {
   box-sizing: border-box;
@@ -68,8 +69,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: tokens.$tap-min;
+  height: tokens.$tap-min;
   padding: 0;
   color: colors.$brand-teal;
   border-radius: 50%;
@@ -99,7 +100,7 @@
   border-top: 1px solid colors.$gray-lighter;
 
   button {
-    min-height: 44px;
+    min-height: tokens.$tap-min;
     padding: 8px 28px;
     font-weight: bold;
   }
@@ -123,7 +124,7 @@
   font-weight: bold;
   line-height: 1.35;
   color: colors.$white;
-  border-radius: 10px;
+  border-radius: tokens.$radius;
   background-color: colors.$brand-purple-800;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   animation: toast-in 0.2s ease-out;

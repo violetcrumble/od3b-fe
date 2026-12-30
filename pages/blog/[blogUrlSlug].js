@@ -89,7 +89,6 @@ export default function BlogPost({ blogPost, affiliates, boxPartners, glossaryTe
           <AmazonListingCard
             key={product.AmazonASIN || product.ProductName}
             productName={product.ProductName}
-            productCategory={product.ProductCategory}
             amazonLink={product.AmazonLink}
             amazonPhotoURL={product.AmazonPhotoURL}
           />

@@ -7,6 +7,7 @@ import isThcPath from '../../utils/thcPath';
 import affiliateLink from '../../utils/affiliateLink';
 import THC_SHIPPING_PARTNER from '../../data/thcShippingPartner';
 import styles from './ThcNoticeBar.module.scss';
+import { SPONSORED_REL } from '../../utils/buyLink';
 
 // The federal hemp THC ban takes effect Dec 11, 2026. The count is in calendar
 // days on the US Eastern date, fixed here so it never needs a rebuild.
@@ -169,7 +170,7 @@ export default function ThcNoticeBar({ thcPage = false }) {
                 content: 'tempters',
               })}
               target="_blank"
-              rel="sponsored noopener noreferrer"
+              rel={SPONSORED_REL}
             >
               Shop the THC seltzers &rarr;
             </a>{' '}

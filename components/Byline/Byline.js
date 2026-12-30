@@ -1,13 +1,6 @@
 import Image from 'next/image';
+import formatDate from '../../utils/formatDate';
 import styles from './Byline.module.scss';
-
-const formatDate = (value) =>
-  new Date(value).toLocaleString('en-us', {
-    month: 'long',
-    year: 'numeric',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
 
 const isoDate = (value) => new Date(value).toISOString().slice(0, 10);
 

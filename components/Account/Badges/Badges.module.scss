@@ -2,6 +2,7 @@
 @use '../../../styles/buttons';
 @use '../../../styles/zindices';
 @use '../../../styles/breakpoints';
+@use '../../../styles/tokens';
 
 .pin {
   position: relative;
@@ -99,7 +100,7 @@
 
   > button {
     @include buttons.button-text;
-    min-height: 44px;
+    min-height: tokens.$tap-min;
   }
 }
 
@@ -243,7 +244,7 @@
 
   button {
     flex: none;
-    min-height: 44px;
+    min-height: tokens.$tap-min;
     color: colors.$white;
     background: none;
 
@@ -262,7 +263,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
+    width: tokens.$tap-min;
     padding: 0;
     border-radius: 50%;
   }

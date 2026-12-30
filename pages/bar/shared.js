@@ -7,12 +7,8 @@ import Breadcrumb from '../../components/Breadcrumb/Breadcrumb';
 import BarPills from '../../components/Account/BarPills/BarPills';
 import BarRecipes from '../../components/Account/BarRecipes/BarRecipes';
 import BottleShelf from '../../components/Account/Bottles/BottleShelf';
-import { GET_ALL_RECIPE_BAR_SUMMARIES } from '../../graphql/queries.js';
-import { strapiQueryCached } from '../../utils/strapiQuery';
-import loadBarItems from '../../utils/loadBarItems';
+import loadBarPageData from '../../utils/loadBarPageData';
 import { rankBarMatches } from '../../utils/matchRecipesToBar';
-import { recipesWithBarNeeds } from '../../utils/recipeBarNeeds';
-import groupBarItems from '../../utils/barItems';
 import { groupProducts, shelfKeys, shortName, splitBarGroups } from '../../utils/barShelf';
 import { accountsEnabled } from '../../utils/accountStore';
 import { fetchSharedBar } from '../../utils/sharedBar';
@@ -23,14 +19,9 @@ const DEFAULT_TITLE = 'A home bar on Cocktail Underground';
 const SHARE_DESCRIPTION = "See what's on this home bar's shelf and which cocktails it can make.";
 
 export async function getStaticProps() {
-  const [{ recipes }, barItems] = await Promise.all([strapiQueryCached(GET_ALL_RECIPE_BAR_SUMMARIES), loadBarItems()]);
+  const { barGroups, recipes } = await loadBarPageData();
 
-  return {
-    props: {
-      barGroups: groupBarItems(barItems),
-      recipes: recipesWithBarNeeds(recipes, barItems),
-    },
-  };
+  return { props: { barGroups, recipes } };
 }
 
 function SharedShelf({ shared, barGroups, recipes }) {

@@ -1,9 +1,10 @@
 @use '../../styles/colors';
+@use '../../styles/tokens';
 
 .newsletter-signup {
   background-color: colors.$brand-teal-50;
   color: colors.$brand-teal-900;
-  border-radius: 10px;
+  border-radius: tokens.$radius;
   padding: 24px;
   margin: 40px 0;
 
@@ -25,7 +26,7 @@
     flex: 1 1 240px;
     padding: 10px;
     border: 1px solid colors.$brand-teal-100;
-    border-radius: 10px;
+    border-radius: tokens.$radius;
     font-size: 1rem;
   }
 }

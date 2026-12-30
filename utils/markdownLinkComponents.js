@@ -1,5 +1,6 @@
 import { AFFILIATE_LINK_PATTERN } from './affiliateLink';
 import { guideAmazonLink } from './amazonTag';
+import { SPONSORED_REL } from './buyLink';
 
 const OUTSIDE_LINK_PATTERN =
   /^https?:\/\/(?!([a-z0-9-]+\.)*(cocktailunderground|onedrinkthreebars)\.com(?=[\/:?#]|$))/i;
@@ -7,7 +8,7 @@ const OUTSIDE_LINK_PATTERN =
 const markdownLinkComponents = {
   a: ({ node, ...props }) =>
     AFFILIATE_LINK_PATTERN.test(props.href || '') ? (
-      <a {...props} className="affiliate-link" target="_blank" rel="sponsored noopener noreferrer" />
+      <a {...props} className="affiliate-link" target="_blank" rel={SPONSORED_REL} />
     ) : OUTSIDE_LINK_PATTERN.test(props.href || '') ? (
       <a {...props} className="new-tab-link" target="_blank" rel="noopener noreferrer" />
     ) : (

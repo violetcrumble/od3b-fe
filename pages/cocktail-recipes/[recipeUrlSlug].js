@@ -21,6 +21,8 @@ import {
 import { PARTNER_CATEGORIES, partnersInCategory, partnersOrDrinks } from '../../utils/partnerCategory';
 import getArticle from '../../utils/getArticle';
 import { getRecipeSteps, stripMarkdown } from '../../utils/recipeSteps';
+import { isAmazonLink } from '../../utils/buyLink';
+import formatDate from '../../utils/formatDate';
 import { getFaqJsonLd, getRecipeFaqs } from '../../utils/recipeFaq';
 import { BONNIE } from '../../utils/authorSchema';
 import cloudinaryOptimize, { cloudinarySocialImage, cloudinarySchemaCrop43 } from '../../utils/cloudinaryOptimize';
@@ -52,10 +54,6 @@ function recipePageTitle(title, searchTitle) {
   return `${title} cocktail recipe`;
 }
 
-function formatUpdatedDate(value) {
-  return new Date(value).toLocaleString('en-us', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-}
-
 export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe }) {
   const pageTitle = recipePageTitle(recipe.title, recipe.searchTitle);
   const faqs = getRecipeFaqs(recipe.RecipeIntro);
@@ -63,9 +61,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
   const mainPhotoUrl = photographed ? recipe.PhotoMain[0].url : `${SITE_URL}/icon-512.png`;
   // Related Products is Amazon-only: THC partner products are promoted via the
   // affiliate CTA boxes and ingredient links instead, not listed twice.
-  const amazonProducts = recipe.relatedProducts.filter((product) =>
-    /amazon\.com|amzn\.to/.test(product.AmazonLink || ''),
-  );
+  const amazonProducts = recipe.relatedProducts.filter((product) => isAmazonLink(product.AmazonLink));
 
   const youTubeStartSeconds = getYouTubeStartSeconds(recipe.YouTubeLink);
   const youTubeEmbedUrl = recipe.youTubeID
@@ -203,7 +199,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
 
         {recipe.lastUpdated && (
           <p className={styles['updated-date']}>
-            Updated <time dateTime={recipe.lastUpdated}>{formatUpdatedDate(recipe.lastUpdated)}</time>
+            Updated <time dateTime={recipe.lastUpdated}>{formatDate(recipe.lastUpdated)}</time>
           </p>
         )}
 
@@ -238,7 +234,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
             </div>
           )}
           <div className={`${styles['recipe-page-col-1']}`}>
-            <h2 className={`${styles['recipe-ingredients-heading']} text-teal`}>{recipe.title} Ingredients</h2>
+            <h2 className={styles['recipe-ingredients-heading']}>{recipe.title} Ingredients</h2>
             <div className={`${styles['recipe-ingredients']}`}>
               <Markdown components={markdownLinkComponents}>
                 {affiliates?.length
@@ -339,7 +335,6 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
                     <AmazonListingCard
                       key={product.AmazonASIN || product.ProductName}
                       productName={product.ProductName}
-                      productCategory={product.ProductCategory}
                       amazonLink={product.AmazonLink}
                       amazonPhotoURL={product.AmazonPhotoURL}
                     />

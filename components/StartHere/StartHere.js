@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Band from '../Shop/Band';
 import styles from './StartHere.module.scss';
+import { SPONSORED_REL } from '../../utils/buyLink';
 
 // The "Start Here" band on the Shop page: the products that have a
 // FeaturedOrder number in Strapi as photo tiles, plus a link to the same picks
@@ -20,7 +21,7 @@ export default function StartHere({ products, listUrl, variant = 'white' }) {
         <ul className={`grid-2-4 from-tablet ${styles.picks}`}>
           {products.map((product) => (
             <li key={product.documentId}>
-              <a href={product.AmazonLink} target="_blank" rel="sponsored noopener noreferrer">
+              <a href={product.AmazonLink} target="_blank" rel={SPONSORED_REL}>
                 {product.AmazonPhotoURL && (
                   <span className={styles.thumb}>
                     <Image alt="" fill sizes="96px" src={product.AmazonPhotoURL} />
@@ -39,7 +40,7 @@ export default function StartHere({ products, listUrl, variant = 'white' }) {
         <div className={styles.actions}>
           {listUrl && (
             <p className={styles['list-link']}>
-              <a className="button-buy" href={listUrl} target="_blank" rel="sponsored noopener noreferrer">
+              <a className="button-buy" href={listUrl} target="_blank" rel={SPONSORED_REL}>
                 See the list on Amazon
                 {/* Arrow-out-of-a-box icon: the usual sign that a link leaves the site. */}
                 <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18">

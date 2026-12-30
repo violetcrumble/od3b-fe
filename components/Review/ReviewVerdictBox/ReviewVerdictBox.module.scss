@@ -1,10 +1,11 @@
 @use '../../../styles/colors';
+@use '../../../styles/tokens';
 
 .verdict-box {
   background-color: colors.$white;
   border: 1px solid colors.$brand-teal-100;
   border-left: 4px solid colors.$brand-purple;
-  border-radius: 10px;
+  border-radius: tokens.$radius;
   padding: 20px;
   margin: 0 0 24px;
 

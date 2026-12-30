@@ -172,7 +172,6 @@ export default function Shop({ categories, totalCount, featuredProducts, newestP
               <AmazonListingCard
                 key={product.documentId}
                 productName={product.ProductName}
-                productCategory={product.ProductCategory}
                 amazonLink={product.AmazonLink}
                 amazonPhotoURL={product.AmazonPhotoURL}
               />

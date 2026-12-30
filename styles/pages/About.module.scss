@@ -1,5 +1,6 @@
 @use '../colors';
 @use '../breakpoints';
+@use '../tokens';
 
 // Text on the left, photo on the right. On phones the photo goes on top,
 // smaller, so the first screen isn't all picture.
@@ -28,9 +29,9 @@
   flex: 0 0 auto;
   width: 200px;
   height: 200px;
-  border-radius: 14px;
+  border-radius: tokens.$radius-lg;
   object-fit: cover;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  box-shadow: tokens.$shadow-raised;
 
   @media (min-width: breakpoints.$breakpoint-md) {
     width: 280px;
@@ -52,8 +53,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: tokens.$tap-min;
+  height: tokens.$tap-min;
   border-radius: 50%;
   background-color: colors.$brand-purple;
 

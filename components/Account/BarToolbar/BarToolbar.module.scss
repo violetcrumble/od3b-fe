@@ -2,6 +2,7 @@
 @use '../../../styles/breakpoints';
 @use '../../../styles/buttons';
 @use '../../../styles/zindices';
+@use '../../../styles/tokens';
 
 .tools {
   display: flex;
@@ -26,7 +27,7 @@
     font: inherit;
     font-size: 1rem;
     border: 1px solid colors.$brand-teal;
-    border-radius: 10px;
+    border-radius: tokens.$radius;
 
     @media (min-width: breakpoints.$breakpoint-sm) {
       padding: 6px 16px;
@@ -47,7 +48,7 @@
     font-weight: bold;
     color: colors.$brand-teal;
     border: 1px solid colors.$brand-teal;
-    border-radius: 10px;
+    border-radius: tokens.$radius;
     background-color: colors.$white;
 
     @media (min-width: breakpoints.$breakpoint-sm) {
@@ -69,7 +70,7 @@
   position: relative;
   flex: none;
   border: 1px solid colors.$brand-teal;
-  border-radius: 10px;
+  border-radius: tokens.$radius;
   background-color: colors.$white;
 
   @media (min-width: breakpoints.$breakpoint-sm) {
@@ -88,7 +89,7 @@
   justify-content: space-between;
   width: 100%;
   gap: 10px;
-  min-height: 44px;
+  min-height: tokens.$tap-min;
   padding: 8px 12px;
   font-size: 0.9375rem;
   font-weight: bold;
@@ -138,7 +139,7 @@
   width: min(340px, calc(100vw - 32px));
   padding: 14px 16px;
   border: 1px solid colors.$brand-teal;
-  border-radius: 10px;
+  border-radius: tokens.$radius;
   background-color: colors.$white;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
 
@@ -147,7 +148,7 @@
     left: -1px;
     width: auto;
     border-top-color: colors.$brand-teal-200;
-    border-radius: 0 0 10px 10px;
+    border-radius: 0 0 tokens.$radius tokens.$radius;
   }
 
   label {
@@ -163,21 +164,21 @@
   select {
     box-sizing: border-box;
     width: 100%;
-    min-height: 44px;
+    min-height: tokens.$tap-min;
     padding: 6px 12px;
     font: inherit;
     font-size: 1rem;
     font-weight: normal;
     color: colors.$brand-teal;
     border: 1px solid colors.$brand-teal;
-    border-radius: 10px;
+    border-radius: tokens.$radius;
     background-color: colors.$white;
   }
 }
 
 .reset {
   justify-self: start;
-  min-height: 44px;
+  min-height: tokens.$tap-min;
   padding: 0;
   font-size: 0.9375rem;
   font-weight: normal;

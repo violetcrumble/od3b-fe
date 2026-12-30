@@ -1,5 +1,7 @@
+@use '../../styles/affiliateLinks';
 @use '../../styles/colors';
 @use '../../styles/breakpoints';
+@use '../../styles/tokens';
 
 .list {
   display: grid;
@@ -17,7 +19,7 @@
   flex-direction: column;
   background-color: colors.$white;
   border: 1px solid colors.$brand-teal-100;
-  border-radius: 10px;
+  border-radius: tokens.$radius;
   padding: 20px;
 
   .card-top {
@@ -89,5 +91,30 @@
     display: block;
     margin-bottom: 16px;
     text-align: center;
+  }
+}
+
+.card.compact {
+  display: block;
+
+  .card-top {
+    gap: 20px;
+    margin: 0 0 16px;
+  }
+
+  .photo {
+    width: 104px;
+  }
+
+  .name {
+    font-size: 20px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a::after {
+    @include affiliateLinks.cart-icon;
   }
 }

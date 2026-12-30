@@ -58,7 +58,6 @@ export default function ProductCategory({ category, products }) {
             <AmazonListingCard
               key={product.documentId}
               productName={product.ProductName}
-              productCategory={product.ProductCategory}
               amazonLink={product.AmazonLink}
               amazonPhotoURL={product.AmazonPhotoURL}
             />
