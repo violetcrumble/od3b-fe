@@ -205,7 +205,7 @@ const THC_STATE_GUIDES = [
     metaDescription:
       'Indiana’s own hemp law hasn’t changed, but the federal cap took effect December 11, 2026 and shipping has mostly stopped. What that means for THC drinks here.',
     heading: 'Are THC Drinks Legal in Indiana?',
-    updated: '2026-12-12',
+    updated: '2026-12-29',
     quickAnswer:
       'Under Indiana law, still yes. Under federal law, not since December 11, 2026. Indiana has no beverage-specific law, so hemp-derived delta-9 drinks under the 0.3% threshold were sold openly and shipped in freely, and a bill to match the new federal cap died in the legislature. But the federal cap of 0.4mg per container took effect on December 11, most brands have stopped shipping, and what stays on the shelf is up to each store. The legal fog you may have heard about is a delta-8 fight, not a delta-9 one.',
     sections: [
@@ -223,7 +223,7 @@ const THC_STATE_GUIDES = [
       },
       {
         heading: 'The December 2026 federal ban',
-        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and for drinks it took effect on **December 11, 2026** rather than November 12, after the president signed the funding bill carrying the delay on September 2, 2026. Indiana has no marijuana program as a fallback, so this hits harder here than almost anywhere: shipping has mostly stopped and there’s no dispensary alternative. State law is a different question. The attorney general wrote in February 2026 that “Indiana law must change” to match the federal rule, and the bill to do that died, so the state’s own definition stands for now. We track where that leaves Indiana in our [state-by-state list](/blog/where-thc-drinks-are-still-legal-after-december-11). Products containing cannabinoids the plant cannot produce on its own did not get the extra month and lost hemp status on **November 12, 2026**.\n\nGrind With Gratitude and Crescent Canna, the two we tested most at this dose, have both stopped taking online orders, and so has PoolSide. Tempter’s was shipping again the last time we checked, but only within Texas, Georgia, and North Carolina. The full picture is in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
+        body: 'The federal hemp redefinition caps hemp products at 0.4mg of total THC per container, and for drinks it took effect on **December 11, 2026** rather than November 12, after the president signed the funding bill carrying the delay on September 2, 2026. Indiana has no marijuana program as a fallback, so this hits harder here than almost anywhere: shipping has mostly stopped and there’s no dispensary alternative. State law is a different question. The attorney general wrote in February 2026 that “Indiana law must change” to match the federal rule, and the bill to do that died, so the state’s own definition stands for now. We track where that leaves Indiana in our [state-by-state list](/blog/where-thc-drinks-are-still-legal-after-december-11). Products containing cannabinoids the plant cannot produce on its own did not get the extra month and lost hemp status on **November 12, 2026**.\n\nGrind With Gratitude and Crescent Canna, the two we tested most at this dose, have both stopped taking online orders, and so have PoolSide and Tempter’s. The full picture is in our [federal THC drink ban explainer](/blog/thc-drink-ban-november-2026).',
       },
     ],
     faqs: [
@@ -332,9 +332,9 @@ const THC_STATE_GUIDES = [
     metaDescription:
       'Texas regulators say the state’s hemp laws are still in effect after the federal ban of December 11, 2026. What you can buy, what got banned in July, and who still ships within Texas.',
     heading: 'Are THC Drinks Legal in Texas?',
-    updated: '2026-12-16',
+    updated: '2026-12-29',
     quickAnswer:
-      'Under Texas law, yes. Under federal law, not since December 11, 2026. Hemp-derived delta-9 THC drinks are still sold in Texas under the state’s hemp program, and the day before the federal cap took effect, the health department and the alcohol commission told licensed hemp businesses in writing that Texas hemp laws "remain in effect." What Texas banned in July 2026 was delta-8 and the other THCs that aren’t delta-9, not delta-9 drinks. Shipping is the part that changed most: nearly every national brand has stopped taking online orders. The one exception we know of is [Tempter’s](https://tempters.sjv.io/B5gAYq?subId1=legal-states-texas-guide), which was shipping within Texas the last time we checked. We earn a commission if you buy through that link.',
+      'Under Texas law, yes. Under federal law, not since December 11, 2026. Hemp-derived delta-9 THC drinks are still sold in Texas under the state’s hemp program, and the day before the federal cap took effect, the health department and the alcohol commission told licensed hemp businesses in writing that Texas hemp laws "remain in effect." What Texas banned in July 2026 was delta-8 and the other THCs that aren’t delta-9, not delta-9 drinks. Shipping is the part that changed most: nearly every national brand has stopped taking online orders.',
     sections: [
       {
         heading: 'What Texas law actually says',
@@ -354,7 +354,7 @@ const THC_STATE_GUIDES = [
       },
       {
         heading: 'Do brands ship THC drinks to Texas?',
-        body: 'Mostly not anymore. Texas was a major mail-order market until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most brands have stopped taking online orders.\n\nThe one exception we know of is Tempter’s, which was shipping within Texas the last time we checked. It’s a seltzer with 10mg of THC and 10mg of CBD in every can, and the Citrus Spritz is our favorite of the three flavors. **[Shop Tempter’s seltzers](https://tempters.sjv.io/B5gAYq?subId1=legal-states-texas-guide)**\n\nWe earn a commission if you buy through that link.\n\nTexas does have a path for online sellers under its own rules: the health department says an online retailer, including one based outside Texas, needs a retail hemp registration. That’s state law only, and it doesn’t change the federal picture. We don’t know whether Tempter’s has one, or how it’s shipping within the state.',
+        body: 'Mostly not anymore. Texas was a major mail-order market until December 11, 2026, when federal protection for shipping hemp drinks across state lines ended. Most brands have stopped taking online orders.\n\nTexas does have a path for online sellers under its own rules: the health department says an online retailer, including one based outside Texas, needs a retail hemp registration. That’s state law only, and it doesn’t change the federal picture.',
       },
       {
         heading: 'What changed: the December 2026 federal ban',
@@ -389,7 +389,7 @@ const THC_STATE_GUIDES = [
       {
         question: 'Do brands ship THC drinks to Texas?',
         answer:
-          'Mostly not anymore. Most brands stopped taking online orders when federal protection for interstate shipping ended on December 11, 2026. Tempter’s was shipping within Texas the last time we checked.',
+          'Mostly not anymore. Most brands stopped taking online orders when federal protection for interstate shipping ended on December 11, 2026.',
       },
       {
         question: 'Is Willie’s Remedy legal in Texas?',
