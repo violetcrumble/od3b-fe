@@ -5,6 +5,7 @@ import { REVIEW_SECTIONS, reviewHref, reviewsInSection } from './reviewSections.
 
 const LIMIT = 3;
 const REVIEWS_ON_A_REVIEW = 2;
+const NEVER_SUGGESTED = new Set(['brand-ambassador-supply-list']);
 const REVIEW_TOPIC = new Map([
   [REVIEW_SECTIONS.thc, 'thc_drinks'],
   [REVIEW_SECTIONS.general, 'buying_guides'],
@@ -33,6 +34,7 @@ function rotate(list, seed, limit) {
 function postsInTopic(posts, topic, exceptSlug) {
   return posts
     .filter((post) => post.urlSlug !== exceptSlug && !REDIRECTED_BLOG_SLUGS.has(post.urlSlug))
+    .filter((post) => !NEVER_SUGGESTED.has(post.urlSlug))
     .filter((post) => sectionFor(post) === topic)
     .sort(newestFirst);
 }

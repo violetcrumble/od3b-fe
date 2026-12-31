@@ -67,3 +67,16 @@ test('a recipe points at its first spirit page', () => {
   assert.equal(spiritCategory({ spirits: [{ spirit: 'Licor 43' }] }), null);
   assert.equal(spiritCategory({ spirits: [] }), null);
 });
+
+test('the brand ambassador supply list is never offered', () => {
+  const posts = [...POSTS, post('brand-ambassador-supply-list', 'cocktail_guides')];
+  for (const current of posts) {
+    const hrefs = keepGoingForPost(current, posts).map((item) => item.href);
+    assert.ok(!hrefs.includes('/blog/brand-ambassador-supply-list'));
+  }
+  const onReview = keepGoingForReview(REVIEWS[0], REVIEW_SECTIONS.general, REVIEWS, [
+    ...posts,
+    post('brand-ambassador-supply-list', 'buying_guides'),
+  ]).map((item) => item.href);
+  assert.ok(!onReview.includes('/blog/brand-ambassador-supply-list'));
+});
