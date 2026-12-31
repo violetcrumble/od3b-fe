@@ -1,6 +1,8 @@
 import Head from 'next/head';
 import Markdown from 'react-markdown';
+import { AmazonTagProvider } from '../../AmazonTag/AmazonTag';
 import ContentWrapper from '../../ContentWrapper';
+import { reviewHref } from '../../../utils/reviewSections';
 import NewsletterSignup from '../../NewsletterSignup/NewsletterSignup';
 import ThcAffiliateCTAs from '../../ThcAffiliateCTAs/ThcAffiliateCTAs';
 import AmazonListingCard from '../../Cards/AmazonListingCard/AmazonListingCard';
@@ -60,75 +62,77 @@ export default function ReviewPage({ review, section, affiliates = [], boxPartne
   }
 
   return (
-    <ContentWrapper>
-      <Head>
-        <title>{review.title}</title>
-        <meta name="description" content={review.seoDescription || review.previewSnippet} />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:title" content={review.title} />
-        <meta property="og:type" content="article" />
-        <meta property="og:description" content={review.seoDescription || review.previewSnippet} />
-        <meta
-          property="og:image"
-          content={ogImageUrl ? cloudinaryOptimize(ogImageUrl, 1200) : `${SITE_URL}/pic-not-available.gif`}
-        />
-        <meta property="og:url" content={canonicalUrl} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={addReviewJsonLd()} key="review-jsonld" />
-      </Head>
-
-      <div className={`${styles['review-page']} constrained-content`}>
-        <div className={`${styles['review-content']}`}>
-          <Breadcrumb items={[...section.trail, { name: review.title }]} />
-          <h1 className="text-brand-purple">{review.title}</h1>
-          <Byline authorName={authorName} date={review.reviewDate} />
-
-          <ReviewRatingBadge rating={review.rating} />
-          <ReviewVerdictBox
-            verdict={review.verdict}
-            buyUrl={isThcReview(review) ? null : review.buyUrl}
-            productName={review.productName}
+    <AmazonTagProvider path={reviewHref(review)}>
+      <ContentWrapper>
+        <Head>
+          <title>{review.title}</title>
+          <meta name="description" content={review.seoDescription || review.previewSnippet} />
+          <link rel="canonical" href={canonicalUrl} />
+          <meta property="og:title" content={review.title} />
+          <meta property="og:type" content="article" />
+          <meta property="og:description" content={review.seoDescription || review.previewSnippet} />
+          <meta
+            property="og:image"
+            content={ogImageUrl ? cloudinaryOptimize(ogImageUrl, 1200) : `${SITE_URL}/pic-not-available.gif`}
           />
+          <meta property="og:url" content={canonicalUrl} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={addReviewJsonLd()} key="review-jsonld" />
+        </Head>
 
-          {section.sidebar === 'thc_partners' && (
-            <DrinkingNowBox partners={boxPartners} campaign={review.reviewUrlSlug} />
-          )}
+        <div className={`${styles['review-page']} constrained-content`}>
+          <div className={`${styles['review-content']}`}>
+            <Breadcrumb items={[...section.trail, { name: review.title }]} />
+            <h1 className="text-brand-purple">{review.title}</h1>
+            <Byline authorName={authorName} date={review.reviewDate} />
 
-          <Markdown components={guideComponentsWithImageSizes(imageSizes)}>{review.reviewBody}</Markdown>
+            <ReviewRatingBadge rating={review.rating} />
+            <ReviewVerdictBox
+              verdict={review.verdict}
+              buyUrl={isThcReview(review) ? null : review.buyUrl}
+              productName={review.productName}
+            />
 
-          <ReviewProsCons pros={review.pros?.items || []} cons={review.cons?.items || []} />
+            {section.sidebar === 'thc_partners' && (
+              <DrinkingNowBox partners={boxPartners} campaign={review.reviewUrlSlug} />
+            )}
 
-          {review.disclaimer && <p className={styles.disclaimer}>{review.disclaimer}</p>}
+            <Markdown components={guideComponentsWithImageSizes(imageSizes)}>{review.reviewBody}</Markdown>
 
-          <KeepGoing items={keepGoing} />
-        </div>
+            <ReviewProsCons pros={review.pros?.items || []} cons={review.cons?.items || []} />
 
-        <div className={`${styles['sidebar']}`}>
-          <p className={styles.disclaimer}>
-            Links marked with a cart icon{relatedProducts.length > 0 ? ' and the product links in the sidebar' : ''} are
-            affiliate links. We may earn a commission if you buy through one, at no extra cost to you. As an Amazon
-            Associate, Cocktail Underground earns from qualifying purchases.
-          </p>
-          {section.sidebar === 'thc_partners' && (
-            <ThcAffiliateCTAs affiliates={affiliates} campaign={review.reviewUrlSlug} />
-          )}
-          {section.sidebar === 'related_products' && relatedProducts.length > 0 && (
-            <div>
-              <h2>Related Products</h2>
-              <div className={styles['related-product-cards']}>
-                {relatedProducts.map((product) => (
-                  <AmazonListingCard
-                    key={product.AmazonASIN || product.ProductName}
-                    productName={product.ProductName}
-                    amazonLink={product.AmazonLink}
-                    amazonPhotoURL={product.AmazonPhotoURL}
-                  />
-                ))}
+            {review.disclaimer && <p className={styles.disclaimer}>{review.disclaimer}</p>}
+
+            <KeepGoing items={keepGoing} />
+          </div>
+
+          <div className={`${styles['sidebar']}`}>
+            <p className={styles.disclaimer}>
+              Links marked with a cart icon{relatedProducts.length > 0 ? ' and the product links in the sidebar' : ''}{' '}
+              are affiliate links. We may earn a commission if you buy through one, at no extra cost to you. As an
+              Amazon Associate, Cocktail Underground earns from qualifying purchases.
+            </p>
+            {section.sidebar === 'thc_partners' && (
+              <ThcAffiliateCTAs affiliates={affiliates} campaign={review.reviewUrlSlug} />
+            )}
+            {section.sidebar === 'related_products' && relatedProducts.length > 0 && (
+              <div>
+                <h2>Related Products</h2>
+                <div className={styles['related-product-cards']}>
+                  {relatedProducts.map((product) => (
+                    <AmazonListingCard
+                      key={product.AmazonASIN || product.ProductName}
+                      productName={product.ProductName}
+                      amazonLink={product.AmazonLink}
+                      amazonPhotoURL={product.AmazonPhotoURL}
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
-          <NewsletterSignup />
+            )}
+            <NewsletterSignup />
+          </div>
         </div>
-      </div>
-    </ContentWrapper>
+      </ContentWrapper>
+    </AmazonTagProvider>
   );
 }

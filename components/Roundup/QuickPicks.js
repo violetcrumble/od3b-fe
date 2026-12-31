@@ -1,10 +1,11 @@
 import { buyLabel, buyRel } from '../../utils/buyLink';
 import { pickAnchor } from '../../utils/roundup';
-import { guideAmazonLink } from '../../utils/amazonTag';
+import { useGuideAmazonLink } from '../AmazonTag/AmazonTag';
 import styles from './Roundup.module.scss';
 
 // The summary box for a roundup post: one row per pick, each jumping down to its card.
 export default function QuickPicks({ picks }) {
+  const guideAmazonLink = useGuideAmazonLink();
   return (
     <nav className={styles['quick-picks']} aria-labelledby="quick-picks-title">
       <p id="quick-picks-title" className={styles['quick-picks-title']}>

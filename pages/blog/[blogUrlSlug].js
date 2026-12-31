@@ -8,6 +8,7 @@ import {
   GET_ARTICLES_PAGE_POSTS,
 } from '../../graphql/queries';
 import { strapiQuery, strapiQueryCached } from '../../utils/strapiQuery';
+import { AmazonTagProvider } from '../../components/AmazonTag/AmazonTag';
 import ContentWrapper from '../../components/ContentWrapper';
 import { blogQuoteTag } from '../../components/Callout/quotes';
 import Markdown from 'react-markdown';
@@ -148,96 +149,98 @@ export default function BlogPost({
     return { __html: JSON.stringify(jsonLd) };
   }
   return (
-    <ContentWrapper showCallout quoteTag={blogQuoteTag(blogPost.urlSlug)}>
-      <Head>
-        <title>{blogPost.Title}</title>
-        <meta name="description" content={metaDescription} />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:title" content={blogPost.Title} />
-        <meta property="og:type" content="article" />
-        <meta property="og:description" content={metaDescription} />
-        {/* Same fallback chain the review template uses: explicit ogImage, else the listing card image. */}
-        <meta
-          property="og:image"
-          content={
-            cloudinaryOptimize(blogPost.ogImage?.url || blogPost.ListingCardImage?.url, 1200) ||
-            `${SITE_URL}/pic-not-available.gif`
-          }
-        />
+    <AmazonTagProvider path={`/blog/${blogPost.urlSlug}`}>
+      <ContentWrapper showCallout quoteTag={blogQuoteTag(blogPost.urlSlug)}>
+        <Head>
+          <title>{blogPost.Title}</title>
+          <meta name="description" content={metaDescription} />
+          <link rel="canonical" href={canonicalUrl} />
+          <meta property="og:title" content={blogPost.Title} />
+          <meta property="og:type" content="article" />
+          <meta property="og:description" content={metaDescription} />
+          {/* Same fallback chain the review template uses: explicit ogImage, else the listing card image. */}
+          <meta
+            property="og:image"
+            content={
+              cloudinaryOptimize(blogPost.ogImage?.url || blogPost.ListingCardImage?.url, 1200) ||
+              `${SITE_URL}/pic-not-available.gif`
+            }
+          />
 
-        <meta property="og:url" content={canonicalUrl} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={addBlogJsonLd()} key="blogpost-jsonld" />
-        {glossaryTerms?.length > 0 && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={getGlossaryJsonLd(glossaryTerms, canonicalUrl, blogPost.Title)}
-            key="glossary-jsonld"
-          />
-        )}
-      </Head>
-
-      <div className={`${styles['blog-post-page']} constrained-content`}>
-        <div className={`${styles['blog-post-content']}`}>
-          <Breadcrumb
-            items={[{ name: 'Home', url: '/' }, { name: 'Articles', url: '/blog' }, { name: blogPost.Title }]}
-          />
-          <h1 className="text-brand-purple">{blogPost.Title}</h1>
-          <Byline
-            authorName={blogPost.blog_authors[0]?.AuthorName}
-            date={blogPost.Date}
-            updatedDate={blogPost.lastUpdated}
-          />
-          {blogPartnerCategory(blogPost) === PARTNER_CATEGORIES.thc && (
-            <DrinkingNowBox partners={boxPartners} campaign={blogPost.urlSlug} />
+          <meta property="og:url" content={canonicalUrl} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={addBlogJsonLd()} key="blogpost-jsonld" />
+          {glossaryTerms?.length > 0 && (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={getGlossaryJsonLd(glossaryTerms, canonicalUrl, blogPost.Title)}
+              key="glossary-jsonld"
+            />
           )}
-          {/* rehype-slug gives every heading an id so posts can carry in-page jump links. */}
-          {/* Roundup posts split the body at [[pick N]] markers; other posts come back as one markdown chunk. */}
-          {/* A glossary post's [[glossary handle]] marker becomes that glossary's terms from Strapi. */}
-          {splitRoundupBody(blogPost.BlogPostBody, blogPost.roundupPicks)
-            .flatMap((part) => (part.type === 'markdown' ? splitGlossaryBody(part.text) : part))
-            .flatMap((part) => (part.type === 'markdown' ? splitProductsBody(part.text) : part))
-            .flatMap((part) => (part.type === 'markdown' ? splitGiftBody(part.text) : part))
-            .flatMap((part) => (part.type === 'markdown' ? splitSponsorBody(part.text) : part))
-            .flatMap((part) => (part.type === 'markdown' ? splitRecipesBody(part.text) : part))
-            .map((part, i) => {
-              if (part.type === 'products') return productCards('inline-products');
-              if (part.type === 'gift') return <GiftCallout key="gift" text={part.text} />;
-              if (part.type === 'sponsored') return <SponsorCallout key="sponsored" text={part.text} />;
-              if (part.type === 'recipes')
-                return <RecipeStrip key={`recipes-${i}`} slugs={part.slugs} recipes={stripRecipes} />;
-              if (part.type === 'glossary') return <Glossary key="glossary" terms={glossaryTerms} />;
-              if (part.type === 'quickPicks') return <QuickPicks key="quick-picks" picks={blogPost.roundupPicks} />;
-              if (part.type === 'pick')
-                return <PickCard key={`pick-${part.number}`} number={part.number} pick={part.pick} />;
-              return (
-                <Markdown
-                  key={`markdown-${i}`}
-                  components={blogMarkdownComponents}
-                  remarkPlugins={[remarkGfm]}
-                  rehypePlugins={[rehypeSlug]}
-                >
-                  {part.text}
-                </Markdown>
-              );
-            })}
-          <KeepGoing items={keepGoing} />
-        </div>
+        </Head>
 
-        <div className={`${styles['sidebar']}`}>
-          <p className={styles.disclaimer}>
-            Links marked with a cart icon and the product links {productsInBody ? 'on this page' : 'in the sidebar'} are
-            affiliate links. We may earn a commission if you buy through one, at no extra cost to you. As an Amazon
-            Associate, Cocktail Underground earns from qualifying purchases.
-          </p>
-          {blogPost.relatedProducts?.length && !productsInBody ? (
-            productCards('sidebar-products')
-          ) : (
-            <ThcAffiliateCTAs affiliates={affiliates} campaign={blogPost.urlSlug} />
-          )}
-          <NewsletterSignup />
+        <div className={`${styles['blog-post-page']} constrained-content`}>
+          <div className={`${styles['blog-post-content']}`}>
+            <Breadcrumb
+              items={[{ name: 'Home', url: '/' }, { name: 'Articles', url: '/blog' }, { name: blogPost.Title }]}
+            />
+            <h1 className="text-brand-purple">{blogPost.Title}</h1>
+            <Byline
+              authorName={blogPost.blog_authors[0]?.AuthorName}
+              date={blogPost.Date}
+              updatedDate={blogPost.lastUpdated}
+            />
+            {blogPartnerCategory(blogPost) === PARTNER_CATEGORIES.thc && (
+              <DrinkingNowBox partners={boxPartners} campaign={blogPost.urlSlug} />
+            )}
+            {/* rehype-slug gives every heading an id so posts can carry in-page jump links. */}
+            {/* Roundup posts split the body at [[pick N]] markers; other posts come back as one markdown chunk. */}
+            {/* A glossary post's [[glossary handle]] marker becomes that glossary's terms from Strapi. */}
+            {splitRoundupBody(blogPost.BlogPostBody, blogPost.roundupPicks)
+              .flatMap((part) => (part.type === 'markdown' ? splitGlossaryBody(part.text) : part))
+              .flatMap((part) => (part.type === 'markdown' ? splitProductsBody(part.text) : part))
+              .flatMap((part) => (part.type === 'markdown' ? splitGiftBody(part.text) : part))
+              .flatMap((part) => (part.type === 'markdown' ? splitSponsorBody(part.text) : part))
+              .flatMap((part) => (part.type === 'markdown' ? splitRecipesBody(part.text) : part))
+              .map((part, i) => {
+                if (part.type === 'products') return productCards('inline-products');
+                if (part.type === 'gift') return <GiftCallout key="gift" text={part.text} />;
+                if (part.type === 'sponsored') return <SponsorCallout key="sponsored" text={part.text} />;
+                if (part.type === 'recipes')
+                  return <RecipeStrip key={`recipes-${i}`} slugs={part.slugs} recipes={stripRecipes} />;
+                if (part.type === 'glossary') return <Glossary key="glossary" terms={glossaryTerms} />;
+                if (part.type === 'quickPicks') return <QuickPicks key="quick-picks" picks={blogPost.roundupPicks} />;
+                if (part.type === 'pick')
+                  return <PickCard key={`pick-${part.number}`} number={part.number} pick={part.pick} />;
+                return (
+                  <Markdown
+                    key={`markdown-${i}`}
+                    components={blogMarkdownComponents}
+                    remarkPlugins={[remarkGfm]}
+                    rehypePlugins={[rehypeSlug]}
+                  >
+                    {part.text}
+                  </Markdown>
+                );
+              })}
+            <KeepGoing items={keepGoing} />
+          </div>
+
+          <div className={`${styles['sidebar']}`}>
+            <p className={styles.disclaimer}>
+              Links marked with a cart icon and the product links {productsInBody ? 'on this page' : 'in the sidebar'}{' '}
+              are affiliate links. We may earn a commission if you buy through one, at no extra cost to you. As an
+              Amazon Associate, Cocktail Underground earns from qualifying purchases.
+            </p>
+            {blogPost.relatedProducts?.length && !productsInBody ? (
+              productCards('sidebar-products')
+            ) : (
+              <ThcAffiliateCTAs affiliates={affiliates} campaign={blogPost.urlSlug} />
+            )}
+            <NewsletterSignup />
+          </div>
         </div>
-      </div>
-    </ContentWrapper>
+      </ContentWrapper>
+    </AmazonTagProvider>
   );
 }
 

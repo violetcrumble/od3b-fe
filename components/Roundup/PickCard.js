@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { guideLinkComponents } from '../../utils/markdownLinkComponents';
-import { guideAmazonLink } from '../../utils/amazonTag';
+import { useGuideAmazonLink } from '../AmazonTag/AmazonTag';
 import cloudinaryOptimize from '../../utils/cloudinaryOptimize';
 import { buyLabel, buyRel } from '../../utils/buyLink';
 import { reviewHref } from '../../utils/reviewSections';
@@ -10,6 +10,7 @@ import { pickAnchor } from '../../utils/roundup';
 import styles from './Roundup.module.scss';
 
 export default function PickCard({ number, pick }) {
+  const guideAmazonLink = useGuideAmazonLink();
   const photoSrc = cloudinaryOptimize(pick.photo?.url, 500) || pick.photoUrl;
 
   return (

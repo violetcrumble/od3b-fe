@@ -1,5 +1,6 @@
 import Seo from '../../components/Seo/Seo';
 import Link from 'next/link';
+import { AmazonTagProvider } from '../../components/AmazonTag/AmazonTag';
 import ContentWrapper from '../../components/ContentWrapper';
 import AmazonListingCard from '../../components/Cards/AmazonListingCard/AmazonListingCard';
 import StartHere from '../../components/StartHere/StartHere';
@@ -102,78 +103,80 @@ export async function getStaticProps() {
 
 export default function Shop({ categories, totalCount, featuredProducts, newestProducts, reviews, partnerGroups }) {
   return (
-    <ContentWrapper>
-      <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/home-bar-supplies">
-        <script type="application/ld+json" dangerouslySetInnerHTML={BREADCRUMB_JSON_LD} key="breadcrumb-jsonld" />
-        {featuredProducts.length > 0 && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={getStartHereJsonLd(featuredProducts)}
-            key="start-here-jsonld"
-          />
-        )}
-      </Seo>
+    <AmazonTagProvider path="/home-bar-supplies">
+      <ContentWrapper>
+        <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/home-bar-supplies">
+          <script type="application/ld+json" dangerouslySetInnerHTML={BREADCRUMB_JSON_LD} key="breadcrumb-jsonld" />
+          {featuredProducts.length > 0 && (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={getStartHereJsonLd(featuredProducts)}
+              key="start-here-jsonld"
+            />
+          )}
+        </Seo>
 
-      <div className="constrained-content">
-        <div className={styles.hero}>
-          <h1 className="text-brand-purple">Shop</h1>
+        <div className="constrained-content">
+          <div className={styles.hero}>
+            <h1 className="text-brand-purple">Shop</h1>
+          </div>
         </div>
-      </div>
 
-      {/* The bands sit outside the page column so they run edge to edge.
+        {/* The bands sit outside the page column so they run edge to edge.
           variant is the color: orange, purple, seafoam, white, pale-purple,
           pale-seafoam or night. */}
-      <StartHere products={featuredProducts} listUrl={ESSENTIALS_LIST_URL} variant="night" />
+        <StartHere products={featuredProducts} listUrl={ESSENTIALS_LIST_URL} variant="night" />
 
-      {partnerGroups.length > 0 && (
+        {partnerGroups.length > 0 && (
+          <div className="constrained-content">
+            <section id="partners" className={styles.partners}>
+              <h2 className="text-brand-purple">Shop My Partners</h2>
+              <p>
+                Brands I work with directly. Where one has a code for you, it&apos;s on the card. These are affiliate
+                links, so I may earn a commission if you buy through one, at no extra cost to you.
+              </p>
+              {partnerGroups.map((group) => (
+                <div key={group.campaign} className={styles['partner-group']}>
+                  <h3 className="text-brand-purple">{group.heading}</h3>
+                  <PartnerCards partners={group.partners} campaign={group.campaign} headingLevel="h4" />
+                </div>
+              ))}
+            </section>
+          </div>
+        )}
+
         <div className="constrained-content">
-          <section id="partners" className={styles.partners}>
-            <h2 className="text-brand-purple">Shop My Partners</h2>
-            <p>
-              Brands I work with directly. Where one has a code for you, it&apos;s on the card. These are affiliate
-              links, so I may earn a commission if you buy through one, at no extra cost to you.
-            </p>
-            {partnerGroups.map((group) => (
-              <div key={group.campaign} className={styles['partner-group']}>
-                <h3 className="text-brand-purple">{group.heading}</h3>
-                <PartnerCards partners={group.partners} campaign={group.campaign} headingLevel="h4" />
-              </div>
-            ))}
+          <section className={styles.categories}>
+            <h2 className="text-brand-purple">Shop by Category</h2>
+            <CategoryCards categories={categories} totalCount={totalCount} />
           </section>
         </div>
-      )}
 
-      <div className="constrained-content">
-        <section className={styles.categories}>
-          <h2 className="text-brand-purple">Shop by Category</h2>
-          <CategoryCards categories={categories} totalCount={totalCount} />
-        </section>
-      </div>
+        <TestedOnChannel reviews={reviews} variant="night" />
 
-      <TestedOnChannel reviews={reviews} variant="night" />
+        <div className="constrained-content">
+          <section className={styles['just-added']}>
+            <h2 className="text-brand-purple">Just Added</h2>
 
-      <div className="constrained-content">
-        <section className={styles['just-added']}>
-          <h2 className="text-brand-purple">Just Added</h2>
+            <div className={`grid-2-4 ${styles['just-added-grid']}`}>
+              {newestProducts.map((product) => (
+                <AmazonListingCard
+                  key={product.documentId}
+                  productName={product.ProductName}
+                  amazonLink={product.AmazonLink}
+                  amazonPhotoURL={product.AmazonPhotoURL}
+                />
+              ))}
+            </div>
 
-          <div className={`grid-2-4 ${styles['just-added-grid']}`}>
-            {newestProducts.map((product) => (
-              <AmazonListingCard
-                key={product.documentId}
-                productName={product.ProductName}
-                amazonLink={product.AmazonLink}
-                amazonPhotoURL={product.AmazonPhotoURL}
-              />
-            ))}
-          </div>
-
-          <p className={styles['see-all']}>
-            <Link className="button-primary" href="/home-bar-supplies/all">
-              See all {totalCount} supplies
-            </Link>
-          </p>
-        </section>
-      </div>
-    </ContentWrapper>
+            <p className={styles['see-all']}>
+              <Link className="button-primary" href="/home-bar-supplies/all">
+                See all {totalCount} supplies
+              </Link>
+            </p>
+          </section>
+        </div>
+      </ContentWrapper>
+    </AmazonTagProvider>
   );
 }

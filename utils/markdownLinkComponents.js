@@ -1,5 +1,5 @@
 import { AFFILIATE_LINK_PATTERN } from './affiliateLink';
-import { guideAmazonLink } from './amazonTag';
+import { useGuideAmazonLink } from '../components/AmazonTag/AmazonTag';
 import { SPONSORED_REL } from './buyLink';
 import { bodyImageProps } from './bodyImages';
 
@@ -19,9 +19,14 @@ const markdownLinkComponents = {
   img: ({ node, ...props }) => <img {...props} alt={props.alt || ''} loading="lazy" decoding="async" />,
 };
 
+function GuideLink(props) {
+  const amazonLink = useGuideAmazonLink();
+  return markdownLinkComponents.a({ ...props, href: amazonLink(props.href) });
+}
+
 export const guideLinkComponents = {
   ...markdownLinkComponents,
-  a: (props) => markdownLinkComponents.a({ ...props, href: guideAmazonLink(props.href) }),
+  a: GuideLink,
 };
 
 export function guideComponentsWithImageSizes(imageSizes) {
