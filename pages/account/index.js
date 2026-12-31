@@ -168,7 +168,7 @@ function BarSection({ bar, bottles, bottlesError, barGroups, recipes }) {
   }
 
   return (
-    <div className="constrained-content tall-page">
+    <div className="constrained-content">
       <section className={styles.section}>
         <div className={styles['bar-head']}>
           <h2 className="text-brand-purple">My Bar</h2>
@@ -195,7 +195,7 @@ function TopRatedSection({ ratedRecipes, favorites, recipes }) {
   if (top.length === 0) return null;
 
   return (
-    <div className="constrained-content tall-page">
+    <div className="constrained-content">
       <section className={`${styles.section} ${styles['after-band']}`}>
         <h2 className="text-brand-purple">Your top rated</h2>
         <p>The ones you gave 4 or 5 stars.</p>
@@ -223,47 +223,49 @@ export default function AccountHome({ recipes, barGroups }) {
         <meta name="robots" content="noindex" />
       </Head>
 
-      <div className="constrained-content tall-page">
-        <div className={styles.hero}>
-          <h1 className="text-brand-purple">
-            {status !== 'signedOut' && firstName ? `Hi ${firstName}` : 'My Account'}
-          </h1>
+      <div className="tall-page">
+        <div className="constrained-content">
+          <div className={styles.hero}>
+            <h1 className="text-brand-purple">
+              {status !== 'signedOut' && firstName ? `Hi ${firstName}` : 'My Account'}
+            </h1>
+          </div>
+
+          {!accountsEnabled && <p>Accounts aren&apos;t available right now.</p>}
+          {accountsEnabled && status === 'signedOut' && (
+            <>
+              <p>Sign in to save your favorite recipes and keep track of what&apos;s in your bar.</p>
+              <button type="button" onClick={() => openSignIn({ trigger: 'account_home' })}>
+                Sign in
+              </button>
+            </>
+          )}
+          {status !== 'signedOut' && !signedIn && <p role="status">Loading your account...</p>}
         </div>
 
-        {!accountsEnabled && <p>Accounts aren&apos;t available right now.</p>}
-        {accountsEnabled && status === 'signedOut' && (
+        {/* The bands sit outside the page column so they run edge to edge. */}
+        {signedIn && (
           <>
-            <p>Sign in to save your favorite recipes and keep track of what&apos;s in your bar.</p>
-            <button type="button" onClick={() => openSignIn({ trigger: 'account_home' })}>
-              Sign in
-            </button>
+            {/* No checklist means Strapi couldn't be read at build time: leave My Bar out. */}
+            {barGroups.length > 0 && (
+              <BarSection
+                bar={bar}
+                bottles={bottles}
+                bottlesError={bottlesError}
+                barGroups={barGroups}
+                recipes={recipes}
+              />
+            )}
+            <FavoritesBand favorites={favorites} favoritesError={favoritesError} recipes={recipes} />
+            {favorites && !favoritesError && ratedRecipes && (
+              <TopRatedSection ratedRecipes={ratedRecipes} favorites={favorites} recipes={recipes} />
+            )}
           </>
         )}
-        {status !== 'signedOut' && !signedIn && <p role="status">Loading your account...</p>}
-      </div>
 
-      {/* The bands sit outside the page column so they run edge to edge. */}
-      {signedIn && (
-        <>
-          {/* No checklist means Strapi couldn't be read at build time: leave My Bar out. */}
-          {barGroups.length > 0 && (
-            <BarSection
-              bar={bar}
-              bottles={bottles}
-              bottlesError={bottlesError}
-              barGroups={barGroups}
-              recipes={recipes}
-            />
-          )}
-          <FavoritesBand favorites={favorites} favoritesError={favoritesError} recipes={recipes} />
-          {favorites && !favoritesError && ratedRecipes && (
-            <TopRatedSection ratedRecipes={ratedRecipes} favorites={favorites} recipes={recipes} />
-          )}
-        </>
-      )}
-
-      <div className="constrained-content tall-page">
-        <AccountFooter />
+        <div className="constrained-content">
+          <AccountFooter />
+        </div>
       </div>
     </ContentWrapper>
   );

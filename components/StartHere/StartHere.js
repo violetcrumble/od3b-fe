@@ -2,12 +2,15 @@ import Image from 'next/image';
 import Band from '../Shop/Band';
 import styles from './StartHere.module.scss';
 import { SPONSORED_REL } from '../../utils/buyLink';
+import { usePageAmazonLink } from '../AmazonTag/AmazonTag';
 
 // The "Start Here" band on the Shop page: the products that have a
 // FeaturedOrder number in Strapi as photo tiles, plus a link to the same picks
 // as an Amazon idea list. On desktop the heading and button sit on the left
 // and the tiles on the right. variant is the band color (see Shop/Band.js).
 export default function StartHere({ products, listUrl, variant = 'white' }) {
+  const pageAmazonLink = usePageAmazonLink();
+
   if (!products?.length) return null;
 
   return (
@@ -21,7 +24,7 @@ export default function StartHere({ products, listUrl, variant = 'white' }) {
         <ul className={`grid-2-4 from-tablet ${styles.picks}`}>
           {products.map((product) => (
             <li key={product.documentId}>
-              <a href={product.AmazonLink} target="_blank" rel={SPONSORED_REL}>
+              <a href={pageAmazonLink(product.AmazonLink)} target="_blank" rel={SPONSORED_REL}>
                 {product.AmazonPhotoURL && (
                   <span className={styles.thumb}>
                     <Image alt="" fill sizes="96px" src={product.AmazonPhotoURL} />
