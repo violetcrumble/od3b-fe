@@ -16,7 +16,12 @@ export default function KeepGoing({ items }) {
             <Link href={item.href}>
               {item.imageUrl && (
                 <span className={styles.photo} aria-hidden="true">
-                  <Image src={item.imageUrl} alt="" fill sizes="96px" />
+                  <Image
+                    src={item.imageUrl}
+                    alt=""
+                    fill
+                    sizes="(max-width: 599px) 96px, (max-width: 1199px) 30vw, 320px"
+                  />
                 </span>
               )}
               <span className={styles.text}>
