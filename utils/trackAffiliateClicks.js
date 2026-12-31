@@ -35,7 +35,7 @@ export default function useAffiliateClickTracking() {
         affiliate_placement: link.dataset.affiliatePlacement || url.searchParams.get('utm_medium') || '',
         affiliate_campaign: link.dataset.affiliateCampaign || url.searchParams.get('utm_campaign') || '',
         affiliate_partner: url.searchParams.get('utm_content') || '',
-        affiliate_clickref: url.searchParams.get('clickref') || '',
+        affiliate_clickref: url.searchParams.get('clickref') || url.searchParams.get('subId1') || '',
         link_text: link.innerText.trim().slice(0, 100),
         page_path: window.location.pathname,
       });

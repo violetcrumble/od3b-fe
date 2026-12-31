@@ -1,6 +1,6 @@
 import { AFFILIATE_LINK_PATTERN } from './affiliateLink';
 
-const AMAZON_LINK = /^https?:\/\/(www\.)?(amazon\.com|amzn\.to)\//;
+const AMAZON_LINK = /^https?:\/\/(www\.)?(amazon\.com|amzn\.to|pboost\.me)\//;
 
 export const isAmazonLink = (url) => AMAZON_LINK.test(url || '');
 

@@ -7,10 +7,12 @@ import cloudinaryOptimize from '../../utils/cloudinaryOptimize';
 import { buyLabel, buyRel } from '../../utils/buyLink';
 import { reviewHref } from '../../utils/reviewSections';
 import { pickAnchor } from '../../utils/roundup';
+import usePageRefLink from '../../utils/usePageRefLink';
 import styles from './Roundup.module.scss';
 
 export default function PickCard({ number, pick }) {
   const guideAmazonLink = useGuideAmazonLink();
+  const pageRef = usePageRefLink('pick');
   const photoSrc = cloudinaryOptimize(pick.photo?.url, 500) || pick.photoUrl;
 
   return (
@@ -37,7 +39,7 @@ export default function PickCard({ number, pick }) {
         <div className={styles['pick-buttons']}>
           <a
             className={`button-buy ${styles['pick-buy']}`}
-            href={guideAmazonLink(pick.link)}
+            href={pageRef(guideAmazonLink(pick.link))}
             target="_blank"
             rel={buyRel(pick.link)}
             data-affiliate-placement="pick_card"
