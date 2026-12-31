@@ -142,6 +142,7 @@ export default function Recipe({ recipe, relatedRecipes, affiliates, isThcRecipe
         <meta property="og:title" content={pageTitle} />
         <meta property="og:type" content="article" />
         <meta property="og:description" content={description} />
+        <meta property="og:url" content={`${SITE_URL}/cocktail-recipes/${recipe.recipeUrlSlug}`} />
         <meta property="og:image" content={cloudinarySocialImage(recipe.PhotoOGSocial?.url || mainPhotoUrl)} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />

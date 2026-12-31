@@ -65,7 +65,7 @@ export default function THCDiscounts({ partners }) {
                 <Link href="/alcohol-alternatives">Alcohol alternatives</Link> to drink instead
               </li>
               <li>
-                <Link href="/discounts">Discount codes</Link> for our other partners
+                <Link href="/home-bar-supplies#partners">Discount codes</Link> for our other partners
               </li>
             </ul>
           </div>
