@@ -14,7 +14,9 @@ export async function getStaticProps() {
 
   return {
     props: {
-      reviews: reviewsInSection(data.reviews, REVIEW_SECTIONS.general),
+      reviews: reviewsInSection(data.reviews, REVIEW_SECTIONS.general).sort((a, b) =>
+        (b.reviewDate || '').localeCompare(a.reviewDate || ''),
+      ),
     },
   };
 }
